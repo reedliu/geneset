@@ -213,16 +213,22 @@ geneset is licensed under [GPL-3](LICENSE.md).
 
 ## Build GO gene sets for a custom species
 
-Use `buildGO()` with a gene-to-GO table or with the `.emapper.annotations`
-output from eggNOG-mapper. Install the GO vocabulary and its R interface once
-with `BiocManager::install(c("GO.db", "AnnotationDbi"))`.
+Use `buildGO()` with a gene-to-GO table, an InterProScan TSV with GO terms,
+or the `.emapper.annotations` output from eggNOG-mapper. Install the GO
+vocabulary and its R interface once with
+`BiocManager::install(c("GO.db", "AnnotationDbi"))`.
+
+InterProScan assigns GO terms using protein families, domains and sites.
+Run InterProScan 5 or 6 on your protein FASTA with `--goterms`, then pass
+the resulting TSV directly to `buildGO()`. Use protein IDs in your input
+FASTA that match the IDs in your analysis table.
+[InterProScan documentation](https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv)
 
 ```r
 sets <- geneset::buildGO(
-  annotation = "species.emapper.annotations",
+  annotation = "species.interproscan.tsv",
   org = "My species",
   id_type = "locus_tag",
-  source = "eggNOG-mapper",
   output_dir = "my_species_go"
 )
 

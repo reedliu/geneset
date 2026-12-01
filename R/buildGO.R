@@ -4,9 +4,11 @@
 #' [getGO()]. Each ontology can be passed directly to `genekitr::genORA()`
 #' or `genekitr::genGSEA()` using the IDs supplied in the annotation.
 #'
-#' @param annotation A data frame or the path to a tab-separated file, including
-#'   an eggNOG-mapper `.emapper.annotations` file. GO IDs can appear in separate
-#'   rows or be separated by commas, semicolons, vertical bars or whitespace.
+#' @param annotation A data frame or the path to a tab-separated file. Supports
+#'   eggNOG-mapper `.emapper.annotations` and InterProScan 5 or 6 TSV output
+#'   generated with `--goterms`, including gzip-compressed files. In a custom
+#'   table, GO IDs can appear in separate rows or be separated by commas,
+#'   semicolons, vertical bars or whitespace.
 #' @param org Organism name used to label the result.
 #' @param output_dir Optional path to a new directory for a versioned GO bundle
 #'   with FST tables and a checksum manifest. Use [getGO()] with
@@ -17,7 +19,8 @@
 #'   `GOs` or `GOID`.
 #' @param id_type Optional label for the gene ID system, such as `"locus_tag"`
 #'   or `"transcript_id"`. Keep IDs in character columns to retain leading zeros.
-#' @param source Optional label for the annotation source or release.
+#' @param source Optional label for the annotation source or release. Defaults
+#'   to `"InterProScan"` when an InterProScan TSV is detected.
 #' @param propagate Include GO ancestor terms from the installed Bioconductor
 #'   package `GO.db`. Use `FALSE` to keep the supplied terms only.
 #'
@@ -30,8 +33,9 @@
 #' @details
 #' Install the Bioconductor packages `GO.db` and `AnnotationDbi` to build
 #' new sets. This function starts from functional annotations. For organisms
-#' with only sequence data, first produce a gene-to-GO table with a tool such as
-#' eggNOG-mapper. Use the same gene ID system in the annotation, enrichment
+#' with only sequence data, first produce functional annotations with a tool
+#' such as InterProScan or eggNOG-mapper. InterProScan uses the sequence IDs
+#' from the input FASTA. Use the same ID system in the annotation, enrichment
 #' input and background. The organism label in the enrichment object carries
 #' a custom GO suffix so genekitr preserves the supplied IDs.
 #' @md
@@ -67,6 +71,7 @@ buildGO <- function(annotation, org, output_dir = NULL, gene_col = NULL,
   }
 
   annotation <- read_custom_go_input(annotation)
+  if (is.null(source)) source <- attr(annotation, "annotation_source", exact = TRUE)
   gene_col <- custom_go_column(annotation, gene_col, c("gene_id", "gene", "GID", "query", "query_name"), "gene_col")
   go_col <- custom_go_column(annotation, go_col, c("go_id", "GO", "GOs", "GOID"), "go_col")
   if (identical(gene_col, go_col)) {
@@ -172,8 +177,33 @@ read_custom_go_input <- function(input) {
                    grepl("^#(query|query_name)\t", lines))]
   if (!length(lines)) stop("The annotation file has no data.", call. = FALSE)
   lines[1L] <- sub("^#", "", lines[1L])
+  fields <- strsplit(lines[1L], "\t", fixed = TRUE)[[1L]]
+  if (length(fields) >= 11L && grepl("^[a-fA-F0-9]{32}$", fields[2L]) &&
+      grepl("^[0-9]+$", fields[3L])) {
+    return(read_interproscan_go(lines))
+  }
   utils::read.delim(text = lines, colClasses = "character", quote = "",
                    comment.char = "", check.names = FALSE, na.strings = NULL, fill = FALSE)
+}
+
+read_interproscan_go <- function(lines) {
+  rows <- strsplit(lines, "\t", fixed = TRUE)
+  genes <- vapply(rows, `[[`, character(1), 1L)
+  go <- vapply(rows, function(fields) {
+    if (length(fields) < 14L) return("")
+    # The GO column may contain source labels such as (InterPro,PANTHER).
+    trimws(gsub("\\([^)]*\\)", "", fields[14L]))
+  }, character(1))
+  has_go <- grepl("(^|\\|)GO:[0-9]{7}(\\||$)", go)
+  if (!any(has_go)) {
+    stop("No GO terms in the InterProScan TSV. Enable GO terms (--goterms) and check the sequence matches.",
+         call. = FALSE)
+  }
+  # A TSV exported with pathways alone may have pathway IDs in column 14.
+  go[!has_go] <- ""
+  result <- data.frame(gene_id = genes, go_id = go)
+  attr(result, "annotation_source") <- "InterProScan"
+  result
 }
 
 custom_go_column <- function(input, specified, defaults, argument) {
