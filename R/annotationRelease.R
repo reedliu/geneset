@@ -119,7 +119,7 @@ annotation_base_urls <- function(source) {
 #' @param source Annotation source.
 #' @param org Enrichr organism. Used for Enrichr only.
 #' @param library Enrichr library name. Used for Enrichr only.
-#' @param data_dir Cache location for Enrichr snapshots.
+#' @param data_dir Cache location for Enrichr snapshots or the MSigDB release catalog.
 #' @return A data frame with \code{id}, \code{date}, \code{version}, and
 #'   \code{latest}. Pass an \code{id} to the corresponding getter's
 #'   \code{version} argument.
@@ -128,7 +128,7 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
                                            "orphadata", "msigdb", "enrichrdb"),
                                org = "human", library = NULL, data_dir = NULL) {
   source <- match.arg(source)
-  if (source == "msigdb") return(msigdb_versions())
+  if (source == "msigdb") return(msigdb_versions(data_dir))
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir))
   urls <- paste0(annotation_base_urls(source), "/latest.json")
   indexes <- Filter(Negate(is.null), lapply(urls, fetch_annotation_index, source = source))

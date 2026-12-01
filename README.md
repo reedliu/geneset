@@ -242,7 +242,10 @@ when the data are loaded. Please cite Köhler et al.,
 The official release tag is recorded in the annotation attribute.
 
 Native human and mouse MSigDB collections are fetched directly from the
-official versioned archive. Use the MSigDB release ID when pinning a dataset.
+official versioned archive. The package caches the release catalog and
+downloaded collections locally. When the network is unavailable, a default
+query can use the latest cached version of the requested collection. A
+pinned query reads the exact version from the cache when available.
 
     geneset::annotationVersions("msigdb")
     geneset::getMsigdb("human", "H", version = "2026.2.Hs")

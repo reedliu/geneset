@@ -18,7 +18,7 @@ annotationVersions(
 
 \item{library}{Enrichr library name. Used for Enrichr only.}
 
-\item{data_dir}{Cache location for Enrichr snapshots.}
+\item{data_dir}{Cache location for Enrichr snapshots or the MSigDB release catalog.}
 }
 \value{
 A data frame with \code{id}, \code{date}, \code{version}, and \code{latest}.
