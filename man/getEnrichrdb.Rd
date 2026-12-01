@@ -16,7 +16,8 @@ getEnrichrdb(
 \arguments{
 \item{org}{Organism from 'human' (default), 'fly', 'yeast', 'worm', or 'zebrafish'.}
 
-\item{library}{Choose one library name from `enrichr_metadata`.}
+\item{library}{Library name. Use \code{\link{enrichrLibraries}} to list the
+available libraries for the selected organism.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
