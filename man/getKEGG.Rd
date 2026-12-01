@@ -10,7 +10,8 @@ getKEGG(
   org = "hsa",
   category = c("pathway", "module", "enzyme", "disease", "drug", "network"),
   download.method = NULL,
-  data_dir = NULL
+  data_dir = NULL,
+  source = c("oss", "kegg")
 )
 }
 \arguments{
@@ -22,6 +23,9 @@ getKEGG(
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
 \item{data_dir}{data saving location, default is the package data directory}
+
+\item{source}{Use the OSS archive or request current data from the KEGG API.
+KEGG restricts use of its API to academic use by academic users.}
 }
 \value{
 A list including geneset and geneset name.

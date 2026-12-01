@@ -27,7 +27,7 @@ as "MH", "M1", "M2-CP-REACTOME" and "M5-GO-BP" are also supported.}
 \item{data_dir}{Data cache location.}
 
 \item{version}{An official MSigDB release, such as "2026.2.Hs", or "latest".
-Applies to native human and mouse collections.}
+Ortholog collections use a human release.}
 }
 \value{
 A list including geneset.

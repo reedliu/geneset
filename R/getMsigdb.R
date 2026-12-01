@@ -18,7 +18,7 @@
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.
 #' @param version An official MSigDB release, such as "2026.2.Hs", or "latest".
-#'   Applies to native human and mouse collections.
+#'   Ortholog collections use a human release.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset.
@@ -82,16 +82,10 @@ getMsigdb <- function(org = 'human',
     )
   }
 
-  native <- org == "Homo_sapiens" || is_mouse_db
-  if (native) {
+  if (org == "Homo_sapiens" || is_mouse_db) {
     res <- read_msigdb_native(category, org, version, data_dir, download.method)
   } else {
-    if (!is.null(version)) {
-      stop("MSigDB release selection is available for the native human and mouse databases.",
-           call. = FALSE)
-    }
-    res <- read_gene_sets("msigdb", file.path(category, org), data_dir, download.method,
-                          parts = "geneset")
+    res <- read_msigdb_orthologs(category, org, version, data_dir, download.method)
   }
   geneset <- res[["geneset"]]
 
