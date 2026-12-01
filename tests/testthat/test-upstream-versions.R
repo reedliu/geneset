@@ -19,6 +19,7 @@ test_that("Enrichr versions pin locally captured content", {
 test_that("native MSigDB uses the appropriate official versioned GMT", {
   cache <- withr::local_tempdir()
   local_mocked_bindings(
+    read_msigdb_hallmark = function(...) NULL,
     msigdb_versions = function(...) data.frame(
       version = c("2026.2.Hs", "2026.2.Mm"), latest = TRUE,
       species = c("Human", "Mouse"), date = "2026-10"
@@ -46,6 +47,7 @@ test_that("MSigDB uses older cached data if newer files cannot be downloaded", {
 
   attempts <- 0L
   local_mocked_bindings(
+    read_msigdb_hallmark = function(...) NULL,
     msigdb_versions = function(data_dir, refresh = TRUE) {
       if (refresh) {
         data.frame(version = c("2026.2.Hs", cached_version), latest = c(TRUE, FALSE),
@@ -98,4 +100,16 @@ test_that("Hallmark uses a recently verified mirror and reports the upstream ver
   index$checked_date <- as.character(Sys.Date() - 10)
   expect_null(read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL))
   expect_null(read_msigdb_hallmark("H", "Homo_sapiens", "2025.1.Hs", tempdir(), NULL))
+})
+
+test_that("pathway getters accept new species from the published inventory", {
+  local_mocked_bindings(
+    fetch_annotation_index = function(url, source) {
+      filename <- if (source == "wikipathway") "Zea_mays" else "Canis_familiaris"
+      list(files = stats::setNames(list("fixture"), paste0(filename, "_geneset.fst")))
+    },
+    read_gene_sets = function(source, stem, ...) list(geneset = data.frame(id = stem))
+  )
+  expect_identical(getWiki("Zea mays")$geneset$id, "Zea_mays")
+  expect_identical(getReactome("Canis familiaris")$geneset$id, "Canis_familiaris")
 })
