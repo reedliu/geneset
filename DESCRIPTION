@@ -30,6 +30,7 @@ Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.0.0)
 Imports: 
+    babelgene,
     digest,
     dplyr (>= 1.0.0),
     RCurl,

@@ -91,7 +91,7 @@ msigdb_gmt <- function(path) {
   }, error = function(e) NULL)
 }
 
-read_msigdb_native <- function(category, org, version, data_dir, method) {
+read_msigdb_native <- function(category, org, version, data_dir, method, show_message = TRUE) {
   cache <- msigdb_cache_dir(data_dir)
   species <- if (org == "Homo_sapiens") "Human" else "Mouse"
   edition <- if (species == "Human") "Hs" else "Mm"
@@ -159,8 +159,32 @@ read_msigdb_native <- function(category, org, version, data_dir, method) {
   annotation <- list(source = "msigdb", date = release_date, version = version,
                      upstream = list(url = paste0(msigdb_archive, version, "/", filename(version))),
                      license = "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp")
-  upstream_annotation_message(annotation)
+  if (show_message) upstream_annotation_message(annotation)
   structure(list(geneset = table, geneset_name = NA), annotation = annotation)
+}
+
+read_msigdb_orthologs <- function(category, org, version, data_dir, method) {
+  result <- read_msigdb_native(category, "Homo_sapiens", version, data_dir, method,
+                               show_message = FALSE)
+  pairs <- result$geneset
+  species <- gsub("_", " ", org, fixed = TRUE)
+  mapping <- babelgene::orthologs(unique(pairs$entrez_gene), species = species)
+  mapping <- unique(data.frame(entrez_gene = as.character(mapping$human_entrez),
+                               ortholog = as.character(mapping$entrez),
+                               stringsAsFactors = FALSE))
+  mapping <- mapping[!is.na(mapping$ortholog) & nzchar(mapping$ortholog), , drop = FALSE]
+  projected <- merge(pairs, mapping, by = "entrez_gene", sort = FALSE)
+  if (!nrow(projected)) {
+    stop("No orthologs were found for ", species, " in this MSigDB collection.", call. = FALSE)
+  }
+  result$geneset <- unique(stats::setNames(projected[c("gs_name", "ortholog")],
+                                           c("gs_name", "entrez_gene")))
+  annotation <- attr(result, "annotation")
+  annotation$orthology <- list(species = species, package = "babelgene",
+                               version = as.character(utils::packageVersion("babelgene")))
+  attr(result, "annotation") <- annotation
+  upstream_annotation_message(annotation)
+  result
 }
 
 enrichr_sites <- c(human = "Enrichr", fly = "FlyEnrichr", yeast = "YeastEnrichr",
@@ -262,6 +286,66 @@ read_enrichr_upstream <- function(org, library, version, data_dir, method) {
     })
     result <- refresh
   }
+  upstream_annotation_message(attr(result, "annotation"))
+  result
+}
+
+read_kegg_upstream <- function(org, category, data_dir) {
+  if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
+  cache <- file.path(data_dir, "upstream", "kegg", org, paste0(category, ".rds"))
+  saved <- tryCatch(if (file.exists(cache)) readRDS(cache), error = function(e) NULL)
+  result <- tryCatch({
+    base_url <- "https://rest.kegg.jp"
+    read_kegg <- function(path) {
+      body <- RCurl::getURL(paste0(base_url, "/", path), followlocation = TRUE,
+                            failonerror = TRUE, connecttimeout = 5L, timeout = 20L)
+      rows <- strsplit(body, "\n", fixed = TRUE)[[1L]]
+      delimiter <- regexpr("\t", rows, fixed = TRUE)
+      if (!length(rows) || any(delimiter < 2L)) {
+        stop("Invalid or empty response from KEGG.", call. = FALSE)
+      }
+      cbind(substring(rows, 1L, delimiter - 1L), substring(rows, delimiter + 1L))
+    }
+    links <- read_kegg(paste("link", org, category, sep = "/"))
+    Sys.sleep(0.35)
+    target <- if (category == "pathway") paste(category, org, sep = "/") else category
+    terms <- read_kegg(paste0("list/", target))
+
+    if (!all(startsWith(links[, 2L], paste0(org, ":")))) {
+      stop("Unexpected organism in KEGG gene associations.", call. = FALSE)
+    }
+    term <- sub("^[^:]+:", "", links[, 1L])
+    if (category == "module") term <- sub(paste0("^", org, "_"), "", term)
+    geneset <- unique(data.frame(id = term, gene = sub("^[^:]+:", "", links[, 2L]),
+                                 stringsAsFactors = FALSE))
+    terms[, 1L] <- sub("^[^:]+:", "", terms[, 1L])
+    names <- unique(data.frame(id = terms[, 1L], name = terms[, 2L],
+                               stringsAsFactors = FALSE))
+    unnamed <- !nzchar(names$name)
+    names$name[unnamed] <- names$id[unnamed]
+    missing_names <- setdiff(geneset$id, names$id)
+    if (length(missing_names)) {
+      names <- rbind(names, data.frame(id = missing_names, name = missing_names))
+    }
+    data <- list(geneset = geneset, geneset_name = names)
+    hash <- digest::digest(data, algo = "sha256")
+    if (identical(attr(saved, "annotation")$sha256, hash)) {
+      saved
+    } else {
+      attr(data, "annotation") <- list(source = "kegg", date = format(Sys.Date(), "%Y-%m-%d"),
+                                       version = substr(hash, 1L, 12L), sha256 = hash,
+                                       license = "https://www.kegg.jp/kegg/rest/")
+      make_dir(dirname(cache))
+      staged <- tempfile(tmpdir = dirname(cache))
+      on.exit(unlink(staged), add = TRUE)
+      saveRDS(data, staged)
+      if (!file.rename(staged, cache)) stop("Could not store the KEGG cache.", call. = FALSE)
+      data
+    }
+  }, error = function(e) {
+    if (is.null(saved)) stop(conditionMessage(e), call. = FALSE)
+    saved
+  })
   upstream_annotation_message(attr(result, "annotation"))
   result
 }

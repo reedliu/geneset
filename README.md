@@ -241,15 +241,19 @@ when the data are loaded. Please cite Köhler et al.,
 *The Human Phenotype Ontology project*, doi:10.1093/nar/gkt1026.
 The official release tag is recorded in the annotation attribute.
 
-Native human and mouse MSigDB collections are fetched directly from the
-official versioned archive. The package caches the release catalog and
-downloaded collections locally. When the network is unavailable, a default
-query can use the latest cached version of the requested collection. A
-pinned query reads the exact version from the cache when available.
+MSigDB collections are fetched from the official versioned archive. Human
+collections support the 20 organisms in \`msigdb_org\` through ortholog mapping
+and the annotation metadata records the mapping package version. Native mouse
+collections use Mouse MSigDB. A pinned query can reuse the exact cached release.
 
     geneset::annotationVersions("msigdb")
-    geneset::getMsigdb("human", "H", version = "2026.2.Hs")
+    geneset::getMsigdb("zebra fish", "H", version = "2026.2.Hs")
     geneset::getMsigdb("mouse", "MH")
+
+The KEGG archive is the default. Academic users can request current data
+directly under the [KEGG API terms](https://www.kegg.jp/kegg/rest/).
+
+    geneset::getKEGG("eco", "pathway", source = "kegg")
 
 Enrichr queries the official library endpoint. Its version identifies the
 content captured in a local snapshot. Share the cache if another machine
