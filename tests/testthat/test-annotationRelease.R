@@ -10,7 +10,9 @@ test_that("GO uses a verified release and falls back as a complete set", {
   fst::write.fst(table, file.path(remote, paths[[1L]]))
   fst::write.fst(names, file.path(remote, paths[[2L]]))
   index <- list(schema_version = 1L, source = "go", date = "2026-12-01",
-                version = "0123456789ab", files = as.list(stats::setNames(
+                version = "0123456789ab",
+                upstream = list(version = "1.0", url = "https://example.invalid/internal"),
+                files = as.list(stats::setNames(
                   vapply(file.path(remote, paths), annotation_sha256, character(1)), paths)))
   current <- index
   index_url <- NULL
@@ -34,6 +36,7 @@ test_that("GO uses a verified release and falls back as a complete set", {
   expect_identical(found$geneset_name, names)
   expect_identical(found$type, "mf")
   expect_identical(attr(found, "annotation")$date, "2026-12-01")
+  expect_identical(attr(found, "annotation")$upstream, list(version = "1.0"))
   current$releases <- list(list(date = "2026-11-01", version = "000000000001"))
   expect_identical(annotationVersions("go")$id,
                    c("2026-12-01-0123456789ab", "2026-11-01-000000000001"))

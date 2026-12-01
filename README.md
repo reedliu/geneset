@@ -215,8 +215,8 @@ geneset is licensed under [GPL-3](LICENSE.md).
 
 GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation
 snapshots. GO builds cover 13 organisms, including human, mouse and rat.
-A getter prints the date and version it actually used. Published snapshots
-include upstream provenance in the "annotation" attribute.
+A getter prints the date and version it actually used. The "annotation"
+attribute records version and attribution details.
 
     sets <- geneset::getWiki("human")
     attr(sets, "annotation")
@@ -225,8 +225,7 @@ include upstream provenance in the "annotation" attribute.
 
 The date records when the snapshot was built. The version is determined by the
 file contents. Specify a release ID from "annotationVersions()" to reproduce an
-analysis. Releases from the personal repository take precedence once available.
-Use "latest" to select the latest release even if a session-wide pin
+analysis. Use "latest" to select the latest release even if a session-wide pin
 is set through "geneset.annotation_versions". The package rechecks the latest
 index after five minutes. If the network is unavailable, it can use a verified
 local release. For versioned datasets, a cache miss raises an error. The package
@@ -256,11 +255,11 @@ needs a particular Enrichr snapshot.
     geneset::getEnrichrdb(library = "GO_Biological_Process_2023")
     geneset::annotationVersions("enrichrdb", library = "GO_Biological_Process_2023")
 
-Orphadata associates rare disorders (ORPHA IDs) with NCBI Gene IDs. The build
-maps HGNC or Ensembl identifiers through HGNC, then drops ambiguous mappings.
-Attribute the data to Orphanet/Orphadata, licensed CC BY 4.0.
+Orphadata associates rare disorders (ORPHA IDs) with NCBI Gene IDs.
+These tables are adapted from [Orphanet/Orphadata](https://www.orphadata.com/genes/)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
     geneset::getHgDisease("orphadata")
 
-Maintainers can find the upstream source audit and OSS setup in
-[tools/annotations/README.md](tools/annotations/README.md).
+GO tables are adapted from the [Gene Ontology Resource](https://geneontology.org/docs/go-citation-policy/)
+under CC BY 4.0.

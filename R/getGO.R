@@ -29,12 +29,12 @@ getGO <- function(org = "human",
   #   stop('Please choose "ont" from "bp", "cc" or "mf".')
   org <- map_go_org(org)
 
-  goa_file <- system.file("extdata", "goa.tsv", package = "geneset")
-  goa <- utils::read.delim(goa_file, colClasses = "character")
+  coverage_file <- system.file("extdata", "go-versioned.txt", package = "geneset")
+  versioned_organisms <- readLines(coverage_file, warn = FALSE)
   core <- org %in% c("human", "mouse", "rat")
   res <- read_gene_sets("go", file.path(ont, paste0(org, "_", ont)), data_dir, download.method,
                         legacy_stem = paste0(org, "_", ont), version = version,
-                        versioned = org %in% goa$organism, allow_legacy = !core && is.null(version))
+                        versioned = org %in% versioned_organisms, allow_legacy = !core && is.null(version))
 
   #--- add org for other use ---#
   org2 <- geneset::go_org %>%

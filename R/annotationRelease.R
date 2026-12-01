@@ -94,7 +94,10 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
     )
   }
 
-  attr(tables, "annotation") <- index[c("source", "date", "version", "upstream", "license")]
+  annotation <- index[c("source", "date", "version", "license")]
+  attribution_fields <- intersect(c("version", "name"), names(index$upstream))
+  annotation$upstream <- index$upstream[attribution_fields]
+  attr(tables, "annotation") <- annotation
   tables
 }
 
