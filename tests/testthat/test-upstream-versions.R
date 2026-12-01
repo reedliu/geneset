@@ -19,6 +19,7 @@ test_that("Enrichr versions pin locally captured content", {
 test_that("native MSigDB uses the appropriate official versioned GMT", {
   cache <- withr::local_tempdir()
   local_mocked_bindings(
+    read_msigdb_hallmark = function(...) NULL,
     msigdb_versions = function(...) data.frame(
       version = c("2026.2.Hs", "2026.2.Mm"), latest = TRUE,
       species = c("Human", "Mouse"), date = "2026-10"
@@ -46,6 +47,7 @@ test_that("MSigDB uses older cached data if newer files cannot be downloaded", {
 
   attempts <- 0L
   local_mocked_bindings(
+    read_msigdb_hallmark = function(...) NULL,
     msigdb_versions = function(data_dir, refresh = TRUE) {
       if (refresh) {
         data.frame(version = c("2026.2.Hs", cached_version), latest = c(TRUE, FALSE),
