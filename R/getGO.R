@@ -6,6 +6,9 @@
 #' @param ont One of "bp","cc" or "mf" ontology.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
+#' @param version An annotation release ID from \code{annotationVersions()},
+#'   or \code{"latest"}. A missing value uses the configured version, if
+#'   set, or the latest release.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
@@ -17,7 +20,7 @@
 getGO <- function(org = "human",
                   ont = c("bp","cc","mf"),
                   download.method = NULL,
-                  data_dir = NULL) {
+                  data_dir = NULL, version = NULL) {
 
   #--- args ---#
   ont <- match.arg(ont)
@@ -27,7 +30,8 @@ getGO <- function(org = "human",
   org <- map_go_org(org)
 
   res <- read_gene_sets("go", file.path(ont, paste0(org, "_", ont)), data_dir, download.method,
-                        legacy_stem = paste0(org, "_", ont))
+                        legacy_stem = paste0(org, "_", ont), version = version,
+                        versioned = org %in% c("human", "mouse", "rat"))
 
   #--- add org for other use ---#
   org2 <- geneset::go_org %>%

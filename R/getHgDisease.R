@@ -7,6 +7,9 @@
 #' @param source Choose from 'do','ncg_v7','ncg_v6','disgenet','covid19','hpo'.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
+#' @param version An annotation release ID from \code{annotationVersions()},
+#'   or \code{"latest"}. A missing value uses the configured version, if
+#'   set, or the latest release.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list.
@@ -17,7 +20,7 @@
 #' }
 getHgDisease <- function(source = c('do','disgenet','ncg_v7','ncg_v6','covid19','hpo'),
                          download.method = NULL,
-                         data_dir = NULL) {
+                         data_dir = NULL, version = NULL) {
 
   #--- args ---#
   source <- match.arg(source)
@@ -29,7 +32,7 @@ getHgDisease <- function(source = c('do','disgenet','ncg_v7','ncg_v6','covid19',
   }
   family <- if (source == "hpo") "hpo" else "hgdisease"
   stem <- if (source == "hpo") "human" else file.path(source, "human")
-  res <- read_gene_sets(family, stem, data_dir, download.method, parts = parts)
+  res <- read_gene_sets(family, stem, data_dir, download.method, parts = parts, version = version)
 
   #--- add org for other use ---#
   res$organism <- 'hsapiens'

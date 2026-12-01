@@ -5,6 +5,9 @@
 #' @param org Organism name from `reactome_org`.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
+#' @param version An annotation release ID from \code{annotationVersions()},
+#'   or \code{"latest"}. A missing value uses the configured version, if
+#'   set, or the latest release.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
@@ -15,13 +18,13 @@
 #' }
 getReactome <- function(org = 'human',
                         download.method = NULL,
-                        data_dir = NULL) {
+                        data_dir = NULL, version = NULL) {
 
   #--- args ---#
   org <- map_reactome_org(org)
 
   res <- read_gene_sets("reactome", org, data_dir, download.method,
-                        legacy_stem = org)
+                        legacy_stem = org, version = version)
 
   #--- add org for other use ---#
   org2 <- gsub('_',' ',org)
