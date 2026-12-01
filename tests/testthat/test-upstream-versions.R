@@ -79,3 +79,23 @@ test_that("the packaged species baseline retains the advertised coverage", {
   ortholog_species <- setdiff(geneset::msigdb_org$latin_full_name, "Homo sapiens")
   expect_true(all(ortholog_species %in% babelgene::species()$scientific_name))
 })
+
+test_that("Hallmark uses a recently verified mirror and reports the upstream version", {
+  index <- list(source = "msigdb_hallmark", date = "2026-11-01", version = "0123456789ab",
+                checked_date = as.character(Sys.Date()),
+                upstream = list(human_version = "2026.2.Hs", human_date = "2026-10"))
+  local_mocked_bindings(
+    fetch_annotation_index = function(...) index,
+    read_published_gene_sets = function(...) {
+      structure(list(geneset = data.frame(id = "HALLMARK_TEST", gene = "7157")),
+                annotation = index)
+    }
+  )
+  result <- read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL)
+  expect_identical(attr(result, "annotation")$version, "2026.2.Hs")
+  expect_identical(attr(result, "annotation")$snapshot, "2026-11-01-0123456789ab")
+  expect_identical(result$geneset$entrez_gene, "7157")
+  index$checked_date <- as.character(Sys.Date() - 10)
+  expect_null(read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL))
+  expect_null(read_msigdb_hallmark("H", "Homo_sapiens", "2025.1.Hs", tempdir(), NULL))
+})

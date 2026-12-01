@@ -61,6 +61,18 @@ map_kegg_org <- function(org) {
   return(org)
 }
 
+pathway_organism <- function(source, organism) {
+  requested <- tolower(gsub(" ", "_", trimws(organism), fixed = TRUE))
+  for (base_url in annotation_base_urls(source)) {
+    index <- fetch_annotation_index(paste0(base_url, "/latest.json"), source)
+    names <- grep("^[A-Za-z_]+_geneset[.]fst$", names(index$files), value = TRUE)
+    candidates <- sub("_geneset[.]fst$", "", names)
+    hit <- match(requested, tolower(candidates))
+    if (!is.na(hit)) return(candidates[[hit]])
+  }
+  NA_character_
+}
+
 #---  get wiki org ---#
 map_wiki_org <- function(org) {
   org <- tolower(org)
