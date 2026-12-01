@@ -5,7 +5,7 @@
 \title{List published gene set annotation versions}
 \usage{
 annotationVersions(
-  source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb"),
+  source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed"),
   org = "human",
   library = NULL,
   data_dir = NULL

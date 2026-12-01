@@ -9,6 +9,7 @@
 #' See also `mesh_metadata`.
 #' @param category MeSH descriptor categories from `mesh_metadata` (refer to: https://wikipedia.org/wiki/List_of_MeSH_codes).
 #' @param data_dir data saving location, default is the package data directory
+#' @param version Published gene2pubmed release ID, or "latest", for eligible organisms.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
@@ -21,7 +22,7 @@ getMesh <- function(org = 'human',
                     method = c('gendoo', 'gene2pubmed', 'RBBH'),
                     category = c("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L","M", "N", "Z"),
                     download.method = NULL,
-                    data_dir = NULL) {
+                    data_dir = NULL, version = NULL) {
 
   #--- args ---#
   method <-  match.arg(method); met <- method
@@ -40,9 +41,27 @@ getMesh <- function(org = 'human',
                                            '"\nNow please choose category from:\n', paste(org_cates,collapse = ' | ')))
 
   stem <- paste(org, method, category, sep = "_")
-  res <- read_gene_sets("mesh", file.path(org, stem), data_dir, download.method,
-                        name_stem = file.path(org, org), legacy_stem = stem,
-                        legacy_name_stem = org)
+  versioned_source <- "mesh_gene2pubmed"
+  res <- NULL
+  if (method == "gene2pubmed" && org %in% c("hsa", "mmu", "rno")) {
+    cache <- data_dir
+    if (is.null(cache)) cache <- tools::R_user_dir("geneset", which = "data")
+    parts <- c("geneset", "geneset_name")
+    paths <- stats::setNames(paste0(org, "/", category, "_", parts, ".fst"), parts)
+    res <- versioned_gene_sets(versioned_source, paths, cache, download.method, version)
+    if (!is.null(res) && isTRUE(getOption("geneset.annotation_message", TRUE))) {
+      message("geneset MeSH gene2pubmed annotation ",
+              annotation_release_id(attr(res, "annotation")))
+    }
+  }
+  if (is.null(res)) {
+    if (!is.null(version)) {
+      stop("No published MeSH snapshot is available for this query.", call. = FALSE)
+    }
+    res <- read_gene_sets("mesh", file.path(org, stem), data_dir, download.method,
+                          name_stem = file.path(org, org), legacy_stem = stem,
+                          legacy_name_stem = org)
+  }
   res[["geneset"]] <- dplyr::arrange(dplyr::select(res[["geneset"]], 1, 2), 1)
 
   #--- add org for other use ---#

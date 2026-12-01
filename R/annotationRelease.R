@@ -96,7 +96,7 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
 
   annotation <- index[intersect(c("source", "date", "version", "license", "checked_date"),
                                 names(index))]
-  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date")
+  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
   attr(tables, "annotation") <- annotation
@@ -127,7 +127,7 @@ annotation_base_urls <- function(source) {
 #'   \code{version} argument.
 #' @export
 annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
-                                           "orphadata", "msigdb", "enrichrdb"),
+                                           "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed"),
                                org = "human", library = NULL, data_dir = NULL) {
   source <- match.arg(source)
   if (source == "msigdb") return(msigdb_versions(data_dir))
