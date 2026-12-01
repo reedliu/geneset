@@ -12,7 +12,8 @@ getMesh(
   method = c("gendoo", "gene2pubmed", "RBBH"),
   category = c("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "Z"),
   download.method = NULL,
-  data_dir = NULL
+  data_dir = NULL,
+  version = NULL
 )
 }
 \arguments{
@@ -26,6 +27,8 @@ See also `mesh_metadata`.}
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
 \item{data_dir}{data saving location, default is the package data directory}
+
+\item{version}{Published gene2pubmed release ID, or "latest", for eligible organisms.}
 }
 \value{
 A list including geneset and geneset name.

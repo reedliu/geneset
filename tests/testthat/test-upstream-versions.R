@@ -113,3 +113,19 @@ test_that("pathway getters accept new species from the published inventory", {
   expect_identical(getWiki("Zea mays")$geneset$id, "Zea_mays")
   expect_identical(getReactome("Canis familiaris")$geneset$id, "Canis_familiaris")
 })
+
+test_that("updated MeSH results use the published gene2pubmed files", {
+  withr::local_options(geneset.annotation_message = FALSE)
+  local_mocked_bindings(
+    versioned_gene_sets = function(source, paths, data_dir, method, version) {
+      expect_identical(source, "mesh_gene2pubmed")
+      expect_identical(paths, c(geneset = "hsa/A_geneset.fst",
+                               geneset_name = "hsa/A_geneset_name.fst"))
+      structure(list(geneset = data.frame(id = "D007368", gene = "1"),
+                     geneset_name = data.frame(id = "D007368", name = "Example")),
+                annotation = list(date = "2026-12-01", version = "abcdef123456"))
+    }
+  )
+  x <- getMesh("human", method = "gene2pubmed", category = "A", data_dir = tempdir())
+  expect_identical(x$geneset$gene, "1")
+})
