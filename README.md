@@ -214,7 +214,7 @@ geneset is licensed under [GPL-3](LICENSE.md).
 ## Annotation versions
 
 GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation
-snapshots. The latest index is checked weekly against the upstream sources.
+snapshots. The latest index is checked monthly against the upstream sources.
 The GO release covers 143 organisms. The current WikiPathways and Reactome
 snapshots cover 18 and 16 organisms, respectively. Additional organisms can be
 queried by scientific name as soon as the corresponding files are published.
@@ -244,7 +244,7 @@ when the data are loaded. Please cite Köhler et al.,
 *The Human Phenotype Ontology project*, doi:10.1093/nar/gkt1026.
 The official release tag is recorded in the annotation attribute.
 
-MSigDB human and mouse Hallmark are mirrored weekly under the
+MSigDB human and mouse Hallmark are mirrored monthly under the
 [MSigDB license](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp).
 MSigDB Hallmark copyright (c) 2004–2026 Broad Institute, Inc., Massachusetts
 Institute of Technology, and Regents of the University of California.
