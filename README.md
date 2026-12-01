@@ -211,6 +211,39 @@ geneset is licensed under [GPL-3](LICENSE.md).
 
 ![Repository activity](https://repobeats.axiom.co/api/embed/1398fe8b05f49210229b9c8bca9b50a59337a7f7.svg "Repobeats analytics image")
 
+## Build GO gene sets for a custom species
+
+Use `buildGO()` with a gene-to-GO table or with the `.emapper.annotations`
+output from eggNOG-mapper. Install the GO vocabulary and its R interface once
+with `BiocManager::install(c("GO.db", "AnnotationDbi"))`.
+
+```r
+sets <- geneset::buildGO(
+  annotation = "species.emapper.annotations",
+  org = "My species",
+  id_type = "locus_tag",
+  source = "eggNOG-mapper",
+  output_dir = "my_species_go"
+)
+
+ora <- genekitr::genORA(
+  id = significant_gene_ids,
+  geneset = sets$bp,
+  universe = tested_gene_ids
+)
+
+# Reopen the saved files in a later R session.
+bp <- geneset::getGO(ont = "bp", annotation_dir = "my_species_go")
+```
+
+A custom table can use columns named `gene_id` and `go_id`, or name its
+columns through `gene_col` and `go_col`. Use the same gene identifiers in the
+annotation, enrichment input and background. The output includes separate
+`geneset.fst` and `geneset_name.fst` files for each GO aspect present in the
+input. The manifest records the input source label, GO vocabulary version
+and file checksums. See [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)
+for producing functional annotations from sequence data.
+
 ## Annotation versions
 
 GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation

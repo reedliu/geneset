@@ -9,6 +9,9 @@
 #' @param version An annotation release ID from \code{annotationVersions()},
 #'   or \code{"latest"}. A missing value uses the configured version, if
 #'   set, or the latest release.
+#' @param annotation_dir Optional directory containing a local
+#'   \code{\link{buildGO}} bundle. The bundle supplies the organism name when
+#'   \code{org} is omitted.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
@@ -20,10 +23,14 @@
 getGO <- function(org = "human",
                   ont = c("bp","cc","mf"),
                   download.method = NULL,
-                  data_dir = NULL, version = NULL) {
+                  data_dir = NULL, version = NULL, annotation_dir = NULL) {
 
   #--- args ---#
   ont <- match.arg(ont)
+  if (!is.null(annotation_dir)) {
+    custom_org <- if (missing(org)) NULL else org
+    return(invisible(read_custom_go_bundle(annotation_dir, ont, custom_org, version)))
+  }
   # ont <- tolower(ont)
   # if(! ont%in% c('bp','cc','mf'))
   #   stop('Please choose "ont" from "bp", "cc" or "mf".')
