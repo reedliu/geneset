@@ -214,9 +214,12 @@ geneset is licensed under [GPL-3](LICENSE.md).
 ## Annotation versions
 
 GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation
-snapshots. GO builds cover 13 organisms, including human, mouse and rat.
+snapshots. The latest index is checked weekly against the upstream sources.
+The GO release covers 143 organisms. The current WikiPathways and Reactome
+snapshots cover 18 and 16 organisms, respectively. Additional organisms can be
+queried by scientific name as soon as the corresponding files are published.
 A getter prints the date and version it actually used. The "annotation"
-attribute records version and attribution details.
+attribute records version, upstream release information when available, and the most recent successful check for the latest index.
 
     sets <- geneset::getWiki("human")
     attr(sets, "annotation")
@@ -241,7 +244,11 @@ when the data are loaded. Please cite Köhler et al.,
 *The Human Phenotype Ontology project*, doi:10.1093/nar/gkt1026.
 The official release tag is recorded in the annotation attribute.
 
-MSigDB collections are fetched from the official versioned archive. Human
+MSigDB human and mouse Hallmark are mirrored weekly under the
+[MSigDB license](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp).
+MSigDB Hallmark copyright (c) 2004–2026 Broad Institute, Inc., Massachusetts
+Institute of Technology, and Regents of the University of California.
+The other MSigDB collections use the official versioned archive. Human
 collections support the 20 organisms in \`msigdb_org\` through ortholog mapping
 and the annotation metadata records the mapping package version. Native mouse
 collections use Mouse MSigDB. A pinned query can reuse the exact cached release.

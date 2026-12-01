@@ -91,6 +91,38 @@ msigdb_gmt <- function(path) {
   }, error = function(e) NULL)
 }
 
+read_msigdb_hallmark <- function(category, org, version, data_dir, method) {
+  expected <- if (org == "Homo_sapiens") "H" else "MH"
+  if (!identical(category, expected)) return(NULL)
+  if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
+  source <- "msigdb_hallmark"
+  field <- if (org == "Homo_sapiens") "human" else "mouse"
+  paths <- c(geneset = paste0(org, "_geneset.fst"))
+  url <- annotation_base_urls(source)[[1L]]
+  index <- fetch_annotation_index(paste0(url, "/latest.json"), source)
+  published <- index$upstream[[paste0(field, "_version")]]
+  released <- index$upstream[[paste0(field, "_date")]]
+  if (is.null(published) || is.null(released)) return(NULL)
+  if (is.null(version) || identical(version, "latest")) {
+    checked <- as.Date(index$checked_date)
+    if (!length(checked) || is.na(checked) || Sys.Date() - checked > 8) return(NULL)
+  } else if (!identical(version, published)) {
+    return(NULL)
+  }
+
+  result <- read_published_gene_sets(source, paths, data_dir, method, NULL, url)
+  info <- attr(result, "annotation")
+  if (is.null(result) || !identical(info$version, index$version)) return(NULL)
+  result$geneset <- stats::setNames(result$geneset, c("gs_name", "entrez_gene"))
+  result$geneset_name <- NA
+  info$snapshot <- annotation_release_id(info)
+  info$source <- "msigdb"
+  info$version <- published
+  info$date <- released
+  attr(result, "annotation") <- info
+  result
+}
+
 read_msigdb_native <- function(category, org, version, data_dir, method, show_message = TRUE) {
   cache <- msigdb_cache_dir(data_dir)
   species <- if (org == "Homo_sapiens") "Human" else "Mouse"
@@ -110,13 +142,23 @@ read_msigdb_native <- function(category, org, version, data_dir, method, show_me
     if (file.exists(path)) msigdb_gmt(path)
   }
 
+  pairs <- if (!latest) read_cache(version)
+  if (is.null(pairs)) {
+    mirrored <- read_msigdb_hallmark(category, org, version, data_dir, method)
+    if (!is.null(mirrored)) {
+      if (show_message) upstream_annotation_message(attr(mirrored, "annotation"))
+      return(mirrored)
+    }
+  }
   versions <- if (latest) {
     tryCatch(msigdb_versions(data_dir), error = function(e) NULL)
   } else {
     msigdb_versions(data_dir, refresh = FALSE)
   }
-  if (latest) version <- versions$version[versions$species == species & versions$latest]
-  pairs <- if (length(version)) read_cache(version)
+  if (latest) {
+    version <- versions$version[versions$species == species & versions$latest]
+    if (length(version)) pairs <- read_cache(version)
+  }
   if (is.null(pairs) && length(version)) {
     if (!latest && is.null(versions)) {
       versions <- tryCatch(msigdb_versions(data_dir), error = function(e) NULL)
