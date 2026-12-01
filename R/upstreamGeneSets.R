@@ -16,79 +16,148 @@ read_gmt_pairs <- function(file) {
 
 upstream_annotation_message <- function(annotation) {
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
-    message("geneset ", annotation$source, " annotation ", annotation$date, " (",
-            annotation$version, ")")
+    release <- if (is.na(annotation$date)) annotation$version else {
+      paste0(annotation$date, " (", annotation$version, ")")
+    }
+    message("geneset ", annotation$source, " annotation ", release)
   }
 }
 
 msigdb_release_cache <- new.env(parent = emptyenv())
+msigdb_archive <- "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/"
 
-msigdb_versions <- function() {
-  if (!is.null(msigdb_release_cache$versions) && msigdb_release_cache$expires > Sys.time()) {
-    return(msigdb_release_cache$versions)
-  }
-  url <- paste0("https://data.broadinstitute.org/gsea-msigdb/msigdb/release/",
-                "msigdb_releases.json")
-  text <- RCurl::getURL(url, followlocation = TRUE, failonerror = TRUE,
-                       connecttimeout = 5L, timeout = 20L)
-  items <- jsonlite::fromJSON(text)$releases
-  keep <- grepl("^\\d{4}\\.\\d+\\.(Hs|Mm)$", items$versionId) &
-    grepl("^\\d{4}-\\d{2}$", items$releaseDate)
+msigdb_cache_dir <- function(data_dir) {
+  if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
+  file.path(data_dir, "upstream", "msigdb")
+}
+
+parse_msigdb_versions <- function(json) {
+  items <- jsonlite::fromJSON(json)$releases
+  keep <- grepl("^[0-9]{4}\\.[0-9]+\\.(Hs|Mm)$", items$versionId) &
+    grepl("^[0-9]{4}-[0-9]{2}$", items$releaseDate)
   items <- items[keep, , drop = FALSE]
   items <- items[order(items$releaseDate, items$versionId, decreasing = TRUE), ]
   if (!all(c("Human", "Mouse") %in% items$species)) {
     stop("Incomplete MSigDB release catalog.", call. = FALSE)
   }
-  versions <- data.frame(id = items$versionId, date = items$releaseDate,
-                         version = items$versionId, latest = !duplicated(items$species),
-                         species = items$species, stringsAsFactors = FALSE)
-  msigdb_release_cache$versions <- versions
-  msigdb_release_cache$expires <- Sys.time() + 300
-  versions
+  data.frame(id = items$versionId, date = items$releaseDate,
+             version = items$versionId, latest = !duplicated(items$species),
+             species = items$species, stringsAsFactors = FALSE)
+}
+
+msigdb_versions <- function(data_dir = NULL, refresh = TRUE) {
+  cache <- msigdb_cache_dir(data_dir)
+  catalog <- file.path(cache, "releases.json")
+  cached <- function() {
+    tryCatch(
+      if (file.exists(catalog)) parse_msigdb_versions(catalog),
+      error = function(e) NULL
+    )
+  }
+  entry <- msigdb_release_cache[[cache]]
+  if (!refresh) return(if (is.null(entry)) cached() else entry$versions)
+  if (!is.null(entry) && entry$expires > Sys.time()) return(entry$versions)
+
+  fresh <- tryCatch({
+    json <- RCurl::getURL(paste0(msigdb_archive, "msigdb_releases.json"),
+                         followlocation = TRUE, failonerror = TRUE,
+                         connecttimeout = 5L, timeout = 20L)
+    list(json = json, versions = parse_msigdb_versions(json))
+  }, error = function(e) NULL)
+  if (is.null(fresh)) {
+    versions <- if (is.null(entry)) cached() else entry$versions
+    if (is.null(versions)) {
+      stop("Could not reach the official MSigDB release catalog.", call. = FALSE)
+    }
+    msigdb_release_cache[[cache]] <- list(versions = versions, expires = Sys.time() + 30)
+    return(versions)
+  }
+
+  tryCatch({
+    make_dir(cache)
+    staged <- tempfile(tmpdir = cache)
+    on.exit(unlink(staged), add = TRUE)
+    writeLines(fresh$json, staged, useBytes = TRUE)
+    invisible(file.rename(staged, catalog))
+  }, error = function(e) NULL)
+  msigdb_release_cache[[cache]] <- list(versions = fresh$versions, expires = Sys.time() + 300)
+  fresh$versions
+}
+
+msigdb_gmt <- function(path) {
+  tryCatch({
+    pairs <- read_gmt_pairs(path)
+    if (all(grepl("^[1-9][0-9]*$", pairs$gene))) pairs
+  }, error = function(e) NULL)
 }
 
 read_msigdb_native <- function(category, org, version, data_dir, method) {
-  if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
+  cache <- msigdb_cache_dir(data_dir)
   species <- if (org == "Homo_sapiens") "Human" else "Mouse"
-  versions <- msigdb_versions()
-  if (is.null(version) || identical(version, "latest")) {
-    version <- versions$version[versions$species == species & versions$latest]
-  }
-  if (!is.character(version) || length(version) != 1L || is.na(version) ||
-      !version %in% versions$version[versions$species == species]) {
+  edition <- if (species == "Human") "Hs" else "Mm"
+  latest <- is.null(version) || identical(version, "latest")
+  if (!latest && (!is.character(version) || length(version) != 1L || is.na(version) ||
+      !grepl(paste0("^[0-9]{4}\\.[0-9]+\\.", edition, "$"), version))) {
     stop("Select a ", species, " MSigDB release from annotationVersions('msigdb').", call. = FALSE)
   }
 
   collection <- if (identical(category, "C2-CP-KEGG")) "C2-CP-KEGG_LEGACY" else category
   collection <- tolower(gsub("-", ".", collection, fixed = TRUE))
   if (!grepl(".", collection, fixed = TRUE)) collection <- paste0(collection, ".all")
-  filename <- paste0(collection, ".v", version, ".entrez.gmt")
-  url <- paste0("https://data.broadinstitute.org/gsea-msigdb/msigdb/release/", version, "/", filename)
-  cache <- file.path(data_dir, "upstream", "msigdb", version)
-  cached <- file.path(cache, filename)
-  valid <- function(path) {
-    tryCatch({
-      pairs <- read_gmt_pairs(path)
-      if (all(grepl("^[1-9]\\d*$", pairs$gene))) pairs else NULL
-    }, error = function(e) NULL)
+  filename <- function(id) paste0(collection, ".v", id, ".entrez.gmt")
+  read_cache <- function(id) {
+    path <- file.path(cache, id, filename(id))
+    if (file.exists(path)) msigdb_gmt(path)
   }
-  pairs <- if (file.exists(cached)) valid(cached)
-  if (is.null(pairs)) {
-    make_dir(cache)
-    staged <- tempfile(tmpdir = cache)
+
+  versions <- if (latest) {
+    tryCatch(msigdb_versions(data_dir), error = function(e) NULL)
+  } else {
+    msigdb_versions(data_dir, refresh = FALSE)
+  }
+  if (latest) version <- versions$version[versions$species == species & versions$latest]
+  pairs <- if (length(version)) read_cache(version)
+  if (is.null(pairs) && length(version)) {
+    if (!latest && is.null(versions)) {
+      versions <- tryCatch(msigdb_versions(data_dir), error = function(e) NULL)
+    }
+    dest <- file.path(cache, version, filename(version))
+    make_dir(dirname(dest))
+    staged <- tempfile(tmpdir = dirname(dest))
     on.exit(unlink(staged), add = TRUE)
-    if (!geneset_download(url, staged, cache, method = method)) {
-      stop("MSigDB collection ", category, " is unavailable in release ", version, ".", call. = FALSE)
-    }
-    pairs <- valid(staged)
-    if (is.null(pairs)) stop("The MSigDB file does not contain valid Entrez IDs.", call. = FALSE)
-    if (!file.rename(staged, cached) && !file.exists(cached)) {
-      stop("Could not cache the MSigDB release.", call. = FALSE)
+    url <- paste0(msigdb_archive, version, "/", filename(version))
+    if (geneset_download(url, staged, dirname(dest), method = method)) {
+      pairs <- msigdb_gmt(staged)
+      if (!is.null(pairs) && !file.rename(staged, dest) && !file.exists(dest)) {
+        stop("Could not cache the MSigDB release.", call. = FALSE)
+      }
     }
   }
+  if (is.null(pairs) && latest) {
+    ids <- list.dirs(cache, recursive = FALSE, full.names = FALSE)
+    pattern <- paste0("^[0-9]{4}\\.[0-9]+\\.", edition, "$")
+    ids <- ids[grepl(pattern, ids)]
+    if (length(ids)) {
+      by_version <- numeric_version(sub("\\.(Hs|Mm)$", "", ids))
+      for (id in ids[order(by_version, decreasing = TRUE)]) {
+        pairs <- read_cache(id)
+        if (!is.null(pairs)) {
+          version <- id
+          break
+        }
+      }
+    }
+  }
+  if (is.null(pairs)) {
+    selected <- if (length(version)) paste(" in release", version) else ""
+    stop("MSigDB collection ", category, " is unavailable", selected, ".", call. = FALSE)
+  }
+
   table <- stats::setNames(pairs, c("gs_name", "entrez_gene"))
-  annotation <- list(source = "msigdb", date = versions$date[match(version, versions$version)],
-                     version = version, upstream = list(url = url),
+  release_date <- versions$date[match(version, versions$version)]
+  if (!length(release_date)) release_date <- NA_character_
+  annotation <- list(source = "msigdb", date = release_date, version = version,
+                     upstream = list(url = paste0(msigdb_archive, version, "/", filename(version))),
                      license = "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp")
   upstream_annotation_message(annotation)
   structure(list(geneset = table, geneset_name = NA), annotation = annotation)

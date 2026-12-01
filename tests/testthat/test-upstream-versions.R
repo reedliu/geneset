@@ -19,7 +19,7 @@ test_that("Enrichr versions pin locally captured content", {
 test_that("native MSigDB uses the appropriate official versioned GMT", {
   cache <- withr::local_tempdir()
   local_mocked_bindings(
-    msigdb_versions = function() data.frame(
+    msigdb_versions = function(...) data.frame(
       version = c("2026.2.Hs", "2026.2.Mm"), latest = TRUE,
       species = c("Human", "Mouse"), date = "2026-10"
     ),
@@ -34,4 +34,36 @@ test_that("native MSigDB uses the appropriate official versioned GMT", {
   expect_identical(attr(result, "annotation")$version, "2026.2.Mm")
   expect_error(getMsigdb("mouse", "MH", version = "2026.2.Hs", data_dir = cache),
                "Select a Mouse MSigDB release")
+})
+
+test_that("MSigDB uses older cached data if newer files cannot be downloaded", {
+  cache <- withr::local_tempdir()
+  cached_version <- "2025.1.Hs"
+  cached_dir <- file.path(msigdb_cache_dir(cache), cached_version)
+  dir.create(cached_dir, recursive = TRUE)
+  writeLines("HALLMARK_EXAMPLE\tdescription\t123",
+             file.path(cached_dir, "h.all.v2025.1.Hs.entrez.gmt"))
+
+  attempts <- 0L
+  local_mocked_bindings(
+    msigdb_versions = function(data_dir, refresh = TRUE) {
+      if (refresh) {
+        data.frame(version = c("2026.2.Hs", cached_version), latest = c(TRUE, FALSE),
+                   species = "Human", date = c("2026-10", "2025-06"))
+      }
+    },
+    geneset_download = function(...) {
+      attempts <<- attempts + 1L
+      FALSE
+    }
+  )
+
+  pinned <- getMsigdb("human", "H", data_dir = cache, version = cached_version)
+  expect_identical(attempts, 0L)
+  expect_identical(attr(pinned, "annotation")$version, cached_version)
+  expect_message(latest <- getMsigdb("human", "H", data_dir = cache), "2025.1.Hs")
+  expect_identical(latest$geneset, pinned$geneset)
+  expect_identical(attempts, 1L)
+  expect_error(getMsigdb("human", "H", data_dir = cache, version = "2026.2.Hs"),
+               "unavailable in release 2026.2.Hs")
 })
