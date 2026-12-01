@@ -16,9 +16,11 @@ buildGO(
 )
 }
 \arguments{
-\item{annotation}{A data frame or the path to a tab-separated file, including
-an eggNOG-mapper \code{.emapper.annotations} file. GO IDs can appear in separate
-rows or be separated by commas, semicolons, vertical bars or whitespace.}
+\item{annotation}{A data frame or the path to a tab-separated file. Supports
+eggNOG-mapper \code{.emapper.annotations} and InterProScan 5 or 6 TSV output
+generated with \code{--goterms}, including gzip-compressed files. In a custom
+table, GO IDs can appear in separate rows or be separated by commas,
+semicolons, vertical bars or whitespace.}
 
 \item{org}{Organism name used to label the result.}
 
@@ -35,7 +37,8 @@ with FST tables and a checksum manifest. Use \code{\link[=getGO]{getGO()}} with
 \item{id_type}{Optional label for the gene ID system, such as \code{"locus_tag"}
 or \code{"transcript_id"}. Keep IDs in character columns to retain leading zeros.}
 
-\item{source}{Optional label for the annotation source or release.}
+\item{source}{Optional label for the annotation source or release. Defaults
+to \code{"InterProScan"} when an InterProScan TSV is detected.}
 
 \item{propagate}{Include GO ancestor terms from the installed Bioconductor
 package \code{GO.db}. Use \code{FALSE} to keep the supplied terms only.}
@@ -56,8 +59,9 @@ or \code{genekitr::genGSEA()} using the IDs supplied in the annotation.
 \details{
 Install the Bioconductor packages \code{GO.db} and \code{AnnotationDbi} to build
 new sets. This function starts from functional annotations. For organisms
-with only sequence data, first produce a gene-to-GO table with a tool such as
-eggNOG-mapper. Use the same gene ID system in the annotation, enrichment
+with only sequence data, first produce functional annotations with a tool
+such as InterProScan or eggNOG-mapper. InterProScan uses the sequence IDs
+from the input FASTA. Use the same ID system in the annotation, enrichment
 input and background. The organism label in the enrichment object carries
 a custom GO suffix so genekitr preserves the supplied IDs.
 }

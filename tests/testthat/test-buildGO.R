@@ -42,3 +42,22 @@ test_that("eggNOG files can be used as versioned local GO bundles", {
   writeLines("corrupt", fst_files)
   expect_error(getGO(ont = "mf", annotation_dir = bundle), "Verified annotation file is unavailable")
 })
+
+test_that("buildGO reads InterProScan TSV matches with and without GO terms", {
+  skip_if_not_installed("GO.db")
+  skip_if_not_installed("AnnotationDbi")
+  protein <- "0007"
+  match_fields <- c(protein, paste(rep("a", 32L), collapse = ""), "100", "Pfam",
+                    "PF00001", "-", "1", "90", "1e-8", "T", "2026-11-01", "-", "-")
+  with_go <- paste(c(match_fields, "GO:0004672(InterPro,PANTHER)|GO:0006468(PANTHER)",
+                     "REACT_71"), collapse = "\t")
+  without_go <- paste(match_fields, collapse = "\t")
+  path <- tempfile(fileext = ".tsv")
+  writeLines(c(without_go, with_go, with_go), path)
+  sets <- buildGO(path, "Example species", propagate = FALSE)
+  expect_identical(sets$mf$geneset, data.frame(id = "GO:0004672", gene = protein))
+  expect_identical(sets$bp$geneset, data.frame(id = "GO:0006468", gene = protein))
+  expect_identical(attr(sets, "annotation")$annotation_source, "InterProScan")
+  writeLines(paste(c(match_fields, "REACT_71"), collapse = "\t"), path)
+  expect_error(buildGO(path, "Example species"), "Enable GO terms")
+})
