@@ -105,7 +105,7 @@ read_msigdb_hallmark <- function(category, org, version, data_dir, method) {
   if (is.null(published) || is.null(released)) return(NULL)
   if (is.null(version) || identical(version, "latest")) {
     checked <- as.Date(index$checked_date)
-    if (!length(checked) || is.na(checked) || Sys.Date() - checked > 8) return(NULL)
+    if (!length(checked) || is.na(checked) || Sys.Date() - checked > 35) return(NULL)
   } else if (!identical(version, published)) {
     return(NULL)
   }

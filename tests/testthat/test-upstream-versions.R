@@ -97,7 +97,10 @@ test_that("Hallmark uses a recently verified mirror and reports the upstream ver
   expect_identical(attr(result, "annotation")$version, "2026.2.Hs")
   expect_identical(attr(result, "annotation")$snapshot, "2026-11-01-0123456789ab")
   expect_identical(result$geneset$entrez_gene, "7157")
-  index$checked_date <- as.character(Sys.Date() - 10)
+  index$checked_date <- as.character(Sys.Date() - 31)
+  expect_identical(attr(read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL),
+                        "annotation")$version, "2026.2.Hs")
+  index$checked_date <- as.character(Sys.Date() - 36)
   expect_null(read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL))
   expect_null(read_msigdb_hallmark("H", "Homo_sapiens", "2025.1.Hs", tempdir(), NULL))
 })
