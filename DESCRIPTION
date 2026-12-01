@@ -1,7 +1,7 @@
 Package: geneset
 Type: Package
 Title: Get Gene Sets for Gene Enrichment Analysis
-Version: 0.2.8
+Version: 0.2.8.9000
 Authors@R: 
     c(person(given = "Yunze",
              family = "Liu",
@@ -9,8 +9,8 @@ Authors@R:
              email = "jieandze1314@gmail.com",
              comment = c(ORCID = "0000-0002-7414-8556")))
 Maintainer: Yunze Liu <jieandze1314@gmail.com>
-URL: https://github.com/GangLiLab/geneset
-BugReports: https://github.com/GangLiLab/geneset/issues
+URL: https://github.com/reedliu/geneset
+BugReports: https://github.com/reedliu/geneset/issues
 Description: Gene sets are fundamental for gene enrichment analysis. The package 'geneset' enables querying 
     gene sets from public databases including 'GO' (Gene Ontology Consortium. (2004) <doi:10.1093/nar/gkh036>), 
     'KEGG' (Minoru et al. (2000) <doi:10.1093/nar/28.1.27>), 
@@ -28,10 +28,10 @@ Description: Gene sets are fundamental for gene enrichment analysis. The package
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-Depends: R (>= 3.6)
+Depends: R (>= 4.0.0)
 Imports: 
     digest,
-    dplyr,
+    dplyr (>= 1.0.0),
     RCurl,
     fst,
     jsonlite,

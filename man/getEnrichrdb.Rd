@@ -6,14 +6,14 @@
 Geneset is a data.frame of 2 columns with term id and gene id}
 \usage{
 getEnrichrdb(
-  org = c("human", "fly", "yeast", "worm", "zebrafish"),
+  org = "human",
   library = NULL,
   download.method = NULL,
   data_dir = NULL
 )
 }
 \arguments{
-\item{org}{Organism from 'human','fly','yeast','worm','zebrafish'.}
+\item{org}{Organism from 'human' (default), 'fly', 'yeast', 'worm', or 'zebrafish'.}
 
 \item{library}{Choose one library name from `enrichr_metadata`.}
 
@@ -29,6 +29,8 @@ Get EnrichrDB geneset and geneset_name
 Geneset is a data.frame of 2 columns with term id and gene id
 }
 \examples{
+\donttest{
 x = getEnrichrdb(org = "human", library = "COVID-19_Related_Gene_Sets",
 data_dir = tempdir())
+}
 }

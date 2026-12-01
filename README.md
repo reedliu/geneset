@@ -1,6 +1,6 @@
 # geneset
 
-[![CRAN version](https://www.r-pkg.org/badges/version/geneset)](https://cran.r-project.org/package=geneset) [![Development version](https://img.shields.io/badge/devel%20version-0.2.8-green.svg)](https://github.com/GangLiLab/geneset) [![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/geneset?color=orange)](https://cran.r-project.org/package=geneset) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html)
+[![CRAN version](https://www.r-pkg.org/badges/version/geneset)](https://cran.r-project.org/package=geneset) [![Development version](https://img.shields.io/badge/devel%20version-0.2.8.9000-green.svg)](https://github.com/reedliu/geneset) [![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/geneset?color=orange)](https://cran.r-project.org/package=geneset) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 
 **geneset** is an R package for retrieving gene sets from public databases for enrichment analysis. It provides a consistent interface across multiple databases and supports both model and non-model organisms.
 
@@ -18,7 +18,7 @@ Install the development version from GitHub:
 
 ```r
 install.packages("remotes") # Run once if remotes is not installed
-remotes::install_github("GangLiLab/geneset")
+remotes::install_github("reedliu/geneset")
 ```
 
 A Gitee mirror is also available for users in mainland China:
@@ -199,7 +199,7 @@ For reports and publications, also record the database, organism, and selection 
 
 - [genekitr book: gene sets](https://www.genekitr.fun/get-gene-sets-1.html)
 - [Organism documentation](https://genekitr.online/docs/species.html)
-- [Report an issue](https://github.com/GangLiLab/geneset/issues)
+- [Report an issue](https://github.com/reedliu/geneset/issues)
 
 ## Author and license
 
