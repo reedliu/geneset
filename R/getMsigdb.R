@@ -16,7 +16,9 @@
 #'   collection names remain supported; native Mouse collection names such
 #'   as "MH", "M1", "M2-CP-REACTOME" and "M5-GO-BP" are also supported.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
-#' @param data_dir data saving location, default is the package data directory
+#' @param data_dir Data cache location.
+#' @param version An official MSigDB release, such as "2026.2.Hs", or "latest".
+#'   Applies to native human and mouse collections.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset.
@@ -39,7 +41,7 @@ getMsigdb <- function(org = 'human',
                                    "C4-CGN", "C4-CM", "C5-GO-BP", "C5-GO-CC", "C5-GO-MF",
                                    "C5-HPO", "C6", "C7-IMMUNESIGDB", "C7-VAX", "C8"),
                       download.method = NULL,
-                      data_dir = NULL) {
+                      data_dir = NULL, version = NULL) {
 
   #------------------------------#
   # 1. Validate arguments
@@ -80,9 +82,17 @@ getMsigdb <- function(org = 'human',
     )
   }
 
-  stem <- if (is_mouse_db) file.path("MM", category, org) else file.path(category, org)
-  res <- read_gene_sets("msigdb", stem, data_dir, download.method,
-                        parts = "geneset", legacy_stem = stem)
+  native <- org == "Homo_sapiens" || is_mouse_db
+  if (native) {
+    res <- read_msigdb_native(category, org, version, data_dir, download.method)
+  } else {
+    if (!is.null(version)) {
+      stop("MSigDB release selection is available for the native human and mouse databases.",
+           call. = FALSE)
+    }
+    res <- read_gene_sets("msigdb", file.path(category, org), data_dir, download.method,
+                          parts = "geneset")
+  }
   geneset <- res[["geneset"]]
 
   required_cols <- c("gs_name", "entrez_gene")

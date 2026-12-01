@@ -213,11 +213,10 @@ geneset is licensed under [GPL-3](LICENSE.md).
 
 ## Annotation versions
 
-GO for human, mouse and rat, WikiPathways, Reactome, and human HPO use versioned
-annotation snapshots from the public OSS staging endpoints by default. Existing
-GO species outside those three continue to use the legacy archive. A getter prints the date and version it
-actually used. Its result includes an "annotation" attribute with the same
-information and upstream provenance for published snapshots.
+GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation
+snapshots. GO builds cover 13 organisms, including human, mouse and rat.
+A getter prints the date and version it actually used. Published snapshots
+include upstream provenance in the "annotation" attribute.
 
     sets <- geneset::getWiki("human")
     attr(sets, "annotation")
@@ -242,6 +241,26 @@ This product uses the Human Phenotype Ontology. The version is displayed
 when the data are loaded. Please cite Köhler et al.,
 *The Human Phenotype Ontology project*, doi:10.1093/nar/gkt1026.
 The official release tag is recorded in the annotation attribute.
+
+Native human and mouse MSigDB collections are fetched directly from the
+official versioned archive. Use the MSigDB release ID when pinning a dataset.
+
+    geneset::annotationVersions("msigdb")
+    geneset::getMsigdb("human", "H", version = "2026.2.Hs")
+    geneset::getMsigdb("mouse", "MH")
+
+Enrichr queries the official library endpoint. Its version identifies the
+content captured in a local snapshot. Share the cache if another machine
+needs a particular Enrichr snapshot.
+
+    geneset::getEnrichrdb(library = "GO_Biological_Process_2023")
+    geneset::annotationVersions("enrichrdb", library = "GO_Biological_Process_2023")
+
+Orphadata associates rare disorders (ORPHA IDs) with NCBI Gene IDs. The build
+maps HGNC or Ensembl identifiers through HGNC, then drops ambiguous mappings.
+Attribute the data to Orphanet/Orphadata, licensed CC BY 4.0.
+
+    geneset::getHgDisease("orphadata")
 
 Maintainers can find the upstream source audit and OSS setup in
 [tools/annotations/README.md](tools/annotations/README.md).

@@ -17,6 +17,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import time
 from urllib.request import Request, urlopen
+from xml.etree import ElementTree
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent.parent
@@ -25,7 +26,9 @@ REACTOME = "https://www.reactome.org/download/current/NCBI2Reactome_All_Levels.t
 HPO_RELEASES = "https://api.github.com/repos/obophenotype/human-phenotype-ontology/releases/latest"
 GO_RELEASES = "https://api.github.com/repos/geneontology/go-ontology/releases/latest"
 GOA = "https://ftp.ebi.ac.uk/pub/databases/GO/goa/"
-GO_SPECIES = {"human": "9606", "mouse": "10090", "rat": "10116"}
+GO_SPECIES = ROOT / "inst" / "extdata" / "goa.tsv"
+ORPHADATA = "https://www.orphadata.com/data/xml/en_product6.xml"
+HGNC = "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
 
 
 def fetch(url, file):
@@ -205,10 +208,13 @@ def go(work, target):
                                         if parent in terms and terms[parent][1] == namespace))
 
     upstream["annotations"] = {}
-    for organism, taxon in GO_SPECIES.items():
-        basename = f"goa_{organism}.gaf.gz"
+    with GO_SPECIES.open(encoding="utf-8") as handle:
+        organisms = list(csv.DictReader(handle, delimiter="\t"))
+    for specimen in organisms:
+        organism, slug, taxon = (specimen[key] for key in ("organism", "slug", "taxon"))
+        basename = f"goa_{slug}.gaf.gz"
         path = work / basename
-        url = f"{GOA}{organism.upper()}/{basename}"
+        url = f"{GOA}{slug.upper()}/{basename}"
         fetch(url, path)
         pairs = defaultdict(set)
         generated, observed, missing = "", 0, 0
@@ -247,12 +253,58 @@ def go(work, target):
     return upstream
 
 
+def orphadata(work, target):
+    xml = work / "orphadata.xml"
+    nomenclature = work / "hgnc.tsv"
+    fetch(ORPHADATA, xml)
+    hgnc_modified = fetch(HGNC, nomenclature)
+    hgnc, ensembl = {}, defaultdict(set)
+    with nomenclature.open(encoding="utf-8") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            gene = row["entrez_id"]
+            if row["status"] == "Approved" and gene.isascii() and gene.isdigit():
+                hgnc[row["hgnc_id"]] = gene
+                if row["ensembl_gene_id"]:
+                    ensembl[row["ensembl_gene_id"]].add(gene)
+
+    root = ElementTree.parse(xml).getroot()
+    if root.findtext("Availability/Licence/ShortIdentifier") != "CC-BY-4.0":
+        raise ValueError("Unexpected Orphadata licence")
+    released = date.fromisoformat(root.attrib["date"].split()[0]).isoformat()
+    pairs, names, unmapped = set(), {}, 0
+    for disorder in root.findall("DisorderList/Disorder"):
+        code, name = disorder.findtext("OrphaCode"), disorder.findtext("Name")
+        if not code or not re.fullmatch(r"[1-9]\d*", code) or not name:
+            raise ValueError("Unexpected Orphadata disorder fields")
+        term = f"ORPHA:{code}"
+        for gene in disorder.findall("DisorderGeneAssociationList/DisorderGeneAssociation/Gene"):
+            refs = defaultdict(set)
+            for reference in gene.findall("ExternalReferenceList/ExternalReference"):
+                refs[reference.findtext("Source")].add(reference.findtext("Reference", "").strip())
+            candidates = {hgnc[key] for ref in refs["HGNC"]
+                          if (key := f"HGNC:{ref.removeprefix('HGNC:')}") in hgnc}
+            if not candidates:
+                candidates = set().union(*(ensembl[ref] for ref in refs["Ensembl"]))
+            if len(candidates) != 1:
+                unmapped += 1
+                continue
+            names[term] = name
+            pairs.add((term, next(iter(candidates))))
+    if len(names) < 2000 or len(pairs) < 3000:
+        raise ValueError("Unexpected Orphadata mapping coverage")
+    write_tables(target, "human", pairs, names)
+    return {"name": "Orphadata", "url": ORPHADATA, "version": released,
+            "identifier_mapping": HGNC, "identifier_mapping_modified": hgnc_modified,
+            "unmapped_associations": unmapped}
+
+
 # The license URL also supplies attribution information to package users.
 BUILDERS = {
     "go": (go, "https://geneontology.org/docs/go-citation-policy/"),
     "wikipathway": (wikipathway, "https://github.com/wikipathways/wikipathways-database/blob/main/LICENSE.md"),
     "reactome": (reactome, "https://reactome.org/license"),
     "hpo": (hpo, "https://human-phenotype-ontology.github.io/license.html"),
+    "orphadata": (orphadata, "https://www.orphadata.com/genes/"),
 }
 
 

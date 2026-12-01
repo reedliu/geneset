@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [go, wikipathway, reactome, hpo]
+        source: [go, wikipathway, reactome, hpo, orphadata]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -96,7 +96,7 @@ jobs:
         shell: bash
         run: |
           status=0
-          for source in go wikipathway reactome hpo; do
+          for source in go wikipathway reactome hpo orphadata; do
             candidate="candidates/annotation-$source-$RUN_ID-$RUN_ATTEMPT"
             if [[ -f "$candidate/manifest.json" ]]; then
               python -B tools/annotations/publish.py "$candidate" "$OSS_PREFIX" "$source" || status=1

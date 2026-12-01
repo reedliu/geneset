@@ -1,5 +1,5 @@
 annotation_indexes <- new.env(parent = emptyenv())
-managed_annotations <- c("go", "reactome", "wikipathway", "hpo")
+managed_annotations <- c("go", "reactome", "wikipathway", "hpo", "orphadata")
 
 annotation_sha256 <- function(path) {
   digest::digest(path, algo = "sha256", file = TRUE)
@@ -113,14 +113,20 @@ annotation_base_urls <- function(source) {
 
 #' List published gene set annotation versions
 #'
-#' @param source Annotation source. One of \code{"go"}, \code{"reactome"},
-#'   \code{"wikipathway"}, or \code{"hpo"}.
+#' @param source Annotation source.
+#' @param org Enrichr organism. Used for Enrichr only.
+#' @param library Enrichr library name. Used for Enrichr only.
+#' @param data_dir Cache location for Enrichr snapshots.
 #' @return A data frame with \code{id}, \code{date}, \code{version}, and
 #'   \code{latest}. Pass an \code{id} to the corresponding getter's
 #'   \code{version} argument.
 #' @export
-annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo")) {
+annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
+                                           "orphadata", "msigdb", "enrichrdb"),
+                               org = "human", library = NULL, data_dir = NULL) {
   source <- match.arg(source)
+  if (source == "msigdb") return(msigdb_versions())
+  if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir))
   urls <- paste0(annotation_base_urls(source), "/latest.json")
   indexes <- Filter(Negate(is.null), lapply(urls, fetch_annotation_index, source = source))
   if (!length(indexes)) {
@@ -202,7 +208,8 @@ read_gene_sets <- function(source, stem, data_dir, method,
                            parts = c("geneset", "geneset_name"),
                            name_stem = stem, legacy_stem = stem,
                            legacy_name_stem = legacy_stem,
-                           version = NULL, versioned = source %in% managed_annotations) {
+                           version = NULL, versioned = source %in% managed_annotations,
+                           allow_legacy = !versioned) {
   if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
 
   stems <- c(geneset = stem, geneset_name = name_stem)
@@ -223,7 +230,7 @@ read_gene_sets <- function(source, stem, data_dir, method,
     }
     return(result)
   }
-  if (versioned) {
+  if (!allow_legacy) {
     stop("No published or verified cached annotation is available for ", source, ".", call. = FALSE)
   }
 

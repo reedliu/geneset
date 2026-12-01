@@ -9,7 +9,8 @@ getEnrichrdb(
   org = "human",
   library = NULL,
   download.method = NULL,
-  data_dir = NULL
+  data_dir = NULL,
+  version = NULL
 )
 }
 \arguments{
@@ -19,7 +20,9 @@ getEnrichrdb(
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
-\item{data_dir}{data saving location, default is the package data directory}
+\item{data_dir}{Data cache location.}
+
+\item{version}{A locally cached Enrichr release ID, or "latest".}
 }
 \value{
 A list including geneset and geneset name.
