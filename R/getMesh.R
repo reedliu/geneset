@@ -46,12 +46,10 @@ getMesh <- function(org = 'human',
   res[["geneset"]] <- dplyr::arrange(dplyr::select(res[["geneset"]], 1, 2), 1)
 
   #--- add org for other use ---#
-  ensOrg_name <- ensOrg_name_data()
-  rm(ensOrg_name, envir = .genesetEnv)
   org2 <- geneset::mesh_org %>%
     dplyr::filter(mesh_org %in% org) %>%
     dplyr::pull(latin_full_name)
-  add_org <- ensOrg_name %>%
+  add_org <- geneset::ensOrg_name %>%
     dplyr::filter(latin_full_name %in% org2) %>%
     dplyr::pull(latin_short_name)
   if(length(add_org)==0) add_org = NA

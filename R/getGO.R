@@ -30,12 +30,10 @@ getGO <- function(org = "human",
                         legacy_stem = paste0(org, "_", ont))
 
   #--- add org for other use ---#
-  ensOrg_name <- ensOrg_name_data()
-  rm(ensOrg_name, envir = .genesetEnv)
   org2 <- geneset::go_org %>%
     dplyr::filter(common_name %in% org) %>%
     dplyr::pull(latin_full_name)
-  add_org <- ensOrg_name %>%
+  add_org <- geneset::ensOrg_name %>%
     dplyr::filter(latin_full_name %in% org2) %>%
     dplyr::pull(latin_short_name)
   if(length(add_org)==0){

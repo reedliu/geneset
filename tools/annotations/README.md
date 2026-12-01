@@ -28,8 +28,10 @@ Use the existing GitHub OIDC provider or create one with issuer
 "https://token.actions.githubusercontent.com" and audience "sts.aliyuncs.com".
 Create a RAM role with that issuer and audience and an exact trust condition
 for the current geneset repository subject
-"repo:GangLiLab/geneset:ref:refs/heads/master". The genekitr role's trust
-references its own repository subject.
+"repo:reedliu@34302878/geneset@1478739232:ref:refs/heads/master".
+The existing publishing role in GangLiLab trusts a different subject. Before
+configuring this fork to write to the same staging prefix, coordinate the
+handoff of the publishing workflow so there is one scheduled publisher.
 
 Grant that role "oss:GetObject" and "oss:PutObject" on
 "acs:oss:*:*:genekitr-china/anno/geneset/v1/staging/*". The bucket policy

@@ -101,11 +101,9 @@ getMsigdb <- function(org = 'human',
   res[["geneset_name"]] <- NA
 
   # Add organism for other use, preserving the original output behavior.
-  ensOrg_name <- ensOrg_name_data()
-  rm(ensOrg_name, envir = .genesetEnv)
 
   org2 <- gsub("_", " ", org, fixed = TRUE)
-  add_org <- ensOrg_name %>%
+  add_org <- geneset::ensOrg_name %>%
     dplyr::filter(tolower(latin_full_name) == tolower(org2)) %>%
     dplyr::pull(latin_short_name)
 

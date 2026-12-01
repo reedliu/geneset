@@ -24,10 +24,8 @@ getWiki <- function(org = 'human',
                         legacy_stem = org)
 
   #--- add org for other use ---#
-  ensOrg_name <- ensOrg_name_data()
-  rm(ensOrg_name, envir = .genesetEnv)
   org2 <- gsub('_',' ',org)
-  add_org <- ensOrg_name %>%
+  add_org <- geneset::ensOrg_name %>%
     dplyr::filter(tolower(latin_full_name) %in% tolower(org2)) %>%
     dplyr::pull(latin_short_name)
   if(length(add_org)==0) add_org = NA

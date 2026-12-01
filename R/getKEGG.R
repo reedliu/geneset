@@ -24,22 +24,18 @@ getKEGG <- function(org = 'hsa',
   category <- match.arg(category)
   org <- map_kegg_org(org)
 
-  # category <- tolower(category)
-  if(category %in% c('disease','drug','network') & org != 'hsa'){
-    stop(paste0('The categoty "',category, '" only support human...'))
+  if (category %in% c('disease', 'drug', 'network') && org != 'hsa') {
+    stop('KEGG category "', category, '" supports human only.', call. = FALSE)
   }
 
-  res <- read_gene_sets("kegg", file.path(category, org), data_dir, download.method,
-                        legacy_stem = org)
+  res <- read_gene_sets("kegg", file.path(category, org), data_dir, download.method)
 
   #--- add org for other use ---#
-  ensOrg_name <- ensOrg_name_data()
-  rm(ensOrg_name, envir = .genesetEnv)
   org2 <- geneset::kegg_org %>%
     dplyr::filter(kegg_name %in% org) %>%
     dplyr::pull(latin_full_name)
 
-  add_org <- ensOrg_name %>%
+  add_org <- geneset::ensOrg_name %>%
     dplyr::filter(latin_full_name %in% org2) %>%
     dplyr::pull(latin_short_name)
   if(length(add_org)==0) add_org = org
