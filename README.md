@@ -214,20 +214,25 @@ geneset is licensed under [GPL-3](LICENSE.md).
 ## Annotation versions
 
 GO for human, mouse and rat, WikiPathways, Reactome, and human HPO use versioned
-annotation snapshots from the public OSS staging endpoint by default. Existing
+annotation snapshots from the public OSS staging endpoints by default. Existing
 GO species outside those three continue to use the legacy archive. A getter prints the date and version it
 actually used. Its result includes an "annotation" attribute with the same
 information and upstream provenance for published snapshots.
 
     sets <- geneset::getWiki("human")
     attr(sets, "annotation")
-    options(geneset.annotation_versions = c(wikipathway = "<YYYY-MM-DD>-<version>"))
+    versions <- geneset::annotationVersions("wikipathway")
+    geneset::getWiki("human", version = versions$id[[1]])
 
-The date is the snapshot build date. The version represents the content and
-stays fixed when the underlying files are identical. A new R session checks
-for updates on the first lookup for each source. A failed refresh can use a
-verified local release. Legacy OSS files have no release metadata. Set
-"geneset.annotation_message" to FALSE to suppress the messages. Use
+The date records when the snapshot was built. The version is determined by the
+file contents. Specify a release ID from "annotationVersions()" to reproduce an
+analysis. Releases from the personal repository take precedence once available.
+Use "latest" to select the latest release even if a session-wide pin
+is set through "geneset.annotation_versions". The package rechecks the latest
+index after five minutes. If the network is unavailable, it can use a verified
+local release. For versioned datasets, a cache miss raises an error. The package
+reports when a dataset is available only from the legacy archive.
+Set "geneset.annotation_message" to FALSE to suppress version messages and
 "geneset.annotation_url" to select a different endpoint.
 
     phenotype_sets <- geneset::getHgDisease("hpo")

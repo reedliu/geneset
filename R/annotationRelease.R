@@ -14,27 +14,37 @@ parse_annotation_index <- function(json, source) {
   valid_string <- function(value, pattern) {
     is.character(value) && length(value) == 1L && !is.na(value) && grepl(pattern, value)
   }
-  if (!identical(index$schema_version, 1L) || !identical(index$source, source) ||
-      !valid_string(index$date, "^\\d{4}-\\d{2}-\\d{2}$") ||
-      !identical(as.character(as.Date(index$date, format = "%Y-%m-%d")), index$date) ||
-      !valid_string(index$version, "^[0-9a-f]{12}$") ||
-      !is.list(index$files) || !length(index$files) || anyDuplicated(names(index$files))) {
+  valid_release <- function(release) {
+    is.list(release) && valid_string(release$date, "^\\d{4}-\\d{2}-\\d{2}$") &&
+      identical(as.character(as.Date(release$date, format = "%Y-%m-%d")), release$date) &&
+      valid_string(release$version, "^[0-9a-f]{12}$")
+  }
+  if (!is.list(index) || !identical(index$schema_version, 1L) ||
+      !identical(index$source, source) || !valid_release(index) ||
+      !is.list(index$files) || !length(index$files) || anyDuplicated(names(index$files)) ||
+      (!is.null(index$releases) && (!is.list(index$releases) ||
+        !all(vapply(index$releases, valid_release, logical(1)))))) {
     stop("Invalid geneset annotation manifest.", call. = FALSE)
   }
   index
 }
 
 fetch_annotation_index <- function(url, source) {
-  if (exists(url, envir = annotation_indexes, inherits = FALSE)) {
-    return(annotation_indexes[[url]])
+  cached <- annotation_indexes[[url]]
+  if (!is.null(cached) && cached$expires > Sys.time()) {
+    return(cached$index)
   }
   tryCatch({
     json <- RCurl::getURL(url, followlocation = TRUE, failonerror = TRUE,
                          connecttimeout = 5L, timeout = 15L)
     index <- parse_annotation_index(json, source)
-    annotation_indexes[[url]] <- index
+    lifetime <- if (endsWith(url, "/latest.json")) 300 else Inf
+    annotation_indexes[[url]] <- list(index = index, expires = Sys.time() + lifetime)
     index
-  }, error = function(e) NULL)
+  }, error = function(e) {
+    annotation_indexes[[url]] <- list(index = NULL, expires = Sys.time() + 30)
+    NULL
+  })
 }
 
 read_annotation_release <- function(index, paths, base_url, cache_dir, method,
@@ -88,27 +98,73 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
   tables
 }
 
-versioned_gene_sets <- function(source, paths, data_dir, method) {
-  if (!source %in% managed_annotations) return(NULL)
-  endpoint <- getOption("geneset.annotation_url", paste0(web.url(), "/anno/geneset/v1/staging"))
+annotation_base_urls <- function(source) {
+  endpoint <- getOption("geneset.annotation_url")
+  if (is.null(endpoint)) {
+    staging <- paste0(web.url(), "/anno/geneset/v1/staging")
+    return(paste(c(paste0(staging, "/reedliu"), staging), source, sep = "/"))
+  }
   if (!is.character(endpoint) || length(endpoint) != 1L || is.na(endpoint) ||
       !grepl("^https://[^/?#[:space:]]+(/[^?#[:space:]]*)?$", endpoint)) {
     stop("'geneset.annotation_url' must be an HTTPS base URL.", call. = FALSE)
   }
-  base_url <- paste(sub("/+$", "", endpoint), source, sep = "/")
-  cache_dir <- file.path(data_dir, "annotations",
-                         digest::digest(base_url, algo = "sha256", serialize = FALSE))
-  set_id <- digest::digest(paths, algo = "sha256")
-  # Retain each verified index separately so another process cannot replace it
-  # with the manifest of an earlier or only partially downloaded release.
-  indexes <- file.path(cache_dir, "indexes", set_id)
+  paste(sub("/+$", "", endpoint), source, sep = "/")
+}
+
+#' List published gene set annotation versions
+#'
+#' @param source Annotation source. One of \code{"go"}, \code{"reactome"},
+#'   \code{"wikipathway"}, or \code{"hpo"}.
+#' @return A data frame with \code{id}, \code{date}, \code{version}, and
+#'   \code{latest}. Pass an \code{id} to the corresponding getter's
+#'   \code{version} argument.
+#' @export
+annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo")) {
+  source <- match.arg(source)
+  urls <- paste0(annotation_base_urls(source), "/latest.json")
+  indexes <- Filter(Negate(is.null), lapply(urls, fetch_annotation_index, source = source))
+  if (!length(indexes)) {
+    stop("Could not read the published annotation versions for ", source, ".", call. = FALSE)
+  }
+
+  # Older manifests contain only the current release.
+  releases <- do.call(c, lapply(indexes, function(index) c(list(index), index$releases)))
+  ids <- vapply(releases, annotation_release_id, character(1))
+  releases <- releases[!duplicated(ids)]
+  data.frame(
+    id = unique(ids),
+    date = vapply(releases, function(x) x$date, character(1)),
+    version = vapply(releases, function(x) x$version, character(1)),
+    latest = unique(ids) == annotation_release_id(indexes[[1L]]),
+    stringsAsFactors = FALSE
+  )
+}
+
+versioned_gene_sets <- function(source, paths, data_dir, method, version) {
   pins <- getOption("geneset.annotation_versions")
-  pin <- if (source %in% names(pins)) pins[[source]] else NULL
+  pin <- version
+  if (is.null(pin) && source %in% names(pins)) pin <- pins[[source]]
+  if (identical(pin, "latest")) pin <- NULL
   if (!is.null(pin) && (!is.character(pin) || length(pin) != 1L || is.na(pin) ||
       !grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", pin))) {
     stop("Invalid pinned annotation version for ", source, ".", call. = FALSE)
   }
 
+  for (base_url in annotation_base_urls(source)) {
+    result <- read_published_gene_sets(source, paths, data_dir, method, pin, base_url)
+    if (!is.null(result)) return(result)
+  }
+  if (!is.null(pin)) {
+    stop("Pinned ", source, " annotation ", pin, " is unavailable.", call. = FALSE)
+  }
+  NULL
+}
+
+read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_url) {
+  cache_dir <- file.path(data_dir, "annotations",
+                         digest::digest(base_url, algo = "sha256", serialize = FALSE))
+  set_id <- digest::digest(paths, algo = "sha256")
+  indexes <- file.path(cache_dir, "indexes", set_id)
   index_path <- if (is.null(pin)) "latest.json" else paste0("releases/", pin, "/manifest.json")
   index <- fetch_annotation_index(paste(base_url, index_path, sep = "/"), source)
   if (!is.null(index) && !is.null(pin) && annotation_release_id(index) != pin) index <- NULL
@@ -139,22 +195,23 @@ versioned_gene_sets <- function(source, paths, data_dir, method) {
     }, error = function(e) NULL)
     if (!is.null(result)) return(result)
   }
-  if (!is.null(pin)) {
-    stop("Pinned ", source, " annotation ", pin, " is unavailable.", call. = FALSE)
-  }
   NULL
 }
 
 read_gene_sets <- function(source, stem, data_dir, method,
                            parts = c("geneset", "geneset_name"),
                            name_stem = stem, legacy_stem = stem,
-                           legacy_name_stem = legacy_stem) {
+                           legacy_name_stem = legacy_stem,
+                           version = NULL, versioned = source %in% managed_annotations) {
   if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
 
   stems <- c(geneset = stem, geneset_name = name_stem)
   paths <- stats::setNames(paste0(stems[parts], "_", parts, ".fst"), parts)
   if (source == "hpo") paths <- "genes_to_phenotype.txt"
-  result <- versioned_gene_sets(source, paths, data_dir, method)
+  if (!versioned && !is.null(version)) {
+    stop("Annotation version selection is unavailable for this ", source, " dataset.", call. = FALSE)
+  }
+  result <- if (versioned) versioned_gene_sets(source, paths, data_dir, method, version)
   if (!is.null(result)) {
     annotation <- attr(result, "annotation")
     if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
@@ -166,8 +223,8 @@ read_gene_sets <- function(source, stem, data_dir, method,
     }
     return(result)
   }
-  if (source == "hpo") {
-    stop("No published or verified cached HPO annotation is available.", call. = FALSE)
+  if (versioned) {
+    stop("No published or verified cached annotation is available for ", source, ".", call. = FALSE)
   }
 
   legacy_root <- file.path(data_dir, "anno", source)

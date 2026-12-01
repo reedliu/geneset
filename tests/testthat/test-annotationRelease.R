@@ -28,12 +28,15 @@ test_that("GO uses a verified release and falls back as a complete set", {
   expect_message(found <- getGO("human", "mf", data_dir = cache), "2026-12-01-0123456789ab")
   expect_identical(index_url, paste0(
     "https://genekitr-china.oss-accelerate.aliyuncs.com/",
-    "anno/geneset/v1/staging/go/latest.json"
+    "anno/geneset/v1/staging/reedliu/go/latest.json"
   ))
   expect_identical(found$geneset, table)
   expect_identical(found$geneset_name, names)
   expect_identical(found$type, "mf")
   expect_identical(attr(found, "annotation")$date, "2026-12-01")
+  current$releases <- list(list(date = "2026-11-01", version = "000000000001"))
+  expect_identical(annotationVersions("go")$id,
+                   c("2026-12-01-0123456789ab", "2026-11-01-000000000001"))
 
   current$date <- "2027-01-01"
   current$version <- "a123456789ab"
@@ -49,6 +52,28 @@ test_that("GO uses a verified release and falls back as a complete set", {
   withr::local_options(geneset.annotation_versions = c(go = "2026-12-01-0123456789ab"))
   expect_message(pinned <- getGO("human", "mf", data_dir = cache), "2026-12-01-0123456789ab")
   expect_identical(pinned$geneset, table)
+  expect_identical(
+    suppressMessages(getGO("human", "mf", data_dir = cache,
+                           version = "2026-12-01-0123456789ab"))$geneset,
+    table
+  )
   withr::local_options(geneset.annotation_versions = c(go = "2027-01-01-a123456789ab"))
   expect_error(getGO("human", "mf", data_dir = cache), "Pinned go annotation")
+  expect_identical(
+    suppressMessages(getGO("human", "mf", data_dir = cache, version = "latest"))$geneset,
+    table
+  )
+})
+
+test_that("versioned datasets do not fall back to unversioned files", {
+  cache <- withr::local_tempdir()
+  withr::local_options(geneset.annotation_versions = NULL)
+  local_mocked_bindings(
+    fetch_annotation_index = function(...) NULL,
+    geneset_download = function(...) stop("Unexpected unversioned download")
+  )
+  expect_error(getWiki("human", data_dir = cache),
+               "No published or verified cached annotation")
+  expect_error(getGO("chicken", data_dir = cache, version = "latest"),
+               "Annotation version selection is unavailable")
 })

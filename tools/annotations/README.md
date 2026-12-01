@@ -3,7 +3,7 @@
 GitHub Actions builds snapshots at 03:25 Beijing time on the fifth day of
 each month and supports manual runs. Each source is built separately. The
 publisher verifies SHA-256 checksums before updating the matching OSS
-"latest.json". Identical content keeps its published date and version.
+"latest.json". The index records previous versions alongside the latest one.\nIdentical content keeps its published date and version.
 A failed build or upload leaves the affected source's previous index available.
 
 ## Sources checked on 2026-12-01
@@ -29,12 +29,11 @@ Use the existing GitHub OIDC provider or create one with issuer
 Create a RAM role with that issuer and audience and an exact trust condition
 for the current geneset repository subject
 "repo:reedliu@34302878/geneset@1478739232:ref:refs/heads/master".
-The existing publishing role in GangLiLab trusts a different subject. Before
-configuring this fork to write to the same staging prefix, coordinate the
-handoff of the publishing workflow so there is one scheduled publisher.
+The existing GitHub OIDC provider can be reused. Authorize this repository
+subject on a role that can publish the personal staging prefix.
 
 Grant that role "oss:GetObject" and "oss:PutObject" on
-"acs:oss:*:*:genekitr-china/anno/geneset/v1/staging/*". The bucket policy
+"acs:oss:*:*:genekitr-china/anno/geneset/v1/staging/reedliu/*". The bucket policy
 must permit public "oss:GetObject" under that prefix so that the publisher and
 clients can verify the uploaded files.
 
@@ -45,10 +44,11 @@ Actions**.
 | --- | --- |
 | GENESET_OSS_ROLE_ARN | ARN of the geneset publisher role |
 | GENESET_OSS_OIDC_PROVIDER_ARN | ARN of the GitHub OIDC provider |
-| GENESET_OSS_PUBLISH_PREFIX | "anno/geneset/v1/staging" for the initial publication |
+| GENESET_OSS_PUBLISH_PREFIX | "anno/geneset/v1/staging/reedliu" |
 
-Run **Refresh geneset annotations** on "master". The R client uses the
-staging URL by default, so a new installation can query it directly.
+Run **Refresh geneset annotations** on "master". The R client checks the
+personal staging prefix first and includes previously published staging
+releases in its version list.
 
     geneset::getWiki("human")
     geneset::getHgDisease("hpo")

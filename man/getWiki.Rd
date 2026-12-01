@@ -6,7 +6,7 @@
 Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description}
 \usage{
-getWiki(org = "human", download.method = NULL, data_dir = NULL)
+getWiki(org = "human", download.method = NULL, data_dir = NULL, version = NULL)
 }
 \arguments{
 \item{org}{Organism name from `wiki_org`.}
@@ -14,6 +14,10 @@ getWiki(org = "human", download.method = NULL, data_dir = NULL)
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
 \item{data_dir}{data saving location, default is the package data directory}
+
+\item{version}{An annotation release ID from \code{annotationVersions()}, or
+\code{"latest"}. A missing value uses the configured version, if set, or
+the latest release.}
 }
 \value{
 A list including geneset and geneset name.

@@ -10,7 +10,8 @@ getGO(
   org = "human",
   ont = c("bp", "cc", "mf"),
   download.method = NULL,
-  data_dir = NULL
+  data_dir = NULL,
+  version = NULL
 )
 }
 \arguments{
@@ -21,6 +22,10 @@ getGO(
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
 \item{data_dir}{data saving location, default is the package data directory}
+
+\item{version}{An annotation release ID from \code{annotationVersions()}, or
+\code{"latest"}. A missing value uses the configured version, if set, or
+the latest release.}
 }
 \value{
 A list including geneset and geneset name.

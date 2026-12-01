@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 BUCKET = "genekitr-china"
 PUBLIC = f"https://{BUCKET}.oss-accelerate.aliyuncs.com"
-PREFIXES = ("anno/geneset/v1/staging", "anno/geneset/v1")
+PREFIXES = ("anno/geneset/v1/staging/reedliu", "anno/geneset/v1/staging", "anno/geneset/v1")
 SOURCES = ("go", "hpo", "reactome", "wikipathway")
 
 
@@ -91,6 +91,17 @@ def publish(snapshot, prefix, source, bucket, read_public):
         elif sha256(stored) != index["files"][filename]:
             raise ValueError(f"Public readback did not match {key}")
 
+    catalog = json.loads(manifest)
+    catalog["releases"] = []
+    seen = set()
+    history = [previous, *previous.get("releases", [])] if previous else []
+    for record in [index, *history]:
+        key = (record["date"], record["version"])
+        if key in seen:
+            continue
+        seen.add(key)
+        catalog["releases"].append({"date": key[0], "version": key[1]})
+    manifest = (json.dumps(catalog, indent=2) + "\n").encode("utf-8")
     bucket.put_object(latest, manifest, headers={
         "Content-Type": "application/json", "Cache-Control": "no-cache, max-age=0",
     })
