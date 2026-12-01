@@ -250,6 +250,25 @@ input. The manifest records the input source label, GO vocabulary version
 and file checksums. See [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)
 for producing functional annotations from sequence data.
 
+### Non-model species example
+
+We tested `buildGO()` on the v3.0 reference proteome of the brachiopod
+*Lingula anatina* (29,458 proteins). The published InterProScan file has an
+empty GO column, so we mapped its InterPro accessions to GO terms using
+InterPro2GO and imported the resulting two-column table. The published
+eggNOG-mapper output was imported directly. Both runs used `GO.db` 3.23.1
+and `propagate = FALSE`. [Reference proteome and annotations](https://doi.org/10.5281/zenodo.16916709) · [InterPro2GO mapping](https://current.geneontology.org/ontology/external2go/interpro2go)
+
+| Annotation route | Proteins with GO annotations | Distinct GO terms |
+| --- | ---: | ---: |
+| InterProScan + InterPro2GO | 16,514 (56.1%) | 2,665 |
+| eggNOG-mapper | 15,663 (53.2%) | 19,427 |
+
+The two routes shared 11,975 annotated proteins. Both produced BP, CC and MF
+FST tables that matched the in-memory results after reloading with `getGO()`.
+Both also ran in `genekitr::genORA()` using the same 60 proteins selected
+from a shared GO term and the reference proteome as the background.
+
 ## Annotation versions
 
 GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation
