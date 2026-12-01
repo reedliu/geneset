@@ -269,6 +269,22 @@ FST tables that matched the in-memory results after reloading with `getGO()`.
 Both also ran in `genekitr::genORA()` using the same 60 proteins selected
 from a shared GO term and the reference proteome as the background.
 
+## Discover Enrichr libraries and import protein complexes
+
+Use `enrichrLibraries("human")` to fetch the currently available Enrichr
+library names and coverage figures. Use `refresh = FALSE` for offline
+discovery. The `catalog` attribute identifies the source and retrieval date.
+
+```r
+catalog <- geneset::enrichrLibraries("human")
+sets <- geneset::getEnrichrdb("human", library = catalog$library[[1]])
+```
+
+Use `buildComplexPortal()` with a local single-organism ComplexTab export.
+It reads expanded protein members and keeps the source file checksum and
+evidence for each complex. Use UniProt accessions in your enrichment input.
+[Complex Portal downloads](https://ftp.ebi.ac.uk/pub/databases/intact/complex/current/complextab/)
+
 ## Annotation versions
 
 GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation
