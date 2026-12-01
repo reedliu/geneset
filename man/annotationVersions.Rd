@@ -4,11 +4,21 @@
 \alias{annotationVersions}
 \title{List published gene set annotation versions}
 \usage{
-annotationVersions(source = c("go", "reactome", "wikipathway", "hpo"))
+annotationVersions(
+  source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb"),
+  org = "human",
+  library = NULL,
+  data_dir = NULL
+)
 }
 \arguments{
-\item{source}{Annotation source. One of \code{"go"}, \code{"reactome"},
-\code{"wikipathway"}, or \code{"hpo"}.}
+\item{source}{Annotation source.}
+
+\item{org}{Enrichr organism. Used for Enrichr only.}
+
+\item{library}{Enrichr library name. Used for Enrichr only.}
+
+\item{data_dir}{Cache location for Enrichr snapshots.}
 }
 \value{
 A data frame with \code{id}, \code{date}, \code{version}, and \code{latest}.

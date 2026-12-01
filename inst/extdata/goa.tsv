@@ -1,0 +1,14 @@
+organism	slug	taxon
+human	human	9606
+mouse	mouse	10090
+rat	rat	10116
+arabidopsis	arabidopsis	3702
+chicken	chicken	9031
+cow	cow	9913
+dictyostelium	dicty	44689
+dog	dog	9615
+fruit_fly	fly	7227
+pig	pig	9823
+nematode_worm	worm	6239
+budding_yeast	yeast	559292
+zebrafish	zebrafish	7955

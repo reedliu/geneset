@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 BUCKET = "genekitr-china"
 PUBLIC = f"https://{BUCKET}.oss-accelerate.aliyuncs.com"
 PREFIXES = ("anno/geneset/v1/staging/reedliu", "anno/geneset/v1/staging", "anno/geneset/v1")
-SOURCES = ("go", "hpo", "reactome", "wikipathway")
+SOURCES = ("go", "hpo", "orphadata", "reactome", "wikipathway")
 
 
 def sha256(data):

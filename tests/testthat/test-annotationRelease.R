@@ -74,6 +74,6 @@ test_that("versioned datasets do not fall back to unversioned files", {
   )
   expect_error(getWiki("human", data_dir = cache),
                "No published or verified cached annotation")
-  expect_error(getGO("chicken", data_dir = cache, version = "latest"),
+  expect_error(getGO("e_coli", data_dir = cache, version = "latest"),
                "Annotation version selection is unavailable")
 })
