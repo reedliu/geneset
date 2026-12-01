@@ -93,6 +93,8 @@ map_wiki_org <- function(org) {
       dplyr::pull(latin_full_name) %>%
       gsub(' ','_',.)
   } else {
+    available <- pathway_organism("wikipathway", org)
+    if (!is.na(available)) return(available)
     stop(
       "Check organism name in `wiki_org`! \n USE latin_full_name: e.g. ",
       paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(latin_full_name), collapse = " | "),
@@ -187,6 +189,8 @@ map_reactome_org <- function(org) {
       dplyr::pull(latin_full_name) %>%
       gsub(' ','_',.)
   } else {
+    available <- pathway_organism("reactome", org)
+    if (!is.na(available)) return(available)
     stop(
       "Check organism name in `reactome_org`! \n USE latin_full_name: e.g. ",
       paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(latin_full_name), collapse = " | "),

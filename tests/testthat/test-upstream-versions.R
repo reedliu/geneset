@@ -99,3 +99,15 @@ test_that("Hallmark uses a recently verified mirror and reports the upstream ver
   expect_null(read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL))
   expect_null(read_msigdb_hallmark("H", "Homo_sapiens", "2025.1.Hs", tempdir(), NULL))
 })
+
+test_that("pathway getters accept new species from the published inventory", {
+  local_mocked_bindings(
+    fetch_annotation_index = function(url, source) {
+      filename <- if (source == "wikipathway") "Zea_mays" else "Canis_familiaris"
+      list(files = stats::setNames(list("fixture"), paste0(filename, "_geneset.fst")))
+    },
+    read_gene_sets = function(source, stem, ...) list(geneset = data.frame(id = stem))
+  )
+  expect_identical(getWiki("Zea mays")$geneset$id, "Zea_mays")
+  expect_identical(getReactome("Canis familiaris")$geneset$id, "Canis_familiaris")
+})
