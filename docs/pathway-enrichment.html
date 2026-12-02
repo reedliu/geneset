@@ -12,9 +12,7 @@
 
 
 
-<title>Pathway enrichment · geneset</title>
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/site.js"></script>
+<title>Pathway enrichment with geneset and genekitr</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -332,10 +330,11 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 
+<link rel="stylesheet" href="assets/site.css">
 </head>
 
 <body class="walkthrough">
-<nav class="tutorial-nav" aria-label="Documentation"><a href="./">geneset</a><a href="./#reference">Function reference</a><a href="https://github.com/reedliu/geneset">GitHub</a></nav>
+<nav class="tutorial-nav" aria-label="Documentation"><a href="./">Quick start</a><a href="reference.html">Function reference</a><a href="https://github.com/reedliu/geneset">GitHub</a></nav>
 
 
 
@@ -418,26 +417,14 @@ package servers.</p>
 <h2>1. Load the differential expression table</h2>
 <p>Install the GitHub version of <code>geneset</code> and the packages
 used below. Run the installation block once. <code>genekitr</code>
-supplies the example data and analysis functions. <code>ggplot2</code>
-and <code>fgsea</code> are used in the plots.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;remotes&quot;</span>, <span class="st">&quot;genekitr&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>))</span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;reedliu/geneset&quot;</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co"># Install fgsea from Bioconductor if it is absent.</span></span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">&quot;fgsea&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">&quot;fgsea&quot;</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>}</span></code></pre></div>
+supplies the example data and analysis functions. The plotting sections
+show the additional packages they use.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;remotes&quot;</span>, <span class="st">&quot;genekitr&quot;</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;reedliu/geneset&quot;</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;deg&quot;</span>, <span class="at">package =</span> <span class="st">&quot;genekitr&quot;</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>keep <span class="ot">&lt;-</span> <span class="fu">grepl</span>(<span class="st">&quot;^[1-9][0-9]*$&quot;</span>, deg<span class="sc">$</span>entrezid) <span class="sc">&amp;</span></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="fu">is.finite</span>(deg<span class="sc">$</span>logFC) <span class="sc">&amp;</span> <span class="fu">is.finite</span>(deg<span class="sc">$</span>adj.P.Val) <span class="sc">&amp;</span> <span class="fu">is.finite</span>(deg<span class="sc">$</span>t)</span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>de <span class="ot">&lt;-</span> deg[keep, ]</span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(de<span class="sc">$</span>entrezid))</span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="fu">dim</span>(de)</span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="fu">head</span>(de[<span class="fu">c</span>(<span class="st">&quot;entrezid&quot;</span>, <span class="st">&quot;symbol&quot;</span>, <span class="st">&quot;logFC&quot;</span>, <span class="st">&quot;adj.P.Val&quot;</span>, <span class="st">&quot;t&quot;</span>)], <span class="dv">4</span>)</span></code></pre></div>
-<p>The filtered table has <strong>18,039 rows and 10 columns</strong>.
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">head</span>(deg[<span class="fu">c</span>(<span class="st">&quot;entrezid&quot;</span>, <span class="st">&quot;symbol&quot;</span>, <span class="st">&quot;logFC&quot;</span>, <span class="st">&quot;adj.P.Val&quot;</span>, <span class="st">&quot;t&quot;</span>)], <span class="dv">4</span>)</span></code></pre></div>
+<p>The example table has <strong>18,039 rows and 10 columns</strong>.
 The first four rows are shown here with selected statistics rounded.</p>
 <table>
 <thead>
@@ -485,9 +472,10 @@ provides readable labels, <code>logFC</code> gives the direction and
 magnitude of the difference, <code>adj.P.Val</code> supports selection
 for ORA, and the signed <code>t</code> statistic supports ranking for
 GSEA.</p>
-<p>With your own data, use one row per gene. If multiple probes or
-transcripts map to the same gene, resolve them using a rule appropriate
-for your analysis before ranking.</p>
+<p>The example table already has one row per gene. Use one row per gene
+in your own data. If multiple probes or transcripts map to the same
+gene, resolve them using a rule appropriate for your analysis before
+ranking.</p>
 </div>
 <div id="retrieve-human-wikipathways" class="section level2">
 <h2>2. Retrieve human WikiPathways</h2>
@@ -515,8 +503,8 @@ version that the getter returns.</p>
 <p>Use the 18,039 genes with valid statistics and identifiers as the
 background. Select genes with an adjusted P value of at most 0.05 and a
 log2 fold change of at most −1 as the downregulated foreground.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>tested <span class="ot">&lt;-</span> de<span class="sc">$</span>entrezid</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>down <span class="ot">&lt;-</span> de<span class="sc">$</span>entrezid[de<span class="sc">$</span>adj.P.Val <span class="sc">&lt;=</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> de<span class="sc">$</span>logFC <span class="sc">&lt;=</span> <span class="sc">-</span><span class="dv">1</span>]</span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>tested <span class="ot">&lt;-</span> deg<span class="sc">$</span>entrezid</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>down <span class="ot">&lt;-</span> deg<span class="sc">$</span>entrezid[deg<span class="sc">$</span>adj.P.Val <span class="sc">&lt;=</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> deg<span class="sc">$</span>logFC <span class="sc">&lt;=</span> <span class="sc">-</span><span class="dv">1</span>]</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>annotated <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">as.character</span>(pathways<span class="sc">$</span>geneset[[<span class="dv">2</span><span class="dt">L</span>]]))</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>coverage <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
@@ -614,6 +602,17 @@ value. <strong>DNA replication</strong> is one of the pathways
 over-represented among the downregulated genes.</p>
 <div id="plot-the-ora-results" class="section level3">
 <h3>Plot the ORA results</h3>
+<div class="float">
+<a class="figure-zoom" href="assets/ora-dotplot.png"><img role="img" aria-label="ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size." src="assets/ora-dotplot.png" alt="ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size." /></a><a class="figure-open" href="assets/ora-dotplot.png">View original</a>
+<div class="figcaption">ORA dot plot with adjusted pathway significance
+on the horizontal axis and selected-gene counts represented by point
+size.</div>
+</div>
+<details>
+<summary>
+R code for the ORA plot
+</summary>
+<p>Install <code>ggplot2</code> from CRAN to run this block.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>tutorial_theme <span class="ot">&lt;-</span> <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>, <span class="at">base_family =</span> <span class="st">&quot;sans&quot;</span>) <span class="sc">+</span></span>
@@ -639,12 +638,7 @@ over-represented among the downregulated genes.</p>
 <span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>  tutorial_theme</span>
 <span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a></span>
 <span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a>ora_plot</span></code></pre></div>
-<div class="float">
-<a class="figure-zoom" href="assets/ora-dotplot.png" aria-label="Open full-size figure"><img loading="lazy" role="img" aria-label="ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size." src="assets/ora-dotplot.png" alt="ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size." /></a><a class="figure-open" href="assets/ora-dotplot.png">View full-size figure ↗</a>
-<div class="figcaption">ORA dot plot with adjusted pathway significance
-on the horizontal axis and selected-gene counts represented by point
-size.</div>
-</div>
+</details>
 <p>Points farther right have smaller adjusted P values. Larger points
 contain more of the selected genes. The plot shows the eight pathways
 with the smallest adjusted P values from this run.</p>
@@ -655,7 +649,7 @@ with the smallest adjusted P values from this run.</p>
 <p>Build a named vector of signed <code>t</code> statistics for every
 tested gene. Its names are Entrez IDs. Sort it from the highest positive
 statistic to the most negative.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>ranked <span class="ot">&lt;-</span> <span class="fu">sort</span>(stats<span class="sc">::</span><span class="fu">setNames</span>(de<span class="sc">$</span>t, de<span class="sc">$</span>entrezid), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>ranked <span class="ot">&lt;-</span> <span class="fu">sort</span>(stats<span class="sc">::</span><span class="fu">setNames</span>(deg<span class="sc">$</span>t, deg<span class="sc">$</span>entrezid), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>gsea <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genGSEA</span>(</span>
@@ -707,6 +701,17 @@ of the ranking. Explore the contributing genes in
 <code>gsea$gsea_df$geneID</code>.</p>
 <div id="inspect-the-dna-replication-enrichment-curve" class="section level3">
 <h3>Inspect the DNA replication enrichment curve</h3>
+<div class="float">
+<a class="figure-zoom" href="assets/gsea-dna-replication.png"><img role="img" aria-label="DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking." src="assets/gsea-dna-replication.png" alt="DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking." /></a><a class="figure-open" href="assets/gsea-dna-replication.png">View original</a>
+<div class="figcaption">DNA replication GSEA running-score curve with a
+negative minimum toward the lower end of the gene ranking.</div>
+</div>
+<details>
+<summary>
+R code for the GSEA plot
+</summary>
+<p>Run the ORA plotting block first to set the theme. The GSEA plot uses
+<code>plotEnrichmentData()</code> from <a href="https://bioconductor.org/packages/fgsea/">fgsea</a>.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>pathway_id <span class="ot">&lt;-</span> <span class="st">&quot;WP466&quot;</span></span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">as.character</span>(pathways<span class="sc">$</span>geneset[[<span class="dv">2</span><span class="dt">L</span>]][</span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  pathways<span class="sc">$</span>geneset[[<span class="dv">1</span><span class="dt">L</span>]] <span class="sc">==</span> pathway_id</span>
@@ -733,11 +738,7 @@ of the ranking. Explore the contributing genes in
 <span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>())</span>
 <span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a></span>
 <span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a>gsea_plot</span></code></pre></div>
-<div class="float">
-<a class="figure-zoom" href="assets/gsea-dna-replication.png" aria-label="Open full-size figure"><img loading="lazy" role="img" aria-label="DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking." src="assets/gsea-dna-replication.png" alt="DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking." /></a><a class="figure-open" href="assets/gsea-dna-replication.png">View full-size figure ↗</a>
-<div class="figcaption">DNA replication GSEA running-score curve with a
-negative minimum toward the lower end of the gene ranking.</div>
-</div>
+</details>
 <p>Each tick marks a ranked gene in the DNA replication pathway. Their
 concentration toward the right corresponds to the negative enrichment
 score. The running score in the figure has its own scale. Use the NES in
@@ -753,25 +754,24 @@ annotation in a later analysis.</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>release_id <span class="ot">&lt;-</span> <span class="fu">paste</span>(annotation<span class="sc">$</span>date, annotation<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>geneset<span class="sc">::</span><span class="fu">annotationVersions</span>(<span class="st">&quot;wikipathway&quot;</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>same_pathways <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getWiki</span>(<span class="st">&quot;human&quot;</span>, <span class="at">version =</span> release_id)</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(same_pathways<span class="sc">$</span>geneset, pathways<span class="sc">$</span>geneset))</span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="fu">saveRDS</span>(</span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="fu">list</span>(</span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>    <span class="at">pathways =</span> pathways,</span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>    <span class="at">release_id =</span> release_id,</span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>    <span class="at">dataset =</span> <span class="st">&quot;GSE42872&quot;</span>,</span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>    <span class="at">foreground =</span> down,</span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>    <span class="at">universe =</span> tested,</span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>    <span class="at">ranking =</span> ranked,</span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>    <span class="at">ora =</span> ora,</span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>    <span class="at">gsea =</span> gsea,</span>
-<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>    <span class="at">session =</span> <span class="fu">sessionInfo</span>()</span>
-<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a>  ),</span>
-<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a>  <span class="st">&quot;gse42872-wikipathways.rds&quot;</span></span>
-<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a>)</span></code></pre></div>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">saveRDS</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>    <span class="at">pathways =</span> pathways,</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>    <span class="at">release_id =</span> release_id,</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>    <span class="at">dataset =</span> <span class="st">&quot;GSE42872&quot;</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>    <span class="at">foreground =</span> down,</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>    <span class="at">universe =</span> tested,</span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>    <span class="at">ranking =</span> ranked,</span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>    <span class="at">ora =</span> ora,</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>    <span class="at">gsea =</span> gsea,</span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>    <span class="at">session =</span> <span class="fu">sessionInfo</span>()</span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>  ),</span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a>  <span class="st">&quot;gse42872-wikipathways.rds&quot;</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a>)</span></code></pre></div>
 <p>To revisit the exact objects offline, open the saved file with
 <code>readRDS(&quot;gse42872-wikipathways.rds&quot;)</code>. For a new experiment,
-replace <code>de</code> with your own gene-level results, adjust the
+replace <code>deg</code> with your own gene-level results, adjust the
 foreground criteria to match your analysis and retain the annotation
 release that you used.</p>
 </div>

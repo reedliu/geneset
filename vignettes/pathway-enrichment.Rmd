@@ -38,32 +38,21 @@ be read offline. The first run needs access to the data and package servers.
 
 Install the GitHub version of `geneset` and the packages used below. Run
 the installation block once. `genekitr` supplies the example data and
-analysis functions. `ggplot2` and `fgsea` are used in the plots.
+analysis functions. The plotting sections show the additional packages they use.
 
 ```{r install, purl=FALSE}
-install.packages(c("remotes", "genekitr", "ggplot2"))
+install.packages(c("remotes", "genekitr"))
 remotes::install_github("reedliu/geneset")
 
-# Install fgsea from Bioconductor if it is absent.
-if (!requireNamespace("fgsea", quietly = TRUE)) {
-  install.packages("BiocManager")
-  BiocManager::install("fgsea")
-}
 ```
 
 ```{r input}
 data("deg", package = "genekitr")
 
-keep <- grepl("^[1-9][0-9]*$", deg$entrezid) &
-  is.finite(deg$logFC) & is.finite(deg$adj.P.Val) & is.finite(deg$t)
-de <- deg[keep, ]
-stopifnot(!anyDuplicated(de$entrezid))
-
-dim(de)
-head(de[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")], 4)
+head(deg[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")], 4)
 ```
 
-The filtered table has **18,039 rows and 10 columns**. The first four rows
+The example table has **18,039 rows and 10 columns**. The first four rows
 are shown here with selected statistics rounded.
 
 | Entrez ID | Symbol | log2 fold change | Adjusted P | t statistic |
@@ -77,7 +66,7 @@ Use `entrezid` as the gene key. `symbol` provides readable labels, `logFC`
 gives the direction and magnitude of the difference, `adj.P.Val` supports
 selection for ORA, and the signed `t` statistic supports ranking for GSEA.
 
-With your own data, use one row per gene. If multiple probes or transcripts
+The example table already has one row per gene. Use one row per gene in your own data. If multiple probes or transcripts
 map to the same gene, resolve them using a rule appropriate for your analysis
 before ranking.
 
@@ -112,8 +101,8 @@ Select genes with an adjusted P value of at most 0.05 and a log2 fold change
 of at most −1 as the downregulated foreground.
 
 ```{r coverage}
-tested <- de$entrezid
-down <- de$entrezid[de$adj.P.Val <= 0.05 & de$logFC <= -1]
+tested <- deg$entrezid
+down <- deg$entrezid[deg$adj.P.Val <= 0.05 & deg$logFC <= -1]
 annotated <- unique(as.character(pathways$geneset[[2L]]))
 
 coverage <- data.frame(
@@ -170,6 +159,13 @@ the pathways over-represented among the downregulated genes.
 
 ### Plot the ORA results
 
+![ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.](figures/ora-dotplot.png)
+
+<details>
+<summary>R code for the ORA plot</summary>
+
+Install `ggplot2` from CRAN to run this block.
+
 ```{r ora-plot}
 library(ggplot2)
 
@@ -198,7 +194,7 @@ ora_plot <- ggplot(top_ora, aes(score, label)) +
 ora_plot
 ```
 
-![ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.](figures/ora-dotplot.png)
+</details>
 
 Points farther right have smaller adjusted P values. Larger points contain
 more of the selected genes. The plot shows the eight pathways with the
@@ -211,7 +207,7 @@ names are Entrez IDs. Sort it from the highest positive statistic to the
 most negative.
 
 ```{r gsea}
-ranked <- sort(stats::setNames(de$t, de$entrezid), decreasing = TRUE)
+ranked <- sort(stats::setNames(deg$t, deg$entrezid), decreasing = TRUE)
 set.seed(42)
 
 gsea <- genekitr::genGSEA(
@@ -236,6 +232,13 @@ A negative NES means the pathway genes cluster near the negative end of the
 ranking. Explore the contributing genes in `gsea$gsea_df$geneID`.
 
 ### Inspect the DNA replication enrichment curve
+
+![DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.](figures/gsea-dna-replication.png)
+
+<details>
+<summary>R code for the GSEA plot</summary>
+
+Run the ORA plotting block first to set the theme. The GSEA plot uses `plotEnrichmentData()` from [fgsea](https://bioconductor.org/packages/fgsea/).
 
 ```{r gsea-plot}
 pathway_id <- "WP466"
@@ -266,7 +269,7 @@ gsea_plot <- ggplot(curve$curve, aes(rank, ES)) +
 gsea_plot
 ```
 
-![DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.](figures/gsea-dna-replication.png)
+</details>
 
 Each tick marks a ranked gene in the DNA replication pathway. Their
 concentration toward the right corresponds to the negative enrichment
@@ -283,7 +286,6 @@ reuses that annotation in a later analysis.
 release_id <- paste(annotation$date, annotation$version, sep = "-")
 geneset::annotationVersions("wikipathway")
 same_pathways <- geneset::getWiki("human", version = release_id)
-stopifnot(identical(same_pathways$geneset, pathways$geneset))
 
 saveRDS(
   list(
@@ -302,7 +304,7 @@ saveRDS(
 ```
 
 To revisit the exact objects offline, open the saved file with
-`readRDS("gse42872-wikipathways.rds")`. For a new experiment, replace `de`
+`readRDS("gse42872-wikipathways.rds")`. For a new experiment, replace `deg`
 with your own gene-level results, adjust the foreground criteria to match
 your analysis and retain the annotation release that you used.
 

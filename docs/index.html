@@ -4,255 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Find and version gene sets in R. A complete function reference and a real pathway enrichment walkthrough.">
-  <title>geneset · User guide and function reference</title>
+  <title>Quick start · geneset</title>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
-  <a href="./" class="wordmark" aria-label="geneset home"><span class="brand-mark" aria-hidden="true">◈</span> geneset</a>
-  <nav aria-label="Main navigation"><a href="#start">Install</a><a href="#reference">Functions</a><a href="pathway-enrichment.html">Walkthrough</a><a href="https://github.com/reedliu/geneset">GitHub ↗</a></nav>
+  <a href="./" class="wordmark" aria-label="geneset home">geneset</a>
+  <nav aria-label="Main navigation"><a href="./">Quick start</a><a href="reference.html">Functions</a><a href="pathway-enrichment.html">Walkthrough</a></nav>
 </div></header>
-<main id="main">
-  <section class="hero shell" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow">Gene sets in R</p>
-      <h1 id="hero-title">From gene list<br>to pathway.</h1>
-      <p>Find a collection for your species, check your gene identifiers, and save the exact annotation release used in your analysis.</p>
-      <div class="hero-actions"><a class="button primary" href="#reference">Explore all functions <span aria-hidden="true">↓</span></a><a class="button secondary" href="pathway-enrichment.html">Run the walkthrough <span aria-hidden="true">↗</span></a></div>
-    </div>
-    <div class="hero-visual">
-      <div class="chart-caption"><div><p>GSE42872 · HUMAN MELANOMA</p><h2>Which pathways stand out?</h2></div><a href="assets/ora-dotplot.png" data-chart aria-label="Open the full-size ORA plot">↗</a></div>
-      <a href="assets/ora-dotplot.png" class="chart-preview" data-chart aria-label="Open the full-size ORA plot"><img width="2220" height="1335" src="assets/ora-dotplot.png" alt="ORA dot plot showing eight WikiPathways pathways. DNA replication has 23 selected genes."></a>
-      <div class="chart-bottom"><span>WikiPathways · ORA</span><a href="pathway-enrichment.html">See the data and R code <span aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
+<main id="main" class="shell quick-start">
+  <h1>Gene sets for enrichment in R</h1>
+  <p class="intro"><code>geneset</code> gives you the term-to-gene tables you need for ORA, GSEA and gene set scoring. Start with a database such as GO, KEGG or WikiPathways, or build a collection from your own annotations.</p>
 
-  <section class="task-strip" aria-label="Choose what to do"><div class="shell task-grid">
-    <a href="#retrieve"><span>Get data</span><strong>Retrieve gene sets <b aria-hidden="true">↗</b></strong></a>
-    <a href="#build"><span>Bring your own annotations</span><strong>Build a collection <b aria-hidden="true">↗</b></strong></a>
-    <a href="#discover"><span>Reproduce an analysis</span><strong>Check IDs and versions <b aria-hidden="true">↗</b></strong></a>
-  </div></section>
-
-  <div class="shell content">
-  <section class="start" id="start">
-    <div><p class="eyebrow">Get started</p><h2>Your first gene set</h2><p>Install the GitHub version for the functions in this guide. The first two columns of <code>geneset</code> are the set identifier and gene identifier. Use <code>geneset_name</code> for descriptions and the <code>annotation</code> attribute for release details.</p></div>
-    <div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>install.packages("remotes") # Once
-remotes::install_github("reedliu/geneset")
+  <section id="start">
+    <h2>Get your first gene set</h2>
+    <p>Install the package, then retrieve human WikiPathways.</p>
+    <div class="code-shell">
+      <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
+      <pre><code>install.packages("geneset")
 
 sets &lt;- geneset::getWiki("human")
 head(sets$geneset)
-attr(sets, "annotation")</code></pre></div>
+head(sets$geneset_name)</code></pre>
+    </div>
+    <p>Use the <a href="#development">GitHub version</a> if you want the current annotation releases and version selection shown in the full guide.</p>
+
+    <h3>What you get</h3>
+    <table>
+      <thead><tr><th scope="col">Result</th><th scope="col">What it contains</th><th scope="col">Example row</th></tr></thead>
+      <tbody>
+        <tr><td><code>sets$geneset</code></td><td>Pathway ID and gene ID</td><td><code>WP100</code>, <code>221357</code></td></tr>
+        <tr><td><code>sets$geneset_name</code></td><td>Pathway ID and name</td><td><code>WP100</code>, Glutathione metabolism</td></tr>
+      </tbody>
+    </table>
+    <p>Human WikiPathways uses NCBI Gene IDs. Use the same identifier type for your input genes and your experimental background.</p>
   </section>
-  <section class="reference" id="reference">
-    <div class="reference-title"><p class="eyebrow">Function reference</p><h2>Find the right function</h2><p>Copy an example, check its output, and adapt the organism, collection or release for your experiment.</p></div>
-    <div class="preview-note" id="preview-install"><div><strong>Try the preview functions</strong><p>Five entries carry a Preview label. Install this development snapshot to follow their examples.</p></div><div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>remotes::install_github(
-  "reedliu/geneset",
-  ref = "c7567bbc2c6e9631ab0c22976e71bad36b990d49"
-)</code></pre></div></div>
-    <div class="search-controls" hidden><label for="function-search">Search functions</label><input type="search" id="function-search" placeholder="Try GO, mouse, KEGG or UniProt"><div class="filters" aria-label="Filter by task"><button type="button" data-filter="all" aria-pressed="true">All functions</button><button type="button" data-filter="discover" aria-pressed="false">Discover &amp; verify</button><button type="button" data-filter="retrieve" aria-pressed="false">Retrieve</button><button type="button" data-filter="build" aria-pressed="false">Build</button><button type="button" data-filter="special" aria-pressed="false">Specialized</button></div><p id="search-status" role="status">17 functions</p></div>
-    <section class="function-group" id="discover"><div class="group-heading"><h3>Discover &amp; verify</h3><p>Find available data, choose a release and check your identifiers.</p></div><div class="card-grid">
-<article class="function-card" id="annotationVersions" data-category="discover">
-<div class="card-top"><a class="function-name" href="#annotationVersions">annotationVersions()</a></div>
-<h4>Find and pin an annotation release</h4><p>List available WikiPathways snapshots, then load the release you chose.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy annotationVersions example">Copy</button></div><pre><code>versions &lt;- geneset::annotationVersions("wikipathway")
-head(versions)
-x &lt;- geneset::getWiki("human", version = versions$id[1])</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id                         date        version       latest
-2026-12-01-806461a1b52c     2026-12-01  806461a1b52c  TRUE</code></pre></div>
-<p class="result">Returns a table of release IDs, snapshot dates, content versions, and the default release. The preview also accepts offline = TRUE to list cached versions.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/annotationVersions.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="enrichrLibraries" data-category="discover">
-<div class="card-top"><a class="function-name" href="#enrichrLibraries">enrichrLibraries()</a></div>
-<h4>Browse the Enrichr catalog</h4><p>Check exact library names and their size before downloading a collection.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy enrichrLibraries example">Copy</button></div><pre><code>libraries &lt;- geneset::enrichrLibraries("human", refresh = FALSE)
-head(libraries[, c("library", "term_number", "gene_coverage")])</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>library                           term_number  gene_coverage
-Genes_Associated_with_NIH_Grants  32876        15886</code></pre></div>
-<p class="result">Returns one row per library. Set refresh = TRUE for the current online catalog.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/enrichrLibraries.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="annotationCatalog" data-category="discover">
-<div class="card-top"><a class="function-name" href="#annotationCatalog">annotationCatalog()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Check coverage for a species</h4><p>See which collections are available and which gene identifiers they use.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy annotationCatalog example">Copy</button></div><pre><code>catalog &lt;- geneset::annotationCatalog("mouse", source = "go", offline = TRUE)
-head(catalog[, c("source", "organism", "id_type", "access")])</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>source  organism      id_type                      access
-go      Mus musculus  gene symbol / locus / UniProt bundled inventory</code></pre></div>
-<p class="result">Returns a data frame with source, organism, subset, ID type, access route, version and check date. Set offline = FALSE for current published inventories.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/annotationCatalog.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="annotationCoverage" data-category="discover">
-<div class="card-top"><a class="function-name" href="#annotationCoverage">annotationCoverage()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Check your gene IDs before enrichment</h4><p>Measure matching for a selected gene list and, optionally, an experimental background.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy annotationCoverage example">Copy</button></div><pre><code>x &lt;- geneset::getWiki("human")
-ids &lt;- c(x$geneset[[2]][1], "example_id")
-report &lt;- geneset::annotationCoverage(x, genes = ids)
-report</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>annotation  input  total  matched  fraction  unmatched
-wikipathway genes      2        1       0.5  example_id</code></pre></div>
-<p class="result">Returns counts and fractions of matched identifiers and a list column of unmatched IDs. Pass background = tested_ids to check the background too.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/annotationCoverage.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-</div></section>
-<section class="function-group" id="retrieve"><div class="group-heading"><h3>Retrieve gene sets</h3><p>Start with a public database and inspect the returned tables.</p></div><div class="card-grid">
-<article class="function-card" id="getGO" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getGO">getGO()</a></div>
-<h4>Retrieve Gene Ontology sets</h4><p>Select an organism and one of bp, cc or mf.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getGO example">Copy</button></div><pre><code>x &lt;- geneset::getGO("human", ont = "mf")
-head(x$geneset)
-head(x$geneset_name)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id          gene
-GO:0000009  ALG12</code></pre></div>
-<p class="result">Returns GO term memberships and descriptions. Check gene identifier conventions for the selected organism.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getGO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getKEGG" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getKEGG">getKEGG()</a></div>
-<h4>Retrieve KEGG pathways and modules</h4><p>Choose an organism code and a category. This example uses the OSS archive.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getKEGG example">Copy</button></div><pre><code>x &lt;- geneset::getKEGG("hsa", category = "pathway")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id        gene
-hsa00010  10327</code></pre></div>
-<p class="result">Returns pathways and KEGG gene IDs. Academic users can request the official API with source = "kegg".</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getKEGG.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getWiki" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getWiki">getWiki()</a></div>
-<h4>Retrieve WikiPathways collections</h4><p>Get community-curated pathways for your organism. The human collection uses NCBI Gene IDs.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getWiki example">Copy</button></div><pre><code>x &lt;- geneset::getWiki("human")
-head(x$geneset)
-attr(x, "annotation")</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id     gene
-WP100  221357</code></pre></div>
-<p class="result">Returns pathway memberships, names and annotation metadata. This is the collection used in the walkthrough.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getWiki.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getReactome" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getReactome">getReactome()</a></div>
-<h4>Retrieve Reactome pathways</h4><p>Choose an organism and inspect Reactome pathway identifiers.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getReactome example">Copy</button></div><pre><code>x &lt;- geneset::getReactome("human")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id             gene
-R-HSA-1059683  3569</code></pre></div>
-<p class="result">Returns pathway memberships and descriptions. The human collection uses NCBI Gene IDs.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getReactome.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getMsigdb" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getMsigdb">getMsigdb()</a></div>
-<h4>Retrieve Hallmark and MSigDB collections</h4><p>Ask for the human Hallmark collection H, or use mouse with MH for native mouse Hallmark.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getMsigdb example">Copy</button></div><pre><code>x &lt;- geneset::getMsigdb("human", category = "H")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>gs_name                 entrez_gene
-HALLMARK_ADIPOGENESIS  10010</code></pre></div>
-<p class="result">Returns MSigDB set names and NCBI Gene IDs. Choose an official release with annotationVersions("msigdb").</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getMsigdb.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getMesh" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getMesh">getMesh()</a></div>
-<h4>Retrieve MeSH annotations</h4><p>Choose an organism, association method and MeSH category.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getMesh example">Copy</button></div><pre><code>x &lt;- geneset::getMesh("human", method = "gendoo", category = "A")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id       gene
-D000001  100</code></pre></div>
-<p class="result">Returns MeSH term memberships and descriptions. Use geneset::mesh_metadata to check supported method and category combinations.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getMesh.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getHgDisease" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getHgDisease">getHgDisease()</a></div>
-<h4>Retrieve human disease and phenotype sets</h4><p>Use the Human Phenotype Ontology, Orphadata or another disease collection.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getHgDisease example">Copy</button></div><pre><code>x &lt;- geneset::getHgDisease("hpo")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id          gene
-HP:0000007  10</code></pre></div>
-<p class="result">HPO returns phenotype-to-NCBI Gene relationships. Other sources use their own term and identifier conventions.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getHgDisease.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getEnrichrdb" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getEnrichrdb">getEnrichrdb()</a></div>
-<h4>Download a specific Enrichr library</h4><p>Pick a library by its exact name from the catalog.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getEnrichrdb example">Copy</button></div><pre><code>x &lt;- geneset::getEnrichrdb("human", library = "GO_Biological_Process_2023")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id                                               gene
-'De Novo' AMP Biosynthetic Process (GO:0044208)  ADSS1</code></pre></div>
-<p class="result">Returns term-to-gene memberships for the selected library. Identifier conventions depend on the library.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getEnrichrdb.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-</div></section>
-<section class="function-group" id="build"><div class="group-heading"><h3>Build your own sets</h3><p>Bring functional annotations or protein complexes into the same format.</p></div><div class="card-grid">
-<article class="function-card" id="buildGO" data-category="build">
-<div class="card-top"><a class="function-name" href="#buildGO">buildGO()</a></div>
-<h4>Build GO sets for your own organism</h4><p>Use a gene-to-GO table or import InterProScan or eggNOG-mapper results. Install GO.db and AnnotationDbi with BiocManager for this example.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy buildGO example">Copy</button></div><pre><code>mapping &lt;- data.frame(
-  gene_id = c("gene01", "gene02"),
-  go_id = c("GO:0004672", "GO:0006468")
-)
-sets &lt;- geneset::buildGO(mapping, "Example species", propagate = FALSE)
-names(sets)
-sets$mf$geneset</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>[1] "bp" "mf"
-id          gene
-GO:0004672  gene01</code></pre></div>
-<p class="result">Returns a list of GO aspects. Each aspect has memberships and names. Supply output_dir to save checksummed files and getGO(annotation_dir = ...) to reload them.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/buildGO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="buildComplexPortal" data-category="build">
-<div class="card-top"><a class="function-name" href="#buildComplexPortal">buildComplexPortal()</a></div>
-<h4>Import a Complex Portal file</h4><p>Use the official ComplexTab export for one species. This example downloads the human export.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy buildComplexPortal example">Copy</button></div><pre><code>file &lt;- tempfile(fileext = ".tsv")
-url &lt;- paste0("https://ftp.ebi.ac.uk/pub/databases/intact/complex/",
-              "current/complextab/9606.tsv")
-download.file(url, file, mode = "wb")
-x &lt;- geneset::buildComplexPortal(file, org = "human")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id     gene
-CPX-1  P84022</code></pre></div>
-<p class="result">Returns protein complex membership using UniProt accessions, plus descriptions and evidence.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/buildComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-</div></section>
-<section class="function-group" id="special"><div class="group-heading"><h3>Specialized collections</h3><p>Explore networks, protein complexes and brain cell types.</p></div><div class="card-grid">
-<article class="function-card" id="getComplexPortal" data-category="special">
-<div class="card-top"><a class="function-name" href="#getComplexPortal">getComplexPortal()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Load a published complex snapshot</h4><p>Request a snapshot by scientific name, common name or NCBI taxonomy ID.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getComplexPortal example">Copy</button></div><pre><code>x &lt;- geneset::getComplexPortal("human")
-head(x$geneset)
-head(x$evidence)</code></pre></div>
-<div class="output"><span class="output-label">Expected structure</span><pre><code>Output columns
-$geneset   id · gene (UniProt)
-$evidence  id · code</code></pre></div>
-<p class="result">Returns versioned complex memberships and evidence. The first public snapshot is pending. Use buildComplexPortal() with the official file today.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/getComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getRegulatorySet" data-category="special">
-<div class="card-top"><a class="function-name" href="#getRegulatorySet">getRegulatorySet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Retrieve signed or weighted networks</h4><p>Choose CollecTRI for human regulons, or PROGENy for human or mouse pathway footprints.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getRegulatorySet example">Copy</button></div><pre><code>x &lt;- geneset::getRegulatorySet("progeny", org = "mouse", top = 50)
-head(x$network)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>source    target   weight    p_value
-Androgen  Tmprss2  11.49063  2.38e-47</code></pre></div>
-<p class="result">Use $network to retain PROGENy weights and P values or CollecTRI activation and inhibition signs. $geneset contains unweighted membership.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/getRegulatorySet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getBrainMarkers" data-category="special">
-<div class="card-top"><a class="function-name" href="#getBrainMarkers">getBrainMarkers()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Retrieve brain cell-type markers</h4><p>Select human or mouse markers from PanglaoDB.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getBrainMarkers example">Copy</button></div><pre><code>x &lt;- geneset::getBrainMarkers("human")
-head(x$markers)
-nrow(x$geneset_name)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>Example from the cached PanglaoDB release
-34 human brain cell types
-$markers holds cell type, gene and marker metadata</code></pre></div>
-<p class="result">Results use gene symbols. Mouse symbols come from ortholog mapping. The source describes brain tissue and can be used from cache after the first download.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/getBrainMarkers.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-</div></section>
+
+  <section id="reference">
+    <h2>Work with your data</h2>
+    <ul class="guide-links">
+      <li><a href="pathway-enrichment.html">Run a complete enrichment analysis</a><p>Follow a real differential expression dataset through ORA, GSEA and version selection.</p></li>
+      <li><a href="reference.html">Find a function by database or task</a><p>Look up examples and return values for all 17 functions.</p></li>
+      <li><a href="reference.html#buildGO">Build GO sets for your own species</a><p>Start with a gene-to-GO table, InterProScan output or eggNOG-mapper annotations.</p></li>
+    </ul>
   </section>
-  </div>
+
+  <details id="development">
+    <summary>Install from GitHub</summary>
+    <div class="code-shell">
+      <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
+      <pre><code>install.packages("remotes")
+remotes::install_github("reedliu/geneset")</code></pre>
+    </div>
+    <p><a href="reference.html#preview-install">Installation for preview functions</a></p>
+  </details>
 </main>
-<footer><div class="shell"><a class="wordmark" href="./">geneset</a><a href="pathway-enrichment.html">Walkthrough</a><a href="https://github.com/reedliu/geneset/issues">Report an issue ↗</a></div></footer>
-<dialog id="chart-dialog" aria-label="Full-size ORA plot"><form method="dialog"><a class="chart-original" href="assets/ora-dotplot.png">Open original</a><button type="submit">Close</button></form><img alt=""></dialog>
+<footer><div class="shell"><a href="https://github.com/reedliu/geneset">GitHub</a><a href="https://github.com/reedliu/geneset/issues">Report an issue</a></div></footer>
 </body>
 </html>
