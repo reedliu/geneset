@@ -23,13 +23,19 @@
 #'   to `"InterProScan"` when an InterProScan TSV is detected.
 #' @param propagate Include GO ancestor terms from the installed Bioconductor
 #'   package `GO.db`. Use `FALSE` to keep the supplied terms only.
+#' @param interpro2go Optional path to a local InterPro2GO mapping file from
+#'   the Gene Ontology Consortium. If an InterProScan TSV contains no GO terms,
+#'   map its InterPro accessions with this file.
 #'
 #' @return A named list with elements `bp`, `cc` and `mf` for the ontologies
 #'   represented in the input. Each contains `geneset`, `geneset_name`,
 #'   `organism` and `type` as in [getGO()]. The `annotation` attribute
 #'   records the original organism, annotation source, GO.db version and date,
 #'   and a content version. The `unmapped_go` attribute lists GO IDs absent
-#'   from the installed GO.db.
+#'   from the installed GO.db. It is available on each ontology result and
+#'   is restored when the corresponding bundle is loaded with [getGO()].
+#'   The `coverage` attribute reports annotation counts across the input,
+#'   including records without GO terms and IDs linked only to unknown terms.
 #' @details
 #' Install the Bioconductor packages `GO.db` and `AnnotationDbi` to build
 #' new sets. This function starts from functional annotations. For organisms
@@ -51,7 +57,8 @@
 #'   head(sets$mf$geneset)
 #' }
 buildGO <- function(annotation, org, output_dir = NULL, gene_col = NULL,
-                    go_col = NULL, id_type = NULL, source = NULL, propagate = TRUE) {
+                    go_col = NULL, id_type = NULL, source = NULL, propagate = TRUE,
+                    interpro2go = NULL) {
   org <- custom_go_label(org, "org")
   if (!is.null(id_type)) id_type <- custom_go_label(id_type, "id_type")
   if (!is.null(source)) source <- custom_go_label(source, "source")
@@ -70,7 +77,7 @@ buildGO <- function(annotation, org, output_dir = NULL, gene_col = NULL,
          call. = FALSE)
   }
 
-  annotation <- read_custom_go_input(annotation)
+  annotation <- read_custom_go_input(annotation, interpro2go)
   if (is.null(source)) source <- attr(annotation, "annotation_source", exact = TRUE)
   gene_col <- custom_go_column(annotation, gene_col, c("gene_id", "gene", "GID", "query", "query_name"), "gene_col")
   go_col <- custom_go_column(annotation, go_col, c("go_id", "GO", "GOs", "GOID"), "go_col")
@@ -113,6 +120,13 @@ buildGO <- function(annotation, org, output_dir = NULL, gene_col = NULL,
 
   by_ontology <- split(pairs[!is.na(positions), , drop = FALSE],
                        terms$ontology[positions[!is.na(positions)]])
+  input_genes <- unique(genes[!is.na(genes) & nzchar(genes) & genes != "-"])
+  with_terms <- unique(pairs$gene)
+  matched_genes <- unique(pairs$gene[!is.na(positions)])
+  coverage <- list(input = length(input_genes), annotated = length(matched_genes),
+                   no_go = length(setdiff(input_genes, with_terms)),
+                   unrecognized_only = length(setdiff(with_terms, matched_genes)),
+                   by_ontology = lapply(by_ontology, function(x) length(unique(x$gene))))
   ontologies <- intersect(c("bp", "cc", "mf"), names(by_ontology))
   ancestors <- list(bp = GO.db::GOBPANCESTOR, cc = GO.db::GOCCANCESTOR,
                     mf = GO.db::GOMFANCESTOR)
@@ -144,15 +158,18 @@ buildGO <- function(annotation, org, output_dir = NULL, gene_col = NULL,
     go_db_version = as.character(utils::packageVersion("GO.db")),
     go_date = db_metadata$value[match("GOSOURCEDATE", db_metadata$name)]
   )
+  mapping <- attr(annotation, "interpro2go", exact = TRUE)
+  if (!is.null(mapping)) metadata$interpro2go <- mapping
   metadata$version <- substr(digest::digest(list(tables, metadata), algo = "sha256"), 1L, 12L)
   metadata$date <- format(Sys.Date(), "%Y-%m-%d")
   metadata$source <- "custom_go"
-  if (!is.null(output_dir)) write_custom_go_bundle(tables, metadata, unmapped, output_dir)
+  if (!is.null(output_dir)) write_custom_go_bundle(tables, metadata, unmapped, coverage, output_dir)
   result <- stats::setNames(lapply(ontologies, function(ont) {
-    custom_go_result(tables[[ont]], ont, metadata)
+    custom_go_result(tables[[ont]], ont, metadata, unmapped, coverage)
   }), ontologies)
   attr(result, "annotation") <- metadata
   attr(result, "unmapped_go") <- unmapped
+  attr(result, "coverage") <- coverage
   invisible(result)
 }
 
@@ -163,15 +180,24 @@ custom_go_label <- function(value, argument) {
   trimws(value)
 }
 
-read_custom_go_input <- function(input) {
-  if (is.data.frame(input)) return(input)
-  path <- path.expand(custom_go_label(input, "annotation"))
+read_custom_go_lines <- function(path, argument) {
+  path <- path.expand(custom_go_label(path, argument))
   if (!file.exists(path) || dir.exists(path)) {
-    stop("Annotation file does not exist: ", path, call. = FALSE)
+    stop("File for '", argument, "' does not exist: ", path, call. = FALSE)
   }
   handle <- if (grepl("\\.gz$", path, ignore.case = TRUE)) gzfile(path, "rt") else file(path, "rt")
   on.exit(close(handle))
-  lines <- readLines(handle, warn = FALSE, encoding = "UTF-8")
+  readLines(handle, warn = FALSE, encoding = "UTF-8")
+}
+
+read_custom_go_input <- function(input, interpro2go) {
+  if (is.data.frame(input)) {
+    if (!is.null(interpro2go)) {
+      stop("'interpro2go' requires an InterProScan TSV file.", call. = FALSE)
+    }
+    return(input)
+  }
+  lines <- read_custom_go_lines(input, "annotation")
   if (length(lines)) lines[1L] <- sub("^\uFEFF", "", lines[1L])
   lines <- lines[nzchar(trimws(lines)) & (!startsWith(lines, "#") |
                    grepl("^#(query|query_name)\t", lines))]
@@ -180,13 +206,16 @@ read_custom_go_input <- function(input) {
   fields <- strsplit(lines[1L], "\t", fixed = TRUE)[[1L]]
   if (length(fields) >= 11L && grepl("^[a-fA-F0-9]{32}$", fields[2L]) &&
       grepl("^[0-9]+$", fields[3L])) {
-    return(read_interproscan_go(lines))
+    return(read_interproscan_go(lines, interpro2go))
+  }
+  if (!is.null(interpro2go)) {
+    stop("'interpro2go' requires an InterProScan TSV file.", call. = FALSE)
   }
   utils::read.delim(text = lines, colClasses = "character", quote = "",
                    comment.char = "", check.names = FALSE, na.strings = NULL, fill = FALSE)
 }
 
-read_interproscan_go <- function(lines) {
+read_interproscan_go <- function(lines, interpro2go) {
   rows <- strsplit(lines, "\t", fixed = TRUE)
   genes <- vapply(rows, `[[`, character(1), 1L)
   go <- vapply(rows, function(fields) {
@@ -196,13 +225,46 @@ read_interproscan_go <- function(lines) {
   }, character(1))
   has_go <- grepl("(^|\\|)GO:[0-9]{7}(\\||$)", go)
   if (!any(has_go)) {
-    stop("No GO terms in the InterProScan TSV. Enable GO terms (--goterms) and check the sequence matches.",
-         call. = FALSE)
+    if (is.null(interpro2go)) {
+      stop(paste("No GO terms in the InterProScan TSV. Enable GO terms (--goterms)",
+                 "or provide a local mapping file with 'interpro2go'."),
+           call. = FALSE)
+    }
+    entries <- vapply(rows, function(fields) {
+      if (length(fields) >= 12L) fields[12L] else ""
+    }, character(1))
+    return(map_interproscan_go(genes, entries, interpro2go))
   }
   # A TSV exported with pathways alone may have pathway IDs in column 14.
   go[!has_go] <- ""
   result <- data.frame(gene_id = genes, go_id = go)
   attr(result, "annotation_source") <- "InterProScan"
+  result
+}
+
+map_interproscan_go <- function(genes, entries, path) {
+  path <- path.expand(custom_go_label(path, "interpro2go"))
+  lines <- read_custom_go_lines(path, "interpro2go")
+  version <- sub("^!version date:[[:space:]]*", "", grep("^!version date:", lines, value = TRUE))
+  records <- lines[nzchar(trimws(lines)) & !startsWith(lines, "!")]
+  matches <- regmatches(records, regexec(
+    "^InterPro:(IPR[0-9]+)[[:space:]].*;[[:space:]]*(GO:[0-9]{7})[[:space:]]*$", records
+  ))
+  if (!length(matches) || any(lengths(matches) != 3L)) {
+    stop("Invalid InterPro2GO mapping file.", call. = FALSE)
+  }
+  by_entry <- split(vapply(matches, `[[`, character(1), 3L),
+                    vapply(matches, `[[`, character(1), 2L))
+  keep <- entries %in% names(by_entry)
+  hits <- unique(data.frame(gene_id = genes[keep], entry = entries[keep]))
+  if (!nrow(hits)) {
+    stop("No InterProScan accessions matched the supplied InterPro2GO file.", call. = FALSE)
+  }
+  terms <- by_entry[hits$entry]
+  result <- data.frame(gene_id = rep.int(hits$gene_id, lengths(terms)),
+                       go_id = unlist(terms, use.names = FALSE))
+  attr(result, "annotation_source") <- "InterProScan + InterPro2GO"
+  attr(result, "interpro2go") <- list(version = version[1L], sha256 = annotation_sha256(path))
   result
 }
 
@@ -217,10 +279,12 @@ custom_go_column <- function(input, specified, defaults, argument) {
   column
 }
 
-custom_go_result <- function(tables, ont, metadata) {
+custom_go_result <- function(tables, ont, metadata, unmapped, coverage = NULL) {
   tables$organism <- paste0(metadata$organism, " (custom GO)")
   tables$type <- ont
   attr(tables, "annotation") <- metadata
+  attr(tables, "unmapped_go") <- unmapped
+  attr(tables, "coverage") <- coverage
   tables
 }
 
@@ -231,7 +295,7 @@ custom_go_stem <- function(org, ont) {
   paste0(ont, "/", substr(label, 1L, 80L), "_", ont)
 }
 
-write_custom_go_bundle <- function(tables, metadata, unmapped, output_dir) {
+write_custom_go_bundle <- function(tables, metadata, unmapped, coverage, output_dir) {
   parent <- dirname(output_dir)
   if (!dir.exists(parent)) dir.create(parent, recursive = TRUE, showWarnings = FALSE)
   staging <- tempfile(".geneset-go-", tmpdir = parent)
@@ -249,7 +313,8 @@ write_custom_go_bundle <- function(tables, metadata, unmapped, output_dir) {
       checksums[[path]] <- annotation_sha256(dest)
     }
   }
-  index <- c(list(schema_version = 1L, files = checksums, unmapped_go = as.list(unmapped)), metadata)
+  index <- c(list(schema_version = 1L, files = checksums, unmapped_go = as.list(unmapped),
+                  coverage = coverage), metadata)
   jsonlite::write_json(index, file.path(staging, "manifest.json"), auto_unbox = TRUE,
                        null = "null", pretty = TRUE)
   if (file.exists(output_dir) || !file.rename(staging, output_dir)) {
@@ -277,9 +342,10 @@ read_custom_go_bundle <- function(annotation_dir, ont, org, version) {
   tables <- read_annotation_release(index, paths, base_url = NULL, cache_dir = annotation_dir,
                                      method = NULL, download = FALSE)
   if (is.null(tables)) stop("No ", toupper(ont), " annotations in this GO bundle.", call. = FALSE)
-  metadata <- index[setdiff(names(index), c("schema_version", "files", "unmapped_go"))]
+  metadata <- index[setdiff(names(index), c("schema_version", "files", "unmapped_go", "coverage"))]
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
     message("geneset custom GO annotation ", release, " for ", organism)
   }
-  custom_go_result(tables, ont, metadata)
+  custom_go_result(tables, ont, metadata, as.character(unlist(index$unmapped_go, use.names = FALSE)),
+                   index$coverage)
 }

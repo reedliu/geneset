@@ -19,6 +19,8 @@ upstream_annotation_message <- function(annotation) {
     release <- if (is.na(annotation$date)) annotation$version else {
       paste0(annotation$date, " (", annotation$version, ")")
     }
+    checked <- annotation$checked_date
+    if (!is.null(checked)) release <- paste0(release, ", checked ", checked)
     message("geneset ", annotation$source, " annotation ", release)
   }
 }
@@ -91,6 +93,34 @@ msigdb_gmt <- function(path) {
   }, error = function(e) NULL)
 }
 
+msigdb_annotation_versions <- function(data_dir, offline) {
+  catalog <- tryCatch(msigdb_versions(data_dir, refresh = !offline),
+                      error = function(error) error)
+  if (!is.null(catalog) && !inherits(catalog, "error")) return(catalog)
+  source <- "msigdb_hallmark"
+  indexes <- available_cached_indexes(source, annotation_base_urls(source), data_dir)
+  rows <- lapply(indexes, function(index) {
+    do.call(rbind, lapply(c(Human = "human", Mouse = "mouse"), function(edition) {
+      version <- index$upstream[[paste0(edition, "_version")]]
+      date <- index$upstream[[paste0(edition, "_date")]]
+      if (!is.null(version) && !is.null(date)) {
+        data.frame(id = version, date = date, version = version, latest = FALSE,
+                   species = if (edition == "human") "Human" else "Mouse")
+      }
+    }))
+  })
+  versions <- unique(do.call(rbind, rows))
+  if (is.null(versions)) {
+    if (inherits(catalog, "error")) stop(catalog)
+    stop("No MSigDB versions are cached.", call. = FALSE)
+  }
+  versions <- versions[order(versions$date, decreasing = TRUE), , drop = FALSE]
+  versions$latest <- !duplicated(versions$species)
+  rownames(versions) <- NULL
+  attr(versions, "cached") <- TRUE
+  versions
+}
+
 read_msigdb_hallmark <- function(category, org, version, data_dir, method) {
   expected <- if (org == "Homo_sapiens") "H" else "MH"
   if (!identical(category, expected)) return(NULL)
@@ -98,21 +128,22 @@ read_msigdb_hallmark <- function(category, org, version, data_dir, method) {
   source <- "msigdb_hallmark"
   field <- if (org == "Homo_sapiens") "human" else "mouse"
   paths <- c(geneset = paste0(org, "_geneset.fst"))
-  url <- annotation_base_urls(source)[[1L]]
-  index <- fetch_annotation_index(paste0(url, "/latest.json"), source)
-  published <- index$upstream[[paste0(field, "_version")]]
-  released <- index$upstream[[paste0(field, "_date")]]
-  if (is.null(published) || is.null(released)) return(NULL)
-  if (is.null(version) || identical(version, "latest")) {
-    checked <- as.Date(index$checked_date)
-    if (!length(checked) || is.na(checked) || Sys.Date() - checked > 35) return(NULL)
-  } else if (!identical(version, published)) {
-    return(NULL)
+  version_field <- paste0(field, "_version")
+  date_field <- paste0(field, "_date")
+  accepts <- function(index) {
+    published <- index$upstream[[version_field]]
+    !is.null(published) && !is.null(index$upstream[[date_field]]) &&
+      (is.null(version) || identical(version, "latest") || identical(version, published))
   }
-
-  result <- read_published_gene_sets(source, paths, data_dir, method, NULL, url)
+  result <- NULL
+  for (url in annotation_base_urls(source)) {
+    result <- read_published_gene_sets(source, paths, data_dir, method, NULL, url, accepts)
+    if (!is.null(result)) break
+  }
+  if (is.null(result)) return(NULL)
   info <- attr(result, "annotation")
-  if (is.null(result) || !identical(info$version, index$version)) return(NULL)
+  published <- info$upstream[[version_field]]
+  released <- info$upstream[[date_field]]
   result$geneset <- stats::setNames(result$geneset, c("gs_name", "entrez_gene"))
   result$geneset_name <- NA
   info$snapshot <- annotation_release_id(info)

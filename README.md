@@ -105,9 +105,11 @@ For your analysis, replace `express_data` with a numeric matrix of appropriately
 | Enrichr libraries | `getEnrichrdb()` | Browse currently available libraries with `enrichrLibraries()`. |
 | MeSH terms | `getMesh()` | Coverage varies by method and category. See `geneset::mesh_metadata`. |
 | Human disease or phenotype sets | `getHgDisease()` | Includes HPO, Orphadata, Disease Ontology, DisGeNET, NCG and COVID-19. |
-| Protein complexes | `buildComplexPortal()` | Import a single-organism ComplexTab file with UniProt accessions and evidence. |
+| Protein complexes | `getComplexPortal()`, `buildComplexPortal()` | Use a published snapshot when available or import a ComplexTab file. Both use UniProt accessions. |
+| Signed regulons and weighted pathway footprints | `getRegulatorySet()` | CollecTRI for humans. PROGENy for humans and mice. |
+| Brain cell-type markers | `getBrainMarkers()` | PanglaoDB brain marker sets for humans and mice. |
 
-WikiPathways and Reactome accept scientific names for newly published species. For legacy organism lists, see `geneset::wiki_org`, `geneset::reactome_org` and `geneset::mesh_org`.
+Use `annotationCatalog("mouse")` to check data sources, available collections and gene identifiers for a species. WikiPathways and Reactome accept scientific names for newly published species. For legacy organism lists, see `geneset::wiki_org`, `geneset::reactome_org` and `geneset::mesh_org`.
 
 <details>
 <summary>Find an Enrichr library, query KEGG directly or import protein complexes</summary>
@@ -130,6 +132,21 @@ For offline library discovery, use `enrichrLibraries("human", refresh = FALSE)`.
 
 </details>
 
+<details>
+<summary>Use a signed network or a brain marker collection</summary>
+
+```r
+regulons <- geneset::getRegulatorySet("collectri")
+footprints <- geneset::getRegulatorySet("progeny", org = "mouse")
+markers <- geneset::getBrainMarkers("human")
+```
+
+Use the `network` table to retain CollecTRI regulation signs or PROGENy weights. Both collections cache local versions. PanglaoDB labels markers at the brain tissue level. Mouse marker identifiers are mapped with babelgene.
+
+[CollecTRI](https://omnipathdb.org/) · [PROGENy](https://github.com/saezlab/progeny) · [PanglaoDB](https://panglaodb.se/markers.html)
+
+</details>
+
 ## Pin a version
 
 GO, WikiPathways, Reactome, HPO and Orphadata use snapshots checked monthly. The getter selects the latest available snapshot by default and prints the version it used. The annotation metadata records the snapshot date, content version and upstream release details when available.
@@ -148,7 +165,7 @@ Record the database, organism, selection arguments and release ID when reporting
 <details>
 <summary>How snapshots and local caches work</summary>
 
-- **Managed snapshots.** A verified local snapshot can be reused when the server is unavailable. Use `data_dir` to choose a cache location. The default is `tools::R_user_dir("geneset", which = "data")`.
+- **Managed snapshots.** A verified local snapshot can be reused when the server is unavailable. Use `annotationVersions("go", offline = TRUE)` to list local versions. Use `data_dir` to choose a cache location. The default is `tools::R_user_dir("geneset", which = "data")`.
 - **MSigDB.** Human and mouse Hallmark collections are mirrored and checked monthly. Other collections use the official versioned archive. `annotationVersions("msigdb")` lists official release IDs such as `"2026.2.Hs"`. Use `getMsigdb("mouse", "MH")` for native mouse Hallmark.
 - **Enrichr.** Queries use the official library endpoint. `annotationVersions("enrichrdb", library = "GO_Biological_Process_2023")` lists locally captured versions. To reuse one on another machine, copy the cache or save the returned object.
 - **Legacy sources.** KEGG uses the legacy archive by default. MeSH uses a versioned `gene2pubmed` snapshot for eligible organisms when one is available. Legacy results report when a date and version are unavailable.
@@ -174,7 +191,7 @@ sets <- geneset::buildGO(
 bp <- geneset::getGO(ont = "bp", annotation_dir = "my_species_go")
 ```
 
-Supply the same identifiers in your annotation file, enrichment input and background. A custom table can use `gene_id` and `go_id` columns, or you can name them with `gene_col` and `go_col`.
+Supply the same identifiers in your annotation file, enrichment input and background. Use `attr(sets, "coverage")` to inspect annotation coverage, and `annotationCoverage(bp, genes = hit_ids, background = tested_ids)` to check which experiment identifiers are represented. A custom table can use `gene_id` and `go_id` columns, or you can name them with `gene_col` and `go_col`.
 
 [InterProScan TSV documentation](https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv) · [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)
 

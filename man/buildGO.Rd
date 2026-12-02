@@ -12,7 +12,8 @@ buildGO(
   go_col = NULL,
   id_type = NULL,
   source = NULL,
-  propagate = TRUE
+  propagate = TRUE,
+  interpro2go = NULL
 )
 }
 \arguments{
@@ -42,6 +43,10 @@ to \code{"InterProScan"} when an InterProScan TSV is detected.}
 
 \item{propagate}{Include GO ancestor terms from the installed Bioconductor
 package \code{GO.db}. Use \code{FALSE} to keep the supplied terms only.}
+
+\item{interpro2go}{Optional path to a local InterPro2GO mapping file from
+the Gene Ontology Consortium. If an InterProScan TSV contains no GO terms,
+map its InterPro accessions with this file.}
 }
 \value{
 A named list with elements \code{bp}, \code{cc} and \code{mf} for the ontologies
@@ -49,7 +54,10 @@ represented in the input. Each contains \code{geneset}, \code{geneset_name},
 \code{organism} and \code{type} as in \code{\link[=getGO]{getGO()}}. The \code{annotation} attribute
 records the original organism, annotation source, GO.db version and date,
 and a content version. The \code{unmapped_go} attribute lists GO IDs absent
-from the installed GO.db.
+from the installed GO.db. It is available on each ontology result and
+is restored when the corresponding bundle is loaded with \code{\link[=getGO]{getGO()}}.
+The \code{coverage} attribute reports annotation counts across the input,
+including records without GO terms and IDs linked only to unknown terms.
 }
 \description{
 Convert existing gene-to-GO annotations into the same two-table format as

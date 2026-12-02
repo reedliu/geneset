@@ -13,6 +13,12 @@ test_that("buildGO separates GO aspects, normalizes aliases and deduplicates ass
                    data.frame(id = c("GO:0000010", "GO:0004672"), gene = c("g3", "0001")))
   expect_identical(sets$bp$geneset, data.frame(id = "GO:0006468", gene = "0001"))
   expect_identical(attr(sets, "unmapped_go"), "GO:9999999")
+  counts <- attr(sets, "coverage")
+  expect_identical(unname(unlist(counts[c("input", "annotated", "no_go", "unrecognized_only")])),
+                   c(5L, 3L, 1L, 1L))
+  coverage <- annotationCoverage(sets$mf, c("0001", "missing"), background = c("g3", "g2"))
+  expect_identical(coverage$matched, c(1L, 1L))
+  expect_identical(coverage$unmatched[[1L]], "missing")
   expect_error(buildGO(annotation, "Test species", gene_col = "missing"), "gene_col")
 })
 
@@ -22,11 +28,12 @@ test_that("eggNOG files can be used as versioned local GO bundles", {
   root <- withr::local_tempdir()
   annotation <- file.path(root, "test.emapper.annotations.gz")
   handle <- gzfile(annotation, "wt")
-  writeLines(c("## eggNOG-mapper", "#query\tGOs", "001\tGO:0004672",
+  writeLines(c("## eggNOG-mapper", "#query\tGOs", "001\tGO:0004672,GO:9999999",
                "002\t-", "## end"), handle)
   close(handle)
   bundle <- file.path(root, "go")
-  sets <- buildGO(annotation, "Test species", bundle, id_type = "locus_tag")
+  expect_warning(sets <- buildGO(annotation, "Test species", bundle, id_type = "locus_tag"),
+                 "GO:9999999")
   expect_true("GO:0003824" %in% sets$mf$geneset$id)
   expect_false("all" %in% sets$mf$geneset$id)
   expect_identical(unique(sets$mf$geneset$gene), "001")
@@ -35,6 +42,9 @@ test_that("eggNOG files can be used as versioned local GO bundles", {
   expect_identical(parsed$geneset, sets$mf$geneset)
   expect_identical(parsed$geneset_name, sets$mf$geneset_name)
   expect_identical(attr(parsed, "annotation")$id_type, "locus_tag")
+  expect_identical(attr(parsed, "unmapped_go"), attr(sets$mf, "unmapped_go"))
+  expect_identical(attr(parsed, "coverage"), attr(sets$mf, "coverage"))
+  expect_identical(attr(parsed, "unmapped_go"), "GO:9999999")
   expect_error(getGO("Other species", ont = "mf", annotation_dir = bundle), "Test species")
   expect_error(getGO(ont = "cc", annotation_dir = bundle), "No CC annotations")
   expect_error(buildGO(annotation, "Test species", bundle), "new path")
@@ -60,4 +70,18 @@ test_that("buildGO reads InterProScan TSV matches with and without GO terms", {
   expect_identical(attr(sets, "annotation")$annotation_source, "InterProScan")
   writeLines(paste(c(match_fields, "REACT_71"), collapse = "\t"), path)
   expect_error(buildGO(path, "Example species"), "Enable GO terms")
+
+  match_fields[12L] <- "IPR000001"
+  writeLines(paste(c(match_fields, "-", "REACT_71"), collapse = "\t"), path)
+  mapping <- tempfile()
+  writeLines(c("!version date: 2026/07/06 18:13:03",
+               "InterPro:IPR000001 Domain > GO:protein kinase activity ; GO:0004672"),
+             mapping)
+  bundle <- tempfile()
+  mapped <- buildGO(path, "Example species", bundle, propagate = FALSE, interpro2go = mapping)
+  expect_identical(mapped$mf$geneset, sets$mf$geneset)
+  provenance <- attr(getGO(ont = "mf", annotation_dir = bundle), "annotation")
+  expect_identical(provenance$annotation_source, "InterProScan + InterPro2GO")
+  expect_identical(provenance$interpro2go$version, "2026/07/06 18:13:03")
+  expect_identical(provenance$interpro2go$sha256, annotation_sha256(mapping))
 })
