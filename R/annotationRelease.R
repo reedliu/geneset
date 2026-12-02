@@ -1,5 +1,5 @@
 annotation_indexes <- new.env(parent = emptyenv())
-managed_annotations <- c("go", "reactome", "wikipathway", "hpo", "orphadata")
+managed_annotations <- c("complexportal", "go", "reactome", "wikipathway", "hpo", "orphadata")
 
 annotation_sha256 <- function(path) {
   digest::digest(path, algo = "sha256", file = TRUE)
@@ -119,27 +119,54 @@ annotation_base_urls <- function(source) {
 #' List published gene set annotation versions
 #'
 #' @param source Annotation source.
-#' @param org Enrichr organism. Used for Enrichr only.
+#' @param org Organism for Enrichr, CollecTRI, PROGENy or brain markers.
 #' @param library Enrichr library name. Used for Enrichr only.
-#' @param data_dir Cache location for Enrichr snapshots or the MSigDB release catalog.
+#' @param data_dir Data cache location.
+#' @param offline Read locally cached version information without accessing the network.
 #' @return A data frame with \code{id}, \code{date}, \code{version}, and
 #'   \code{latest}. Pass an \code{id} to the corresponding getter's
 #'   \code{version} argument.
 #' @export
 annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
-                                           "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed"),
-                               org = "human", library = NULL, data_dir = NULL) {
+                                           "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed",
+                                           "complexportal", "collectri", "progeny", "brain_markers"),
+                               org = "human", library = NULL, data_dir = NULL,
+                               offline = FALSE) {
   source <- match.arg(source)
-  if (source == "msigdb") return(msigdb_versions(data_dir))
+  if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir))
-  urls <- paste0(annotation_base_urls(source), "/latest.json")
-  indexes <- Filter(Negate(is.null), lapply(urls, fetch_annotation_index, source = source))
+  if (source %in% c("collectri", "progeny", "brain_markers")) {
+    org <- collection_organism(org, source)
+    records <- Filter(Negate(is.null), special_collection_metadata(special_collection_dir(source, org, data_dir)))
+    if (!length(records)) stop("No locally cached versions for ", source, ".", call. = FALSE)
+    return(annotation_version_table(lapply(records, "[[", "annotation"), include_history = FALSE))
+  }
+  bases <- annotation_base_urls(source)
+  indexes <- if (!offline) Filter(Negate(is.null), lapply(
+    paste0(bases, "/latest.json"), fetch_annotation_index, source = source
+  ))
   if (!length(indexes)) {
-    stop("Could not read the published annotation versions for ", source, ".", call. = FALSE)
+    indexes <- available_cached_indexes(source, bases, data_dir)
+    if (length(indexes)) {
+      indexes <- indexes[order(vapply(indexes, annotation_release_id, ""), decreasing = TRUE)]
+      versions <- annotation_version_table(indexes, include_history = FALSE)
+      attr(versions, "cached") <- TRUE
+      return(versions)
+    }
+  }
+  if (!length(indexes)) {
+    stop("No published or cached version information for ", source, ".", call. = FALSE)
   }
 
-  # Older manifests contain only the current release.
-  releases <- do.call(c, lapply(indexes, function(index) c(list(index), index$releases)))
+  annotation_version_table(indexes)
+}
+
+annotation_version_table <- function(indexes, include_history = TRUE) {
+  releases <- if (include_history) {
+    do.call(c, lapply(indexes, function(index) c(list(index), index$releases)))
+  } else {
+    indexes
+  }
   ids <- vapply(releases, annotation_release_id, character(1))
   releases <- releases[!duplicated(ids)]
   data.frame(
@@ -171,14 +198,46 @@ versioned_gene_sets <- function(source, paths, data_dir, method, version) {
   NULL
 }
 
-read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_url) {
-  cache_dir <- file.path(data_dir, "annotations",
-                         digest::digest(base_url, algo = "sha256", serialize = FALSE))
+annotation_cache_dir <- function(data_dir, base_url) {
+  if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
+  file.path(data_dir, "annotations", digest::digest(base_url, algo = "sha256", serialize = FALSE))
+}
+
+available_cached_indexes <- function(source, bases, data_dir) {
+  unlist(lapply(bases, function(base) {
+    root <- annotation_cache_dir(data_dir, base)
+    cached <- cached_annotation_indexes(file.path(root, "indexes"), source, recursive = TRUE)
+    Filter(function(index) {
+      files <- file.path(root, "releases", annotation_release_id(index), names(index$files))
+      any(file.exists(files))
+    }, cached)
+  }), recursive = FALSE)
+}
+
+cached_annotation_indexes <- function(directory, source, pin = NULL, recursive = FALSE) {
+  files <- if (is.null(pin)) {
+    list.files(directory, pattern = "\\.json$", full.names = TRUE, recursive = recursive)
+  } else {
+    file.path(directory, paste0(pin, ".json"))
+  }
+  files <- files[order(basename(files), decreasing = TRUE)]
+  Filter(Negate(is.null), lapply(files[file.exists(files)], function(file) {
+    tryCatch({
+      index <- parse_annotation_index(file, source)
+      if (identical(basename(file), paste0(annotation_release_id(index), ".json"))) index
+    }, error = function(e) NULL)
+  }))
+}
+
+read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_url,
+                                     accepts = function(index) TRUE) {
+  cache_dir <- annotation_cache_dir(data_dir, base_url)
   set_id <- digest::digest(paths, algo = "sha256")
   indexes <- file.path(cache_dir, "indexes", set_id)
   index_path <- if (is.null(pin)) "latest.json" else paste0("releases/", pin, "/manifest.json")
   index <- fetch_annotation_index(paste(base_url, index_path, sep = "/"), source)
   if (!is.null(index) && !is.null(pin) && annotation_release_id(index) != pin) index <- NULL
+  if (!is.null(index) && !accepts(index)) index <- NULL
   result <- tryCatch(read_annotation_release(index, paths, base_url, cache_dir, method),
                      error = function(e) NULL)
   if (!is.null(result)) {
@@ -191,19 +250,11 @@ read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_
     return(result)
   }
 
-  saved <- if (is.null(pin)) {
-    sort(list.files(indexes, pattern = "\\.json$", full.names = TRUE), decreasing = TRUE)
-  } else {
-    file.path(indexes, paste0(pin, ".json"))
-  }
-  for (file in saved[file.exists(saved)]) {
-    result <- tryCatch({
-      cached <- parse_annotation_index(file, source)
-      if (!identical(basename(file), paste0(annotation_release_id(cached), ".json"))) {
-        stop("Cached manifest does not match its release.")
-      }
-      read_annotation_release(cached, paths, base_url, cache_dir, method, download = FALSE)
-    }, error = function(e) NULL)
+  for (cached in cached_annotation_indexes(indexes, source, pin)) {
+    if (!accepts(cached)) next
+    result <- tryCatch(read_annotation_release(cached, paths, base_url, cache_dir,
+                                               method, download = FALSE),
+                       error = function(e) NULL)
     if (!is.null(result)) return(result)
   }
   NULL

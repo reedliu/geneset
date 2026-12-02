@@ -2,7 +2,8 @@
 #' Geneset is a data.frame of 2 columns with term id and gene id
 #'
 #' @param org Organism from 'human' (default), 'fly', 'yeast', 'worm', or 'zebrafish'.
-#' @param library Choose one library name from `enrichr_metadata`.
+#' @param library Library name. Use \code{\link{enrichrLibraries}} to list the
+#'   available libraries for the selected organism.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.
 #' @param version A locally cached Enrichr release ID, or "latest".

@@ -5,25 +5,30 @@
 \title{List published gene set annotation versions}
 \usage{
 annotationVersions(
-  source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed"),
+  source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb",
+    "mesh_gene2pubmed", "complexportal", "collectri", "progeny", "brain_markers"),
   org = "human",
   library = NULL,
-  data_dir = NULL
+  data_dir = NULL,
+  offline = FALSE
 )
 }
 \arguments{
 \item{source}{Annotation source.}
 
-\item{org}{Enrichr organism. Used for Enrichr only.}
+\item{org}{Organism for Enrichr, CollecTRI, PROGENy or brain markers.}
 
 \item{library}{Enrichr library name. Used for Enrichr only.}
 
-\item{data_dir}{Cache location for Enrichr snapshots or the MSigDB release catalog.}
+\item{data_dir}{Data cache location.}
+
+\item{offline}{Read locally cached version information without accessing the network.}
 }
 \value{
-A data frame with \code{id}, \code{date}, \code{version}, and \code{latest}.
-Pass an \code{id} to the corresponding getter's \code{version} argument.
+A data frame with \code{id}, \code{date}, \code{version}, and
+  \code{latest}. Pass an \code{id} to the corresponding getter's
+  \code{version} argument.
 }
 \description{
-List published gene set annotation versions.
+List published gene set annotation versions
 }

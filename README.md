@@ -211,10 +211,65 @@ geneset is licensed under [GPL-3](LICENSE.md).
 
 ![Repository activity](https://repobeats.axiom.co/api/embed/1398fe8b05f49210229b9c8bca9b50a59337a7f7.svg "Repobeats analytics image")
 
+## Build GO gene sets for a custom species
+
+Use `buildGO()` with a gene-to-GO table, an InterProScan TSV with GO terms,
+or the `.emapper.annotations` output from eggNOG-mapper. Install the GO
+vocabulary and its R interface once with
+`BiocManager::install(c("GO.db", "AnnotationDbi"))`.
+
+InterProScan assigns GO terms using protein families, domains and sites.
+Run InterProScan 5 or 6 on your protein FASTA with `--goterms`, then pass
+the resulting TSV directly to `buildGO()`. Use protein IDs in your input
+FASTA that match the IDs in your analysis table.
+[InterProScan documentation](https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv)
+
+```r
+sets <- geneset::buildGO(
+  annotation = "species.interproscan.tsv",
+  org = "My species",
+  id_type = "locus_tag",
+  output_dir = "my_species_go"
+)
+
+ora <- genekitr::genORA(
+  id = significant_gene_ids,
+  geneset = sets$bp,
+  universe = tested_gene_ids
+)
+
+# Reopen the saved files in a later R session.
+bp <- geneset::getGO(ont = "bp", annotation_dir = "my_species_go")
+```
+
+A custom table can use columns named `gene_id` and `go_id`, or name its
+columns through `gene_col` and `go_col`. Use the same gene identifiers in the
+annotation, enrichment input and background. The output includes separate
+`geneset.fst` and `geneset_name.fst` files for each GO aspect present in the
+input. The manifest records the input source label, GO vocabulary version
+and file checksums. See [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)
+for producing functional annotations from sequence data.
+
+## Discover Enrichr libraries and import protein complexes
+
+Use `enrichrLibraries("human")` to fetch the currently available Enrichr
+library names and coverage figures. Use `refresh = FALSE` for offline
+discovery. The `catalog` attribute identifies the source and retrieval date.
+
+```r
+catalog <- geneset::enrichrLibraries("human")
+sets <- geneset::getEnrichrdb("human", library = catalog$library[[1]])
+```
+
+Use `buildComplexPortal()` with a local single-organism ComplexTab export.
+It reads expanded protein members and keeps the source file checksum and
+evidence for each complex. Use UniProt accessions in your enrichment input.
+[Complex Portal downloads](https://ftp.ebi.ac.uk/pub/databases/intact/complex/current/complextab/)
+
 ## Annotation versions
 
 GO, WikiPathways, Reactome, HPO and Orphadata use versioned annotation
-snapshots. The latest index is checked weekly against the upstream sources.
+snapshots. The latest index is checked monthly against the upstream sources.
 The GO release covers 143 organisms. The current WikiPathways and Reactome
 snapshots cover 18 and 16 organisms, respectively. Additional organisms can be
 queried by scientific name as soon as the corresponding files are published.
@@ -244,7 +299,7 @@ when the data are loaded. Please cite Köhler et al.,
 *The Human Phenotype Ontology project*, doi:10.1093/nar/gkt1026.
 The official release tag is recorded in the annotation attribute.
 
-MSigDB human and mouse Hallmark are mirrored weekly under the
+MSigDB human and mouse Hallmark are checked monthly under the
 [MSigDB license](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp).
 MSigDB Hallmark copyright (c) 2004–2026 Broad Institute, Inc., Massachusetts
 Institute of Technology, and Regents of the University of California.
@@ -277,3 +332,31 @@ under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 GO tables are adapted from the [Gene Ontology Resource](https://geneontology.org/docs/go-citation-policy/)
 under CC BY 4.0.
+
+## Find and validate annotations before enrichment
+
+```r
+geneset::annotationCatalog(org = "mouse")
+geneset::annotationVersions("go", offline = TRUE)
+geneset::annotationCoverage(my_go_sets, genes = hit_ids, background = tested_ids)
+attr(my_go_sets, "coverage")
+```
+
+Use `annotationCatalog()` to find coverage and identifier types. The
+`coverage` attribute of a local GO bundle reports how many input genes
+have mapped GO terms. `annotationCoverage()` also identifies the genes and
+background IDs missing from the selected gene sets.
+
+Use `getComplexPortal("human")` for versioned protein complexes with UniProt
+accessions and an evidence table. Use `getRegulatorySet("collectri")` for
+signed human regulons or `getRegulatorySet("progeny", org = "mouse")` for
+weighted pathway footprints. Read the returned `network` table for signed
+or weighted activity analysis. CollecTRI reads signed evidence from OmniPath. PROGENy uses the authors'
+versioned model files. Both functions keep validated local releases.
+[CollecTRI](https://omnipathdb.org/) · [PROGENy](https://github.com/saezlab/progeny)
+
+`getBrainMarkers("human")` and `getBrainMarkers("mouse")` use the
+2020-03-27 PanglaoDB marker table for brain cell types. Mouse symbols are
+mapped with babelgene. This source describes brain-wide cell types,
+with anatomical subregions and developmental stages unavailable.
+[Marker table](https://panglaodb.se/markers.html)

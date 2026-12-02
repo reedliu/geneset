@@ -52,6 +52,9 @@ test_that("GO uses a verified release and falls back as a complete set", {
   expect_identical(fallback$geneset_name, names)
 
   current <- NULL
+  expect_identical(annotationVersions("go", data_dir = cache, offline = TRUE)$id,
+                   "2026-12-01-0123456789ab")
+  expect_true(attr(annotationVersions("go", data_dir = cache), "cached"))
   withr::local_options(geneset.annotation_versions = c(go = "2026-12-01-0123456789ab"))
   expect_message(pinned <- getGO("human", "mf", data_dir = cache), "2026-12-01-0123456789ab")
   expect_identical(pinned$geneset, table)
