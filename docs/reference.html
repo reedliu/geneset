@@ -12,7 +12,7 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
   <a href="./" class="wordmark" aria-label="geneset home">geneset</a>
-  <nav aria-label="Main navigation"><a href="./">Quick start</a><a href="reference.html">Functions</a><a href="pathway-enrichment.html">Walkthrough</a></nav>
+  <nav aria-label="Main navigation"><a href="quick-start.html">Quick Start</a><a href="reference.html">Functions</a><a href="pathway-enrichment.html">Walkthrough</a></nav>
 </div></header>
 <main id="main" class="shell">
   <section class="reference" id="reference">
@@ -35,7 +35,7 @@
         <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
         <pre><code>remotes::install_github(
   "reedliu/geneset",
-  ref = "c7567bbc2c6e9631ab0c22976e71bad36b990d49"
+  ref = "296baeb56f91373585524709b373f90e900a5602"
 )</code></pre>
       </div>
     </details>
@@ -153,7 +153,7 @@ head(catalog[, c("source", "organism", "id_type", "access")])</code></pre></div>
 <div class="output"><span class="output-label">Example output</span><pre><code>source  organism      id_type                      access
 go      Mus musculus  gene symbol / locus / UniProt bundled inventory</code></pre></div>
 <p class="result">Returns a data frame with source, organism, subset, ID type, access route, version and check date. Set offline = FALSE for current published inventories.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/annotationCatalog.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/296baeb56f91373585524709b373f90e900a5602/man/annotationCatalog.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="annotationCoverage" data-category="discover">
 <div class="card-top"><a class="function-name" href="#annotationCoverage">annotationCoverage()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
@@ -162,10 +162,10 @@ go      Mus musculus  gene symbol / locus / UniProt bundled inventory</code></pr
 ids &lt;- c(x$geneset[[2]][1], "example_id")
 report &lt;- geneset::annotationCoverage(x, genes = ids)
 report</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>annotation  input  total  matched  fraction  unmatched
-wikipathway genes      2        1       0.5  example_id</code></pre></div>
-<p class="result">Returns counts and fractions of matched identifiers and a list column of unmatched IDs. Pass background = tested_ids to check the background too.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/annotationCoverage.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<div class="output"><span class="output-label">Example output</span><pre><code>  id_type total matched fraction
+NCBI Gene     2       1      0.5</code></pre></div>
+<p class="result">Returns counts and fractions of matched identifiers. Pass <code>background = tested_ids</code> to check the background. Use <code>details = TRUE</code> to list unmatched IDs.</p>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/296baeb56f91373585524709b373f90e900a5602/man/annotationCoverage.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 </div></section>
 <section class="function-group" id="build"><div class="group-heading"><h3>Build your own sets</h3><p>Bring functional annotations or protein complexes into the same format.</p></div><div class="card-grid">
@@ -211,7 +211,7 @@ head(x$evidence)</code></pre></div>
 $geneset   id · gene (UniProt)
 $evidence  id · code</code></pre></div>
 <p class="result">Returns versioned complex memberships and evidence. The first public snapshot is pending. Use buildComplexPortal() with the official file today.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/getComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/296baeb56f91373585524709b373f90e900a5602/man/getComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="getRegulatorySet" data-category="special">
 <div class="card-top"><a class="function-name" href="#getRegulatorySet">getRegulatorySet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
@@ -221,7 +221,7 @@ head(x$network)</code></pre></div>
 <div class="output"><span class="output-label">Example output</span><pre><code>source    target   weight    p_value
 Androgen  Tmprss2  11.49063  2.38e-47</code></pre></div>
 <p class="result">Use $network to retain PROGENy weights and P values or CollecTRI activation and inhibition signs. $geneset contains unweighted membership.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/getRegulatorySet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/296baeb56f91373585524709b373f90e900a5602/man/getRegulatorySet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="getBrainMarkers" data-category="special">
 <div class="card-top"><a class="function-name" href="#getBrainMarkers">getBrainMarkers()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
@@ -233,7 +233,7 @@ nrow(x$geneset_name)</code></pre></div>
 34 human brain cell types
 $markers holds cell type, gene and marker metadata</code></pre></div>
 <p class="result">Results use gene symbols. Mouse symbols come from ortholog mapping. The source describes brain tissue and can be used from cache after the first download.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c7567bbc2c6e9631ab0c22976e71bad36b990d49/man/getBrainMarkers.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/296baeb56f91373585524709b373f90e900a5602/man/getBrainMarkers.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 </div></section>
   </section>

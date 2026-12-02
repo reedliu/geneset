@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>geneset Quick Start</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; }
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; }
+code span.at { color: #204a87; }
+code span.bn { color: #0000cf; }
+code span.cf { color: #204a87; font-weight: bold; }
+code span.ch { color: #4e9a06; }
+code span.cn { color: #8f5902; }
+code span.co { color: #8f5902; font-style: italic; }
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; }
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; }
+code span.dt { color: #204a87; }
+code span.dv { color: #0000cf; }
+code span.er { color: #a40000; font-weight: bold; }
+code span.ex { }
+code span.fl { color: #0000cf; }
+code span.fu { color: #204a87; font-weight: bold; }
+code span.im { }
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; }
+code span.kw { color: #204a87; font-weight: bold; }
+code span.op { color: #ce5c00; font-weight: bold; }
+code span.ot { color: #8f5902; }
+code span.pp { color: #8f5902; font-style: italic; }
+code span.sc { color: #ce5c00; font-weight: bold; }
+code span.ss { color: #4e9a06; }
+code span.st { color: #4e9a06; }
+code span.va { color: #000000; }
+code span.vs { color: #4e9a06; }
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; }
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">:root {
+color-scheme: light;
+font-family: "Source Sans 3", system-ui, sans-serif;
+color: #1e2936;
+background: #fff;
+line-height: 1.6;
+}
+body {
+width: min(100% - 2.5rem, 50rem);
+margin: 2.5rem auto 4rem;
+}
+h1, h2, h3 {
+line-height: 1.24;
+}
+h1.title { font-size: clamp(2rem, 6vw, 2.8rem); }
+h2 { margin-top: 2.4rem; }
+h3 { margin-top: 1.6rem; }
+a { color: #135d83; text-underline-offset: 0.14em; }
+a:focus-visible { outline: 2px solid #135d83; outline-offset: 3px; }
+#TOC {
+padding: 0.7rem 1rem;
+background: #f3f7fa;
+border-left: 3px solid #346682;
+}
+#TOC ul { padding-left: 1.35rem; }
+#TOC > ul { margin: 0.3rem 0; }
+code, pre { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+code { font-size: 0.88em; }
+pre, div.sourceCode {
+box-sizing: border-box;
+max-width: 100%;
+overflow-x: auto;
+}
+pre {
+padding: 0.9rem 1rem;
+border: 1px solid #d8e0e5;
+border-radius: 0.35rem;
+background: #f6f8fa;
+line-height: 1.5;
+}
+div.sourceCode pre { margin: 0; }
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">geneset Quick Start</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#install-and-get-your-first-gene-sets" id="toc-install-and-get-your-first-gene-sets"><span class="toc-section-number">1</span> Install and get your first gene
+sets</a></li>
+<li><a href="#inspect-a-pathway" id="toc-inspect-a-pathway"><span class="toc-section-number">2</span> Inspect a pathway</a></li>
+<li><a href="#find-collections-for-another-organism" id="toc-find-collections-for-another-organism"><span class="toc-section-number">3</span> Find collections for another
+organism</a></li>
+<li><a href="#check-id-coverage-before-enrichment" id="toc-check-id-coverage-before-enrichment"><span class="toc-section-number">4</span> Check ID coverage before
+enrichment</a></li>
+<li><a href="#run-ora-and-gsea" id="toc-run-ora-and-gsea"><span class="toc-section-number">5</span> Run ORA and GSEA</a></li>
+<li><a href="#reuse-an-annotation-release" id="toc-reuse-an-annotation-release"><span class="toc-section-number">6</span> Reuse an annotation release</a></li>
+<li><a href="#build-go-gene-sets-for-your-species" id="toc-build-go-gene-sets-for-your-species"><span class="toc-section-number">7</span> Build GO gene sets for your
+species</a></li>
+<li><a href="#example-versions" id="toc-example-versions"><span class="toc-section-number">8</span> Example versions</a></li>
+</ul>
+</div>
+
+<p><a href="https://reedliu.github.io/geneset/">geneset home</a> · <a href="https://reedliu.github.io/geneset/reference.html">Function
+reference</a></p>
+<p>An introduction to <code>geneset</code> for R users. Start with a
+human WikiPathways collection, use it for enrichment, then build GO gene
+sets for a species of your own.</p>
+<div id="install-and-get-your-first-gene-sets" class="section level2" number="1">
+<h2><span class="header-section-number">1</span> Install and get your
+first gene sets</h2>
+<p>Install the preview revision used in this guide. It includes the
+collection catalog and the concise ID coverage check.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;reedliu/geneset&quot;</span>, <span class="at">ref =</span> <span class="st">&quot;296baeb56f91373585524709b373f90e900a5602&quot;</span>)</span></code></pre></div>
+<p>Load <code>geneset</code> and retrieve human WikiPathways. The getter
+prints the date and version it used.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(geneset)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">&quot;human&quot;</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; geneset wikipathway annotation 2026-12-01-806461a1b52c</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="fu">head</span>(sets<span class="sc">$</span>geneset, <span class="dv">3</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;      id   gene</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 1 WP100 221357</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 2 WP100   2539</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 3 WP100   2678</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="fu">head</span>(sets<span class="sc">$</span>geneset_name, <span class="dv">3</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;      id                             name</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 1 WP100           Glutathione metabolism</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; 2 WP106 Alanine and aspartate metabolism</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 3 WP107              Translation factors</span></span></code></pre></div>
+<p>In <code>sets$geneset</code>, each row connects a pathway ID to a
+gene ID. In <code>sets$geneset_name</code>, each row gives the pathway
+name. WikiPathways uses NCBI Gene (Entrez) IDs in this collection.</p>
+</div>
+<div id="inspect-a-pathway" class="section level2" number="2">
+<h2><span class="header-section-number">2</span> Inspect a pathway</h2>
+<p>Find the genes in the glutathione metabolism pathway
+(<code>WP100</code>) using the two tables above.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">subset</span>(sets<span class="sc">$</span>geneset_name, id <span class="sc">==</span> <span class="st">&quot;WP100&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt;      id                   name</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; 1 WP100 Glutathione metabolism</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">subset</span>(sets<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">&quot;WP100&quot;</span>)<span class="sc">$</span>gene</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">head</span>(members)</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; [1] &quot;221357&quot; &quot;2539&quot;   &quot;2678&quot;   &quot;2687&quot;   &quot;26873&quot;  &quot;2729&quot;</span></span></code></pre></div>
+<p>For tools that take a named list of gene vectors, such as GSVA, group
+the same table by pathway ID.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>pathways <span class="ot">&lt;-</span> <span class="fu">split</span>(sets<span class="sc">$</span>geneset<span class="sc">$</span>gene, sets<span class="sc">$</span>geneset<span class="sc">$</span>id)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">length</span>(pathways)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; [1] 991</span></span></code></pre></div>
+</div>
+<div id="find-collections-for-another-organism" class="section level2" number="3">
+<h2><span class="header-section-number">3</span> Find collections for
+another organism</h2>
+<p>Look up mouse WikiPathways and Reactome. The ID column tells you what
+to use in your analysis. This lookup uses cached and bundled
+information.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>catalog <span class="ot">&lt;-</span> <span class="fu">annotationCatalog</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="st">&quot;mouse&quot;</span>, <span class="at">source =</span> <span class="fu">c</span>(<span class="st">&quot;wikipathway&quot;</span>, <span class="st">&quot;reactome&quot;</span>), <span class="at">offline =</span> <span class="cn">TRUE</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>catalog[<span class="fu">c</span>(<span class="st">&quot;source&quot;</span>, <span class="st">&quot;organism&quot;</span>, <span class="st">&quot;id_type&quot;</span>)]</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt;        source     organism   id_type</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 1 wikipathway Mus musculus NCBI Gene</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 2    reactome Mus musculus NCBI Gene</span></span></code></pre></div>
+<p>Pass the desired organism to the getter. Use
+<code>enrichrLibraries()</code> when you need the name of a specific
+Enrichr library.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>mouse_paths <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">&quot;mouse&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>mouse_hallmark <span class="ot">&lt;-</span> <span class="fu">getMsigdb</span>(<span class="st">&quot;mouse&quot;</span>, <span class="at">category =</span> <span class="st">&quot;MH&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>libraries <span class="ot">&lt;-</span> <span class="fu">enrichrLibraries</span>(<span class="st">&quot;human&quot;</span>, <span class="at">refresh =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">head</span>(libraries[<span class="st">&quot;library&quot;</span>], <span class="dv">3</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt;                            library</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 1 Genes_Associated_with_NIH_Grants</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 2    Cancer_Cell_Line_Encyclopedia</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; 3        Achilles_fitness_decrease</span></span></code></pre></div>
+<p>The README lists all supported getters, including those for protein
+complexes, regulons and brain-cell markers. <a href="https://github.com/reedliu/geneset#what-can-i-do-with-geneset">Find
+a function</a></p>
+</div>
+<div id="check-id-coverage-before-enrichment" class="section level2" number="4">
+<h2><span class="header-section-number">4</span> Check ID coverage
+before enrichment</h2>
+<p>Install genekitr for the analysis examples. The package includes a
+human differential expression table called <code>deg</code>. <a href="https://github.com/reedliu/genekitr#installation">Genekitr
+installation</a></p>
+<p>Use the downregulated genes as the ORA foreground and all tested
+genes as the experimental background.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;deg&quot;</span>, <span class="at">package =</span> <span class="st">&quot;genekitr&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>down <span class="ot">&lt;-</span> <span class="fu">subset</span>(deg, adj.P.Val <span class="sc">&lt;=</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> logFC <span class="sc">&lt;=</span> <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">annotationCoverage</span>(sets, down<span class="sc">$</span>entrezid, <span class="at">background =</span> deg<span class="sc">$</span>entrezid)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;        input   id_type total matched  fraction n_outside_background</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; 1      genes NCBI Gene   451     262 0.5809313                    0</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; 2 background NCBI Gene 18039    7983 0.4425412                   NA</span></span></code></pre></div>
+<p>The foreground and background have separate match counts. A gene can
+be in the experimental background and absent from the pathway
+collection. Add <code>details = TRUE</code> to retrieve the individual
+IDs.</p>
+<p>Try the same foreground with the <code>symbol</code> column to see
+what an ID mismatch looks like.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">annotationCoverage</span>(sets, down<span class="sc">$</span>symbol)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#&gt;     id_type total matched fraction</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; 1 NCBI Gene   451       0        0</span></span></code></pre></div>
+<p>Here, switching from symbols to <code>entrezid</code> puts the input
+in the same ID system as WikiPathways. The genekitr v2 development build
+can also check term sizes, background membership and ranked inputs. <a href="https://github.com/reedliu/genekitr/blob/develop/v2/docs/v2/INPUT_DIAGNOSTICS.md">Genekitr
+input checks</a></p>
+</div>
+<div id="run-ora-and-gsea" class="section level2" number="5">
+<h2><span class="header-section-number">5</span> Run ORA and GSEA</h2>
+<div id="ora-with-a-foreground-and-background" class="section level3" number="5.1">
+<h3><span class="header-section-number">5.1</span> ORA with a foreground
+and background</h3>
+<p>Pass the same gene sets and IDs to genekitr. Use all genes eligible
+for selection in your own experiment as the background.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> down<span class="sc">$</span>entrezid, <span class="at">geneset =</span> sets, <span class="at">universe =</span> deg<span class="sc">$</span>entrezid)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">head</span>(ora[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;Description&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt;            ID                   Description     p.adjust</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 Retinoblastoma gene in cancer 1.904423e-23</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; WP466   WP466               DNA replication 7.779785e-22</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; WP45     WP45    G1 to S cell cycle control 8.567642e-21</span></span></code></pre></div>
+<p><code>p.adjust</code> is the adjusted P value for a pathway.</p>
+</div>
+<div id="gsea-with-the-full-ranking" class="section level3" number="5.2">
+<h3><span class="header-section-number">5.2</span> GSEA with the full
+ranking</h3>
+<p>Rank all eligible tested genes by their signed test statistic. Here,
+the names are Entrez IDs and the values are the <code>t</code>
+statistics.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>ranks <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">setNames</span>(deg<span class="sc">$</span>t, deg<span class="sc">$</span>entrezid), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>gsea <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genGSEA</span>(<span class="at">genelist =</span> ranks, <span class="at">geneset =</span> sets, <span class="at">set_seed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">head</span>(gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;            ID       NES    p.adjust</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 -3.040690 1.00375e-08</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.754823 1.00375e-08</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP45     WP45 -2.696151 1.00375e-08</span></span></code></pre></div>
+<p><code>NES</code> is the normalized enrichment score. Its sign gives
+the direction relative to the ranking.</p>
+</div>
+</div>
+<div id="reuse-an-annotation-release" class="section level2" number="6">
+<h2><span class="header-section-number">6</span> Reuse an annotation
+release</h2>
+<p>List the releases and read the date and version from the collection
+you already loaded.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">annotationVersions</span>(<span class="st">&quot;wikipathway&quot;</span>), <span class="dv">3</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co">#&gt;                        id       date      version latest</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; 1 2026-12-01-806461a1b52c 2026-12-01 806461a1b52c   TRUE</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">attr</span>(sets, <span class="st">&quot;annotation&quot;</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>release_id <span class="ot">&lt;-</span> <span class="fu">paste</span>(info<span class="sc">$</span>date, info<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>same_release <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">&quot;human&quot;</span>, <span class="at">version =</span> release_id)</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; geneset wikipathway annotation 2026-12-01-806461a1b52c</span></span></code></pre></div>
+<p>Keep <code>release_id</code> in your analysis script or report to
+reproduce the run. Set <code>offline = TRUE</code> in
+<code>annotationVersions()</code> to list cached releases.</p>
+</div>
+<div id="build-go-gene-sets-for-your-species" class="section level2" number="7">
+<h2><span class="header-section-number">7</span> Build GO gene sets for
+your species</h2>
+<div id="get-a-gene-to-go-file" class="section level3" number="7.1">
+<h3><span class="header-section-number">7.1</span> Get a gene-to-GO
+file</h3>
+<p>For a species with a published annotation, use a table with
+<code>gene_id</code> and <code>go_id</code> columns. For example, the
+<em>Lingula anatina</em> v3.0 proteome has a published eggNOG-mapper
+file named <code>lan_v3.0.eggnog.emapper.annotations</code>. <a href="https://doi.org/10.5281/zenodo.16916709">Lingula reference
+files</a></p>
+<p>If you start with a protein FASTA, use InterProScan with
+<code>--goterms</code> or eggNOG-mapper to generate the annotation file.
+Keep the FASTA IDs consistent with the IDs in your analysis. <a href="https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv">InterProScan
+TSV format</a> · <a href="https://github.com/eggnogdb/eggnog-mapper">eggNOG-mapper</a></p>
+</div>
+<div id="build-inspect-and-save" class="section level3" number="7.2">
+<h3><span class="header-section-number">7.2</span> Build, inspect and
+save</h3>
+<p>Install the GO vocabulary once.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">&quot;GO.db&quot;</span>, <span class="st">&quot;AnnotationDbi&quot;</span>))</span></code></pre></div>
+<p>Try the workflow with two genes. <code>buildGO()</code> creates
+<code>bp</code>, <code>cc</code> and <code>mf</code> sets for the GO
+aspects present in the input.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>mapping <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="at">gene_id =</span> <span class="fu">c</span>(<span class="st">&quot;gene_001&quot;</span>, <span class="st">&quot;gene_002&quot;</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">go_id =</span> <span class="fu">c</span>(<span class="st">&quot;GO:0006468&quot;</span>, <span class="st">&quot;GO:0004672&quot;</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>)</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;example-go-&quot;</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>my_go <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(mapping, <span class="at">org =</span> <span class="st">&quot;Example species&quot;</span>, <span class="at">output_dir =</span> bundle)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="fu">names</span>(my_go)</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;bp&quot; &quot;mf&quot;</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="fu">head</span>(my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a><span class="co">#&gt;           id     gene</span></span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt; 1 GO:0006468 gene_001</span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt; 2 GO:0006793 gene_001</span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt; 3 GO:0006796 gene_001</span></span></code></pre></div>
+<p>Reopen a saved aspect with <code>getGO()</code>. It has the same
+format as the pathway sets used above.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> bundle)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="co">#&gt; geneset custom GO annotation 2026-12-02-6845e781944c for Example species</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="fu">identical</span>(bp<span class="sc">$</span>geneset, my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>To use the published <em>Lingula anatina</em> example, run this in
+the directory containing the downloaded annotation.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>lingula <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="st">&quot;lan_v3.0.eggnog.emapper.annotations&quot;</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">org =</span> <span class="st">&quot;Lingula anatina&quot;</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="st">&quot;lingula_go&quot;</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>)</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="fu">head</span>(lingula<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="example-versions" class="section level2" number="8">
+<h2><span class="header-section-number">8</span> Example versions</h2>
+<pre><code>#&gt;       R    geneset genekitr  GO.db
+#&gt; 1 4.6.1 0.2.8.9000    1.2.8 3.23.1</code></pre>
+</div>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

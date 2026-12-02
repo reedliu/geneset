@@ -5,7 +5,7 @@
 
 **Gene sets for enrichment analysis in R.** Retrieve gene sets from GO, KEGG, Reactome, MSigDB and other public resources, or build GO gene sets for your own species. Use the results with genekitr for ORA or GSEA, or with GSVA for gene set scoring.
 
-**[Browse the user guide and all functions](https://reedliu.github.io/geneset/)**
+**[Quick Start with worked examples](https://reedliu.github.io/geneset/quick-start.html)** · [Documentation and function reference](https://reedliu.github.io/geneset/)
 
 [Install](#install) · [Quick start](#quick-start) · [Choose a database](#choose-a-database) · [Pin a version](#pin-a-version) · [Build GO sets for your species](#build-go-sets-for-your-species)
 
