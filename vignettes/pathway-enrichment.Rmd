@@ -1,0 +1,188 @@
+---
+title: "Pathway enrichment with geneset and genekitr"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Pathway enrichment with geneset and genekitr}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE, purl=FALSE}
+knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
+```
+
+After differential expression analysis, you have a table of genes and
+statistics. This walkthrough uses `geneset` to retrieve a pathway collection
+and `genekitr` to ask two questions. Which pathways contain more
+downregulated genes than expected from the genes tested? Where do pathway
+members fall in the full expression ranking?
+
+The example uses a processed differential expression table bundled with
+`genekitr` as `deg`. The original study compared vehicle and 24-hour
+vemurafenib treatment in human A375 melanoma cells carrying **BRAF V600E**.
+The original experiment used three paired replicates. The walkthrough starts
+from the supplied statistics. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872)
+· [Study](https://pubmed.ncbi.nlm.nih.gov/24469106/)
+
+## 1. Load the differential expression table
+
+Use the current GitHub version of `geneset`. Install `genekitr` from CRAN
+for the example data and enrichment functions.
+
+```{r install, purl=FALSE}
+install.packages(c("remotes", "genekitr"))
+remotes::install_github("reedliu/geneset")
+```
+
+```{r input}
+data("deg", package = "genekitr")
+
+keep <- grepl("^[1-9][0-9]*$", deg$entrezid) &
+  is.finite(deg$logFC) & is.finite(deg$adj.P.Val) & is.finite(deg$t)
+de <- deg[keep, ]
+stopifnot(!anyDuplicated(de$entrezid))
+
+head(de[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")])
+```
+
+Use `entrezid` as the gene key. `symbol` provides readable labels, `logFC`
+gives the direction and magnitude of the difference, `adj.P.Val` supports
+selection for ORA, and the signed `t` statistic supports ranking for GSEA.
+
+With your own data, use one row per gene. If multiple probes or transcripts
+map to the same gene, resolve them using a rule appropriate for your analysis
+before ranking.
+
+## 2. Retrieve human WikiPathways
+
+WikiPathways groups genes into curated pathways. Its human collection uses
+NCBI Gene IDs (Entrez IDs), so it can be matched directly to the
+`entrezid` column. `getWiki()` downloads the chosen release on demand and
+caches it on your machine. [WikiPathways](https://www.wikipathways.org/)
+
+```{r gene-sets}
+pathways <- geneset::getWiki(org = "human", version = "latest")
+head(pathways$geneset)
+head(pathways$geneset_name)
+annotation <- attr(pathways, "annotation")
+annotation
+```
+
+The first column of `geneset` identifies each pathway. The second holds one
+gene per row. `geneset_name` supplies the names shown in the enrichment
+results. The annotation metadata records the source, snapshot date and
+content version. To reproduce the numbers shown here, set
+`version = "2026-12-01-806461a1b52c"` in the `getWiki()` call.
+
+## 3. Define the foreground and check the background
+
+Use the 18,039 genes with valid statistics and identifiers as the background.
+Select genes with an adjusted P value of at most 0.05 and a log2 fold change
+of at most −1 as the downregulated foreground.
+
+```{r coverage}
+tested <- de$entrezid
+down <- de$entrezid[de$adj.P.Val <= 0.05 & de$logFC <= -1]
+annotated <- unique(as.character(pathways$geneset[[2L]]))
+
+coverage <- data.frame(
+  group = c("All tested genes", "Selected downregulated genes"),
+  total = c(length(tested), length(down)),
+  in_pathways = c(sum(tested %in% annotated), sum(down %in% annotated))
+)
+coverage
+```
+
+Using WikiPathways snapshot `2026-12-01-806461a1b52c`, the example gives the
+following counts.
+
+| Group | Total | In WikiPathways |
+| --- | ---: | ---: |
+| All tested genes | 18,039 | 7,983 |
+| Selected downregulated genes | 451 | 262 |
+
+The overlap shows how many submitted genes can contribute to pathway tests.
+If the overlap is unexpectedly small, inspect the IDs in both tables and
+confirm their organism and identifier type. For your own ORA, set the
+background to the genes eligible for selection in your experiment.
+
+## 4. Run ORA on the downregulated genes
+
+Give `genORA()` the selected genes, the full tested background and the
+WikiPathways object.
+
+```{r ora}
+ora <- genekitr::genORA(
+  id = down,
+  geneset = pathways,
+  universe = tested,
+  p_cutoff = 0.05,
+  q_cutoff = 0.05
+)
+
+head(ora[c("Description", "Count", "p.adjust")], 5)
+```
+
+`Count` is the number of selected genes in a pathway. `p.adjust` is the
+Benjamini–Hochberg-adjusted pathway P value. In the example release,
+**DNA replication** contains 23 selected genes and has an adjusted P value
+of about `7.8e-22`. This result describes over-representation among the
+downregulated genes submitted to ORA.
+
+## 5. Run GSEA on the full ranking
+
+Build a named vector of signed `t` statistics for every tested gene. Its
+names are Entrez IDs. Sort it from the highest positive statistic to the
+most negative.
+
+```{r gsea}
+ranked <- sort(stats::setNames(de$t, de$entrezid), decreasing = TRUE)
+set.seed(42)
+
+gsea <- genekitr::genGSEA(
+  genelist = ranked,
+  geneset = pathways,
+  p_cutoff = 0.05,
+  q_cutoff = 0.05
+)
+
+head(gsea$gsea_df[c("Description", "NES", "p.adjust")], 5)
+```
+
+A negative normalized enrichment score (NES) means the pathway genes cluster
+near the negative end of the ranking. **DNA replication** had an NES of
+about −2.75 in this run. To investigate what drives the result, inspect the
+leading-edge genes in `gsea$gsea_df$geneID`.
+
+## 6. Save and reuse the analysis
+
+Use the version from the object you analyzed. `annotationVersions()` lists
+published releases for the collection. Passing a release ID to `getWiki()`
+reuses that annotation in a later analysis.
+
+```{r save}
+release_id <- paste(annotation$date, annotation$version, sep = "-")
+geneset::annotationVersions("wikipathway")
+same_pathways <- geneset::getWiki("human", version = release_id)
+stopifnot(identical(same_pathways$geneset, pathways$geneset))
+
+saveRDS(
+  list(
+    pathways = pathways,
+    release_id = release_id,
+    dataset = "GSE42872",
+    foreground = down,
+    universe = tested,
+    ranking = ranked,
+    ora = ora,
+    gsea = gsea,
+    session = sessionInfo()
+  ),
+  "gse42872-wikipathways.rds"
+)
+```
+
+To revisit the exact objects offline, open the saved file with
+`readRDS("gse42872-wikipathways.rds")`. For a new experiment, replace `de`
+with your own gene-level results, adjust the foreground criteria to match
+your analysis and retain the annotation release that you used.

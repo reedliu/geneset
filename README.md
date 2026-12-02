@@ -202,6 +202,8 @@ from a shared GO term and the reference proteome as the background.
 
 ## Help and attribution
 
+- Follow a real GEO dataset through pathway selection, background coverage, ORA, GSEA and version pinning. To include this tutorial when installing from GitHub, pass `build_vignettes = TRUE` and open it with `vignette("pathway-enrichment", package = "geneset")`. [Worked tutorial](vignettes/pathway-enrichment.Rmd)
+
 - See the R help pages for function arguments and more examples, such as `?geneset::getMsigdb` and `?geneset::buildGO`. [genekitr gene sets guide](https://www.genekitr.fun/get-gene-sets-1.html)
 - When reporting a problem, include the function call, organism and the version shown by the getter. [Report an issue](https://github.com/reedliu/geneset/issues)
 - geneset is maintained by Yunze Liu and released under GPL-3. [Author](https://www.jieandze1314.com/) · [License](LICENSE.md)
