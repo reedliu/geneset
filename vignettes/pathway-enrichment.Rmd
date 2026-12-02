@@ -1,6 +1,8 @@
 ---
 title: "Pathway enrichment with geneset and genekitr"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    toc: true
 vignette: >
   %\VignetteIndexEntry{Pathway enrichment with geneset and genekitr}
   %\VignetteEngine{knitr::rmarkdown}
@@ -21,17 +23,32 @@ The example uses a processed differential expression table bundled with
 `genekitr` as `deg`. The original study compared vehicle and 24-hour
 vemurafenib treatment in human A375 melanoma cells carrying **BRAF V600E**.
 The original experiment used three paired replicates. The walkthrough starts
-from the supplied statistics. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872)
-· [Study](https://pubmed.ncbi.nlm.nih.gov/24469106/)
+from the supplied statistics. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://pubmed.ncbi.nlm.nih.gov/24469106/)
+
+Run the code blocks in order in the same R session. The tables and figures
+show what to expect from the pinned WikiPathways release. The tutorial can
+be read offline. The first run needs access to the data and package servers.
+
+| Analysis | What you give it | What you read |
+| --- | --- | --- |
+| Over-representation analysis (ORA) | A selected list of genes and the genes tested | Pathways with more selected genes than expected |
+| Gene set enrichment analysis (GSEA) | A ranked statistic for each tested gene | Pathways enriched at either end of the ranking |
 
 ## 1. Load the differential expression table
 
-Use the current GitHub version of `geneset`. Install `genekitr` from CRAN
-for the example data and enrichment functions.
+Install the GitHub version of `geneset` and the packages used below. Run
+the installation block once. `genekitr` supplies the example data and
+analysis functions. `ggplot2` and `fgsea` are used in the plots.
 
 ```{r install, purl=FALSE}
-install.packages(c("remotes", "genekitr"))
+install.packages(c("remotes", "genekitr", "ggplot2"))
 remotes::install_github("reedliu/geneset")
+
+# Install fgsea from Bioconductor if it is absent.
+if (!requireNamespace("fgsea", quietly = TRUE)) {
+  install.packages("BiocManager")
+  BiocManager::install("fgsea")
+}
 ```
 
 ```{r input}
@@ -42,8 +59,19 @@ keep <- grepl("^[1-9][0-9]*$", deg$entrezid) &
 de <- deg[keep, ]
 stopifnot(!anyDuplicated(de$entrezid))
 
-head(de[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")])
+dim(de)
+head(de[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")], 4)
 ```
+
+The filtered table has **18,039 rows and 10 columns**. The first four rows
+are shown here with selected statistics rounded.
+
+| Entrez ID | Symbol | log2 fold change | Adjusted P | t statistic |
+| --- | --- | ---: | ---: | ---: |
+| 10 | NAT2 | 0.567 | 0.00227 | 6.591 |
+| 100 | ADA | 0.653 | 0.00105 | 6.554 |
+| 1000 | CDH2 | 0.277 | 0.0215 | 3.958 |
+| 10000 | AKT3 | −0.132 | 0.198 | −1.915 |
 
 Use `entrezid` as the gene key. `symbol` provides readable labels, `logFC`
 gives the direction and magnitude of the difference, `adj.P.Val` supports
@@ -61,7 +89,8 @@ NCBI Gene IDs (Entrez IDs), so it can be matched directly to the
 caches it on your machine. [WikiPathways](https://www.wikipathways.org/)
 
 ```{r gene-sets}
-pathways <- geneset::getWiki(org = "human", version = "latest")
+snapshot <- "2026-12-01-806461a1b52c"
+pathways <- geneset::getWiki(org = "human", version = snapshot)
 head(pathways$geneset)
 head(pathways$geneset_name)
 annotation <- attr(pathways, "annotation")
@@ -71,8 +100,10 @@ annotation
 The first column of `geneset` identifies each pathway. The second holds one
 gene per row. `geneset_name` supplies the names shown in the enrichment
 results. The annotation metadata records the source, snapshot date and
-content version. To reproduce the numbers shown here, set
-`version = "2026-12-01-806461a1b52c"` in the `getWiki()` call.
+content version. The version message for this run is
+`geneset wikipathway annotation 2026-12-01-806461a1b52c`.
+For a new project, use `version = "latest"` and record the version that
+the getter returns.
 
 ## 3. Define the foreground and check the background
 
@@ -90,16 +121,17 @@ coverage <- data.frame(
   total = c(length(tested), length(down)),
   in_pathways = c(sum(tested %in% annotated), sum(down %in% annotated))
 )
+coverage$percent <- round(100 * coverage$in_pathways / coverage$total, 1)
 coverage
 ```
 
 Using WikiPathways snapshot `2026-12-01-806461a1b52c`, the example gives the
 following counts.
 
-| Group | Total | In WikiPathways |
-| --- | ---: | ---: |
-| All tested genes | 18,039 | 7,983 |
-| Selected downregulated genes | 451 | 262 |
+| Group | Total | In WikiPathways | Coverage |
+| --- | ---: | ---: | ---: |
+| All tested genes | 18,039 | 7,983 | 44.3% |
+| Selected downregulated genes | 451 | 262 | 58.1% |
 
 The overlap shows how many submitted genes can contribute to pathway tests.
 If the overlap is unexpectedly small, inspect the IDs in both tables and
@@ -120,14 +152,57 @@ ora <- genekitr::genORA(
   q_cutoff = 0.05
 )
 
+ora <- ora[order(ora$p.adjust), ]
 head(ora[c("Description", "Count", "p.adjust")], 5)
 ```
 
+| Pathway | Selected genes | Adjusted P |
+| --- | ---: | ---: |
+| Retinoblastoma gene in cancer | 32 | 1.90 × 10⁻²³ |
+| DNA replication | 23 | 7.78 × 10⁻²² |
+| G1 to S cell cycle control | 26 | 8.57 × 10⁻²¹ |
+| Cell cycle | 29 | 2.57 × 10⁻¹⁶ |
+| DNA IR damage and cellular response via ATR | 22 | 1.29 × 10⁻¹³ |
+
 `Count` is the number of selected genes in a pathway. `p.adjust` is the
-Benjamini–Hochberg-adjusted pathway P value. In the example release,
-**DNA replication** contains 23 selected genes and has an adjusted P value
-of about `7.8e-22`. This result describes over-representation among the
-downregulated genes submitted to ORA.
+Benjamini–Hochberg-adjusted pathway P value. **DNA replication** is one of
+the pathways over-represented among the downregulated genes.
+
+### Plot the ORA results
+
+```{r ora-plot}
+library(ggplot2)
+
+tutorial_theme <- theme_minimal(base_size = 13, base_family = "sans") +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_blank(),
+    axis.text = element_text(colour = "#243746"),
+    legend.position = "bottom"
+  )
+
+top_ora <- head(ora, 8)
+top_ora$score <- -log10(pmax(top_ora$p.adjust, .Machine$double.xmin))
+top_ora$label <- vapply(top_ora$Description, function(name) {
+  paste(strwrap(name, width = 34), collapse = "\n")
+}, character(1))
+top_ora$label <- factor(top_ora$label, levels = rev(unique(top_ora$label)))
+
+ora_plot <- ggplot(top_ora, aes(score, label)) +
+  geom_point(aes(size = Count), colour = "#007B7F") +
+  scale_size_area(max_size = 8, name = "Selected genes") +
+  scale_x_continuous(expand = expansion(mult = c(0.04, 0.12))) +
+  labs(x = expression(-log[10]("adjusted P value")), y = NULL) +
+  tutorial_theme
+
+ora_plot
+```
+
+![ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.](figures/ora-dotplot.png)
+
+Points farther right have smaller adjusted P values. Larger points contain
+more of the selected genes. The plot shows the eight pathways with the
+smallest adjusted P values from this run.
 
 ## 5. Run GSEA on the full ranking
 
@@ -149,10 +224,54 @@ gsea <- genekitr::genGSEA(
 head(gsea$gsea_df[c("Description", "NES", "p.adjust")], 5)
 ```
 
-A negative normalized enrichment score (NES) means the pathway genes cluster
-near the negative end of the ranking. **DNA replication** had an NES of
-about −2.75 in this run. To investigate what drives the result, inspect the
-leading-edge genes in `gsea$gsea_df$geneID`.
+| Pathway | Normalized enrichment score (NES) | Adjusted P |
+| --- | ---: | ---: |
+| Retinoblastoma gene in cancer | −3.00 | 1.00 × 10⁻⁸ |
+| DNA replication | −2.75 | 1.00 × 10⁻⁸ |
+| Cell cycle | −2.74 | 1.00 × 10⁻⁸ |
+| G1 to S cell cycle control | −2.68 | 1.00 × 10⁻⁸ |
+| DNA IR damage and cellular response via ATR | −2.52 | 1.00 × 10⁻⁸ |
+
+A negative NES means the pathway genes cluster near the negative end of the
+ranking. Explore the contributing genes in `gsea$gsea_df$geneID`.
+
+### Inspect the DNA replication enrichment curve
+
+```{r gsea-plot}
+pathway_id <- "WP466"
+members <- unique(as.character(pathways$geneset[[2L]][
+  pathways$geneset[[1L]] == pathway_id
+]))
+gsea_ranks <- stats::setNames(gsea$genelist$logfc, gsea$genelist$ID)
+curve <- fgsea::plotEnrichmentData(
+  pathway = members,
+  stats = gsea_ranks,
+  gseaParam = gsea$exponent$exponent
+)
+
+gsea_plot <- ggplot(curve$curve, aes(rank, ES)) +
+  geom_hline(yintercept = 0, linewidth = 0.35, colour = "#8795A1") +
+  geom_line(linewidth = 0.85, colour = "#007B7F") +
+  geom_rug(
+    data = curve$ticks, aes(x = rank), inherit.aes = FALSE,
+    sides = "b", alpha = 0.52, linewidth = 0.32
+  ) +
+  labs(
+    x = "Gene rank, highest to lowest t statistic",
+    y = "Running enrichment score"
+  ) +
+  tutorial_theme +
+  theme(panel.grid.major.x = element_blank())
+
+gsea_plot
+```
+
+![DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.](figures/gsea-dna-replication.png)
+
+Each tick marks a ranked gene in the DNA replication pathway. Their
+concentration toward the right corresponds to the negative enrichment
+score. The running score in the figure has its own scale. Use the NES in
+the table to report normalized enrichment.
 
 ## 6. Save and reuse the analysis
 
@@ -186,3 +305,10 @@ To revisit the exact objects offline, open the saved file with
 `readRDS("gse42872-wikipathways.rds")`. For a new experiment, replace `de`
 with your own gene-level results, adjust the foreground criteria to match
 your analysis and retain the annotation release that you used.
+
+
+## Further reading
+
+For examples of the preceding differential expression workflow, see the
+DESeq2 vignette. For additional enrichment visualizations and leading-edge
+analysis, see the fgsea tutorial and enrichplot documentation. [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) · [fgsea tutorial](https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html) · [enrichplot documentation](https://bioconductor.org/packages/release/bioc/html/enrichplot.html)
