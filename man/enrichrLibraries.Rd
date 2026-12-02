@@ -11,8 +11,9 @@ enrichrLibraries(org = "human", data_dir = NULL, refresh = TRUE)
 
 \item{data_dir}{Optional directory for the local catalog cache.}
 
-\item{refresh}{Fetch the current catalog when TRUE. Use FALSE to read the
-saved catalog offline. The bundled catalog is used if a saved catalog is unavailable.}
+\item{refresh}{Fetch the published OSS catalog when TRUE. Use FALSE to
+read the catalog offline. The bundled inventory is used if a published
+catalog is unavailable.}
 }
 \value{
 A data frame of library names and coverage statistics. The

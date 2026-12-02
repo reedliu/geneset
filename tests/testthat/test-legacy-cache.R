@@ -27,7 +27,7 @@ test_that("KEGG keeps a separate offline cache for each category", {
 test_that("Enrichr uses human when the organism is omitted", {
   visible_org <- NULL
   local_mocked_bindings(
-    read_enrichr_upstream = function(org, ...) {
+    read_enrichr_mirror = function(org, ...) {
       visible_org <<- org
       list(geneset = data.frame(id = "example", gene = "TP53"))
     }

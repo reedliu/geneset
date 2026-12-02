@@ -166,8 +166,8 @@ Record the database, organism, selection arguments and release ID when reporting
 <summary>How snapshots and local caches work</summary>
 
 - **Managed snapshots.** A verified local snapshot can be reused when the server is unavailable. Use `annotationVersions("go", offline = TRUE)` to list local versions. Use `data_dir` to choose a cache location. The default is `tools::R_user_dir("geneset", which = "data")`.
-- **MSigDB.** Human and mouse Hallmark collections are mirrored and checked monthly. Other collections use the official versioned archive. `annotationVersions("msigdb")` lists official release IDs such as `"2026.2.Hs"`. Use `getMsigdb("mouse", "MH")` for native mouse Hallmark.
-- **Enrichr.** Queries use the official library endpoint. `annotationVersions("enrichrdb", library = "GO_Biological_Process_2023")` lists locally captured versions. To reuse one on another machine, copy the cache or save the returned object.
+- **MSigDB.** The client reads versioned OSS files and local caches. Check available releases with `annotationVersions("msigdb")`. Use `getMsigdb("mouse", "MH")` for native mouse Hallmark.
+- **Enrichr.** Browse the published OSS catalog with `enrichrLibraries()` and pin snapshots with `annotationVersions("enrichrdb", library = "GO_Biological_Process_2026")`. The client also identifies older archive files when they are used.
 - **Legacy sources.** KEGG uses the legacy archive by default. MeSH uses a versioned `gene2pubmed` snapshot for eligible organisms when one is available. Legacy results report when a date and version are unavailable.
 - **Session preferences.** Set `options(geneset.annotation_versions = c(wikipathway = version_used))` to reuse a release across calls. Pass `version = "latest"` to request the latest release explicitly. Set `options(geneset.annotation_message = FALSE)` to quiet version messages.
 

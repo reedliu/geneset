@@ -99,7 +99,7 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
   if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark")) {
     annotation$id_type <- "NCBI Gene"
   }
-  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed")
+  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
   attr(tables, "annotation") <- annotation
@@ -137,7 +137,7 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
                                offline = FALSE) {
   source <- match.arg(source)
   if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
-  if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir))
+  if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
   if (source %in% c("collectri", "progeny", "brain_markers")) {
     org <- collection_organism(org, source)
     records <- Filter(Negate(is.null), special_collection_metadata(special_collection_dir(source, org, data_dir)))
@@ -233,12 +233,12 @@ cached_annotation_indexes <- function(directory, source, pin = NULL, recursive =
 }
 
 read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_url,
-                                     accepts = function(index) TRUE) {
+                                     accepts = function(index) TRUE, offline = FALSE) {
   cache_dir <- annotation_cache_dir(data_dir, base_url)
   set_id <- digest::digest(paths, algo = "sha256")
   indexes <- file.path(cache_dir, "indexes", set_id)
   index_path <- if (is.null(pin)) "latest.json" else paste0("releases/", pin, "/manifest.json")
-  index <- fetch_annotation_index(paste(base_url, index_path, sep = "/"), source)
+  index <- if (!offline) fetch_annotation_index(paste(base_url, index_path, sep = "/"), source)
   if (!is.null(index) && !is.null(pin) && annotation_release_id(index) != pin) index <- NULL
   if (!is.null(index) && !accepts(index)) index <- NULL
   result <- tryCatch(read_annotation_release(index, paths, base_url, cache_dir, method),

@@ -18,10 +18,13 @@
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.
 #' @param version An official MSigDB release, such as "2026.2.Hs", or "latest".
-#'   Ortholog collections use a human release.
+#'   Ortholog collections use a human release. Check published releases with
+#'   \code{annotationVersions("msigdb")}.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset.
+#' @details Collections are read from OSS or from a local cache. The legacy
+#'   archive remains available for default queries without a published release.
 #' @export
 #' @examples
 #' \donttest{
