@@ -5,6 +5,8 @@
 
 **Gene sets for enrichment analysis in R.** Retrieve gene sets from GO, KEGG, Reactome, MSigDB and other public resources, or build GO gene sets for your own species. Use the results with genekitr for ORA or GSEA, or with GSVA for gene set scoring.
 
+**[Read the illustrated tutorial](https://reedliu.github.io/geneset/)**
+
 [Install](#install) · [Quick start](#quick-start) · [Choose a database](#choose-a-database) · [Pin a version](#pin-a-version) · [Build GO sets for your species](#build-go-sets-for-your-species)
 
 ## Install
@@ -202,7 +204,7 @@ from a shared GO term and the reference proteome as the background.
 
 ## Help and attribution
 
-- Follow a real GEO dataset through pathway selection, background coverage, ORA, GSEA and version pinning. To include this tutorial when installing from GitHub, pass `build_vignettes = TRUE` and open it with `vignette("pathway-enrichment", package = "geneset")`. [Worked tutorial](vignettes/pathway-enrichment.Rmd)
+- Follow a real GEO dataset through pathway selection, background coverage, ORA, GSEA and version pinning. To include this tutorial when installing from GitHub, pass `build_vignettes = TRUE` and open it with `vignette("pathway-enrichment", package = "geneset")`. [Online tutorial](https://reedliu.github.io/geneset/) · [R Markdown source](vignettes/pathway-enrichment.Rmd)
 
 - See the R help pages for function arguments and more examples, such as `?geneset::getMsigdb` and `?geneset::buildGO`. [genekitr gene sets guide](https://www.genekitr.fun/get-gene-sets-1.html)
 - When reporting a problem, include the function call, organism and the version shown by the getter. [Report an issue](https://github.com/reedliu/geneset/issues)
