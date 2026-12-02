@@ -160,25 +160,12 @@ Record the database, organism, selection arguments and release ID when reporting
 
 ## Build GO sets for your species
 
-`buildGO()` accepts a gene-to-GO table, an InterProScan TSV with GO terms or an eggNOG-mapper `.emapper.annotations` file. It groups the result into BP, CC and MF. You can pass each group directly to genekitr or save checksummed FST tables and reload them later.
-
-```r
-install.packages("BiocManager")  # Run once
-BiocManager::install(c("GO.db", "AnnotationDbi"))
-
-sets <- geneset::buildGO(
-  annotation = "species.interproscan.tsv",
-  org = "My species",
-  id_type = "locus_tag",
-  output_dir = "my_species_go"
-)
-
-bp <- geneset::getGO(ont = "bp", annotation_dir = "my_species_go")
-```
-
-Supply the same identifiers in your annotation file, enrichment input and background. A custom table can use `gene_id` and `go_id` columns, or you can name them with `gene_col` and `go_col`.
-
-[InterProScan TSV documentation](https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv) · [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)
+Start with a species name and the reference assembly used in your analysis.
+The walkthrough shows how to find its protein FASTA, obtain GO annotations
+with eggNOG-mapper or InterProScan, and turn the annotation file into GO
+gene sets in RStudio. It includes the exact files for *Lingula anatina* and
+shows how to reopen the saved gene sets with `getGO()`.
+[Step-by-step tutorial](https://reedliu.github.io/geneset/custom-species-go.html)
 
 <details>
 <summary>Validation on a non-model species</summary>

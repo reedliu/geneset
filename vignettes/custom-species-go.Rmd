@@ -1,0 +1,179 @@
+---
+title: "Build GO gene sets for a species"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Build GO gene sets for a species}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE, purl=FALSE}
+knitr::opts_chunk$set(eval = FALSE)
+```
+
+Start with a species name. In this example, we use the marine brachiopod
+*Lingula anatina*. We will find its reference protein sequences, obtain
+GO annotations for those sequences, and turn the annotations into GO gene
+sets that R and genekitr can read.
+
+| Step | What you start with | What you get |
+| --- | --- | --- |
+| 1. Find a proteome | A species name | A protein FASTA file |
+| 2. Obtain GO annotations | The protein FASTA or the matching published annotations | An eggNOG-mapper `.emapper.annotations` file |
+| 3. Build gene sets | The annotation file | BP, CC and MF gene sets and a folder you can reopen |
+
+## 1. Find the species and download its proteins
+
+1. Open NCBI Datasets and search for the scientific name, such as
+   `Lingula anatina`. Confirm the species and find the assembly used for
+   your RNA-seq or proteomics analysis. For this walkthrough use the
+   authors' v3.0 assembly and proteome from the Zenodo record below.
+   [Search NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=7574)
+2. Choose the file labelled **protein FASTA**, **proteome** or **peptide
+   sequences** for that assembly. NCBI packages commonly name this
+   `protein.faa`. In the v3.0 record, download **`lan_v3.0_pep.fasta`**.
+   [Reference proteome and annotations](https://doi.org/10.5281/zenodo.16916709)
+3. Put the file in a folder such as `lingula-go`. Open it as an RStudio
+   project for the R steps below. In Terminal, go to the same folder and
+   check the first few FASTA headers.
+
+```bash
+grep '^>' lan_v3.0_pep.fasta | head -n 3
+grep -c '^>' lan_v3.0_pep.fasta
+```
+
+The first header is `>g1.t1`, and the file contains **29,458** protein
+sequences. The identifier after `>` is what the annotation tool uses.
+For your own species, choose a protein FASTA whose identifiers you can
+match to those in your analysis. If the database provides only a genome
+FASTA, look for the matching protein predictions in the assembly download
+or in the study that published the annotation.
+
+## 2. Obtain a gene-to-GO annotation file
+
+### Use the published file to try the R workflow
+
+Download **`lan_v3.0.eggnog.emapper.annotations`** from the same Zenodo
+record and put it next to the FASTA. It was generated for the v3.0
+proteome, so the identifiers match. Continue to step 3 with this file.
+[Download record](https://doi.org/10.5281/zenodo.16916709)
+
+### Generate the file from your own protein FASTA
+
+Run eggNOG-mapper v2 in a Linux terminal. For a whole proteome, use a
+Linux workstation or your institute's server. You can copy the resulting
+annotation file to your Mac for step 3. The example below uses the
+same eggNOG-mapper version as the published Lingula annotation.
+[eggNOG-mapper installation and usage](https://github.com/eggnogdb/eggnog-mapper/tree/2.1.12)
+
+```bash
+conda create -n geneset-eggnog -c conda-forge -c bioconda eggnog-mapper=2.1.12
+conda activate geneset-eggnog
+
+mkdir -p eggnog-db
+download_eggnog_data.py -y --data_dir eggnog-db
+
+emapper.py -m diamond --itype proteins \
+  -i lan_v3.0_pep.fasta --data_dir eggnog-db --cpu 8 \
+  -o lan_v3.0.eggnog
+```
+
+Run the commands from the folder containing the FASTA. The database
+download is a one-time step. For your own project, replace the filename
+after `-i` with your protein FASTA and choose an output name after `-o`.
+The file to bring into R is **`lan_v3.0.eggnog.emapper.annotations`**.
+Look for the `#query` and `GOs` columns in its header.
+
+```bash
+grep -m 1 '^#query' lan_v3.0.eggnog.emapper.annotations
+```
+
+### Use InterProScan if it is already available
+
+InterProScan is another way to produce GO annotations from a protein
+FASTA. The command below uses the InterProScan 5 terminal interface and
+writes a tab-separated file with GO terms. Open the result and look for
+values such as `GO:0004672`. The published Lingula InterProScan TSV has
+an empty GO column, so use the eggNOG-mapper file above for the quick
+start or generate a fresh TSV with `--goterms`.
+[InterProScan 5 command-line guide](https://interproscan-docs.readthedocs.io/en/v5/HowToRun.html)
+· [TSV field reference](https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv)
+
+```bash
+/path/to/interproscan.sh -i lan_v3.0_pep.fasta \
+  -f TSV --goterms -o lan_v3.0.go.interproscan.tsv
+```
+
+For this route, use `annotation = "lan_v3.0.go.interproscan.tsv"` in
+step 3. If you already have gene-to-GO assignments in a spreadsheet,
+export a tab-separated file with two columns, `gene_id` and `go_id`.
+A gene with several GO terms can occupy several rows. That file also
+works as the `annotation` input.
+
+## 3. Build and inspect the gene sets in RStudio
+
+Open the folder with the annotation file as a project. Use the current
+GitHub version of geneset. Install the GO vocabulary packages once.
+
+```{r install, purl=FALSE}
+install.packages(c("remotes", "BiocManager"))
+remotes::install_github("reedliu/geneset")
+BiocManager::install(c("GO.db", "AnnotationDbi"))
+```
+
+```{r build}
+sets <- geneset::buildGO(
+  annotation = "lan_v3.0.eggnog.emapper.annotations",
+  org = "Lingula anatina",
+  id_type = "protein_id",
+  output_dir = "lingula_go",
+  propagate = FALSE
+)
+
+names(sets)
+head(sets$bp$geneset)
+head(sets$bp$geneset_name)
+```
+
+The published file produces `bp` (biological process), `cc` (cellular
+component) and `mf` (molecular function). In each object, `geneset`
+contains the GO-to-protein pairs and `geneset_name` contains the GO names.
+The example keeps the original assignments with `propagate = FALSE`.
+Set `propagate = TRUE` to include ancestor terms from the installed GO
+vocabulary. A warning about unrecognized GO IDs reports terms that
+could not be matched to the installed vocabulary.
+
+The folder `lingula_go` contains the manifest and FST files. Use a new
+folder name when building another version. To reopen the biological
+process sets in a later RStudio session, run the following code.
+
+```{r read}
+bp <- geneset::getGO(ont = "bp", annotation_dir = "lingula_go")
+head(bp$geneset)
+attr(bp, "annotation")
+```
+
+## 4. Use the sets with your analysis
+
+The identifiers in this example are protein or transcript identifiers,
+such as `g1.t1`. Check the overlap before enrichment. If your differential
+expression table uses gene IDs such as `g1`, use the matching annotation
+or an explicit protein-to-gene mapping and keep the same identifiers
+in the gene sets, foreground and background.
+
+For the example proteome, you can check how many sequence IDs are covered
+by the BP table with this code.
+
+```{r inspect-coverage}
+fasta <- readLines("lan_v3.0_pep.fasta")
+headers <- grep("^>", fasta, value = TRUE)
+protein_ids <- sub("[[:space:]].*$", "", sub("^>", "", headers))
+sum(protein_ids %in% bp$geneset$gene)
+```
+
+For ORA on your own data, pass `bp` as `geneset` to
+`genekitr::genORA()`. Use your selected IDs for `id` and all IDs
+eligible for selection in that experiment for `universe`.
+[Pathway enrichment walkthrough](https://reedliu.github.io/geneset/pathway-enrichment.html)
