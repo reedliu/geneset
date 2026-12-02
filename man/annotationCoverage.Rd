@@ -4,19 +4,32 @@
 \alias{annotationCoverage}
 \title{Check identifier coverage before enrichment}
 \usage{
-annotationCoverage(sets, genes, background = NULL)
+annotationCoverage(sets, genes, background = NULL, details = FALSE)
 }
 \arguments{
-\item{sets}{A geneset result or the list returned by [buildGO()].}
+\item{sets}{A geneset result or the list returned by \code{buildGO()}.}
 
-\item{genes}{Identifiers submitted for enrichment.}
+\item{genes}{Character or finite numeric identifiers submitted for enrichment.}
 
-\item{background}{Optional identifiers tested in the experiment.}
+\item{background}{Optional identifiers eligible for selection in the experiment.
+Use the same identifier type as \code{genes} and the annotation.}
+
+\item{details}{Set to \code{TRUE} to return individual IDs and all counts.}
 }
 \value{
-One row per annotation and input group with counts of unique input
-  and matching IDs, their fraction, and a list column of unmatched IDs.
+One row per annotation and input group with the number of unique IDs,
+  the number matched, and their fraction. The table includes the expected
+  \code{id_type} when known and \code{n_outside_background} when a
+  background is supplied. With \code{details = TRUE}, it also includes
+  \code{unmatched} and \code{outside_background} ID lists and the number
+  of foreground IDs in both the annotation and background
+  (\code{matched_in_background}).
 }
 \description{
 Check identifier coverage before enrichment
+}
+\details{
+Matching uses unique, case-sensitive strings. Numeric inputs are
+converted to character. Keep identifiers with leading zeros as character.
+Valid identifiers can be absent from a particular annotation collection.
 }

@@ -96,6 +96,9 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
 
   annotation <- index[intersect(c("source", "date", "version", "license", "checked_date"),
                                 names(index))]
+  if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark")) {
+    annotation$id_type <- "NCBI Gene"
+  }
   fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
@@ -310,6 +313,9 @@ read_gene_sets <- function(source, stem, data_dir, method,
   names(result) <- parts
   if (!"geneset_name" %in% parts) result$geneset_name <- NA
   attr(result, "annotation") <- list(source = source, date = NA_character_, version = NA_character_)
+  if (source %in% c("wikipathway", "reactome")) {
+    attr(result, "annotation")$id_type <- "NCBI Gene"
+  }
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
     message("geneset ", source, " annotation from legacy OSS (date and version unavailable)")
   }

@@ -16,10 +16,35 @@ test_that("buildGO separates GO aspects, normalizes aliases and deduplicates ass
   counts <- attr(sets, "coverage")
   expect_identical(unname(unlist(counts[c("input", "annotated", "no_go", "unrecognized_only")])),
                    c(5L, 3L, 1L, 1L))
-  coverage <- annotationCoverage(sets$mf, c("0001", "missing"), background = c("g3", "g2"))
+  coverage <- annotationCoverage(sets$mf, c("0001", "missing"),
+                                 background = c("g3", "g2"), details = TRUE)
   expect_identical(coverage$matched, c(1L, 1L))
   expect_identical(coverage$unmatched[[1L]], "missing")
   expect_error(buildGO(annotation, "Test species", gene_col = "missing"), "gene_col")
+})
+
+test_that("coverage checks unique exact matches against annotation and background", {
+  sets <- list(
+    geneset = data.frame(term = c("a", "b", "b"), gene = c("10", "20", "001")),
+    type = "example"
+  )
+  attr(sets, "annotation") <- list(id_type = "NCBI Gene")
+  compact <- annotationCoverage(sets, c(10, 20, 20, 40), c(10L, 30L))
+  expect_identical(names(compact),
+                   c("input", "id_type", "total", "matched", "fraction", "n_outside_background"))
+  coverage <- annotationCoverage(sets, c(10, 20, 20, 40), c(10L, 30L), details = TRUE)
+  expect_identical(coverage$total, c(3L, 2L))
+  expect_identical(coverage$matched, c(2L, 1L))
+  expect_identical(coverage$unmatched[[1L]], "40")
+  expect_identical(coverage$id_type, rep("NCBI Gene", 2))
+  expect_identical(coverage$n_outside_background, c(2L, NA_integer_))
+  expect_identical(coverage$matched_in_background, c(1L, NA_integer_))
+  expect_identical(coverage$outside_background[[1L]], c("20", "40"))
+  expect_null(coverage$outside_background[[2L]])
+  expect_identical(annotationCoverage(sets, c("1", "001"))$matched, 1L)
+  expect_identical(annotationCoverage(sets, "10", character(), details = TRUE)$matched_in_background,
+                   c(0L, NA_integer_))
+  expect_identical(names(annotationCoverage(sets, "10")), c("id_type", "total", "matched", "fraction"))
 })
 
 test_that("eggNOG files can be used as versioned local GO bundles", {
