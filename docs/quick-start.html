@@ -382,9 +382,9 @@ statistics.</p>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>gsea <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genGSEA</span>(<span class="at">genelist =</span> ranks, <span class="at">geneset =</span> sets, <span class="at">set_seed =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">head</span>(gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;            ID       NES    p.adjust</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 -3.010490 1.00375e-08</span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; WP179   WP179 -2.729845 1.00375e-08</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.729020 1.00375e-08</span></span></code></pre></div>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 -3.048285 1.00375e-08</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.718604 1.00375e-08</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP179   WP179 -2.681660 1.00375e-08</span></span></code></pre></div>
 <p><code>NES</code> is the normalized enrichment score. Its sign gives
 the direction relative to the ranking.</p>
 </div>
@@ -417,6 +417,24 @@ a stronger opposite response. <code>up_score</code> and
 direction. By default, both sides need at least ten genes with a
 statistic. The values are descriptive match scores. Use
 <code>direction = &quot;mimic&quot;</code> to look for the same direction.</p>
+<p>Use <code>method = &quot;standardized&quot;</code> to account for how many
+genes were matched on each side. The sign still indicates direction, and
+the standardized score is expressed in units of the expected variation
+under random gene assignments.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">searchPerturbSeqr</span>(<span class="at">ranks =</span> perturb_ranks, <span class="at">direction =</span> <span class="st">&quot;reverse&quot;</span>, <span class="at">sets =</span> drug_sets,</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>                 <span class="at">method =</span> <span class="st">&quot;standardized&quot;</span>, <span class="at">n =</span> <span class="dv">3</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt;                          signature        library     score   up_score</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; 1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; 2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt; 3    Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME -11.18681 -0.2744164</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt;   down_score</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt; 1 -0.3672318</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt; 2 -0.5624513</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; 3 -0.5897229</span></span></code></pre></div>
+<p>To rank by the overall direction when the two sides disagree, add
+<code>require_both = FALSE</code>. Read <code>up_score</code> and
+<code>down_score</code> together to see which side supports the
+match.</p>
 <p>If you only have up and down gene lists, call
 <code>searchPerturbSeqr(up, down, sets = drug_sets, universe = tested_symbols)</code>
 for the paired overlap test. Here <code>tested_symbols</code> holds all
@@ -429,9 +447,9 @@ pass the result as <code>sets</code> if paired IDs end in
 downloads</a></p>
 <p>To test the individual signatures, pass the same collection to
 genekitr.</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>perturb_up <span class="ot">&lt;-</span> <span class="fu">subset</span>(de, adj.P.Val <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> logFC <span class="sc">&gt;</span> <span class="dv">1</span>)<span class="sc">$</span>symbol</span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>drug_ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(perturb_up, <span class="at">geneset =</span> drug_sets, <span class="at">universe =</span> de<span class="sc">$</span>symbol)</span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">head</span>(drug_ora[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>perturb_up <span class="ot">&lt;-</span> <span class="fu">subset</span>(de, adj.P.Val <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> logFC <span class="sc">&gt;</span> <span class="dv">1</span>)<span class="sc">$</span>symbol</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>drug_ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(perturb_up, <span class="at">geneset =</span> drug_sets, <span class="at">universe =</span> de<span class="sc">$</span>symbol)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="fu">head</span>(drug_ora[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span></code></pre></div>
 <p>Each ORA row tests one up or down set. Use
 <code>getPerturbSeqr(&quot;Dexamethasone&quot;)$signatures</code> to see the dose,
 time and cell line for that compound. Use
@@ -443,19 +461,19 @@ pin for reruns.</p>
 release</h2>
 <p>List the releases and read the date and version from the collection
 you already loaded.</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">annotationVersions</span>(<span class="st">&quot;wikipathway&quot;</span>), <span class="dv">3</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="co">#&gt;                        id       date      version latest official_date</span></span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">#&gt; 1 2026-12-01-806461a1b52c 2026-12-01 806461a1b52c   TRUE    2026-11-10</span></span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt; 2 2026-12-01-90b0a146baaf 2026-12-01 90b0a146baaf  FALSE          &lt;NA&gt;</span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt;   downloaded_date published_date</span></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; 1            &lt;NA&gt;           &lt;NA&gt;</span></span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">#&gt; 2            &lt;NA&gt;           &lt;NA&gt;</span></span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">attr</span>(sets, <span class="st">&quot;annotation&quot;</span>)</span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>release_id <span class="ot">&lt;-</span> <span class="fu">paste</span>(info<span class="sc">$</span>date, info<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>)</span>
-<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>same_release <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">&quot;human&quot;</span>, <span class="at">version =</span> release_id)</span>
-<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt; geneset wikipathway annotation 2026-12-01-806461a1b52c</span></span>
-<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt; Official data 2026-11-10 | Local download unknown | OSS publication unknown</span></span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">annotationVersions</span>(<span class="st">&quot;wikipathway&quot;</span>), <span class="dv">3</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="co">#&gt;                        id       date      version latest official_date</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co">#&gt; 1 2026-12-01-806461a1b52c 2026-12-01 806461a1b52c   TRUE    2026-11-10</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt; 2 2026-12-01-90b0a146baaf 2026-12-01 90b0a146baaf  FALSE          &lt;NA&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt;   downloaded_date published_date</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">#&gt; 1            &lt;NA&gt;           &lt;NA&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt; 2            &lt;NA&gt;           &lt;NA&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">attr</span>(sets, <span class="st">&quot;annotation&quot;</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a>release_id <span class="ot">&lt;-</span> <span class="fu">paste</span>(info<span class="sc">$</span>date, info<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a>same_release <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">&quot;human&quot;</span>, <span class="at">version =</span> release_id)</span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a><span class="co">#&gt; geneset wikipathway annotation 2026-12-01-806461a1b52c</span></span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a><span class="co">#&gt; Official data 2026-11-10 | Local download unknown | OSS publication unknown</span></span></code></pre></div>
 <p>Keep <code>release_id</code> in your analysis script or report to
 reproduce the run. Set <code>offline = TRUE</code> in
 <code>annotationVersions()</code> to list cached releases.</p>
@@ -509,28 +527,28 @@ collection</h3>
 of the files you selected. A folder imports its top-level CSV, TSV, TXT,
 Excel, GMT and compressed GMT files as one collection. Shared set IDs
 get a filename prefix such as <code>lab::IFN</code>.</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_sets.gmt&quot;</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_gmt_folder/&quot;</span>)</span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="fu">c</span>(<span class="st">&quot;lab.gmt&quot;</span>, <span class="st">&quot;published.gmt&quot;</span>))</span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_sets.txt&quot;</span>)</span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_sets.xlsx&quot;</span>, <span class="at">sheet =</span> <span class="st">&quot;Sets&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_sets.gmt&quot;</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_gmt_folder/&quot;</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="fu">c</span>(<span class="st">&quot;lab.gmt&quot;</span>, <span class="st">&quot;published.gmt&quot;</span>))</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_sets.txt&quot;</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="fu">makeGeneSet</span>(<span class="st">&quot;my_sets.xlsx&quot;</span>, <span class="at">sheet =</span> <span class="st">&quot;Sets&quot;</span>)</span></code></pre></div>
 <p>Excel import uses <code>readxl</code> and reads the first sheet by
 default. Keep IDs with leading zeros as text. The worked example below
 uses an R data frame.</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;interferon&quot;</span>, <span class="st">&quot;cell_cycle&quot;</span>, <span class="st">&quot;lipid&quot;</span>), <span class="at">each =</span> <span class="dv">6</span>),</span>
-<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">c</span>(<span class="st">&quot;ISG15&quot;</span>, <span class="st">&quot;MX1&quot;</span>, <span class="st">&quot;IFIT1&quot;</span>, <span class="st">&quot;OAS1&quot;</span>, <span class="st">&quot;STAT1&quot;</span>, <span class="st">&quot;IFIT3&quot;</span>,</span>
-<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>           <span class="st">&quot;CDK1&quot;</span>, <span class="st">&quot;CCNB1&quot;</span>, <span class="st">&quot;MKI67&quot;</span>, <span class="st">&quot;CCNA2&quot;</span>, <span class="st">&quot;CDC20&quot;</span>, <span class="st">&quot;AURKB&quot;</span>,</span>
-<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>           <span class="st">&quot;FASN&quot;</span>, <span class="st">&quot;ACACA&quot;</span>, <span class="st">&quot;ACLY&quot;</span>, <span class="st">&quot;SCD&quot;</span>, <span class="st">&quot;HMGCR&quot;</span>, <span class="st">&quot;LDLR&quot;</span>),</span>
-<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Interferon response&quot;</span>, <span class="st">&quot;Cell cycle&quot;</span>, <span class="st">&quot;Lipid metabolism&quot;</span>), <span class="at">each =</span> <span class="dv">6</span>)</span>
-<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>)</span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a>my_sets <span class="ot">&lt;-</span> <span class="fu">makeGeneSet</span>(members, <span class="at">org =</span> <span class="st">&quot;human&quot;</span>, <span class="at">id_type =</span> <span class="st">&quot;SYMBOL&quot;</span>)</span>
-<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>my_sets<span class="sc">$</span>geneset_name</span>
-<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt;           id                name</span></span>
-<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt; 1 interferon Interferon response</span></span>
-<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt; 2 cell_cycle          Cell cycle</span></span>
-<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt; 3      lipid    Lipid metabolism</span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;interferon&quot;</span>, <span class="st">&quot;cell_cycle&quot;</span>, <span class="st">&quot;lipid&quot;</span>), <span class="at">each =</span> <span class="dv">6</span>),</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">c</span>(<span class="st">&quot;ISG15&quot;</span>, <span class="st">&quot;MX1&quot;</span>, <span class="st">&quot;IFIT1&quot;</span>, <span class="st">&quot;OAS1&quot;</span>, <span class="st">&quot;STAT1&quot;</span>, <span class="st">&quot;IFIT3&quot;</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>           <span class="st">&quot;CDK1&quot;</span>, <span class="st">&quot;CCNB1&quot;</span>, <span class="st">&quot;MKI67&quot;</span>, <span class="st">&quot;CCNA2&quot;</span>, <span class="st">&quot;CDC20&quot;</span>, <span class="st">&quot;AURKB&quot;</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>           <span class="st">&quot;FASN&quot;</span>, <span class="st">&quot;ACACA&quot;</span>, <span class="st">&quot;ACLY&quot;</span>, <span class="st">&quot;SCD&quot;</span>, <span class="st">&quot;HMGCR&quot;</span>, <span class="st">&quot;LDLR&quot;</span>),</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Interferon response&quot;</span>, <span class="st">&quot;Cell cycle&quot;</span>, <span class="st">&quot;Lipid metabolism&quot;</span>), <span class="at">each =</span> <span class="dv">6</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>)</span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a>my_sets <span class="ot">&lt;-</span> <span class="fu">makeGeneSet</span>(members, <span class="at">org =</span> <span class="st">&quot;human&quot;</span>, <span class="at">id_type =</span> <span class="st">&quot;SYMBOL&quot;</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a>my_sets<span class="sc">$</span>geneset_name</span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a><span class="co">#&gt;           id                name</span></span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a><span class="co">#&gt; 1 interferon Interferon response</span></span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a><span class="co">#&gt; 2 cell_cycle          Cell cycle</span></span>
+<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a><span class="co">#&gt; 3      lipid    Lipid metabolism</span></span></code></pre></div>
 </div>
 <div id="run-enrichment-in-genekitr" class="section level3" number="8.3">
 <h3><span class="header-section-number">8.3</span> Run enrichment in
@@ -539,26 +557,26 @@ genekitr</h3>
 use gene symbols from the <code>deg</code> example above. The small
 example sets need a lower <code>min_gset_size</code>. Set the cutoffs to
 1 to display the example results.</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>my_ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(</span>
-<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  <span class="at">id =</span> down<span class="sc">$</span>symbol, <span class="at">geneset =</span> my_sets, <span class="at">universe =</span> deg<span class="sc">$</span>symbol,</span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  <span class="at">min_gset_size =</span> <span class="dv">3</span>, <span class="at">p_cutoff =</span> <span class="dv">1</span>, <span class="at">q_cutoff =</span> <span class="dv">1</span></span>
-<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>)</span>
-<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>my_ora[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;Description&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)]</span>
-<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a><span class="co">#&gt;                    ID      Description Count    p.adjust</span></span>
-<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle       Cell cycle     5 0.007864684</span></span>
-<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a><span class="co">#&gt; lipid           lipid Lipid metabolism     1 0.950226244</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>my_ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>  <span class="at">id =</span> down<span class="sc">$</span>symbol, <span class="at">geneset =</span> my_sets, <span class="at">universe =</span> deg<span class="sc">$</span>symbol,</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  <span class="at">min_gset_size =</span> <span class="dv">3</span>, <span class="at">p_cutoff =</span> <span class="dv">1</span>, <span class="at">q_cutoff =</span> <span class="dv">1</span></span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>)</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>my_ora[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;Description&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)]</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="co">#&gt;                    ID      Description Count    p.adjust</span></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle       Cell cycle     5 0.007864684</span></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt; lipid           lipid Lipid metabolism     1 0.950226244</span></span></code></pre></div>
 <p>For GSEA, use a ranked numeric vector named with the same gene
 symbols.</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>symbol_ranks <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">setNames</span>(deg<span class="sc">$</span>t, deg<span class="sc">$</span>symbol), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>my_gsea <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genGSEA</span>(</span>
-<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  <span class="at">genelist =</span> symbol_ranks, <span class="at">geneset =</span> my_sets, <span class="at">min_gset_size =</span> <span class="dv">3</span>,</span>
-<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="at">p_cutoff =</span> <span class="dv">1</span>, <span class="at">q_cutoff =</span> <span class="dv">1</span>, <span class="at">set_seed =</span> <span class="cn">TRUE</span></span>
-<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>)</span>
-<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>my_gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)]</span>
-<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="co">#&gt;                    ID       NES     p.adjust</span></span>
-<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle -1.928624 5.763545e-05</span></span>
-<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt; lipid           lipid -1.611404 5.557210e-02</span></span>
-<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#&gt; interferon interferon  1.299839 1.748120e-01</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>symbol_ranks <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">setNames</span>(deg<span class="sc">$</span>t, deg<span class="sc">$</span>symbol), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>my_gsea <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genGSEA</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="at">genelist =</span> symbol_ranks, <span class="at">geneset =</span> my_sets, <span class="at">min_gset_size =</span> <span class="dv">3</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="at">p_cutoff =</span> <span class="dv">1</span>, <span class="at">q_cutoff =</span> <span class="dv">1</span>, <span class="at">set_seed =</span> <span class="cn">TRUE</span></span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>)</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>my_gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)]</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="co">#&gt;                    ID       NES     p.adjust</span></span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle -1.898731 2.997858e-05</span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="co">#&gt; lipid           lipid -1.586428 3.214162e-02</span></span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="co">#&gt; interferon interferon  1.262797 2.157996e-01</span></span></code></pre></div>
 </div>
 </div>
 <div id="build-go-gene-sets-for-your-species" class="section level2" number="9">
@@ -589,7 +607,7 @@ For <em>Lingula anatina</em> v3.0, download
 change to that folder and count the FASTA headers. The example has
 29,458 protein sequences with IDs such as <code>g1.t1</code>. <a href="https://doi.org/10.5281/zenodo.16916709">Lingula reference
 files</a></p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&#39;^&gt;&#39;</span> lan_v3.0_pep.fasta</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&#39;^&gt;&#39;</span> lan_v3.0_pep.fasta</span></code></pre></div>
 <p><strong>2. Set up eggNOG-mapper on Linux.</strong> Install
 eggNOG-mapper 2.1.12 and prepare its 5.0.2 database once. Allow about 65
 GB of disk space if you keep both the archives and the extracted
@@ -600,43 +618,43 @@ in the next step. If the download script cannot reach its host, get
 into <code>eggnog-db</code>. <a href="https://github.com/eggnogdb/eggnog-mapper/tree/2.1.12">eggNOG-mapper
 2.1.12</a> · <a href="https://eggnog5.embl.de/download/emapperdb-5.0.2/">EMBL database
 files</a></p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> geneset-eggnog <span class="at">-c</span> conda-forge <span class="at">-c</span> bioconda eggnog-mapper=2.1.12</span>
-<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a><span class="ex">conda</span> activate geneset-eggnog</span>
-<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> eggnog-db</span>
-<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="ex">download_eggnog_data.py</span> <span class="at">-y</span> <span class="at">--data_dir</span> eggnog-db</span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> geneset-eggnog <span class="at">-c</span> conda-forge <span class="at">-c</span> bioconda eggnog-mapper=2.1.12</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a><span class="ex">conda</span> activate geneset-eggnog</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> eggnog-db</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a><span class="ex">download_eggnog_data.py</span> <span class="at">-y</span> <span class="at">--data_dir</span> eggnog-db</span></code></pre></div>
 <p><strong>3. Annotate the proteome.</strong> Run the command from the
 FASTA folder. For your own species, change the FASTA name after
 <code>-i</code> and the output prefix after <code>-o</code>. The run
 produces <code>lingula-server.emapper.annotations</code>. Its
 <code>#query</code> and <code>GOs</code> columns contain the protein IDs
 and GO terms.</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="ex">emapper.py</span> <span class="at">-m</span> diamond <span class="at">--itype</span> proteins <span class="at">-i</span> lan_v3.0_pep.fasta <span class="dt">\</span></span>
-<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>  <span class="at">--data_dir</span> eggnog-db <span class="at">--cpu</span> 8 <span class="at">-o</span> lingula-server</span>
-<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-m</span> 1 <span class="st">&#39;^#query&#39;</span> lingula-server.emapper.annotations</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="ex">emapper.py</span> <span class="at">-m</span> diamond <span class="at">--itype</span> proteins <span class="at">-i</span> lan_v3.0_pep.fasta <span class="dt">\</span></span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  <span class="at">--data_dir</span> eggnog-db <span class="at">--cpu</span> 8 <span class="at">-o</span> lingula-server</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-m</span> 1 <span class="st">&#39;^#query&#39;</span> lingula-server.emapper.annotations</span></code></pre></div>
 <p><strong>4. Save and reopen the GO sets in R.</strong> Copy the
 annotation file to your RStudio project folder. Install the R
 dependencies in the next section, then run the code below.
 <code>propagate = FALSE</code> keeps the GO assignments supplied by
 eggNOG-mapper. The result contains BP, CC and MF, and you can reopen any
 of them from <code>lingula_go</code>.</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>lingula <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">buildGO</span>(</span>
-<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>  <span class="st">&quot;lingula-server.emapper.annotations&quot;</span>,</span>
-<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>  <span class="at">org =</span> <span class="st">&quot;Lingula anatina&quot;</span>,</span>
-<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>  <span class="at">id_type =</span> <span class="st">&quot;protein_id&quot;</span>,</span>
-<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="st">&quot;lingula_go&quot;</span>,</span>
-<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a>  <span class="at">propagate =</span> <span class="cn">FALSE</span></span>
-<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a>)</span>
-<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a><span class="fu">names</span>(lingula)</span>
-<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a>bp <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> <span class="st">&quot;lingula_go&quot;</span>)</span>
-<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a><span class="fu">head</span>(bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>lingula <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">buildGO</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>  <span class="st">&quot;lingula-server.emapper.annotations&quot;</span>,</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>  <span class="at">org =</span> <span class="st">&quot;Lingula anatina&quot;</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>  <span class="at">id_type =</span> <span class="st">&quot;protein_id&quot;</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="st">&quot;lingula_go&quot;</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>  <span class="at">propagate =</span> <span class="cn">FALSE</span></span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a>)</span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="fu">names</span>(lingula)</span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a>bp <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> <span class="st">&quot;lingula_go&quot;</span>)</span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a><span class="fu">head</span>(bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div>
 <p><strong>5. Use the sets in genekitr.</strong> Put one protein ID per
 line in each of the two text files. The first file contains the proteins
 selected in your analysis. The second contains all tested proteins. Use
 the same FASTA IDs in both files.</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>foreground <span class="ot">&lt;-</span> <span class="fu">scan</span>(<span class="st">&quot;significant_proteins.txt&quot;</span>, <span class="at">what =</span> <span class="st">&quot;&quot;</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>background <span class="ot">&lt;-</span> <span class="fu">scan</span>(<span class="st">&quot;tested_proteins.txt&quot;</span>, <span class="at">what =</span> <span class="st">&quot;&quot;</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> foreground, <span class="at">geneset =</span> bp, <span class="at">universe =</span> background)</span>
-<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a><span class="fu">head</span>(ora)</span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>foreground <span class="ot">&lt;-</span> <span class="fu">scan</span>(<span class="st">&quot;significant_proteins.txt&quot;</span>, <span class="at">what =</span> <span class="st">&quot;&quot;</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>background <span class="ot">&lt;-</span> <span class="fu">scan</span>(<span class="st">&quot;tested_proteins.txt&quot;</span>, <span class="at">what =</span> <span class="st">&quot;&quot;</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> foreground, <span class="at">geneset =</span> bp, <span class="at">universe =</span> background)</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a><span class="fu">head</span>(ora)</span></code></pre></div>
 <p>Our run annotated the full reference FASTA in about 1 hour 50 minutes
 on 8 threads after the database was ready. Rebuilding with GO.db 3.23.1
 yielded GO gene sets covering 15,586 of the 29,458 proteins. The
@@ -657,17 +675,17 @@ select 573 proteins and supplied all 29,458 reference proteins as the
 background. <a href="https://doi.org/10.5281/zenodo.16916709">Reference
 files</a> · <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR000719/">InterPro
 entry</a></p>
-<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>domains <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">&quot;lan_v3.0_interproscan.tsv&quot;</span>, <span class="at">header =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>                      <span class="at">quote =</span> <span class="st">&quot;&quot;</span>, <span class="at">colClasses =</span> <span class="st">&quot;character&quot;</span>)</span>
-<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>kinases <span class="ot">&lt;-</span> <span class="fu">unique</span>(domains[[<span class="dv">1</span><span class="dt">L</span>]][domains[[<span class="dv">12</span><span class="dt">L</span>]] <span class="sc">%in%</span> <span class="st">&quot;IPR000719&quot;</span>])</span>
-<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>headers <span class="ot">&lt;-</span> <span class="fu">readLines</span>(<span class="st">&quot;lan_v3.0_pep.fasta&quot;</span>)</span>
-<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>background <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[[:space:]].*$&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">substring</span>(headers[<span class="fu">startsWith</span>(headers, <span class="st">&quot;&gt;&quot;</span>)], <span class="dv">2</span>))</span>
-<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a>bp <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> <span class="st">&quot;lingula_go&quot;</span>)</span>
-<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a>geneset<span class="sc">::</span><span class="fu">annotationCoverage</span>(bp, kinases, background)</span>
-<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a></span>
-<span id="cb25-10"><a href="#cb25-10" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> kinases, <span class="at">geneset =</span> bp, <span class="at">universe =</span> background)</span>
-<span id="cb25-11"><a href="#cb25-11" tabindex="-1"></a><span class="fu">head</span>(ora[<span class="fu">c</span>(<span class="st">&quot;Description&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>domains <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">&quot;lan_v3.0_interproscan.tsv&quot;</span>, <span class="at">header =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>                      <span class="at">quote =</span> <span class="st">&quot;&quot;</span>, <span class="at">colClasses =</span> <span class="st">&quot;character&quot;</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>kinases <span class="ot">&lt;-</span> <span class="fu">unique</span>(domains[[<span class="dv">1</span><span class="dt">L</span>]][domains[[<span class="dv">12</span><span class="dt">L</span>]] <span class="sc">%in%</span> <span class="st">&quot;IPR000719&quot;</span>])</span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>headers <span class="ot">&lt;-</span> <span class="fu">readLines</span>(<span class="st">&quot;lan_v3.0_pep.fasta&quot;</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a>background <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[[:space:]].*$&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">substring</span>(headers[<span class="fu">startsWith</span>(headers, <span class="st">&quot;&gt;&quot;</span>)], <span class="dv">2</span>))</span>
+<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a>bp <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> <span class="st">&quot;lingula_go&quot;</span>)</span>
+<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a>geneset<span class="sc">::</span><span class="fu">annotationCoverage</span>(bp, kinases, background)</span>
+<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a></span>
+<span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> kinases, <span class="at">geneset =</span> bp, <span class="at">universe =</span> background)</span>
+<span id="cb26-11"><a href="#cb26-11" tabindex="-1"></a><span class="fu">head</span>(ora[<span class="fu">c</span>(<span class="st">&quot;Description&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span></code></pre></div>
 <p><strong>Results.</strong> Of the 573 selected proteins, 481 matched
 the BP collection. The analysis used the 14,876 background proteins with
 BP annotations. The three top terms were related to phosphorylation.</p>
@@ -716,39 +734,39 @@ affects the denominators used in enrichment.</p>
 <h3><span class="header-section-number">9.2</span> Build, inspect and
 save</h3>
 <p>Install the GO vocabulary once.</p>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
-<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">&quot;GO.db&quot;</span>, <span class="st">&quot;AnnotationDbi&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">&quot;GO.db&quot;</span>, <span class="st">&quot;AnnotationDbi&quot;</span>))</span></code></pre></div>
 <p>Try the workflow with two genes. <code>buildGO()</code> creates
 <code>bp</code>, <code>cc</code> and <code>mf</code> sets for the GO
 aspects present in the input.</p>
-<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>mapping <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>  <span class="at">gene_id =</span> <span class="fu">c</span>(<span class="st">&quot;gene_001&quot;</span>, <span class="st">&quot;gene_002&quot;</span>),</span>
-<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a>  <span class="at">go_id =</span> <span class="fu">c</span>(<span class="st">&quot;GO:0006468&quot;</span>, <span class="st">&quot;GO:0004672&quot;</span>)</span>
-<span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a>)</span>
-<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a>bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;example-go-&quot;</span>)</span>
-<span id="cb27-6"><a href="#cb27-6" tabindex="-1"></a>my_go <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(mapping, <span class="at">org =</span> <span class="st">&quot;Example species&quot;</span>, <span class="at">output_dir =</span> bundle)</span>
-<span id="cb27-7"><a href="#cb27-7" tabindex="-1"></a></span>
-<span id="cb27-8"><a href="#cb27-8" tabindex="-1"></a><span class="fu">names</span>(my_go)</span>
-<span id="cb27-9"><a href="#cb27-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;bp&quot; &quot;mf&quot;</span></span>
-<span id="cb27-10"><a href="#cb27-10" tabindex="-1"></a><span class="fu">head</span>(my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span>
-<span id="cb27-11"><a href="#cb27-11" tabindex="-1"></a><span class="co">#&gt;           id     gene</span></span>
-<span id="cb27-12"><a href="#cb27-12" tabindex="-1"></a><span class="co">#&gt; 1 GO:0006468 gene_001</span></span>
-<span id="cb27-13"><a href="#cb27-13" tabindex="-1"></a><span class="co">#&gt; 2 GO:0006793 gene_001</span></span>
-<span id="cb27-14"><a href="#cb27-14" tabindex="-1"></a><span class="co">#&gt; 3 GO:0006796 gene_001</span></span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>mapping <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>  <span class="at">gene_id =</span> <span class="fu">c</span>(<span class="st">&quot;gene_001&quot;</span>, <span class="st">&quot;gene_002&quot;</span>),</span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>  <span class="at">go_id =</span> <span class="fu">c</span>(<span class="st">&quot;GO:0006468&quot;</span>, <span class="st">&quot;GO:0004672&quot;</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>)</span>
+<span id="cb28-5"><a href="#cb28-5" tabindex="-1"></a>bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;example-go-&quot;</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" tabindex="-1"></a>my_go <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(mapping, <span class="at">org =</span> <span class="st">&quot;Example species&quot;</span>, <span class="at">output_dir =</span> bundle)</span>
+<span id="cb28-7"><a href="#cb28-7" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" tabindex="-1"></a><span class="fu">names</span>(my_go)</span>
+<span id="cb28-9"><a href="#cb28-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;bp&quot; &quot;mf&quot;</span></span>
+<span id="cb28-10"><a href="#cb28-10" tabindex="-1"></a><span class="fu">head</span>(my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span>
+<span id="cb28-11"><a href="#cb28-11" tabindex="-1"></a><span class="co">#&gt;           id     gene</span></span>
+<span id="cb28-12"><a href="#cb28-12" tabindex="-1"></a><span class="co">#&gt; 1 GO:0006468 gene_001</span></span>
+<span id="cb28-13"><a href="#cb28-13" tabindex="-1"></a><span class="co">#&gt; 2 GO:0006793 gene_001</span></span>
+<span id="cb28-14"><a href="#cb28-14" tabindex="-1"></a><span class="co">#&gt; 3 GO:0006796 gene_001</span></span></code></pre></div>
 <p>Reopen a saved aspect with <code>getGO()</code>. It has the same
 format as the pathway sets used above.</p>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> bundle)</span>
-<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a><span class="co">#&gt; geneset custom GO annotation 2026-12-03-6845e781944c for Example species</span></span>
-<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a><span class="fu">identical</span>(bp<span class="sc">$</span>geneset, my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset)</span>
-<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> bundle)</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a><span class="co">#&gt; geneset custom GO annotation 2026-12-03-6845e781944c for Example species</span></span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a><span class="fu">identical</span>(bp<span class="sc">$</span>geneset, my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset)</span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p>To use the published <em>Lingula anatina</em> example, run this in
 the directory containing the downloaded annotation.</p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>lingula <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(</span>
-<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>  <span class="st">&quot;lan_v3.0.eggnog.emapper.annotations&quot;</span>,</span>
-<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>  <span class="at">org =</span> <span class="st">&quot;Lingula anatina&quot;</span>,</span>
-<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="st">&quot;lingula_go&quot;</span></span>
-<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a>)</span>
-<span id="cb29-6"><a href="#cb29-6" tabindex="-1"></a><span class="fu">head</span>(lingula<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a>lingula <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(</span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>  <span class="st">&quot;lan_v3.0.eggnog.emapper.annotations&quot;</span>,</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>  <span class="at">org =</span> <span class="st">&quot;Lingula anatina&quot;</span>,</span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="st">&quot;lingula_go&quot;</span></span>
+<span id="cb30-5"><a href="#cb30-5" tabindex="-1"></a>)</span>
+<span id="cb30-6"><a href="#cb30-6" tabindex="-1"></a><span class="fu">head</span>(lingula<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div>
 </div>
 </div>
 <div id="example-versions" class="section level2" number="10">

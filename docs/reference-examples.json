@@ -9,13 +9,13 @@
   },
   "searchPerturbSeqr": {
     "description": "Rank similar or opposite perturbations locally using signed differential expression statistics.",
-    "returns": "Each row is one experiment. Both side scores are negative for opposite responses. Cache the reference data with getPerturbSeqr() before using the offline example.",
+    "returns": "Each row is one experiment. This method accounts for the number of matched genes in each direction. Cache the reference data with getPerturbSeqr() before using the offline example.",
     "code": [
       "de <- genekitr::deg",
       "ranks <- setNames(de$t, de$symbol)",
       "sets <- geneset::getPerturbSeqr(offline = TRUE)",
       "geneset::searchPerturbSeqr(ranks = ranks, direction = \"reverse\",",
-      "                         sets = sets, n = 3)"
+      "                         sets = sets, method = \"standardized\", n = 3)"
     ]
   },
   "getGO": {

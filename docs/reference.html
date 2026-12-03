@@ -423,18 +423,18 @@ x$signatures[c(&quot;compound&quot;, &quot;cell_line&quot;, &quot;time&quot;, &q
 ranks &lt;- setNames(de$t, de$symbol)
 sets &lt;- geneset::getPerturbSeqr(offline = TRUE)
 geneset::searchPerturbSeqr(ranks = ranks, direction = &quot;reverse&quot;,
-                         sets = sets, n = 3)</code></pre>
+                         sets = sets, method = &quot;standardized&quot;, n = 3)</code></pre>
 </div>
 <div class="example-result">
-<div class="output"><span class="output-label">R output</span><pre><code>                                                                                                      signature
-1                                                                                   Tas-119::THP-1::::24H::10uM
-2 2-[[2-(dimethylcarbamoylamino)pyridin-4-yl]methylamino]-N-(2-methylindazol-6-yl)benzamide::THP-1::::24H::10uM
-3                                                                                Ancitabine::THP-1::::24H::10uM
-         library      score   up_score down_score
-1 Ginkgo reFRAME -0.7388751 -0.9105715 -0.5671787
-2 Ginkgo reFRAME -0.6697989 -0.7569575 -0.5826404
-3 Ginkgo reFRAME -0.6144656 -0.8020937 -0.4268375</code></pre></div>
-<p class="result">Each row is one experiment. Both side scores are negative for opposite responses. Cache the reference data with getPerturbSeqr() before using the offline example.</p>
+<div class="output"><span class="output-label">R output</span><pre><code>                         signature        library     score   up_score
+1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898
+2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614
+3    Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME -11.18681 -0.2744164
+  down_score
+1 -0.3672318
+2 -0.5624513
+3 -0.5897229</code></pre></div>
+<p class="result">Each row is one experiment. This method accounts for the number of matched genes in each direction. Cache the reference data with getPerturbSeqr() before using the offline example.</p>
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/searchPerturbSeqr.Rd">Arguments and options</a>
 </div></details>

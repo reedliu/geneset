@@ -150,6 +150,15 @@ searchPerturbSeqr(ranks = perturb_ranks, direction = "reverse", sets = drug_sets
 
 `score` ranges from −1 to 1. More negative scores indicate a stronger opposite response. `up_score` and `down_score` show the contribution from each reference direction. By default, both sides need at least ten genes with a statistic. The values are descriptive match scores. Use `direction = "mimic"` to look for the same direction.
 
+Use `method = "standardized"` to account for how many genes were matched on each side. The sign still indicates direction, and the standardized score is expressed in units of the expected variation under random gene assignments.
+
+```{r perturbseqr-standardized}
+searchPerturbSeqr(ranks = perturb_ranks, direction = "reverse", sets = drug_sets,
+                 method = "standardized", n = 3)
+```
+
+To rank by the overall direction when the two sides disagree, add `require_both = FALSE`. Read `up_score` and `down_score` together to see which side supports the match.
+
 If you only have up and down gene lists, call `searchPerturbSeqr(up, down, sets = drug_sets, universe = tested_symbols)` for the paired overlap test. Here `tested_symbols` holds all genes eligible for selection. All comparisons run inside R.
 
 The example uses a verified local Ginkgo reFRAME snapshot. The first public snapshot is scheduled for the monthly OSS update. You can also load a local `.gmt.gz` with `makeGeneSet()` and pass the result as `sets` if paired IDs end in ` up` and ` down`. [Perturb-Seqr downloads](https://perturbseqr.k8s.maayanlab.cloud/download)

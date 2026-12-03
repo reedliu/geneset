@@ -183,9 +183,9 @@ ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
 #>            ID       NES     p.adjust
-#> WP2446 WP2446 -3.045192 1.147143e-08
-#> WP179   WP179 -2.757298 1.147143e-08
-#> WP466   WP466 -2.741260 1.147143e-08
+#> WP2446 WP2446 -3.046498 1.106174e-08
+#> WP179   WP179 -2.758140 1.106174e-08
+#> WP466   WP466 -2.719903 1.106174e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -220,6 +220,28 @@ opposite response. `up_score` and `down_score` show the contribution
 from each reference direction. By default, both sides need at least ten
 genes with a statistic. The values are descriptive match scores. Use
 `direction = "mimic"` to look for the same direction.
+
+Use `method = "standardized"` to account for how many genes were matched
+on each side. The sign still indicates direction, and the standardized
+score is expressed in units of the expected variation under random gene
+assignments.
+
+``` r
+searchPerturbSeqr(ranks = perturb_ranks, direction = "reverse", sets = drug_sets,
+                 method = "standardized", n = 3)
+#>                          signature        library     score   up_score
+#> 1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898
+#> 2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614
+#> 3    Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME -11.18681 -0.2744164
+#>   down_score
+#> 1 -0.3672318
+#> 2 -0.5624513
+#> 3 -0.5897229
+```
+
+To rank by the overall direction when the two sides disagree, add
+`require_both = FALSE`. Read `up_score` and `down_score` together to see
+which side supports the match.
 
 If you only have up and down gene lists, call
 `searchPerturbSeqr(up, down, sets = drug_sets, universe = tested_symbols)`
@@ -357,9 +379,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.854427 4.041911e-05
-#> lipid           lipid -1.549411 3.984357e-02
-#> interferon interferon  1.258185 2.407045e-01
+#> cell_cycle cell_cycle -1.888322 4.319342e-05
+#> lipid           lipid -1.577731 3.916992e-02
+#> interferon interferon  1.310898 1.709234e-01
 ```
 
 ## Build GO gene sets for your species
