@@ -35,7 +35,7 @@
         <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
         <pre><code>remotes::install_github(
   "reedliu/geneset",
-  ref = "7ce250577ff0155d10ae5ab7a90076a74d4b80a2"
+  ref = "c95d15db977c64eecbdd8f5102ea8b93a5e9eece"
 )</code></pre>
       </div>
     </details>
@@ -136,14 +136,14 @@ x &lt;- geneset::getWiki("human", version = versions$id[1])</code></pre></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/annotationVersions.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="enrichrLibraries" data-category="discover">
-<div class="card-top"><a class="function-name" href="#enrichrLibraries">enrichrLibraries()</a></div>
+<div class="card-top"><a class="function-name" href="#enrichrLibraries">enrichrLibraries()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
 <h4>Browse the Enrichr catalog</h4><p>Check exact library names and their size before downloading a collection.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy enrichrLibraries example">Copy</button></div><pre><code>libraries &lt;- geneset::enrichrLibraries("human", refresh = FALSE)
-head(libraries[, c("library", "term_number", "gene_coverage")])</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>library                           term_number  gene_coverage
-Genes_Associated_with_NIH_Grants  32876        15886</code></pre></div>
-<p class="result">Returns one row per library. Set refresh = TRUE for the current online catalog.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/enrichrLibraries.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy enrichrLibraries example">Copy</button></div><pre><code>libraries &lt;- geneset::enrichrLibraries(
+  "human", search = "CellMarker|Azimuth|LINCS|ChEA"
+)
+head(libraries$library)</code></pre></div>
+<p class="result">Returns matching names from the available catalog. Pass a name to <code>getEnrichrdb()</code> or set <code>refresh = FALSE</code> to search the cached inventory.</p>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c95d15db977c64eecbdd8f5102ea8b93a5e9eece/man/enrichrLibraries.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="annotationCatalog" data-category="discover">
 <div class="card-top"><a class="function-name" href="#annotationCatalog">annotationCatalog()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
@@ -212,13 +212,13 @@ CPX-1  P84022</code></pre></div>
 <section class="function-group" id="special"><div class="group-heading"><h3>Specialized collections</h3><p>Explore networks, protein complexes and brain cell types.</p></div><div class="card-grid">
 <article class="function-card" id="getReferenceSet" data-category="special">
 <div class="card-top"><a class="function-name" href="#getReferenceSet">getReferenceSet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Get reference sets for domains, anatomy, localization or reactions</h4>
-<p>Choose InterPro, Bgee or Rhea for human and mouse, or the Human Protein Atlas for human.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getReferenceSet example">Copy</button></div><pre><code>x &lt;- geneset::getReferenceSet("interpro", org = "human")
+<h4>Get reference sets for domains, anatomy, localization, reactions or network modules</h4>
+<p>Choose InterPro, Bgee, Rhea or STRING for human and mouse, or the Human Protein Atlas for human.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getReferenceSet example">Copy</button></div><pre><code>x &lt;- geneset::getReferenceSet("string", org = "human")
 head(x$geneset_name)
-geneset::annotationVersions("interpro")</code></pre></div>
-<p class="result">InterPro and Rhea use UniProt accessions. Bgee and HPA use Ensembl gene IDs. Snapshots are checked monthly and available after their first publication.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/7ce250577ff0155d10ae5ab7a90076a74d4b80a2/man/getReferenceSet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+geneset::annotationVersions("string")</code></pre></div>
+<p class="result">InterPro and Rhea use UniProt accessions. Bgee and HPA use Ensembl gene IDs. STRING uses Ensembl protein IDs for local network clusters. Snapshots are checked monthly and available after their first publication.</p>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c95d15db977c64eecbdd8f5102ea8b93a5e9eece/man/getReferenceSet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="getComplexPortal" data-category="special">
 <div class="card-top"><a class="function-name" href="#getComplexPortal">getComplexPortal()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
