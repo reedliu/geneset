@@ -1,5 +1,6 @@
 annotation_indexes <- new.env(parent = emptyenv())
-managed_annotations <- c("complexportal", "go", "reactome", "wikipathway", "hpo", "orphadata")
+managed_annotations <- c("complexportal", "go", "reactome", "wikipathway", "hpo", "orphadata",
+                         "do", "covid19_clinical")
 
 annotation_sha256 <- function(path) {
   digest::digest(path, algo = "sha256", file = TRUE)
@@ -96,7 +97,7 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
 
   annotation <- index[intersect(c("source", "date", "version", "license", "checked_date"),
                                 names(index))]
-  if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark")) {
+  if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark", "do")) {
     annotation$id_type <- "NCBI Gene"
   }
   fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution")
@@ -132,7 +133,8 @@ annotation_base_urls <- function(source) {
 #' @export
 annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
                                            "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed",
-                                           "complexportal", "collectri", "progeny", "brain_markers"),
+                                           "complexportal", "collectri", "progeny", "brain_markers",
+                                           "do", "covid19_clinical"),
                                org = "human", library = NULL, data_dir = NULL,
                                offline = FALSE) {
   source <- match.arg(source)

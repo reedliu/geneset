@@ -122,6 +122,11 @@ catalog_snapshot <- function(index) {
     },
     hpo = "Homo sapiens",
     orphadata = "Homo sapiens",
+    do = "Homo sapiens",
+    covid19_clinical = {
+      id_type <- "gene symbol"
+      "Homo sapiens"
+    },
     gsub("_", " ", stem, fixed = TRUE)
   )
   if (!length(organism)) return(NULL)
