@@ -141,7 +141,7 @@ footprints <- geneset::getRegulatorySet("progeny", org = "mouse")
 markers <- geneset::getBrainMarkers("human")
 ```
 
-Use the `network` table to retain CollecTRI regulation signs or PROGENy weights. Both collections cache local versions. PanglaoDB labels markers at the brain tissue level. Mouse marker identifiers are mapped with babelgene.
+Use the `network` table to retain CollecTRI regulation signs or PROGENy weights. PROGENy snapshots for human and mouse are checked monthly. Use `annotationVersions("progeny")` to find a release to pin. CollecTRI and PanglaoDB use a local cache that the project Mac refreshes monthly. PanglaoDB labels markers at the brain tissue level. Mouse marker identifiers are mapped with babelgene.
 
 [CollecTRI](https://omnipathdb.org/) · [PROGENy](https://github.com/saezlab/progeny) · [PanglaoDB](https://panglaodb.se/markers.html)
 

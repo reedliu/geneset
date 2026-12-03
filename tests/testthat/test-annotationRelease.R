@@ -83,3 +83,32 @@ test_that("versioned datasets do not fall back to unversioned files", {
   expect_error(getGO("e_coli", data_dir = cache, version = "latest"),
                "No published or verified cached annotation")
 })
+
+test_that("PROGENy pins preserve weights and offline caches by organism", {
+  cache <- withr::local_tempdir()
+  file <- tempfile(fileext = ".fst")
+  withr::defer(unlink(file))
+  withr::local_options(geneset.annotation_message = FALSE,
+                       geneset.annotation_versions = c(go = "2026-12-01-0123456789ab"))
+  network <- data.frame(source = c("MAPK", "MAPK"), target = c("DUSP6", "FOS"),
+                        weight = c(-1.5, 0.75), p_value = c(0.001, 0.02))
+  fst::write.fst(network, file)
+  index <- list(schema_version = 1L, source = "progeny", date = "2026-12-01",
+                version = "0123456789ab", official_date = "2020-01-17",
+                files = list(mouse_network.fst = annotation_sha256(file)))
+  local_mocked_bindings(fetch_annotation_index = function(...) index,
+                        geneset_download = function(url, destfile, ...) file.copy(file, destfile))
+
+  result <- getRegulatorySet("progeny", "mouse", top = 1, data_dir = cache)
+  expect_identical(result$network, network[1, ])
+  expect_identical(attr(result, "annotation")$id_type, "SYMBOL")
+  versions <- annotationVersions("progeny", "mouse", data_dir = cache, offline = TRUE)
+  expect_identical(versions$official_date, "2020-01-17")
+  pinned <- getRegulatorySet("progeny", "mouse", version = versions$id, data_dir = cache,
+                             offline = TRUE)
+  expect_identical(pinned$network, network)
+  expect_error(annotationVersions("progeny", "human", data_dir = cache, offline = TRUE),
+               "No published or cached version")
+  expect_identical(unname(annotationCatalog(source = "progeny", data_dir = cache,
+                                            offline = TRUE)$organism), "Mus musculus")
+})

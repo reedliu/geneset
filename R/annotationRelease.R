@@ -101,6 +101,7 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
   if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark", "do")) {
     annotation$id_type <- "NCBI Gene"
   }
+  if (index$source == "progeny") annotation$id_type <- "SYMBOL"
   fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution", "status", "archive_modified_date")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
@@ -144,30 +145,34 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
   if (source == "covid19") source <- "covid19_clinical"
   if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
-  if (source %in% c("collectri", "progeny", "brain_markers")) {
-    org <- collection_organism(org, source)
-    records <- Filter(Negate(is.null), special_collection_metadata(special_collection_dir(source, org, data_dir)))
-    if (!length(records)) stop("No locally cached versions for ", source, ".", call. = FALSE)
-    return(annotation_version_table(lapply(records, "[[", "annotation"), include_history = FALSE))
-  }
-  bases <- annotation_base_urls(source)
-  indexes <- if (!offline) Filter(Negate(is.null), lapply(
+  special <- source %in% c("collectri", "progeny", "brain_markers")
+  if (special) org <- collection_organism(org, source)
+  bases <- if (!special || source == "progeny") annotation_base_urls(source)
+  indexes <- if (!offline && length(bases)) Filter(Negate(is.null), lapply(
     paste0(bases, "/latest.json"), fetch_annotation_index, source = source
   ))
-  if (!length(indexes)) {
-    indexes <- available_cached_indexes(source, bases, data_dir)
-    if (length(indexes)) {
-      indexes <- indexes[order(vapply(indexes, annotation_release_id, ""), decreasing = TRUE)]
-      versions <- annotation_version_table(indexes, include_history = FALSE)
-      attr(versions, "cached") <- TRUE
-      return(versions)
+  cached <- !length(indexes)
+  if (cached) {
+    indexes <- available_cached_indexes(source, bases, data_dir,
+      paths = if (source == "progeny") progeny_snapshot_paths(org))
+    indexes <- indexes[order(vapply(indexes, annotation_release_id, ""), decreasing = TRUE)]
+  }
+
+  if (special) {
+    records <- Filter(Negate(is.null),
+                      special_collection_metadata(special_collection_dir(source, org, data_dir)))
+    local <- lapply(records, "[[", "annotation")
+    if (length(local)) {
+      # OSS is the default when it has a snapshot for this organism.
+      indexes <- c(indexes, local)
     }
   }
   if (!length(indexes)) {
     stop("No published or cached version information for ", source, ".", call. = FALSE)
   }
-
-  annotation_version_table(indexes)
+  versions <- annotation_version_table(indexes, include_history = !cached)
+  if (cached) attr(versions, "cached") <- TRUE
+  versions
 }
 
 annotation_version_table <- function(indexes, include_history = TRUE) {
@@ -193,6 +198,9 @@ annotation_version_table <- function(indexes, include_history = TRUE) {
 annotation_date <- function(index, field) {
   value <- index[[field]]
   if (is.null(value) && field == "official_date") value <- index$upstream$date
+  if (is.null(value) && field == "official_date" && identical(index$source, "brain_markers")) {
+    value <- index$upstream$version
+  }
   if (is.character(value) && length(value) == 1L) value else NA_character_
 }
 
@@ -237,13 +245,14 @@ annotation_cache_dir <- function(data_dir, base_url) {
   file.path(data_dir, "annotations", digest::digest(base_url, algo = "sha256", serialize = FALSE))
 }
 
-available_cached_indexes <- function(source, bases, data_dir) {
+available_cached_indexes <- function(source, bases, data_dir, paths = NULL) {
   unlist(lapply(bases, function(base) {
     root <- annotation_cache_dir(data_dir, base)
     cached <- cached_annotation_indexes(file.path(root, "indexes"), source, recursive = TRUE)
     Filter(function(index) {
-      files <- file.path(root, "releases", annotation_release_id(index), names(index$files))
-      any(file.exists(files))
+      files <- if (is.null(paths)) names(index$files) else paths
+      files <- file.path(root, "releases", annotation_release_id(index), files)
+      if (is.null(paths)) any(file.exists(files)) else all(file.exists(files))
     }, cached)
   }), recursive = FALSE)
 }

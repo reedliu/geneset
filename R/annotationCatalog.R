@@ -9,9 +9,9 @@
 #'   catalogued coverage. The `snapshot` route lists verified manifest entries.
 #' @export
 annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL, offline = FALSE) {
-  published <- c(managed_annotations, "mesh_gene2pubmed", "msigdb_hallmark")
+  published <- c(managed_annotations, "mesh_gene2pubmed", "msigdb_hallmark", "progeny")
   available <- unique(c(published, "kegg", "mesh", "msigdb", "enrichrdb", "disease_legacy",
-                          "collectri", "progeny", "brain_markers"))
+                          "collectri", "brain_markers"))
   if (is.null(source)) source <- available
   if (!length(source) || !all(source %in% available)) {
     stop("Unknown annotation source. Choose from: ", paste(available, collapse = ", "), call. = FALSE)
@@ -40,6 +40,8 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL, offlin
                                 "NCBI Gene", "bundled inventory"),
         wikipathway = catalog_rows(database, wiki_org$latin_full_name, NA_character_,
                                    "NCBI Gene", "bundled inventory"),
+        progeny = catalog_rows(database, c("Homo sapiens", "Mus musculus"), NA_character_,
+                               "gene symbol", "PROGENy model"),
         NULL
       ))
     }
@@ -54,8 +56,6 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL, offlin
                               "Saccharomyces cerevisiae", "Caenorhabditis elegans", "Danio rerio"),
                               NA_character_, "library-specific", "OSS"),
       collectri = catalog_rows(database, "Homo sapiens", NA_character_, "gene symbol", "OmniPath"),
-      progeny = catalog_rows(database, c("Homo sapiens", "Mus musculus"), NA_character_,
-                             "gene symbol", "PROGENy model"),
       brain_markers = catalog_rows(database, c("Homo sapiens", "Mus musculus"), NA_character_,
                                    "gene symbol", "PanglaoDB"),
       disease_legacy = catalog_rows(database, "Homo sapiens",
@@ -100,6 +100,10 @@ catalog_snapshot <- function(index) {
   source <- index$source
   paths <- grep("_geneset[.]fst$", names(index$files), value = TRUE)
   stem <- sub("_geneset[.]fst$", "", basename(paths))
+  if (source == "progeny") {
+    paths <- grep("^(human|mouse)_network[.]fst$", names(index$files), value = TRUE)
+    stem <- sub("_network[.]fst$", "", paths)
+  }
   subset <- NA_character_
   id_type <- "NCBI Gene"
   organism <- switch(source,
@@ -129,6 +133,10 @@ catalog_snapshot <- function(index) {
     covid19_clinical = {
       id_type <- "gene symbol"
       "Homo sapiens"
+    },
+    progeny = {
+      id_type <- "gene symbol"
+      c(human = "Homo sapiens", mouse = "Mus musculus")[stem]
     },
     gsub("_", " ", stem, fixed = TRUE)
   )

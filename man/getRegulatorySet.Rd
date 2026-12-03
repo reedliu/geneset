@@ -20,11 +20,11 @@ getRegulatorySet(
 
 \item{top}{Maximum number of targets per PROGENy pathway, ranked by p-value.}
 
-\item{version}{A locally cached release ID or `"latest"`.}
+\item{version}{A release ID from \code{annotationVersions()} or `"latest"`.}
 
 \item{data_dir}{Data cache location.}
 
-\item{offline}{Use cached data without contacting the upstream source.}
+\item{offline}{Use cached data without accessing the network.}
 }
 \value{
 A gene-set object with a `network` table that retains signed
@@ -32,4 +32,8 @@ A gene-set object with a `network` table that retains signed
 }
 \description{
 Get signed regulons or weighted pathway signatures
+}
+\details{
+PROGENy uses the versioned OSS snapshot when available.
+CollecTRI and the PROGENy upstream fallback use a local cache.
 }
