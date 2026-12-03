@@ -1,10 +1,11 @@
 #' Make custom gene sets
 #'
-#' @param data A data frame or a local CSV, TSV, tab-delimited TXT, Excel
-#'   (`.xlsx` or `.xls`), or GMT file.
-#' @param org Organism name, such as `"human"` or `"Lingula anatina"`.
+#' @param data A data frame, a folder path, or one or more local file paths.
+#'   Supports CSV, TSV, tab-delimited TXT, Excel (`.xlsx` or `.xls`), and GMT.
+#' @param org Optional organism label, such as `"human"`.
 #' @param id_type Optional gene ID label, such as `"SYMBOL"` or `"ENTREZID"`.
-#' @param sheet Excel sheet name or number. Defaults to the first sheet.
+#' @param sheet Excel sheet name or number, applied to each workbook.
+#'   Defaults to the first sheet.
 #'
 #' @details In a table, use headers `id` and `gene` and one row per gene
 #'   in a set. Add a `name` column for display names. Excel import uses
@@ -16,13 +17,17 @@
 #'   Missing display names default to the set ID. Repeated set–gene
 #'   pairs are collapsed.
 #'
+#'   A folder imports supported files at its top level. Multiple files
+#'   are combined into one collection. Set IDs shared by different files
+#'   receive a filename prefix.
+#'
 #'   Pass the result to `genekitr::genORA()` or `genekitr::genGSEA()`
 #'   as `geneset`. Use the same ID format in the table, input genes and
 #'   background or ranking. Store IDs with leading zeros as text.
 #'
 #' @return A list with the membership table `geneset`, label table
 #'   `geneset_name`, `organism`, and `type`. The `annotation` attribute
-#'   records the organism and any supplied ID type.
+#'   records any supplied organism and ID type.
 #' @examples
 #' members <- data.frame(
 #'   id = c("interferon", "interferon", "cell_cycle"),
@@ -32,18 +37,31 @@
 #' sets$geneset
 #' @md
 #' @export
-makeGeneSet <- function(data, org, id_type = NULL, sheet = NULL) {
-  org <- custom_go_label(org, "org")
+makeGeneSet <- function(data, org = NULL, id_type = NULL, sheet = NULL) {
+  if (!is.null(org)) org <- custom_go_label(org, "org")
   if (!is.null(id_type)) id_type <- custom_go_label(id_type, "id_type")
 
-  if (!is.data.frame(data)) {
-    path <- path.expand(custom_go_label(data, "data"))
-    if (!file.exists(path) || dir.exists(path)) {
-      stop("File not found: ", path, call. = FALSE)
-    }
-    data <- read_gene_set_file(path, sheet)
+  data <- if (is.data.frame(data)) {
+    prepare_gene_set_table(data)
+  } else {
+    import_gene_set_tables(data, sheet)
   }
 
+  # Older genekitr releases use the organism label to decide whether to map IDs.
+  result <- collection_gene_sets(data$id, data$gene, org, "custom")
+  if (is.null(org)) result$organism <- "custom"
+  named <- !is.na(data$name) & nzchar(data$name)
+  labels <- unique(data.frame(id = data$id[named], name = data$name[named]))
+  if (anyDuplicated(labels$id)) {
+    stop("Use one display name per set ID in the 'name' column.", call. = FALSE)
+  }
+  matched <- match(labels$id, result$geneset_name$id)
+  result$geneset_name$name[matched] <- labels$name
+  attr(result, "annotation") <- list(source = "custom", organism = org, id_type = id_type)
+  result
+}
+
+prepare_gene_set_table <- function(data) {
   columns <- c("id", "gene", intersect("name", names(data)))
   if (!nrow(data) || !all(columns %in% names(data)) ||
       anyDuplicated(names(data)[names(data) %in% columns])) {
@@ -62,19 +80,46 @@ makeGeneSet <- function(data, org, id_type = NULL, sheet = NULL) {
     stop("Fill in every 'id' and 'gene' value.", call. = FALSE)
   }
 
-  # Older genekitr releases use the organism label to decide whether to map IDs.
-  result <- collection_gene_sets(data$id, data$gene, org, "custom")
-  if ("name" %in% columns) {
-    named <- !is.na(data$name) & nzchar(data$name)
-    labels <- unique(data.frame(id = data$id[named], name = data$name[named]))
-    if (anyDuplicated(labels$id)) {
-      stop("Use one display name per set ID in the 'name' column.", call. = FALSE)
-    }
-    matched <- match(labels$id, result$geneset_name$id)
-    result$geneset_name$name[matched] <- labels$name
+  data.frame(id = data$id, gene = data$gene,
+             name = if ("name" %in% columns) data[["name"]] else NA_character_)
+}
+
+import_gene_set_tables <- function(paths, sheet) {
+  if (!is.character(paths) || !length(paths) || anyNA(paths) ||
+      any(!nzchar(trimws(paths)))) {
+    stop("Supply a data frame, a folder path or one or more file paths.", call. = FALSE)
   }
-  attr(result, "annotation") <- list(source = "custom", organism = org, id_type = id_type)
-  result
+  paths <- path.expand(trimws(paths))
+  if (length(paths) == 1L && dir.exists(paths)) {
+    folder <- paths
+    paths <- list.files(folder, pattern = "\\.(csv|tsv|txt|xls|xlsx|gmt)$",
+                        ignore.case = TRUE, full.names = TRUE)
+    paths <- paths[!dir.exists(paths) & !startsWith(basename(paths), "~$")]
+    if (!length(paths)) stop("No supported files in folder: ", folder, call. = FALSE)
+  }
+  invalid <- !file.exists(paths) | dir.exists(paths)
+  if (any(invalid)) stop("Expected a file at: ", paths[which(invalid)[1L]], call. = FALSE)
+  paths <- paths[!duplicated(normalizePath(paths, mustWork = TRUE))]
+  tables <- lapply(paths, function(path) {
+    tryCatch(prepare_gene_set_table(read_gene_set_file(path, sheet)),
+             error = function(e) stop(basename(path), ": ", conditionMessage(e), call. = FALSE))
+  })
+
+  ids <- lapply(tables, function(table) unique(table$id))
+  all_ids <- unlist(ids, use.names = FALSE)
+  if (anyDuplicated(all_ids)) {
+    shared <- duplicated(all_ids) | duplicated(all_ids, fromLast = TRUE)
+    filenames <- rep(tools::file_path_sans_ext(basename(paths)), lengths(ids))
+    assigned <- all_ids
+    assigned[shared] <- paste(filenames[shared], all_ids[shared], sep = "::")
+    priority <- c(which(!shared), which(shared))
+    assigned[priority] <- make.unique(assigned[priority])
+    assigned <- split(assigned, rep(seq_along(tables), lengths(ids)))
+    for (i in seq_along(tables)) {
+      tables[[i]]$id <- assigned[[i]][match(tables[[i]]$id, ids[[i]])]
+    }
+  }
+  do.call(rbind, tables)
 }
 
 read_gene_set_file <- function(path, sheet) {

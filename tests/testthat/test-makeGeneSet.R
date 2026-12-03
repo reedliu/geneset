@@ -1,0 +1,16 @@
+test_that("custom sets combine GMT files without merging shared IDs", {
+  folder <- withr::local_tempdir()
+  a <- file.path(folder, "lab.gmt")
+  b <- file.path(folder, "panel.GMT")
+  writeLines(c("IFN\tInterferon\t001\tMX1", "lab::IFN\tna\tISG15"), a)
+  writeLines("IFN\tImmune panel\tSTAT1", b)
+  writeLines("unrelated file", file.path(folder, "notes.md"))
+
+  selected <- makeGeneSet(c(a, b, a))
+  expect_identical(makeGeneSet(folder), selected)
+  expect_identical(makeGeneSet(a)$geneset$id, c("IFN", "IFN", "lab::IFN"))
+  expect_identical(selected$geneset$gene, c("001", "MX1", "ISG15", "STAT1"))
+  expect_identical(selected$geneset_name$id, c("lab::IFN.1", "lab::IFN", "panel::IFN"))
+  expect_identical(selected$geneset_name$name, c("Interferon", "lab::IFN", "Immune panel"))
+  expect_identical(selected$organism, "custom")
+})

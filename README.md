@@ -183,10 +183,11 @@ Record the database, organism, selection arguments and release ID when reporting
 Use a CSV, TSV, tab-delimited TXT or Excel file with `id` and `gene` columns, or import a GMT file. Use one row per gene in a set. Add `name` for a display label.
 
 ```r
-my_sets <- geneset::makeGeneSet("my_sets.csv", org = "human")
+my_sets <- geneset::makeGeneSet("my_sets.gmt")
+my_sets <- geneset::makeGeneSet("my_gmt_folder/")
 ```
 
-Pass `my_sets` to genekitr as `geneset`. Use the same gene IDs in your file and enrichment inputs. [Worked ORA and GSEA example](https://reedliu.github.io/geneset/quick-start.html#make-your-own-gene-sets)
+Pass `my_sets` to genekitr as `geneset`. You can also pass selected file paths with `c("lab.gmt", "published.gmt")`. Use the same gene IDs in your files and enrichment inputs. [Worked ORA and GSEA example](https://reedliu.github.io/geneset/quick-start.html#make-your-own-gene-sets)
 
 ## Build GO sets for your species
 

@@ -4,22 +4,23 @@
 \alias{makeGeneSet}
 \title{Make custom gene sets}
 \usage{
-makeGeneSet(data, org, id_type = NULL, sheet = NULL)
+makeGeneSet(data, org = NULL, id_type = NULL, sheet = NULL)
 }
 \arguments{
-\item{data}{A data frame or a local CSV, TSV, tab-delimited TXT, Excel
-(\code{.xlsx} or \code{.xls}), or GMT file.}
+\item{data}{A data frame, a folder path, or one or more local file paths.
+Supports CSV, TSV, tab-delimited TXT, Excel (\code{.xlsx} or \code{.xls}), and GMT.}
 
-\item{org}{Organism name, such as \code{"human"} or \code{"Lingula anatina"}.}
+\item{org}{Optional organism label, such as \code{"human"}.}
 
 \item{id_type}{Optional gene ID label, such as \code{"SYMBOL"} or \code{"ENTREZID"}.}
 
-\item{sheet}{Excel sheet name or number. Defaults to the first sheet.}
+\item{sheet}{Excel sheet name or number, applied to each workbook.
+Defaults to the first sheet.}
 }
 \value{
 A list with the membership table \code{geneset}, label table
 \code{geneset_name}, \code{organism}, and \code{type}. The \code{annotation} attribute
-records the organism and any supplied ID type.
+records any supplied organism and ID type.
 }
 \description{
 Make custom gene sets
@@ -34,6 +35,10 @@ Put the set ID first, the description second, and the gene IDs
 in the remaining fields. Use \code{na} for a missing description.
 Missing display names default to the set ID. Repeated set–gene
 pairs are collapsed.
+
+A folder imports supported files at its top level. Multiple files
+are combined into one collection. Set IDs shared by different files
+receive a filename prefix.
 
 Pass the result to \code{genekitr::genORA()} or \code{genekitr::genGSEA()}
 as \code{geneset}. Use the same ID format in the table, input genes and
