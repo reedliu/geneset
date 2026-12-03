@@ -8,7 +8,8 @@ getPerturbSeqr(
   compound = NULL,
   version = NULL,
   data_dir = NULL,
-  download.method = NULL
+  download.method = NULL,
+  offline = FALSE
 )
 }
 \arguments{
@@ -19,6 +20,8 @@ getPerturbSeqr(
 \item{data_dir}{Data cache location.}
 
 \item{download.method}{Download method passed to \code{\link[utils:download.file]{utils::download.file()}}.}
+
+\item{offline}{Read the verified local snapshot without accessing the network.}
 }
 \value{
 A gene-set object with human gene symbols and a \code{signatures} table
@@ -31,5 +34,5 @@ Get Perturb-Seqr drug response gene sets
 The current collection is Ginkgo reFRAME (human THP-1 cells).
 Each up- or down-regulated set can be used in
 \code{genekitr::genORA()} or \code{genekitr::genGSEA()} with gene symbols. Use
-\code{\link[=searchPerturbSeqr]{searchPerturbSeqr()}} to query paired signatures across the live service.
+\code{\link[=searchPerturbSeqr]{searchPerturbSeqr()}} to compare paired signatures locally.
 }

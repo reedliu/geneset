@@ -4,19 +4,21 @@
 #' @param version Snapshot ID from [annotationVersions()] or `"latest"`.
 #' @param data_dir Data cache location.
 #' @param download.method Download method passed to [utils::download.file()].
+#' @param offline Read the verified local snapshot without accessing the network.
 #' @return A gene-set object with human gene symbols and a `signatures` table
 #'   with the compound, direction and experimental conditions.
 #' @details The current collection is Ginkgo reFRAME (human THP-1 cells).
 #'   Each up- or down-regulated set can be used in
 #'   `genekitr::genORA()` or `genekitr::genGSEA()` with gene symbols. Use
-#'   [searchPerturbSeqr()] to query paired signatures across the live service.
+#'   [searchPerturbSeqr()] to compare paired signatures locally.
 #' @md
 #' @export
 getPerturbSeqr <- function(compound = NULL, version = NULL, data_dir = NULL,
-                          download.method = NULL) {
+                          download.method = NULL, offline = FALSE) {
   paths <- c(geneset = "Homo_sapiens_geneset.fst",
              geneset_name = "Homo_sapiens_geneset_name.fst")
-  sets <- versioned_gene_sets("perturbseqr", paths, data_dir, download.method, version)
+  sets <- versioned_gene_sets("perturbseqr", paths, data_dir, download.method, version,
+                             offline = offline)
   if (is.null(sets)) stop("No published or cached Perturb-Seqr snapshot.", call. = FALSE)
 
   ids <- sets$geneset_name$id

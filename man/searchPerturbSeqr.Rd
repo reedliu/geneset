@@ -2,9 +2,16 @@
 % Please edit documentation in R/searchPerturbSeqr.R
 \name{searchPerturbSeqr}
 \alias{searchPerturbSeqr}
-\title{Search for perturbations with a similar or opposite expression response}
+\title{Find similar or opposite perturbation responses locally}
 \usage{
-searchPerturbSeqr(up, down, direction = c("mimic", "reverse"), n = 10L)
+searchPerturbSeqr(
+  up,
+  down,
+  direction = c("mimic", "reverse"),
+  n = 10L,
+  sets = NULL,
+  universe = NULL
+)
 }
 \arguments{
 \item{up, down}{Character vectors of up- and down-regulated human gene symbols.}
@@ -12,16 +19,30 @@ searchPerturbSeqr(up, down, direction = c("mimic", "reverse"), n = 10L)
 \item{direction}{Rank by \code{"mimic"} (same direction) or \code{"reverse"} (opposite direction).}
 
 \item{n}{Maximum number of results to return, from 1 to 1000.}
+
+\item{sets}{A gene-set object from \code{\link[=getPerturbSeqr]{getPerturbSeqr()}}. A signed GMT imported
+with \code{\link[=makeGeneSet]{makeGeneSet()}} also works when paired IDs differ only by their
+trailing \code{" up"} and \code{" down"}. By default, load the Ginkgo reFRAME snapshot
+with \code{\link[=getPerturbSeqr]{getPerturbSeqr()}}.}
+
+\item{universe}{Character vector of human gene symbols eligible for selection
+in the experiment. Defaults to the union of genes in \code{sets}.}
 }
 \value{
-A data frame with the original signature label, library, number of
-overlapping genes, and adjusted p-value for the selected direction.
+A data frame with the signature, library, total overlap in the
+selected direction, and adjusted p-value. The annotation attribute
+records the snapshot used when available.
 }
 \description{
-Search for perturbations with a similar or opposite expression response
+Find similar or opposite perturbation responses locally
 }
 \details{
-Sends the two gene-symbol lists to the live Perturb-Seqr service.
-Results reflect the current upstream library inventory. The signature
-label retains any experimental conditions supplied by the source library.
+Gene symbols are matched locally. Both directions of a reference
+signature must have genes in the background. For each pair, two
+one-sided hypergeometric tests measure overlap. The larger p-value tests
+for enrichment in both comparisons. Benjamini–Hochberg correction is
+applied across all tested pairs before returning hits at adjusted
+p-value 0.05 or lower.
+
+Pass a loaded \code{sets} object to run without a network connection.
 }

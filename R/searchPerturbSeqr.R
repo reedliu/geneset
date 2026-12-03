@@ -1,20 +1,34 @@
-#' Search for perturbations with a similar or opposite expression response
+#' Find similar or opposite perturbation responses locally
 #'
 #' @param up,down Character vectors of up- and down-regulated human gene symbols.
 #' @param direction Rank by `"mimic"` (same direction) or `"reverse"` (opposite direction).
 #' @param n Maximum number of results to return, from 1 to 1000.
-#' @return A data frame with the original signature label, library, number of
-#'   overlapping genes, and adjusted p-value for the selected direction.
-#' @details Sends the two gene-symbol lists to the live Perturb-Seqr service.
-#'   Results reflect the current upstream library inventory. The signature
-#'   label retains any experimental conditions supplied by the source library.
+#' @param sets A gene-set object from [getPerturbSeqr()]. A signed GMT imported
+#'   with [makeGeneSet()] also works when paired IDs differ only by their
+#'   trailing `" up"` and `" down"`. By default, load the Ginkgo reFRAME snapshot
+#'   with [getPerturbSeqr()].
+#' @param universe Character vector of human gene symbols eligible for selection
+#'   in the experiment. Defaults to the union of genes in `sets`.
+#' @return A data frame with the signature, library, total overlap in the
+#'   selected direction, and adjusted p-value. The annotation attribute
+#'   records the snapshot used when available.
+#' @details Gene symbols are matched locally. Both directions of a reference
+#'   signature must have genes in the background. For each pair, two
+#'   one-sided hypergeometric tests measure overlap. The larger p-value tests
+#'   for enrichment in both comparisons. Benjamini–Hochberg correction is
+#'   applied across all tested pairs before returning hits at adjusted
+#'   p-value 0.05 or lower.
+#'
+#'   Pass a loaded `sets` object to run without a network connection.
 #' @md
 #' @export
-searchPerturbSeqr <- function(up, down, direction = c("mimic", "reverse"), n = 10L) {
+searchPerturbSeqr <- function(up, down, direction = c("mimic", "reverse"), n = 10L,
+                              sets = NULL, universe = NULL) {
   direction <- match.arg(direction)
   clean <- function(genes) {
     if (!is.character(genes)) stop("Supply gene symbols as character vectors.", call. = FALSE)
-    unique(toupper(trimws(genes[!is.na(genes) & nzchar(trimws(genes))])))
+    genes <- toupper(trimws(genes))
+    unique(genes[!is.na(genes) & nzchar(genes)])
   }
   up <- clean(up)
   down <- clean(down)
@@ -25,44 +39,52 @@ searchPerturbSeqr <- function(up, down, direction = c("mimic", "reverse"), n = 1
     stop("'n' must be a whole number from 1 to 1000.", call. = FALSE)
   }
 
-  query <- "
-    query($up: [String]!, $down: [String]!, $sort: String!, $n: Int!) {
-      currentBackground {
-        pairedEnrich(genesUp: $up, genesDown: $down, sortby: $sort,
-                     first: $n, topN: 10000, pvalueLe: 0.05) {
-          nodes {
-            adjPvalueMimic adjPvalueReverse mimickerOverlap reverserOverlap
-            geneSet { nodes { term library { name } } }
-          }
-        }
-      }
-    }"
-  body <- jsonlite::toJSON(list(query = query, variables = list(
-    up = as.list(up), down = as.list(down), sort = paste0("pvalue_", direction),
-    n = as.integer(n)
-  )), auto_unbox = TRUE)
-  response <- RCurl::getURL(
-    "https://perturbseqr.k8s.maayanlab.cloud/graphql", postfields = as.character(body),
-    httpheader = c("Content-Type" = "application/json"),
-    connecttimeout = 10L, timeout = 60L, failonerror = TRUE
-  )
-  result <- jsonlite::fromJSON(response, simplifyVector = FALSE)
-  if (length(result$errors)) {
-    stop("Perturb-Seqr: ", result$errors[[1L]]$message, call. = FALSE)
+  if (is.null(sets)) sets <- getPerturbSeqr()
+  members <- sets$geneset
+  ids <- unique(members$id)
+  if (is.null(ids) || is.null(members$gene)) {
+    stop("Use a gene-set object from getPerturbSeqr() or makeGeneSet().", call. = FALSE)
   }
-  paired <- result$data$currentBackground$pairedEnrich
-  if (is.null(paired)) stop("Perturb-Seqr returned no query result.", call. = FALSE)
-  value <- if (direction == "mimic") "adjPvalueMimic" else "adjPvalueReverse"
-  overlap <- if (direction == "mimic") "mimickerOverlap" else "reverserOverlap"
-  nodes <- paired$nodes
-  first_set <- function(node) node$geneSet$nodes[[1L]]
-  rows <- data.frame(
-    signature = vapply(nodes, function(node) sub(" (up|down)$", "", first_set(node)$term), ""),
-    library = vapply(nodes, function(node) first_set(node)$library$name, ""),
-    overlap = vapply(nodes, `[[`, numeric(1), overlap),
-    padj = vapply(nodes, `[[`, numeric(1), value)
-  )
-  rows <- rows[!is.na(rows$padj) & rows$padj <= 0.05, , drop = FALSE]
-  rownames(rows) <- NULL
-  rows
+  genes <- toupper(trimws(members$gene))
+  background <- if (is.null(universe)) clean(genes) else clean(universe)
+  up <- intersect(up, background)
+  down <- intersect(down, background)
+  if (!length(up) || !length(down)) {
+    stop("Both lists must contain gene symbols found in the background.", call. = FALSE)
+  }
+
+  membership <- unique(data.frame(set = match(members$id, ids), gene = match(genes, background)))
+  membership <- membership[!is.na(membership$gene), , drop = FALSE]
+  size <- tabulate(membership$set, nbins = length(ids))
+  overlap_up <- tabulate(membership$set[membership$gene %in% match(up, background)], length(ids))
+  overlap_down <- tabulate(membership$set[membership$gene %in% match(down, background)], length(ids))
+
+  ref_up <- which(endsWith(ids, " up") & size > 0L)
+  ref_down <- match(sub(" up$", " down", ids[ref_up]), ids)
+  complete <- !is.na(ref_down) & size[ref_down] > 0L
+  if (!any(complete)) stop("No complete up and down signature pairs in the background.", call. = FALSE)
+  signatures <- sub(" up$", "", ids[ref_up[complete]])
+  ref_up <- ref_up[complete]
+  ref_down <- ref_down[complete]
+  if (direction == "reverse") {
+    reference <- ref_down
+    ref_down <- ref_up
+    ref_up <- reference
+  }
+
+  first <- overlap_up[ref_up]
+  second <- overlap_down[ref_down]
+  total <- length(background)
+  p_up <- stats::phyper(first - 1L, size[ref_up], total - size[ref_up], length(up), lower.tail = FALSE)
+  p_down <- stats::phyper(second - 1L, size[ref_down], total - size[ref_down], length(down), lower.tail = FALSE)
+  info <- attr(sets, "annotation")
+  library <- info$upstream$name
+  if (is.null(library)) library <- "Custom"
+  result <- data.frame(signature = signatures, library = library, overlap = first + second,
+                       padj = stats::p.adjust(pmax(p_up, p_down), method = "BH"))
+  result <- result[order(result$padj, -result$overlap, result$signature), , drop = FALSE]
+  result <- utils::head(result[result$padj <= 0.05, , drop = FALSE], n)
+  rownames(result) <- NULL
+  attr(result, "annotation") <- info
+  result
 }
