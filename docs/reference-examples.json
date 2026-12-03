@@ -1,4 +1,22 @@
 {
+  "getPerturbSeqr": {
+    "description": "Get versioned drug-response gene sets from Ginkgo reFRAME.",
+    "returns": "Use $geneset for enrichment and $signatures to inspect the conditions. The first release is queued for the monthly OSS update.",
+    "code": [
+      "x <- geneset::getPerturbSeqr(\"Dexamethasone\")",
+      "x$signatures[c(\"compound\", \"cell_line\", \"time\", \"dose\", \"direction\")]"
+    ]
+  },
+  "searchPerturbSeqr": {
+    "description": "Find perturbations that mimic or reverse both sides of an expression signature.",
+    "returns": "Each row is one matched experiment. The two gene lists are sent to the live Perturb-Seqr service.",
+    "code": [
+      "de <- genekitr::deg",
+      "up <- subset(de, adj.P.Val < 0.05 & logFC > 1)$symbol",
+      "down <- subset(de, adj.P.Val < 0.05 & logFC < -1)$symbol",
+      "geneset::searchPerturbSeqr(up, down, direction = \"reverse\", n = 3)"
+    ]
+  },
   "getGO": {
     "description": "Gene Ontology terms for molecular function, biological process, or cellular component.",
     "returns": "$geneset contains GO memberships. $geneset_name gives the labels for those GO IDs.",

@@ -9,6 +9,8 @@ geneset Quick Start
 - [Check ID coverage before
   enrichment](#check-id-coverage-before-enrichment)
 - [Run ORA and GSEA](#run-ora-and-gsea)
+- [Compare your expression signature with
+  perturbations](#compare-your-expression-signature-with-perturbations)
 - [Reuse an annotation release](#reuse-an-annotation-release)
 - [Make your own gene sets](#make-your-own-gene-sets)
 - [Build GO gene sets for your
@@ -24,12 +26,12 @@ species.
 
 ## Install and get your first gene sets
 
-Install the preview revision used in this guide. It includes the
-collection catalog, ID coverage checks and makeGeneSet().
+Install the development preview for the collection catalog, ID coverage
+checks, and custom and perturbation gene sets.
 
 ``` r
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "9ebce907f00ffcc6343af606ee96bdcbd37030e8")
+remotes::install_github("reedliu/geneset", ref = "annotation-catalog-and-collections")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the
@@ -112,9 +114,9 @@ head(libraries["library"], 3)
 #> 3        Achilles_fitness_decrease
 ```
 
-The README lists all supported getters, including those for protein
-complexes, regulons and brain-cell markers. [Find a
-function](https://github.com/reedliu/geneset#what-can-i-do-with-geneset)
+Call databases directly with functions such as `getInterPro()`,
+`getPROGENy()` and `getPanglaoDB()`. [Browse functions by database
+type](https://reedliu.github.io/geneset/reference.html)
 
 ## Check ID coverage before enrichment
 
@@ -180,14 +182,58 @@ names are Entrez IDs and the values are the `t` statistics.
 ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
-#>            ID       NES    p.adjust
-#> WP2446 WP2446 -2.962961 1.00375e-08
-#> WP179   WP179 -2.751168 1.00375e-08
-#> WP466   WP466 -2.698258 1.00375e-08
+#>            ID       NES     p.adjust
+#> WP2446 WP2446 -3.050806 1.147143e-08
+#> WP179   WP179 -2.744345 1.147143e-08
+#> WP466   WP466 -2.736717 1.147143e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
 relative to the ranking.
+
+## Compare your expression signature with perturbations
+
+Use the same human differential expression table to look for
+experimental responses that go in the opposite direction. Keep the gene
+symbols from each side of the comparison.
+
+``` r
+de <- genekitr::deg
+perturb_up <- subset(de, adj.P.Val < 0.05 & logFC > 1)$symbol
+perturb_down <- subset(de, adj.P.Val < 0.05 & logFC < -1)$symbol
+hits <- searchPerturbSeqr(perturb_up, perturb_down, direction = "reverse", n = 3)
+hits
+#>                                     signature       library overlap
+#> 1 pirfenidone::::::::::human::GSE226249::0::1 RummaGEO Chem     401
+#> 2 pirfenidone::::::::::human::GSE226249::0::4 RummaGEO Chem     394
+#> 3 pirfenidone::::::::::human::GSE226249::0::7 RummaGEO Chem     381
+#>            padj
+#> 1 3.743136e-105
+#> 2  8.496318e-88
+#> 3  1.867196e-87
+```
+
+`overlap` counts the genes matching in opposite directions. `padj` is
+the adjusted P value. Each row represents an experiment, so the same
+compound can appear multiple times. Use `direction = "mimic"` to look
+for the same direction. The two lists of gene symbols are submitted to
+the live Perturb-Seqr service. [Perturb-Seqr
+methods](https://doi.org/10.64898/2026.10.06.757137)
+
+To test individual signatures locally, load a Ginkgo reFRAME snapshot
+and pass it to genekitr with the same gene symbols. The first snapshot
+is scheduled for the monthly OSS update.
+
+``` r
+drug_sets <- getPerturbSeqr()
+drug_ora <- genekitr::genORA(perturb_up, geneset = drug_sets, universe = de$symbol)
+head(drug_ora[c("ID", "Count", "p.adjust")], 3)
+```
+
+Each ORA row tests one up or down set. Use
+`getPerturbSeqr("Dexamethasone")$signatures` to see the dose, time and
+cell line for that compound. Use `annotationVersions("perturbseqr")` to
+find a snapshot ID to pin for reruns.
 
 ## Reuse an annotation release
 
@@ -240,9 +286,9 @@ cell_cycle  na  CDK1    CCNB1
 ### Build and inspect the collection
 
 Give `makeGeneSet()` a file path, a folder, or the paths of the files
-you selected. A folder imports its top-level CSV, TSV, TXT, Excel and
-GMT files as one collection. Shared set IDs get a filename prefix such
-as `lab::IFN`.
+you selected. A folder imports its top-level CSV, TSV, TXT, Excel, GMT
+and compressed GMT files as one collection. Shared set IDs get a
+filename prefix such as `lab::IFN`.
 
 ``` r
 makeGeneSet("my_sets.gmt")
@@ -301,9 +347,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.896939 5.709542e-05
-#> lipid           lipid -1.584931 5.429470e-02
-#> interferon interferon  1.311121 1.738351e-01
+#> cell_cycle cell_cycle -1.911941 6.109669e-05
+#> lipid           lipid -1.597465 3.256335e-02
+#> interferon interferon  1.293210 1.992032e-01
 ```
 
 ## Build GO gene sets for your species

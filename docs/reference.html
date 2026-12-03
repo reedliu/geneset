@@ -25,6 +25,7 @@
       <a href="#protein">Protein families, networks and reactions</a>
       <a href="#expression">Expression, localization and cell markers</a>
       <a href="#regulation">Regulatory signatures</a>
+      <a href="#perturbation">Perturbation signatures</a>
       <a href="#disease">Disease and phenotype</a>
       <a href="#discover">Coverage, versions and library search</a>
       <a href="#build">Build your own sets</a>
@@ -33,7 +34,7 @@
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
       <input type="search" id="function-search" placeholder="Function, database or ID type">
-      <p id="search-status" role="status">29 functions</p>
+      <p id="search-status" role="status">31 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
       <summary>Install the preview functions</summary>
@@ -385,6 +386,56 @@ head(x$network, 3)</code></pre>
 <p class="result">$network contains pathways, target gene symbols, weights, and P values. top limits targets per pathway.</p>
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getPROGENy.Rd">Arguments and options</a>
+</div></details>
+</div></section>
+<section class="function-group" id="perturbation">
+<h2>Perturbation signatures</h2><div class="function-list">
+<details class="function-card" id="getPerturbSeqr">
+<summary class="function-summary">
+<code class="function-name">getPerturbSeqr()</code>
+<span class="function-description">Get versioned drug-response gene sets from Ginkgo reFRAME.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getPerturbSeqr example">Copy</button></div>
+<pre><code>x &lt;- geneset::getPerturbSeqr(&quot;Dexamethasone&quot;)
+x$signatures[c(&quot;compound&quot;, &quot;cell_line&quot;, &quot;time&quot;, &quot;dose&quot;, &quot;direction&quot;)]</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>       compound cell_line time dose direction
+1 Dexamethasone     THP-1  24H 10uM        up
+2 Dexamethasone     THP-1  24H 10uM      down</code></pre></div>
+<p class="result">Use $geneset for enrichment and $signatures to inspect the conditions. The first release is queued for the monthly OSS update.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getPerturbSeqr.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="searchPerturbSeqr">
+<summary class="function-summary">
+<code class="function-name">searchPerturbSeqr()</code>
+<span class="function-description">Find perturbations that mimic or reverse both sides of an expression signature.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy searchPerturbSeqr example">Copy</button></div>
+<pre><code>de &lt;- genekitr::deg
+up &lt;- subset(de, adj.P.Val &lt; 0.05 &amp; logFC &gt; 1)$symbol
+down &lt;- subset(de, adj.P.Val &lt; 0.05 &amp; logFC &lt; -1)$symbol
+geneset::searchPerturbSeqr(up, down, direction = &quot;reverse&quot;, n = 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>                                    signature       library overlap
+1 pirfenidone::::::::::human::GSE226249::0::1 RummaGEO Chem     401
+2 pirfenidone::::::::::human::GSE226249::0::4 RummaGEO Chem     394
+3 pirfenidone::::::::::human::GSE226249::0::7 RummaGEO Chem     381
+           padj
+1 3.743136e-105
+2  8.496318e-88
+3  1.867196e-87</code></pre></div>
+<p class="result">Each row is one matched experiment. The two gene lists are sent to the live Perturb-Seqr service.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/searchPerturbSeqr.Rd">Arguments and options</a>
 </div></details>
 </div></section>
 <section class="function-group" id="disease">

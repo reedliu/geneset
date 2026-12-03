@@ -1,4 +1,25 @@
 {
+  "getPerturbSeqr": {
+    "sha256": "29ae296bc5dd70d0baa90ae8305c9fb54f4883fc20d4c4c6558cbae443bd8a15",
+    "output": [
+      "       compound cell_line time dose direction",
+      "1 Dexamethasone     THP-1  24H 10uM        up",
+      "2 Dexamethasone     THP-1  24H 10uM      down"
+    ]
+  },
+  "searchPerturbSeqr": {
+    "sha256": "426fe92fc23f35fe3f03616932f2bf355c6d04cbdeef707b152666ba3dcdbd42",
+    "output": [
+      "                                    signature       library overlap",
+      "1 pirfenidone::::::::::human::GSE226249::0::1 RummaGEO Chem     401",
+      "2 pirfenidone::::::::::human::GSE226249::0::4 RummaGEO Chem     394",
+      "3 pirfenidone::::::::::human::GSE226249::0::7 RummaGEO Chem     381",
+      "           padj",
+      "1 3.743136e-105",
+      "2  8.496318e-88",
+      "3  1.867196e-87"
+    ]
+  },
   "getGO": {
     "sha256": "6b4d192661818d115ad0ae1b934bc3e301ae151f2b952851600b9d58e9df4fef",
     "output": [

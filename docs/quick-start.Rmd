@@ -28,11 +28,11 @@ Start with a human WikiPathways collection and run enrichment. Then use your own
 
 ## Install and get your first gene sets
 
-Install the preview revision used in this guide. It includes the collection catalog, ID coverage checks and makeGeneSet().
+Install the development preview for the collection catalog, ID coverage checks, and custom and perturbation gene sets.
 
 ```{r install, eval=FALSE}
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "9ebce907f00ffcc6343af606ee96bdcbd37030e8")
+remotes::install_github("reedliu/geneset", ref = "annotation-catalog-and-collections")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the date and version it used.
@@ -137,6 +137,30 @@ head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
 
 `NES` is the normalized enrichment score. Its sign gives the direction relative to the ranking.
 
+## Compare your expression signature with perturbations
+
+Use the same human differential expression table to look for experimental responses that go in the opposite direction. Keep the gene symbols from each side of the comparison.
+
+```{r perturbseqr-search}
+de <- genekitr::deg
+perturb_up <- subset(de, adj.P.Val < 0.05 & logFC > 1)$symbol
+perturb_down <- subset(de, adj.P.Val < 0.05 & logFC < -1)$symbol
+hits <- searchPerturbSeqr(perturb_up, perturb_down, direction = "reverse", n = 3)
+hits
+```
+
+`overlap` counts the genes matching in opposite directions. `padj` is the adjusted P value. Each row represents an experiment, so the same compound can appear multiple times. Use `direction = "mimic"` to look for the same direction. The two lists of gene symbols are submitted to the live Perturb-Seqr service. [Perturb-Seqr methods](https://doi.org/10.64898/2026.10.06.757137)
+
+To test individual signatures locally, load a Ginkgo reFRAME snapshot and pass it to genekitr with the same gene symbols. The first snapshot is scheduled for the monthly OSS update.
+
+```{r perturbseqr-ora, eval=FALSE}
+drug_sets <- getPerturbSeqr()
+drug_ora <- genekitr::genORA(perturb_up, geneset = drug_sets, universe = de$symbol)
+head(drug_ora[c("ID", "Count", "p.adjust")], 3)
+```
+
+Each ORA row tests one up or down set. Use `getPerturbSeqr("Dexamethasone")$signatures` to see the dose, time and cell line for that compound. Use `annotationVersions("perturbseqr")` to find a snapshot ID to pin for reruns.
+
 ## Reuse an annotation release
 
 List the releases and read the date and version from the collection you already loaded.
@@ -172,7 +196,7 @@ cell_cycle	na	CDK1	CCNB1
 
 ### Build and inspect the collection
 
-Give `makeGeneSet()` a file path, a folder, or the paths of the files you selected. A folder imports its top-level CSV, TSV, TXT, Excel and GMT files as one collection. Shared set IDs get a filename prefix such as `lab::IFN`.
+Give `makeGeneSet()` a file path, a folder, or the paths of the files you selected. A folder imports its top-level CSV, TSV, TXT, Excel, GMT and compressed GMT files as one collection. Shared set IDs get a filename prefix such as `lab::IFN`.
 
 ```{r diy-file, eval=FALSE}
 makeGeneSet("my_sets.gmt")
