@@ -7,8 +7,10 @@
 #' 'disease' (human only),'drug' (human only) or 'network' (human only)
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
-#' @param source Use the OSS archive or request current data from the KEGG API.
-#'   KEGG restricts use of its API to academic use by academic users.
+#' @param source Use the OSS archive or the official KEGG collection.
+#'   `"kegg"` uses the local nightly checkpoint when available and requests
+#'   the KEGG API for collections absent from that checkpoint. KEGG makes
+#'   its API available for academic use by academic users.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.

@@ -170,6 +170,7 @@ Record the database, organism, selection arguments and release ID when reporting
 - **Enrichr.** Browse the published OSS catalog with `enrichrLibraries()` and pin snapshots with `annotationVersions("enrichrdb", library = "GO_Biological_Process_2026")`. The client also identifies older archive files when they are used.
 - The project Mac refreshes a local research cache for MSigDB KEGG Legacy, human and mouse BioCarta, and Enrichr libraries outside the public mirror.
 - **Disease gene sets.** HPO, Orphadata, Disease Ontology and human COVID-19 clinical expression are checked monthly for versioned OSS publication. NCG and DisGeNET have versioned historical snapshots. `annotationVersions()` lists the known upstream, project download and OSS publication dates. Both COVID-19 options select the clinical expression collection.
+- **KEGG.** On the project Mac, `getKEGG("human", "pathway", source = "kegg")` reads the official data maintained by the nightly task. Its annotation metadata includes the official data date and the local download date.
 - **Legacy sources.** KEGG uses the legacy archive by default. MeSH uses a versioned `gene2pubmed` snapshot for eligible organisms when one is available. Legacy results report when a date and version are unavailable.
 - **Session preferences.** Set `options(geneset.annotation_versions = c(wikipathway = version_used))` to reuse a release across calls. Pass `version = "latest"` to request the latest release explicitly. Set `options(geneset.annotation_message = FALSE)` to quiet version messages.
 
