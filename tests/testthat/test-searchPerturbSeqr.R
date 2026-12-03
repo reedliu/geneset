@@ -53,3 +53,23 @@ test_that("standardized scores use matched arm sizes and can show one-sided matc
   expect_equal(reversed$score[1], -same$score)
   expect_gt(reversed$down_score[2], 0)
 })
+
+test_that("a full DE table and a single gene list use the signed reference", {
+  sets <- makeGeneSet(data.frame(
+    id = rep(c("A up", "A down"), each = 2),
+    gene = c("G9", "G10", "G1", "G2")
+  ))
+  de <- data.frame(symbol = paste0("G", 1:10), logFC = seq_len(10))
+  ranked <- searchPerturbSeqr(ranks = setNames(de$logFC, de$symbol), sets = sets,
+                              min_size = 1, method = "standardized", require_both = FALSE)
+  expect_identical(searchPerturbSeqr(de = de, sets = sets, min_size = 1), ranked)
+
+  genes <- c("G9", "G10")
+  query <- searchPerturbSeqr(genes = genes, sets = sets, universe = de$symbol, min_size = 1)
+  expect_identical(query$signature, "A")
+  expect_gt(query$score, 0)
+  expect_equal(query$score, 1 / stats::sd(as.numeric(de$symbol %in% genes)))
+  down <- searchPerturbSeqr(genes = c("G1", "G2"), direction = "down",
+                             sets = sets, universe = de$symbol, min_size = 1)
+  expect_equal(down$score, -query$score)
+})

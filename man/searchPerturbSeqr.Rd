@@ -14,13 +14,18 @@ searchPerturbSeqr(
   ranks = NULL,
   min_size = 10L,
   method = c("mean_rank", "standardized"),
-  require_both = TRUE
+  require_both = TRUE,
+  genes = NULL,
+  de = NULL,
+  gene_col = NULL,
+  stat_col = "logFC"
 )
 }
 \arguments{
 \item{up, down}{Character vectors of up- and down-regulated human gene symbols.}
 
-\item{direction}{Rank by \code{"mimic"} (same direction) or \code{"reverse"} (opposite direction).}
+\item{direction}{Rank by \code{"mimic"} (same direction) or \code{"reverse"} (opposite
+direction). For a single gene set use \code{"up"} or \code{"down"}.}
 
 \item{n}{Maximum number of results to return, from 1 to 1000.}
 
@@ -31,32 +36,45 @@ with \code{\link[=getPerturbSeqr]{getPerturbSeqr()}}.}
 
 \item{universe}{Character vector of human gene symbols eligible for selection
 in the experiment. Defaults to the union of genes in \code{sets} for list input
-and to all genes in \code{ranks} for ranked input.}
+and to all scored genes for ranked input.}
 
 \item{ranks}{A numeric vector of signed differential expression statistics
 named with unique human gene symbols. Supply \code{ranks} or the two gene lists.
 The vector can be in any order. Missing and non-finite statistics are omitted.}
 
 \item{min_size}{Minimum number of ranked genes required in each direction of
-a reference signature. Used with \code{ranks} only. Defaults to 10.}
+a reference signature for single-list and ranked input. Defaults to 10.}
 
 \item{method}{Ranked scoring method. \code{"mean_rank"} uses centered
 percentiles. \code{"standardized"} uses normal quantiles of the ranks and
-scales the contrast by its random gene-label standard deviation.}
+scales the contrast by its random gene-label standard deviation.
+The default is \code{"standardized"} for \code{de} and \code{"mean_rank"} for \code{ranks}.}
 
 \item{require_both}{Require both sides to support the selected direction
-for ranked input. Set to \code{FALSE} to select by the sign of the total score.}
+for ranked input. Set to \code{FALSE} to select by the sign of the total score.
+Defaults to \code{FALSE} for \code{de} and \code{TRUE} for \code{ranks}.
+Single-list searches require enrichment on the requested side.}
+
+\item{genes}{Character vector of human gene symbols from one gene set.}
+
+\item{de}{Data frame of complete differential expression results.}
+
+\item{gene_col}{Gene-symbol column for \code{de}. By default use \code{symbol} when
+present, otherwise use \code{gene}.}
+
+\item{stat_col}{Name of the signed statistic column in \code{de}.
+Defaults to \code{"logFC"}.}
 }
 \value{
 A data frame with the signature and library, plus the total overlap
-and adjusted p-value for list input or signed rank scores for ranked input.
+and adjusted p-value for paired lists or signed scores for the other inputs.
 The annotation attribute records the snapshot used when available.
 }
 \description{
 Find similar or opposite perturbation responses locally
 }
 \details{
-Gene symbols are matched locally. For list input, both directions
+Gene symbols are matched locally. For paired lists, both directions
 of a reference signature must have genes in the background. Two
 one-sided hypergeometric tests measure overlap. The larger p-value tests
 for enrichment in both comparisons. Benjamini–Hochberg correction is
@@ -71,6 +89,9 @@ is their average with \code{method = "mean_rank"}. With \code{"standardized"},
 the side scores are means of centered normal quantiles and the total
 is their sum divided by \code{sqrt(var(scores) * (1/n_up + 1/n_down))},
 where each count is the number of matched genes on that side.
+For \code{genes}, the standardized contrast uses membership in the supplied
+gene set as a binary score across the background. A positive score
+corresponds to the \code{"up"} direction and a negative score to \code{"down"}.
 With \code{require_both = TRUE}, both scores must be positive for a mimic
 or negative for a reverser. Genes present in both reference directions
 are excluded. Ranked scores describe the match and have no P values.
