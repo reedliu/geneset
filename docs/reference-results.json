@@ -8,16 +8,20 @@
     ]
   },
   "searchPerturbSeqr": {
-    "sha256": "839c0859fe31db0c6b82968f8b54801f058fb35eeed598ddd70a9867dcacd37c",
+    "sha256": "9b46e9edc36ae4695971d4ed448e2a6c8cf80e31cfad4cd2e00e82d6d3751e2d",
     "output": [
       "                         signature        library     score   up_score",
       "1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898",
       "2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614",
-      "3    Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME -11.18681 -0.2744164",
       "  down_score",
       "1 -0.3672318",
       "2 -0.5624513",
-      "3 -0.5897229"
+      "                          signature        library    score   up_score",
+      "1     Bupropion::THP-1::::24H::10uM Ginkgo reFRAME 22.82224 0.09043765",
+      "2 Etelcalcetide::THP-1::::24H::10uM Ginkgo reFRAME 22.49013 0.10667141",
+      "   down_score",
+      "1 0.000471444",
+      "2 0.000471444"
     ]
   },
   "getGO": {

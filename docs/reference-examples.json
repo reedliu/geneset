@@ -8,14 +8,15 @@
     ]
   },
   "searchPerturbSeqr": {
-    "description": "Rank similar or opposite perturbations locally using signed differential expression statistics.",
-    "returns": "Each row is one experiment. This method accounts for the number of matched genes in each direction. Cache the reference data with getPerturbSeqr() before using the offline example.",
+    "description": "Search local signatures with a complete differential expression table or a single gene set.",
+    "returns": "Each row is one experiment. The examples show a reverse match for a DE table and an upregulated match for a gene list. Cache the reference data with getPerturbSeqr() before using them offline.",
     "code": [
       "de <- genekitr::deg",
-      "ranks <- setNames(de$t, de$symbol)",
       "sets <- geneset::getPerturbSeqr(offline = TRUE)",
-      "geneset::searchPerturbSeqr(ranks = ranks, direction = \"reverse\",",
-      "                         sets = sets, method = \"standardized\", n = 3)"
+      "print(geneset::searchPerturbSeqr(de = de, stat_col = \"t\",",
+      "  sets = sets, direction = \"reverse\", n = 2))",
+      "genes <- c(\"ISG15\", \"MX1\", \"IFIT1\", \"IFIT2\", \"OAS1\", \"STAT1\", \"IRF7\")",
+      "geneset::searchPerturbSeqr(genes = genes, sets = sets, direction = \"up\", n = 2)"
     ]
   },
   "getGO": {

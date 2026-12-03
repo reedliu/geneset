@@ -413,28 +413,33 @@ x$signatures[c(&quot;compound&quot;, &quot;cell_line&quot;, &quot;time&quot;, &q
 <details class="function-card" id="searchPerturbSeqr">
 <summary class="function-summary">
 <code class="function-name">searchPerturbSeqr()</code>
-<span class="function-description">Rank similar or opposite perturbations locally using signed differential expression statistics.</span>
+<span class="function-description">Search local signatures with a complete differential expression table or a single gene set.</span>
 </summary>
 <div class="function-example">
 <div class="example-columns">
 <div class="code-shell">
 <div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy searchPerturbSeqr example">Copy</button></div>
 <pre><code>de &lt;- genekitr::deg
-ranks &lt;- setNames(de$t, de$symbol)
 sets &lt;- geneset::getPerturbSeqr(offline = TRUE)
-geneset::searchPerturbSeqr(ranks = ranks, direction = &quot;reverse&quot;,
-                         sets = sets, method = &quot;standardized&quot;, n = 3)</code></pre>
+print(geneset::searchPerturbSeqr(de = de, stat_col = &quot;t&quot;,
+  sets = sets, direction = &quot;reverse&quot;, n = 2))
+genes &lt;- c(&quot;ISG15&quot;, &quot;MX1&quot;, &quot;IFIT1&quot;, &quot;IFIT2&quot;, &quot;OAS1&quot;, &quot;STAT1&quot;, &quot;IRF7&quot;)
+geneset::searchPerturbSeqr(genes = genes, sets = sets, direction = &quot;up&quot;, n = 2)</code></pre>
 </div>
 <div class="example-result">
 <div class="output"><span class="output-label">R output</span><pre><code>                         signature        library     score   up_score
 1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898
 2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614
-3    Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME -11.18681 -0.2744164
   down_score
 1 -0.3672318
 2 -0.5624513
-3 -0.5897229</code></pre></div>
-<p class="result">Each row is one experiment. This method accounts for the number of matched genes in each direction. Cache the reference data with getPerturbSeqr() before using the offline example.</p>
+                          signature        library    score   up_score
+1     Bupropion::THP-1::::24H::10uM Ginkgo reFRAME 22.82224 0.09043765
+2 Etelcalcetide::THP-1::::24H::10uM Ginkgo reFRAME 22.49013 0.10667141
+   down_score
+1 0.000471444
+2 0.000471444</code></pre></div>
+<p class="result">Each row is one experiment. The examples show a reverse match for a DE table and an upregulated match for a gene list. Cache the reference data with getPerturbSeqr() before using them offline.</p>
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/searchPerturbSeqr.Rd">Arguments and options</a>
 </div></details>
