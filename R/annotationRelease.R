@@ -1,6 +1,6 @@
 annotation_indexes <- new.env(parent = emptyenv())
 managed_annotations <- c("complexportal", "go", "reactome", "wikipathway", "hpo", "orphadata",
-                         "do", "covid19_clinical")
+                         "do", "covid19_clinical", "ncg_v6", "ncg_v7", "disgenet")
 
 annotation_sha256 <- function(path) {
   digest::digest(path, algo = "sha256", file = TRUE)
@@ -95,12 +95,13 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
     )
   }
 
-  annotation <- index[intersect(c("source", "date", "version", "license", "checked_date"),
+  annotation <- index[intersect(c("source", "date", "version", "license", "checked_date",
+                                   "official_date", "downloaded_date", "published_date"),
                                 names(index))]
   if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark", "do")) {
     annotation$id_type <- "NCBI Gene"
   }
-  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution")
+  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution", "status", "archive_modified_date")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
   attr(tables, "annotation") <- annotation
@@ -129,15 +130,18 @@ annotation_base_urls <- function(source) {
 #' @param offline Read locally cached version information without accessing the network.
 #' @return A data frame with \code{id}, \code{date}, \code{version}, and
 #'   \code{latest}. Pass an \code{id} to the corresponding getter's
-#'   \code{version} argument.
+#'   \code{version} argument. For versioned OSS snapshots, \code{official_date},
+#'   \code{downloaded_date} and \code{published_date} record the known upstream,
+#'   local download and OSS publication dates. Unknown dates are \code{NA}.
 #' @export
 annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
                                            "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed",
                                            "complexportal", "collectri", "progeny", "brain_markers",
-                                           "do", "covid19_clinical"),
+                                           "do", "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet"),
                                org = "human", library = NULL, data_dir = NULL,
                                offline = FALSE) {
   source <- match.arg(source)
+  if (source == "covid19") source <- "covid19_clinical"
   if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
   if (source %in% c("collectri", "progeny", "brain_markers")) {
@@ -179,8 +183,33 @@ annotation_version_table <- function(indexes, include_history = TRUE) {
     date = vapply(releases, function(x) x$date, character(1)),
     version = vapply(releases, function(x) x$version, character(1)),
     latest = unique(ids) == annotation_release_id(indexes[[1L]]),
+    official_date = vapply(releases, function(x) annotation_date(x, "official_date"), ""),
+    downloaded_date = vapply(releases, function(x) annotation_date(x, "downloaded_date"), ""),
+    published_date = vapply(releases, function(x) annotation_date(x, "published_date"), ""),
     stringsAsFactors = FALSE
   )
+}
+
+annotation_date <- function(index, field) {
+  value <- index[[field]]
+  if (is.null(value) && field == "official_date") value <- index$upstream$date
+  if (is.character(value) && length(value) == 1L) value else NA_character_
+}
+
+annotation_dates_message <- function(annotation) {
+  fields <- c("official_date", "downloaded_date", "published_date")
+  dates <- vapply(fields, function(field) annotation_date(annotation, field), "")
+  if (!any(!is.na(dates)) && !identical(annotation$upstream$status, "historical_archive")) {
+    return(invisible(NULL))
+  }
+  dates[is.na(dates)] <- "unknown"
+  message("Official data ", dates[[1L]], " | Local download ", dates[[2L]],
+          " | OSS publication ", dates[[3L]])
+  if (identical(annotation$upstream$status, "historical_archive")) {
+    message("Historical archive", if (!is.null(annotation$upstream$archive_modified_date)) {
+      paste0(" | Original OSS file date ", annotation$upstream$archive_modified_date)
+    })
+  }
 }
 
 versioned_gene_sets <- function(source, paths, data_dir, method, version) {
@@ -284,6 +313,7 @@ read_gene_sets <- function(source, stem, data_dir, method,
     annotation <- attr(result, "annotation")
     if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
       message("geneset ", source, " annotation ", annotation_release_id(annotation))
+      annotation_dates_message(annotation)
       if (source == "hpo") {
         message("Uses Human Phenotype Ontology ", annotation$upstream$version,
                 " (K\u00f6hler et al., doi:10.1093/nar/gkt1026).")

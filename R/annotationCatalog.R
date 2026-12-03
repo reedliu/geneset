@@ -123,6 +123,9 @@ catalog_snapshot <- function(index) {
     hpo = "Homo sapiens",
     orphadata = "Homo sapiens",
     do = "Homo sapiens",
+    ncg_v6 = "Homo sapiens",
+    ncg_v7 = "Homo sapiens",
+    disgenet = "Homo sapiens",
     covid19_clinical = {
       id_type <- "gene symbol"
       "Homo sapiens"

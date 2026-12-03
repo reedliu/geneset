@@ -7,7 +7,7 @@
 annotationVersions(
   source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb",
     "mesh_gene2pubmed", "complexportal", "collectri", "progeny", "brain_markers",
-    "do", "covid19_clinical"),
+    "do", "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet"),
   org = "human",
   library = NULL,
   data_dir = NULL,
@@ -28,7 +28,9 @@ annotationVersions(
 \value{
 A data frame with \code{id}, \code{date}, \code{version}, and
   \code{latest}. Pass an \code{id} to the corresponding getter's
-  \code{version} argument.
+  \code{version} argument. For versioned OSS snapshots, \code{official_date},
+  \code{downloaded_date} and \code{published_date} record the known upstream,
+  local download and OSS publication dates. Unknown dates are \code{NA}.
 }
 \description{
 List published gene set annotation versions

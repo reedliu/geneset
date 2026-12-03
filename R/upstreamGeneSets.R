@@ -24,6 +24,7 @@ upstream_annotation_message <- function(annotation) {
     checked <- annotation$checked_date
     if (!is.null(checked)) release <- paste0(release, ", checked ", checked)
     message("geneset ", annotation$source, " annotation ", release)
+    annotation_dates_message(annotation)
   }
 }
 
@@ -311,7 +312,9 @@ enrichr_versions <- function(org, library, data_dir, offline) {
     versions <- annotation_version_table(indexes, include_history = FALSE)
   } else {
     versions <- data.frame(id = character(), date = character(),
-                           version = character(), latest = logical())
+                           version = character(), latest = logical(),
+                           official_date = character(), downloaded_date = character(),
+                           published_date = character())
   }
   cached <- lapply(cached_enrichr(enrichr_cache_dir(org, library, data_dir)), attr, "annotation")
   if (length(cached)) {

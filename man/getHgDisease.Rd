@@ -18,8 +18,8 @@ getHgDisease(
 }
 \arguments{
 \item{source}{Choose from 'do', 'ncg_v7', 'ncg_v6', 'disgenet', 'covid19',
-'covid19_clinical', 'hpo', or 'orphadata'. The clinical COVID-19 collection
-contains human patient expression signatures.}
+'covid19_clinical', 'hpo', or 'orphadata'. Both COVID-19 options select
+the versioned human clinical expression collection.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
