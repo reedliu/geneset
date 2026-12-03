@@ -5,12 +5,14 @@
 \title{Find similar or opposite perturbation responses locally}
 \usage{
 searchPerturbSeqr(
-  up,
-  down,
+  up = NULL,
+  down = NULL,
   direction = c("mimic", "reverse"),
   n = 10L,
   sets = NULL,
-  universe = NULL
+  universe = NULL,
+  ranks = NULL,
+  min_size = 10L
 )
 }
 \arguments{
@@ -26,23 +28,39 @@ trailing \code{" up"} and \code{" down"}. By default, load the Ginkgo reFRAME sn
 with \code{\link[=getPerturbSeqr]{getPerturbSeqr()}}.}
 
 \item{universe}{Character vector of human gene symbols eligible for selection
-in the experiment. Defaults to the union of genes in \code{sets}.}
+in the experiment. Defaults to the union of genes in \code{sets} for list input
+and to all genes in \code{ranks} for ranked input.}
+
+\item{ranks}{A numeric vector of signed differential expression statistics
+named with unique human gene symbols. Supply \code{ranks} or the two gene lists.
+The vector can be in any order. Missing and non-finite statistics are omitted.}
+
+\item{min_size}{Minimum number of ranked genes required in each direction of
+a reference signature. Used with \code{ranks} only. Defaults to 10.}
 }
 \value{
-A data frame with the signature, library, total overlap in the
-selected direction, and adjusted p-value. The annotation attribute
-records the snapshot used when available.
+A data frame with the signature and library, plus the total overlap
+and adjusted p-value for list input or signed rank scores for ranked input.
+The annotation attribute records the snapshot used when available.
 }
 \description{
 Find similar or opposite perturbation responses locally
 }
 \details{
-Gene symbols are matched locally. Both directions of a reference
-signature must have genes in the background. For each pair, two
+Gene symbols are matched locally. For list input, both directions
+of a reference signature must have genes in the background. Two
 one-sided hypergeometric tests measure overlap. The larger p-value tests
 for enrichment in both comparisons. Benjamini–Hochberg correction is
 applied across all tested pairs before returning hits at adjusted
 p-value 0.05 or lower.
+
+For ranked input, convert all statistics to centered percentile ranks
+between -1 and 1 with average ranks for ties. \code{up_score} is the mean
+percentile rank of the reference up genes. \code{down_score} is the negative
+mean percentile rank of the reference down genes. The overall \code{score}
+is their average. Both scores must be positive for a mimic or negative
+for a reverser. Genes present in both reference directions are excluded.
+The scores describe the strength and direction of the match.
 
 Pass a loaded \code{sets} object to run without a network connection.
 }

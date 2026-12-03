@@ -16,3 +16,19 @@ test_that("local search requires evidence in both directions and adjusts across 
   expect_equal(opposite$padj, 0.03)
   expect_equal(nrow(searchPerturbSeqr("G1", "G2", sets = sets)), 0)
 })
+
+test_that("ranked search balances the two arms and ignores ambiguous genes", {
+  sets <- makeGeneSet(data.frame(
+    id = c(rep("drug up", 3), rep("drug down", 3), "one side up", "one side down"),
+    gene = c("G8", "G7", "G4", "G1", "G2", "G4", "G8", "G6")
+  ))
+  ranks <- setNames(seq_len(8), paste0("G", 1:8))
+  same <- searchPerturbSeqr(ranks = ranks, sets = sets, min_size = 1)
+  opposite <- searchPerturbSeqr(ranks = -ranks, direction = "reverse", sets = sets, min_size = 1)
+  expect_identical(same$signature, "drug")
+  expect_equal(same$score, 6 / 7)
+  expect_equal(same$up_score, same$down_score)
+  expect_equal(opposite$score, -same$score)
+  expect_error(searchPerturbSeqr(ranks = ranks, sets = sets, min_size = 3),
+               "No pairs")
+})
