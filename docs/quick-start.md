@@ -29,7 +29,7 @@ collection catalog, ID coverage checks and makeGeneSet().
 
 ``` r
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "1fed38c45c9da7b0b48987d6729b3c40ce4a7050")
+remotes::install_github("reedliu/geneset", ref = "9ebce907f00ffcc6343af606ee96bdcbd37030e8")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the

@@ -106,10 +106,10 @@ For your analysis, replace `express_data` with a numeric matrix of appropriately
 | Hallmark or other MSigDB collections | `getMsigdb()` | Native human and mouse collections. See `geneset::msigdb_org` for human-to-ortholog mappings. |
 | Enrichr libraries | `getEnrichrdb()` | Browse currently available libraries with `enrichrLibraries()`. |
 | MeSH terms | `getMesh()` | Coverage varies by method and category. See `geneset::mesh_metadata`. |
-| Human disease or phenotype sets | `getHgDisease()` | Includes HPO, Orphadata, Disease Ontology, DisGeNET, NCG and COVID-19. |
+| Human disease and phenotype | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` | Disease associations, clinical signatures and phenotypes. |
 | Protein complexes | `buildComplexPortal()` | Import a single-organism ComplexTab file with UniProt accessions and evidence. |
 
-The development preview includes `getReferenceSet()` for protein domains, tissue expression, subcellular locations, biochemical reactions and STRING network modules. [Reference sets](https://reedliu.github.io/geneset/reference.html#getReferenceSet)
+The development preview provides one getter per database. [Browse functions by database type](https://reedliu.github.io/geneset/reference.html)
 
 Use `enrichrLibraries("human", search = "CellMarker|Azimuth|LINCS|ChEA")` to find matching libraries in the available Enrichr catalog.
 

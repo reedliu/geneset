@@ -21,12 +21,15 @@
       <a href="#retrieve">Retrieve gene sets</a>
       <a href="#discover">Check IDs and versions</a>
       <a href="#build">Build your own sets</a>
-      <a href="#special">Specialized collections</a>
+      <a href="#protein">Protein families and networks</a>
+      <a href="#expression">Expression and localization</a>
+      <a href="#regulation">Regulatory signatures</a>
+      <a href="#disease">Disease and phenotype</a>
     </nav>
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
       <input type="search" id="function-search" placeholder="GO, mouse, KEGG or UniProt">
-      <p id="search-status" role="status">18 functions</p>
+      <p id="search-status" role="status">29 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
       <summary>Install the preview functions</summary>
@@ -35,7 +38,7 @@
         <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
         <pre><code>remotes::install_github(
   "reedliu/geneset",
-  ref = "c95d15db977c64eecbdd8f5102ea8b93a5e9eece"
+  ref = "9ebce907f00ffcc6343af606ee96bdcbd37030e8"
 )</code></pre>
       </div>
     </details>
@@ -101,16 +104,6 @@ head(x$geneset)</code></pre></div>
 D000001  100</code></pre></div>
 <p class="result">Returns MeSH term memberships and descriptions. Use geneset::mesh_metadata to check supported method and category combinations.</p>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getMesh.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getHgDisease" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getHgDisease">getHgDisease()</a></div>
-<h4>Retrieve human disease and phenotype sets</h4><p>Use the Human Phenotype Ontology, Orphadata or another disease collection.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getHgDisease example">Copy</button></div><pre><code>x &lt;- geneset::getHgDisease("hpo")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id          gene
-HP:0000007  10</code></pre></div>
-<p class="result">HPO returns phenotype-to-NCBI Gene relationships. Other sources use their own term and identifier conventions.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getHgDisease.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="getEnrichrdb" data-category="retrieve">
 <div class="card-top"><a class="function-name" href="#getEnrichrdb">getEnrichrdb()</a></div>
@@ -209,18 +202,27 @@ CPX-1  P84022</code></pre></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/buildComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 </div></section>
-<section class="function-group" id="special"><div class="group-heading"><h3>Specialized collections</h3><p>Explore networks, protein complexes and brain cell types.</p></div><div class="card-grid">
-<article class="function-card" id="getReferenceSet" data-category="special">
-<div class="card-top"><a class="function-name" href="#getReferenceSet">getReferenceSet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Get reference sets for domains, anatomy, localization, reactions or network modules</h4>
-<p>Choose InterPro, Bgee, Rhea or STRING for human and mouse, or the Human Protein Atlas for human.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getReferenceSet example">Copy</button></div><pre><code>x &lt;- geneset::getReferenceSet("string", org = "human")
-head(x$geneset_name)
-geneset::annotationVersions("string")</code></pre></div>
-<p class="result">InterPro and Rhea use UniProt accessions. Bgee and HPA use Ensembl gene IDs. STRING uses Ensembl protein IDs for local network clusters. Snapshots are checked monthly and available after their first publication.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c95d15db977c64eecbdd8f5102ea8b93a5e9eece/man/getReferenceSet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<div id="special"></div>
+<section class="function-group" id="protein"><div class="group-heading"><h3>Protein families and networks</h3></div><div class="card-grid">
+<article class="function-card" id="getInterPro" data-category="protein">
+<div class="card-top"><a class="function-name" href="#getInterPro">getInterPro()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>InterPro families and domains</h4><p>Human and mouse sets use UniProt accessions.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getInterPro(&quot;human&quot;)</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getInterPro.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
-<article class="function-card" id="getComplexPortal" data-category="special">
+<article class="function-card" id="getSTRING" data-category="protein">
+<div class="card-top"><a class="function-name" href="#getSTRING">getSTRING()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>STRING network modules</h4><p>Human and mouse local clusters use Ensembl protein IDs.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getSTRING(&quot;mouse&quot;)</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getSTRING.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getRhea" data-category="protein">
+<div class="card-top"><a class="function-name" href="#getRhea">getRhea()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Rhea biochemical reactions</h4><p>Human and mouse sets use reviewed UniProt accessions.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getRhea(&quot;human&quot;)</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getRhea.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getComplexPortal" data-category="protein">
 <div class="card-top"><a class="function-name" href="#getComplexPortal">getComplexPortal()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
 <h4>Load a published complex snapshot</h4><p>Request a snapshot by scientific name, common name or NCBI taxonomy ID.</p>
 <div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getComplexPortal example">Copy</button></div><pre><code>x &lt;- geneset::getComplexPortal("human")
@@ -229,32 +231,83 @@ head(x$evidence)</code></pre></div>
 <div class="output"><span class="output-label">Expected structure</span><pre><code>Output columns
 $geneset   id · gene (UniProt)
 $evidence  id · code</code></pre></div>
-<p class="result">Returns versioned complex memberships and evidence. The first public snapshot is pending. Use buildComplexPortal() with the official file today.</p>
+<p class="result">Returns versioned complex memberships and evidence. Use buildComplexPortal() to import a ComplexTab file.</p>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/cdc99e8f4dc02df7e6cffcfa3c8ca48dd2cbce4b/man/getComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
-<article class="function-card" id="getRegulatorySet" data-category="special">
-<div class="card-top"><a class="function-name" href="#getRegulatorySet">getRegulatorySet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Retrieve signed or weighted networks</h4><p>Choose CollecTRI for human regulons, or PROGENy for human or mouse pathway footprints.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getRegulatorySet example">Copy</button></div><pre><code>x &lt;- geneset::getRegulatorySet("progeny", org = "mouse", top = 50)
-head(x$network)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>source    target   weight    p_value
-Androgen  Tmprss2  11.49063  2.38e-47</code></pre></div>
-<p class="result">Use <code>$network</code> for PROGENy weights and P values or CollecTRI regulation signs. PROGENy prefers the monthly OSS snapshot when available. Use <code>annotationVersions("progeny")</code> to find a release ID. CollecTRI caches data from OmniPath.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/cdc99e8f4dc02df7e6cffcfa3c8ca48dd2cbce4b/man/getRegulatorySet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</div></section>
+<section class="function-group" id="expression"><div class="group-heading"><h3>Expression and localization</h3></div><div class="card-grid">
+<article class="function-card" id="getBgee" data-category="expression">
+<div class="card-top"><a class="function-name" href="#getBgee">getBgee()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Bgee anatomical expression</h4><p>Gold-quality present calls for humans and mice use Ensembl gene IDs.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getBgee(&quot;mouse&quot;)</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getBgee.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
-<article class="function-card" id="getBrainMarkers" data-category="special">
-<div class="card-top"><a class="function-name" href="#getBrainMarkers">getBrainMarkers()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Retrieve brain cell-type markers</h4><p>Select human or mouse markers from PanglaoDB.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getBrainMarkers example">Copy</button></div><pre><code>x &lt;- geneset::getBrainMarkers("human")
-head(x$markers)
-nrow(x$geneset_name)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>Example from the cached PanglaoDB release
-34 human brain cell types
-$markers holds cell type, gene and marker metadata</code></pre></div>
-<p class="result">Results use gene symbols. Mouse symbols come from ortholog mapping. The source describes brain tissue. Use <code>offline = TRUE</code> after the first download.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/cdc99e8f4dc02df7e6cffcfa3c8ca48dd2cbce4b/man/getBrainMarkers.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<article class="function-card" id="getHPA" data-category="expression">
+<div class="card-top"><a class="function-name" href="#getHPA">getHPA()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Human Protein Atlas subcellular localization</h4><p>Human sets use Ensembl gene IDs grouped by main protein location.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getHPA()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getHPA.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getPanglaoDB" data-category="expression">
+<div class="card-top"><a class="function-name" href="#getPanglaoDB">getPanglaoDB()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>PanglaoDB brain cell markers</h4><p>Human and mouse gene symbols. Detailed marker annotations are in <code>$markers</code>.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getPanglaoDB(&quot;human&quot;)</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getPanglaoDB.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 </div></section>
+<section class="function-group" id="regulation"><div class="group-heading"><h3>Regulatory signatures</h3></div><div class="card-grid">
+<article class="function-card" id="getCollecTRI" data-category="regulation">
+<div class="card-top"><a class="function-name" href="#getCollecTRI">getCollecTRI()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>CollecTRI signed regulons</h4><p>Human transcription factor targets. Regulation signs are in <code>$network</code>.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getCollecTRI()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getCollecTRI.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getPROGENy" data-category="regulation">
+<div class="card-top"><a class="function-name" href="#getPROGENy">getPROGENy()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>PROGENy pathway footprints</h4><p>Human and mouse targets. Weights and P values are in <code>$network</code>.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getPROGENy(&quot;mouse&quot;, top = 50)</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getPROGENy.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+</div></section>
+<section class="function-group" id="disease"><div class="group-heading"><h3>Disease and phenotype</h3></div><div class="card-grid">
+<article class="function-card" id="getDO" data-category="disease">
+<div class="card-top"><a class="function-name" href="#getDO">getDO()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Disease Ontology</h4><p>Human disease gene sets grouped by Disease Ontology terms.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getDO()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getDO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getDisGeNET" data-category="disease">
+<div class="card-top"><a class="function-name" href="#getDisGeNET">getDisGeNET()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>DisGeNET</h4><p>Human disease associations from the available 2022 archive.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getDisGeNET()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getDisGeNET.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getNCG" data-category="disease">
+<div class="card-top"><a class="function-name" href="#getNCG">getNCG()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Network of Cancer Genes</h4><p>Human cancer gene sets. The default edition is v7.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getNCG()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getNCG.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getCOVID19" data-category="disease">
+<div class="card-top"><a class="function-name" href="#getCOVID19">getCOVID19()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>COVID-19 clinical signatures</h4><p>Human expression signatures from clinical studies.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getCOVID19()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getCOVID19.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getHPO" data-category="disease">
+<div class="card-top"><a class="function-name" href="#getHPO">getHPO()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Human Phenotype Ontology</h4><p>Human phenotype associations use NCBI Gene IDs.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getHPO()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getHPO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+<article class="function-card" id="getOrphadata" data-category="disease">
+<div class="card-top"><a class="function-name" href="#getOrphadata">getOrphadata()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Orphadata</h4><p>Gene sets for human rare disorders.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getOrphadata()</code></pre></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getOrphadata.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
+</div></section>
+<p>Earlier entry points. <a id="getReferenceSet" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getReferenceSet.Rd"><code>getReferenceSet()</code></a> · <a id="getRegulatorySet" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getRegulatorySet.Rd"><code>getRegulatorySet()</code></a> · <a id="getBrainMarkers" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getBrainMarkers.Rd"><code>getBrainMarkers()</code></a> · <a id="getHgDisease" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getHgDisease.Rd"><code>getHgDisease()</code></a></p>
   </section>
 </main>
 <footer><div class="shell"><a href="https://github.com/reedliu/geneset">GitHub</a><a href="https://github.com/reedliu/geneset/issues">Report an issue</a></div></footer>
