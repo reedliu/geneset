@@ -7,21 +7,26 @@
       "2 Dexamethasone     THP-1  24H 10uM      down"
     ]
   },
-  "perturbContrast": {
-    "sha256": "8df7d0e305154d4fa0eb288b448d8f085ab76b03e369f88fd1105998b7cab287",
+  "perturbSet": {
+    "sha256": "2f57307859091c30aa23cbc92e51ec17613d4f6057dffbd523587df43db753fb",
     "output": [
-      "                         signature        library     score   up_score",
-      "1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898",
-      "2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614",
-      "  down_score",
-      "1 -0.3672318",
-      "2 -0.5624513",
       "                          signature        library    score   up_score",
       "1     Bupropion::THP-1::::24H::10uM Ginkgo reFRAME 22.82224 0.09043765",
       "2 Etelcalcetide::THP-1::::24H::10uM Ginkgo reFRAME 22.49013 0.10667141",
       "   down_score",
       "1 0.000471444",
       "2 0.000471444"
+    ]
+  },
+  "perturbDE": {
+    "sha256": "bab946d35cac21cbfafec8e4e827fec94cbaba34e50e3f3a13e9acbfb6075480",
+    "output": [
+      "                         signature        library     score   up_score",
+      "1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898",
+      "2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614",
+      "  down_score",
+      "1 -0.3672318",
+      "2 -0.5624513"
     ]
   },
   "getGO": {

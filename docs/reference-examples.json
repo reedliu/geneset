@@ -7,17 +7,24 @@
       "x$signatures[c(\"compound\", \"cell_line\", \"time\", \"dose\", \"direction\")]"
     ]
   },
-  "perturbContrast": {
-    "aliases": ["searchPerturbSeqr"],
-    "description": "Search local signatures with a complete differential expression table or a single gene set.",
-    "returns": "Each row is one experiment. The examples show a reverse match for a DE table and an upregulated match for a gene list. Cache the reference data with getPerturbSeqr() before using them offline.",
+  "perturbSet": {
+    "description": "Find perturbations that shift one gene set up or down.",
+    "returns": "Each row shows one reference experiment. The score compares gene-set membership on its two sides.",
+    "code": [
+      "sets <- geneset::getPerturbSeqr(offline = TRUE)",
+      "genes <- c(\"ISG15\", \"MX1\", \"IFIT1\", \"IFIT2\", \"OAS1\", \"STAT1\", \"IRF7\")",
+      "geneset::perturbSet(genes, sets = sets, direction = \"up\", n = 2)"
+    ]
+  },
+  "perturbDE": {
+    "aliases": ["perturbContrast", "searchPerturbSeqr"],
+    "description": "Find perturbations that resemble or reverse a full differential expression table.",
+    "returns": "Each row shows one reference experiment. The score uses the full signed ranking.",
     "code": [
       "de <- genekitr::deg",
       "sets <- geneset::getPerturbSeqr(offline = TRUE)",
-      "print(geneset::perturbContrast(de = de, stat_col = \"t\",",
-      "  sets = sets, direction = \"reverse\", n = 2))",
-      "genes <- c(\"ISG15\", \"MX1\", \"IFIT1\", \"IFIT2\", \"OAS1\", \"STAT1\", \"IRF7\")",
-      "geneset::perturbContrast(genes = genes, sets = sets, direction = \"up\", n = 2)"
+      "geneset::perturbDE(de, stat_col = \"t\", sets = sets,",
+      "  direction = \"reverse\", n = 2)"
     ]
   },
   "getGO": {

@@ -139,24 +139,33 @@ head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
 
 ## Compare your expression signature with perturbations
 
-PerturbContrast compares the up- and down-regulated sides of reference signatures. Pass a differential expression table to find drug responses that go in the opposite direction. The table needs gene symbols and a signed statistic. The default column is `logFC`. This example uses genekitr's `t` column. Run `getPerturbSeqr()` once to fill the local cache from the project's OSS mirror. Both steps below can then run offline.
+PerturbContrast compares the up- and down-regulated sides of reference signatures. Run `getPerturbSeqr()` once to fill the local cache from the project's OSS mirror. You can then load the data and run either search offline.
 
-```{r perturbseqr-search}
-de <- genekitr::deg
+```{r perturbseqr-cache}
 drug_sets <- getPerturbSeqr(offline = TRUE)
-perturbContrast(de = de, stat_col = "t", direction = "reverse", sets = drug_sets, n = 3)
 ```
 
-`score` is the difference between the two reference directions, standardized by the number of matched genes. More negative scores indicate a stronger opposite response. `up_score` and `down_score` show which side contributes. By default, each side needs at least ten scored genes. Set `require_both = TRUE` to require both sides to support the requested direction. Use `direction = "mimic"` to find similar responses.
+### Find perturbations that shift one gene set
 
-If you have one gene set, pass it through `genes`. This example finds drug responses where interferon-response genes tend to occur on the upregulated side. Use `direction = "down"` to look for the opposite. Supply all tested gene symbols through `universe` when you know which genes were eligible for selection.
+`perturbSet()` compares how often members of your gene set appear in each reference direction. This example looks for drug responses in which interferon-response genes prefer the upregulated side. Use `direction = "down"` to look for the opposite. Supply all tested gene symbols through `universe` when those are available.
 
 ```{r perturbseqr-genes}
 ifn <- c("ISG15", "MX1", "IFIT1", "IFIT2", "OAS1", "STAT1", "IRF7")
-perturbContrast(genes = ifn, direction = "up", sets = drug_sets, n = 3)
+perturbSet(ifn, direction = "up", sets = drug_sets, n = 3)
 ```
 
-The function also accepts a named numeric vector through `ranks` or two gene lists through `up` and `down`. The paired lists use the overlap test. All comparisons run inside R. Scripts can also use the alias `searchPerturbSeqr()`.
+### Compare a full differential expression table
+
+`perturbDE()` uses the full signed ranking. The table needs gene symbols and a signed statistic. The default column is `logFC`. This example uses genekitr's `t` column to look for opposite responses.
+
+```{r perturbseqr-search}
+de <- genekitr::deg
+perturbDE(de, stat_col = "t", direction = "reverse", sets = drug_sets, n = 3)
+```
+
+More negative scores indicate a stronger opposite response. `up_score` and `down_score` show the contribution from each side of the reference. Set `require_both = TRUE` to require both sides to support the requested direction. Use `direction = "mimic"` to find similar responses.
+
+`perturbContrast()` also accepts a named numeric vector through `ranks` and runs an overlap test for two lists supplied as `up` and `down`.
 
 The example uses a verified local Ginkgo reFRAME snapshot. The first public snapshot is scheduled for the monthly OSS update. You can also load a local `.gmt.gz` with `makeGeneSet()` and pass the result as `sets` if paired IDs end in ` up` and ` down`. [Perturb-Seqr downloads](https://perturbseqr.k8s.maayanlab.cloud/download)
 

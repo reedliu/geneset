@@ -34,7 +34,7 @@
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
       <input type="search" id="function-search" placeholder="Function, database or ID type">
-      <p id="search-status" role="status">31 functions</p>
+      <p id="search-status" role="status">32 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
       <summary>Install the preview functions</summary>
@@ -410,22 +410,45 @@ x$signatures[c(&quot;compound&quot;, &quot;cell_line&quot;, &quot;time&quot;, &q
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getPerturbSeqr.Rd">Arguments and options</a>
 </div></details>
-<details class="function-card" id="perturbContrast">
+<details class="function-card" id="perturbSet">
 <summary class="function-summary">
-<code class="function-name">perturbContrast()</code>
-<span class="function-description">Search local signatures with a complete differential expression table or a single gene set.</span>
+<code class="function-name">perturbSet()</code>
+<span class="function-description">Find perturbations that shift one gene set up or down.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy perturbSet example">Copy</button></div>
+<pre><code>sets &lt;- geneset::getPerturbSeqr(offline = TRUE)
+genes &lt;- c(&quot;ISG15&quot;, &quot;MX1&quot;, &quot;IFIT1&quot;, &quot;IFIT2&quot;, &quot;OAS1&quot;, &quot;STAT1&quot;, &quot;IRF7&quot;)
+geneset::perturbSet(genes, sets = sets, direction = &quot;up&quot;, n = 2)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>                          signature        library    score   up_score
+1     Bupropion::THP-1::::24H::10uM Ginkgo reFRAME 22.82224 0.09043765
+2 Etelcalcetide::THP-1::::24H::10uM Ginkgo reFRAME 22.49013 0.10667141
+   down_score
+1 0.000471444
+2 0.000471444</code></pre></div>
+<p class="result">Each row shows one reference experiment. The score compares gene-set membership on its two sides.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/perturbSet.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="perturbDE">
+<summary class="function-summary">
+<code class="function-name">perturbDE()</code>
+<span class="function-description">Find perturbations that resemble or reverse a full differential expression table.</span>
+<span id="perturbContrast"></span>
 <span id="searchPerturbSeqr"></span>
 </summary>
 <div class="function-example">
 <div class="example-columns">
 <div class="code-shell">
-<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy perturbContrast example">Copy</button></div>
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy perturbDE example">Copy</button></div>
 <pre><code>de &lt;- genekitr::deg
 sets &lt;- geneset::getPerturbSeqr(offline = TRUE)
-print(geneset::perturbContrast(de = de, stat_col = &quot;t&quot;,
-  sets = sets, direction = &quot;reverse&quot;, n = 2))
-genes &lt;- c(&quot;ISG15&quot;, &quot;MX1&quot;, &quot;IFIT1&quot;, &quot;IFIT2&quot;, &quot;OAS1&quot;, &quot;STAT1&quot;, &quot;IRF7&quot;)
-geneset::perturbContrast(genes = genes, sets = sets, direction = &quot;up&quot;, n = 2)</code></pre>
+geneset::perturbDE(de, stat_col = &quot;t&quot;, sets = sets,
+  direction = &quot;reverse&quot;, n = 2)</code></pre>
 </div>
 <div class="example-result">
 <div class="output"><span class="output-label">R output</span><pre><code>                         signature        library     score   up_score
@@ -433,16 +456,10 @@ geneset::perturbContrast(genes = genes, sets = sets, direction = &quot;up&quot;,
 2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614
   down_score
 1 -0.3672318
-2 -0.5624513
-                          signature        library    score   up_score
-1     Bupropion::THP-1::::24H::10uM Ginkgo reFRAME 22.82224 0.09043765
-2 Etelcalcetide::THP-1::::24H::10uM Ginkgo reFRAME 22.49013 0.10667141
-   down_score
-1 0.000471444
-2 0.000471444</code></pre></div>
-<p class="result">Each row is one experiment. The examples show a reverse match for a DE table and an upregulated match for a gene list. Cache the reference data with getPerturbSeqr() before using them offline.</p>
+2 -0.5624513</code></pre></div>
+<p class="result">Each row shows one reference experiment. The score uses the full signed ranking.</p>
 </div></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/perturbContrast.Rd">Arguments and options</a>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/perturbDE.Rd">Arguments and options</a>
 </div></details>
 </div></section>
 <section class="function-group" id="disease">

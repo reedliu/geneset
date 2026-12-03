@@ -107,7 +107,7 @@ The table includes functions from the [development preview](https://github.com/r
 | [Protein families, networks and reactions](https://reedliu.github.io/geneset/reference.html#protein) | `getInterPro()`, `getComplexPortal()`, `getSTRING()`, `getRhea()` |
 | [Expression, localization and cell markers](https://reedliu.github.io/geneset/reference.html#expression) | `getBgee()`, `getHPA()`, `getPanglaoDB()` |
 | [Regulatory signatures](https://reedliu.github.io/geneset/reference.html#regulation) | `getCollecTRI()`, `getPROGENy()` |
-| [Perturbation signatures](https://reedliu.github.io/geneset/reference.html#perturbation) | `getPerturbSeqr()`, `perturbContrast()` |
+| [Perturbation signatures](https://reedliu.github.io/geneset/reference.html#perturbation) | `getPerturbSeqr()`, `perturbSet()`, `perturbDE()` |
 | [Disease and phenotype](https://reedliu.github.io/geneset/reference.html#disease) | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` |
 | [Coverage, versions and library search](https://reedliu.github.io/geneset/reference.html#discover) | `annotationCatalog()`, `annotationCoverage()`, `annotationVersions()`, `enrichrLibraries()` |
 | [Build your own sets](https://reedliu.github.io/geneset/reference.html#build) | `makeGeneSet()`, `buildGO()`, `buildComplexPortal()` |
@@ -168,7 +168,12 @@ Record the database, organism, selection arguments and release ID when reporting
 
 ### Find similar or opposite perturbations with PerturbContrast
 
-`getPerturbSeqr()` loads versioned reference signatures from the project's mirror or local cache. Use `perturbContrast(de = ...)` to find similar or opposite responses from a full differential expression table, or `perturbContrast(genes = ...)` to find perturbations that shift a gene set up or down. Both standardize the contrast by the matched genes on each side. [Offline examples](https://reedliu.github.io/geneset/quick-start.html#compare-your-expression-signature-with-perturbations)
+`getPerturbSeqr()` loads versioned reference signatures from the project's mirror or local cache. PerturbContrast provides two search functions.
+
+- `perturbSet()` takes one set of gene symbols and finds perturbations that shift it up or down.
+- `perturbDE()` takes a full differential expression table and finds similar or opposite responses.
+
+[Offline examples](https://reedliu.github.io/geneset/quick-start.html#compare-your-expression-signature-with-perturbations)
 
 ## Make your own gene sets
 

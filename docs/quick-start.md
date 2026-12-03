@@ -182,10 +182,10 @@ names are Entrez IDs and the values are the `t` statistics.
 ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
-#>            ID       NES    p.adjust
-#> WP2446 WP2446 -2.998946 1.00375e-08
-#> WP179   WP179 -2.751069 1.00375e-08
-#> WP466   WP466 -2.692080 1.00375e-08
+#>            ID       NES     p.adjust
+#> WP2446 WP2446 -3.047781 1.113699e-08
+#> WP466   WP466 -2.764728 1.113699e-08
+#> WP179   WP179 -2.703723 1.113699e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -194,45 +194,26 @@ relative to the ranking.
 ## Compare your expression signature with perturbations
 
 PerturbContrast compares the up- and down-regulated sides of reference
-signatures. Pass a differential expression table to find drug responses
-that go in the opposite direction. The table needs gene symbols and a
-signed statistic. The default column is `logFC`. This example uses
-genekitr’s `t` column. Run `getPerturbSeqr()` once to fill the local
-cache from the project’s OSS mirror. Both steps below can then run
+signatures. Run `getPerturbSeqr()` once to fill the local cache from the
+project’s OSS mirror. You can then load the data and run either search
 offline.
 
 ``` r
-de <- genekitr::deg
 drug_sets <- getPerturbSeqr(offline = TRUE)
 #> geneset Perturb-Seqr annotation 2026-12-03-45e41a359431 (Ginkgo reFRAME deseq2-v1)
-perturbContrast(de = de, stat_col = "t", direction = "reverse", sets = drug_sets, n = 3)
-#>                          signature        library     score   up_score
-#> 1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898
-#> 2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614
-#> 3    Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME -11.18681 -0.2744164
-#>   down_score
-#> 1 -0.3672318
-#> 2 -0.5624513
-#> 3 -0.5897229
 ```
 
-`score` is the difference between the two reference directions,
-standardized by the number of matched genes. More negative scores
-indicate a stronger opposite response. `up_score` and `down_score` show
-which side contributes. By default, each side needs at least ten scored
-genes. Set `require_both = TRUE` to require both sides to support the
-requested direction. Use `direction = "mimic"` to find similar
-responses.
+### Find perturbations that shift one gene set
 
-If you have one gene set, pass it through `genes`. This example finds
-drug responses where interferon-response genes tend to occur on the
-upregulated side. Use `direction = "down"` to look for the opposite.
-Supply all tested gene symbols through `universe` when you know which
-genes were eligible for selection.
+`perturbSet()` compares how often members of your gene set appear in
+each reference direction. This example looks for drug responses in which
+interferon-response genes prefer the upregulated side. Use
+`direction = "down"` to look for the opposite. Supply all tested gene
+symbols through `universe` when those are available.
 
 ``` r
 ifn <- c("ISG15", "MX1", "IFIT1", "IFIT2", "OAS1", "STAT1", "IRF7")
-perturbContrast(genes = ifn, direction = "up", sets = drug_sets, n = 3)
+perturbSet(ifn, direction = "up", sets = drug_sets, n = 3)
 #>                           signature        library    score   up_score
 #> 1     Bupropion::THP-1::::24H::10uM Ginkgo reFRAME 22.82224 0.09043765
 #> 2 Etelcalcetide::THP-1::::24H::10uM Ginkgo reFRAME 22.49013 0.10667141
@@ -243,10 +224,32 @@ perturbContrast(genes = ifn, direction = "up", sets = drug_sets, n = 3)
 #> 3 0.000471444
 ```
 
-The function also accepts a named numeric vector through `ranks` or two
-gene lists through `up` and `down`. The paired lists use the overlap
-test. All comparisons run inside R. Scripts can also use the alias
-`searchPerturbSeqr()`.
+### Compare a full differential expression table
+
+`perturbDE()` uses the full signed ranking. The table needs gene symbols
+and a signed statistic. The default column is `logFC`. This example uses
+genekitr’s `t` column to look for opposite responses.
+
+``` r
+de <- genekitr::deg
+perturbDE(de, stat_col = "t", direction = "reverse", sets = drug_sets, n = 3)
+#>                          signature        library     score   up_score
+#> 1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898
+#> 2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614
+#> 3    Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME -11.18681 -0.2744164
+#>   down_score
+#> 1 -0.3672318
+#> 2 -0.5624513
+#> 3 -0.5897229
+```
+
+More negative scores indicate a stronger opposite response. `up_score`
+and `down_score` show the contribution from each side of the reference.
+Set `require_both = TRUE` to require both sides to support the requested
+direction. Use `direction = "mimic"` to find similar responses.
+
+`perturbContrast()` also accepts a named numeric vector through `ranks`
+and runs an overlap test for two lists supplied as `up` and `down`.
 
 The example uses a verified local Ginkgo reFRAME snapshot. The first
 public snapshot is scheduled for the monthly OSS update. You can also
@@ -379,9 +382,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.878064 3.077148e-05
-#> lipid           lipid -1.569161 3.860352e-02
-#> interferon interferon  1.280064 1.866913e-01
+#> cell_cycle cell_cycle -1.884916 6.094493e-05
+#> lipid           lipid -1.574885 4.616283e-02
+#> interferon interferon  1.297723 1.871456e-01
 ```
 
 ## Build GO gene sets for your species
