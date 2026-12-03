@@ -161,7 +161,7 @@ Record the database, organism, selection arguments and release ID when reporting
 
 ## Make your own gene sets
 
-Prepare a CSV or TSV with `id` and `gene` columns. Add `name` for a display label. In the current [development preview](https://github.com/reedliu/geneset/tree/annotation-catalog-and-collections), use this call to load the table.
+Use a CSV, TSV, tab-delimited TXT or Excel file with `id` and `gene` columns, or import a GMT file. Add `name` for a display label. In the current [development preview](https://github.com/reedliu/geneset/tree/annotation-catalog-and-collections), use this call to load the table.
 
 ```r
 my_sets <- geneset::makeGeneSet("my_sets.csv", org = "human")

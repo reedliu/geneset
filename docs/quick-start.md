@@ -29,7 +29,7 @@ collection catalog, ID coverage checks and makeGeneSet().
 
 ``` r
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "0ba425d0d8d6235ee229ed5f417c863900c1f29d")
+remotes::install_github("reedliu/geneset", ref = "450411c480a619927537a469afc81ff0240d1c98")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the
@@ -180,10 +180,10 @@ names are Entrez IDs and the values are the `t` statistics.
 ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
-#>            ID       NES     p.adjust
-#> WP2446 WP2446 -3.054869 1.147143e-08
-#> WP466   WP466 -2.774861 1.147143e-08
-#> WP179   WP179 -2.719063 1.147143e-08
+#>            ID       NES    p.adjust
+#> WP2446 WP2446 -3.042910 1.00375e-08
+#> WP466   WP466 -2.758092 1.00375e-08
+#> WP179   WP179 -2.733627 1.00375e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -218,8 +218,9 @@ releases.
 
 ### Prepare a membership table
 
-Use one row for each gene in a set. Repeat `id` for genes in the same
-set. The `name` column is optional.
+CSV, TSV, tab-delimited TXT, Excel (`.xls` or `.xlsx`), and R data
+frames use the same headers. Use one row for each gene in a set. Repeat
+`id` for genes in the same set. The `name` column is optional.
 
 | id         | gene  | name                |
 |------------|-------|---------------------|
@@ -227,10 +228,29 @@ set. The `name` column is optional.
 | interferon | MX1   | Interferon response |
 | cell_cycle | CDK1  | Cell cycle          |
 
+GMT uses one tab-delimited line per set with no header. Put the set ID
+first, the description second, and the gene IDs after it. Use `na` for a
+missing description.
+
+``` text
+interferon  Interferon response ISG15   MX1
+cell_cycle  na  CDK1    CCNB1
+```
+
 ### Build and inspect the collection
 
-Save your table as `my_sets.csv` or `my_sets.tsv`. Pass its path to
-`makeGeneSet()`, or use a data frame as in this example.
+Pass the file path to `makeGeneSet()`. Excel files use the first
+worksheet by default. Use `sheet` to select a worksheet by name or
+number. Install `readxl` once for Excel import. Keep gene IDs with
+leading zeros as text in your workbook.
+
+``` r
+makeGeneSet("my_sets.txt", org = "human")
+makeGeneSet("my_sets.xlsx", org = "human", sheet = "Sets")
+makeGeneSet("my_sets.gmt", org = "human")
+```
+
+The worked example below uses an R data frame.
 
 ``` r
 members <- data.frame(
@@ -246,10 +266,6 @@ my_sets$geneset_name
 #> 1 interferon Interferon response
 #> 2 cell_cycle          Cell cycle
 #> 3      lipid    Lipid metabolism
-```
-
-``` r
-my_sets <- makeGeneSet("my_sets.csv", org = "human", id_type = "SYMBOL")
 ```
 
 ### Run enrichment in genekitr
@@ -280,9 +296,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.863554 4.690387e-05
-#> lipid           lipid -1.557037 3.197073e-02
-#> interferon interferon  1.299261 1.678832e-01
+#> cell_cycle cell_cycle -1.859519 6.010111e-05
+#> lipid           lipid -1.553665 5.874756e-02
+#> interferon interferon  1.302831 1.766917e-01
 ```
 
 ## Build GO gene sets for your species

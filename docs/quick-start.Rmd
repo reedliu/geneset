@@ -32,7 +32,7 @@ Install the preview revision used in this guide. It includes the collection cata
 
 ```{r install, eval=FALSE}
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "0ba425d0d8d6235ee229ed5f417c863900c1f29d")
+remotes::install_github("reedliu/geneset", ref = "450411c480a619927537a469afc81ff0240d1c98")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the date and version it used.
@@ -155,7 +155,7 @@ Keep `release_id` in your analysis script or report to reproduce the run. Set `o
 
 ### Prepare a membership table
 
-Use one row for each gene in a set. Repeat `id` for genes in the same set. The `name` column is optional.
+CSV, TSV, tab-delimited TXT, Excel (`.xls` or `.xlsx`), and R data frames use the same headers. Use one row for each gene in a set. Repeat `id` for genes in the same set. The `name` column is optional.
 
 | id | gene | name |
 | --- | --- | --- |
@@ -163,9 +163,24 @@ Use one row for each gene in a set. Repeat `id` for genes in the same set. The `
 | interferon | MX1 | Interferon response |
 | cell_cycle | CDK1 | Cell cycle |
 
+GMT uses one tab-delimited line per set with no header. Put the set ID first, the description second, and the gene IDs after it. Use `na` for a missing description.
+
+```text
+interferon	Interferon response	ISG15	MX1
+cell_cycle	na	CDK1	CCNB1
+```
+
 ### Build and inspect the collection
 
-Save your table as `my_sets.csv` or `my_sets.tsv`. Pass its path to `makeGeneSet()`, or use a data frame as in this example.
+Pass the file path to `makeGeneSet()`. Excel files use the first worksheet by default. Use `sheet` to select a worksheet by name or number. Install `readxl` once for Excel import. Keep gene IDs with leading zeros as text in your workbook.
+
+```{r diy-file, eval=FALSE}
+makeGeneSet("my_sets.txt", org = "human")
+makeGeneSet("my_sets.xlsx", org = "human", sheet = "Sets")
+makeGeneSet("my_sets.gmt", org = "human")
+```
+
+The worked example below uses an R data frame.
 
 ```{r diy-build}
 members <- data.frame(
@@ -177,10 +192,6 @@ members <- data.frame(
 )
 my_sets <- makeGeneSet(members, org = "human", id_type = "SYMBOL")
 my_sets$geneset_name
-```
-
-```{r diy-csv, eval=FALSE}
-my_sets <- makeGeneSet("my_sets.csv", org = "human", id_type = "SYMBOL")
 ```
 
 ### Run enrichment in genekitr
