@@ -63,15 +63,24 @@ test_that("a full DE table and a single gene list use the signed reference", {
   ranked <- searchPerturbSeqr(ranks = setNames(de$logFC, de$symbol), sets = sets,
                               min_size = 1, method = "standardized", require_both = FALSE)
   expect_identical(searchPerturbSeqr(de = de, sets = sets, min_size = 1), ranked)
+  de$t <- -de$logFC
+  expect_identical(perturbDE(de, direction = "reverse", stat_col = "t", sets = sets,
+                             min_size = 1),
+                   perturbContrast(de = de, direction = "reverse", stat_col = "t",
+                                   sets = sets, min_size = 1))
 
   genes <- c("G9", "G10")
   query <- searchPerturbSeqr(genes = genes, sets = sets, universe = de$symbol, min_size = 1)
   expect_identical(query$signature, "A")
   expect_gt(query$score, 0)
   expect_equal(query$score, 1 / stats::sd(as.numeric(de$symbol %in% genes)))
+  expect_identical(perturbSet(genes, sets = sets, universe = de$symbol, min_size = 1),
+                   query)
   down <- searchPerturbSeqr(genes = c("G1", "G2"), direction = "down",
                              sets = sets, universe = de$symbol, min_size = 1)
   expect_equal(down$score, -query$score)
+  expect_identical(perturbSet(c("G1", "G2"), direction = "down", sets = sets,
+                              universe = de$symbol, min_size = 1), down)
 })
 
 test_that("normalized reference symbols are counted once per set", {

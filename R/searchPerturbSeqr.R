@@ -57,6 +57,7 @@
 #'
 #'   Pass a loaded `sets` object to run without a network connection.
 #'   `searchPerturbSeqr()` is an alias for `perturbContrast()`.
+#' @seealso [perturbSet()] and [perturbDE()] for input-specific interfaces.
 #' @md
 #' @export
 perturbContrast <- function(up = NULL, down = NULL, direction = c("mimic", "reverse"),

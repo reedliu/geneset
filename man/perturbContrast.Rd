@@ -117,3 +117,6 @@ are excluded. Ranked scores describe the match and have no P values.
 Pass a loaded \code{sets} object to run without a network connection.
 \code{searchPerturbSeqr()} is an alias for \code{perturbContrast()}.
 }
+\seealso{
+\code{\link[=perturbSet]{perturbSet()}} and \code{\link[=perturbDE]{perturbDE()}} for input-specific interfaces.
+}

@@ -34,5 +34,6 @@ Get Perturb-Seqr drug response gene sets
 The current collection is Ginkgo reFRAME (human THP-1 cells).
 Each up- or down-regulated set can be used in
 \code{genekitr::genORA()} or \code{genekitr::genGSEA()} with gene symbols. Use
-\code{\link[=perturbContrast]{perturbContrast()}} to compare paired signatures locally.
+\code{\link[=perturbSet]{perturbSet()}} with a single gene set or \code{\link[=perturbDE]{perturbDE()}} with a full
+differential expression table.
 }
