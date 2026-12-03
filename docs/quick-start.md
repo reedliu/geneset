@@ -180,10 +180,10 @@ names are Entrez IDs and the values are the `t` statistics.
 ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
-#>            ID       NES     p.adjust
-#> WP2446 WP2446 -3.046221 1.147143e-08
-#> WP466   WP466 -2.732432 1.147143e-08
-#> WP179   WP179 -2.714825 1.147143e-08
+#>            ID       NES    p.adjust
+#> WP2446 WP2446 -2.962961 1.00375e-08
+#> WP179   WP179 -2.751168 1.00375e-08
+#> WP466   WP466 -2.698258 1.00375e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -301,9 +301,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.867964 3.465411e-05
-#> lipid           lipid -1.560721 3.672187e-02
-#> interferon interferon  1.308006 1.858736e-01
+#> cell_cycle cell_cycle -1.896939 5.709542e-05
+#> lipid           lipid -1.584931 5.429470e-02
+#> interferon interferon  1.311121 1.738351e-01
 ```
 
 ## Build GO gene sets for your species
@@ -404,6 +404,57 @@ Our run annotated the full reference FASTA in about 1 hour 50 minutes on
 8 threads after the database was ready. Rebuilding with GO.db 3.23.1
 yielded GO gene sets covering 15,586 of the 29,458 proteins. The
 installed GO vocabulary determines which GO IDs can be retained.
+
+</details>
+
+<details id="lingula-kinase-case">
+
+<summary>
+
+Worked case using the GO sets to analyze Lingula protein kinases
+</summary>
+
+**Question.** Can the GO sets we built from the *Lingula anatina* v3.0
+FASTA recover phosphorylation terms for proteins selected by an
+independent domain annotation?
+
+**Inputs.** Use `lan_v3.0_pep.fasta` and the `lingula_go` bundle from
+the workflow above. Download `lan_v3.0_interproscan.tsv` from the same
+genome release. We used InterPro entry `IPR000719` (protein kinase
+domain) to select 573 proteins and supplied all 29,458 reference
+proteins as the background. [Reference
+files](https://doi.org/10.5281/zenodo.16916709) · [InterPro
+entry](https://www.ebi.ac.uk/interpro/entry/InterPro/IPR000719/)
+
+``` r
+domains <- read.delim("lan_v3.0_interproscan.tsv", header = FALSE,
+                      quote = "", colClasses = "character")
+kinases <- unique(domains[[1L]][domains[[12L]] %in% "IPR000719"])
+
+headers <- readLines("lan_v3.0_pep.fasta")
+background <- sub("[[:space:]].*$", "", substring(headers[startsWith(headers, ">")], 2))
+bp <- geneset::getGO(ont = "bp", annotation_dir = "lingula_go")
+geneset::annotationCoverage(bp, kinases, background)
+
+ora <- genekitr::genORA(id = kinases, geneset = bp, universe = background)
+head(ora[c("Description", "Count", "p.adjust")], 3)
+```
+
+**Results.** Of the 573 selected proteins, 481 matched the BP
+collection. The analysis used the 14,876 background proteins with BP
+annotations. The three top terms were related to phosphorylation.
+
+| GO term | Matched foreground proteins | Adjusted P |
+|----|---:|---:|
+| <GO:0046777> · protein autophosphorylation | 210 of 481 | 7.80 × 10⁻²⁶⁶ |
+| <GO:0018105> · peptidyl-serine phosphorylation | 158 of 481 | 4.43 × 10⁻¹⁹⁴ |
+| <GO:0018209> · peptidyl-serine modification | 158 of 481 | 2.81 × 10⁻¹⁸³ |
+
+Protein autophosphorylation was annotated for 43.7% of the matched
+foreground and 1.9% of the annotated background. This domain-based
+example shows how the custom GO collection recovers the expected
+function of a selected protein family and how annotation coverage
+affects the denominators used in enrichment.
 
 </details>
 

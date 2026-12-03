@@ -351,9 +351,9 @@ statistics.</p>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>gsea <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genGSEA</span>(<span class="at">genelist =</span> ranks, <span class="at">geneset =</span> sets, <span class="at">set_seed =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">head</span>(gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;            ID       NES     p.adjust</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 -2.994445 1.147143e-08</span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; WP179   WP179 -2.720104 1.147143e-08</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.717219 1.147143e-08</span></span></code></pre></div>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 -2.991252 1.147143e-08</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; WP179   WP179 -2.754361 1.147143e-08</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.710120 1.147143e-08</span></span></code></pre></div>
 <p><code>NES</code> is the normalized enrichment score. Its sign gives
 the direction relative to the ranking.</p>
 </div>
@@ -476,9 +476,9 @@ symbols.</p>
 <span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>)</span>
 <span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>my_gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)]</span>
 <span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#&gt;                    ID       NES     p.adjust</span></span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle -1.872970 2.047874e-05</span></span>
-<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt; lipid           lipid -1.564904 3.353003e-02</span></span>
-<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt; interferon interferon  1.266243 1.948052e-01</span></span></code></pre></div>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle -1.928593 1.591524e-05</span></span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt; lipid           lipid -1.611378 2.406611e-02</span></span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt; interferon interferon  1.300279 1.789077e-01</span></span></code></pre></div>
 </div>
 </div>
 <div id="build-go-gene-sets-for-your-species" class="section level2" number="8">
@@ -562,44 +562,113 @@ on 8 threads after the database was ready. Rebuilding with GO.db 3.23.1
 yielded GO gene sets covering 15,586 of the 29,458 proteins. The
 installed GO vocabulary determines which GO IDs can be retained.</p>
 </details>
+<details id="lingula-kinase-case">
+<summary>
+Worked case using the GO sets to analyze Lingula protein kinases
+</summary>
+<p><strong>Question.</strong> Can the GO sets we built from the
+<em>Lingula anatina</em> v3.0 FASTA recover phosphorylation terms for
+proteins selected by an independent domain annotation?</p>
+<p><strong>Inputs.</strong> Use <code>lan_v3.0_pep.fasta</code> and the
+<code>lingula_go</code> bundle from the workflow above. Download
+<code>lan_v3.0_interproscan.tsv</code> from the same genome release. We
+used InterPro entry <code>IPR000719</code> (protein kinase domain) to
+select 573 proteins and supplied all 29,458 reference proteins as the
+background. <a href="https://doi.org/10.5281/zenodo.16916709">Reference
+files</a> · <a href="https://www.ebi.ac.uk/interpro/entry/InterPro/IPR000719/">InterPro
+entry</a></p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a>domains <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">&quot;lan_v3.0_interproscan.tsv&quot;</span>, <span class="at">header =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>                      <span class="at">quote =</span> <span class="st">&quot;&quot;</span>, <span class="at">colClasses =</span> <span class="st">&quot;character&quot;</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>kinases <span class="ot">&lt;-</span> <span class="fu">unique</span>(domains[[<span class="dv">1</span><span class="dt">L</span>]][domains[[<span class="dv">12</span><span class="dt">L</span>]] <span class="sc">%in%</span> <span class="st">&quot;IPR000719&quot;</span>])</span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a>headers <span class="ot">&lt;-</span> <span class="fu">readLines</span>(<span class="st">&quot;lan_v3.0_pep.fasta&quot;</span>)</span>
+<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a>background <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">&quot;[[:space:]].*$&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="fu">substring</span>(headers[<span class="fu">startsWith</span>(headers, <span class="st">&quot;&gt;&quot;</span>)], <span class="dv">2</span>))</span>
+<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a>bp <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> <span class="st">&quot;lingula_go&quot;</span>)</span>
+<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a>geneset<span class="sc">::</span><span class="fu">annotationCoverage</span>(bp, kinases, background)</span>
+<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> kinases, <span class="at">geneset =</span> bp, <span class="at">universe =</span> background)</span>
+<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a><span class="fu">head</span>(ora[<span class="fu">c</span>(<span class="st">&quot;Description&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span></code></pre></div>
+<p><strong>Results.</strong> Of the 573 selected proteins, 481 matched
+the BP collection. The analysis used the 14,876 background proteins with
+BP annotations. The three top terms were related to phosphorylation.</p>
+<table>
+<colgroup>
+<col width="27%" />
+<col width="36%" />
+<col width="36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>GO term</th>
+<th align="right">Matched foreground proteins</th>
+<th align="right">Adjusted P</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="GO:0046777" class="uri">GO:0046777</a> · protein
+autophosphorylation</td>
+<td align="right">210 of 481</td>
+<td align="right">7.80 × 10⁻²⁶⁶</td>
+</tr>
+<tr class="even">
+<td><a href="GO:0018105" class="uri">GO:0018105</a> · peptidyl-serine
+phosphorylation</td>
+<td align="right">158 of 481</td>
+<td align="right">4.43 × 10⁻¹⁹⁴</td>
+</tr>
+<tr class="odd">
+<td><a href="GO:0018209" class="uri">GO:0018209</a> · peptidyl-serine
+modification</td>
+<td align="right">158 of 481</td>
+<td align="right">2.81 × 10⁻¹⁸³</td>
+</tr>
+</tbody>
+</table>
+<p>Protein autophosphorylation was annotated for 43.7% of the matched
+foreground and 1.9% of the annotated background. This domain-based
+example shows how the custom GO collection recovers the expected
+function of a selected protein family and how annotation coverage
+affects the denominators used in enrichment.</p>
+</details>
 </div>
 <div id="build-inspect-and-save" class="section level3" number="8.2">
 <h3><span class="header-section-number">8.2</span> Build, inspect and
 save</h3>
 <p>Install the GO vocabulary once.</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
-<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">&quot;GO.db&quot;</span>, <span class="st">&quot;AnnotationDbi&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;BiocManager&quot;</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">&quot;GO.db&quot;</span>, <span class="st">&quot;AnnotationDbi&quot;</span>))</span></code></pre></div>
 <p>Try the workflow with two genes. <code>buildGO()</code> creates
 <code>bp</code>, <code>cc</code> and <code>mf</code> sets for the GO
 aspects present in the input.</p>
-<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>mapping <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>  <span class="at">gene_id =</span> <span class="fu">c</span>(<span class="st">&quot;gene_001&quot;</span>, <span class="st">&quot;gene_002&quot;</span>),</span>
-<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a>  <span class="at">go_id =</span> <span class="fu">c</span>(<span class="st">&quot;GO:0006468&quot;</span>, <span class="st">&quot;GO:0004672&quot;</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a>)</span>
-<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a>bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;example-go-&quot;</span>)</span>
-<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a>my_go <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(mapping, <span class="at">org =</span> <span class="st">&quot;Example species&quot;</span>, <span class="at">output_dir =</span> bundle)</span>
-<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a></span>
-<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="fu">names</span>(my_go)</span>
-<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;bp&quot; &quot;mf&quot;</span></span>
-<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a><span class="fu">head</span>(my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span>
-<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a><span class="co">#&gt;           id     gene</span></span>
-<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a><span class="co">#&gt; 1 GO:0006468 gene_001</span></span>
-<span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a><span class="co">#&gt; 2 GO:0006793 gene_001</span></span>
-<span id="cb24-14"><a href="#cb24-14" tabindex="-1"></a><span class="co">#&gt; 3 GO:0006796 gene_001</span></span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>mapping <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>  <span class="at">gene_id =</span> <span class="fu">c</span>(<span class="st">&quot;gene_001&quot;</span>, <span class="st">&quot;gene_002&quot;</span>),</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>  <span class="at">go_id =</span> <span class="fu">c</span>(<span class="st">&quot;GO:0006468&quot;</span>, <span class="st">&quot;GO:0004672&quot;</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>)</span>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a>bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="st">&quot;example-go-&quot;</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a>my_go <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(mapping, <span class="at">org =</span> <span class="st">&quot;Example species&quot;</span>, <span class="at">output_dir =</span> bundle)</span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a><span class="fu">names</span>(my_go)</span>
+<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;bp&quot; &quot;mf&quot;</span></span>
+<span id="cb25-10"><a href="#cb25-10" tabindex="-1"></a><span class="fu">head</span>(my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span>
+<span id="cb25-11"><a href="#cb25-11" tabindex="-1"></a><span class="co">#&gt;           id     gene</span></span>
+<span id="cb25-12"><a href="#cb25-12" tabindex="-1"></a><span class="co">#&gt; 1 GO:0006468 gene_001</span></span>
+<span id="cb25-13"><a href="#cb25-13" tabindex="-1"></a><span class="co">#&gt; 2 GO:0006793 gene_001</span></span>
+<span id="cb25-14"><a href="#cb25-14" tabindex="-1"></a><span class="co">#&gt; 3 GO:0006796 gene_001</span></span></code></pre></div>
 <p>Reopen a saved aspect with <code>getGO()</code>. It has the same
 format as the pathway sets used above.</p>
-<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> bundle)</span>
-<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a><span class="co">#&gt; geneset custom GO annotation 2026-12-03-6845e781944c for Example species</span></span>
-<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a><span class="fu">identical</span>(bp<span class="sc">$</span>geneset, my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset)</span>
-<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">&quot;bp&quot;</span>, <span class="at">annotation_dir =</span> bundle)</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a><span class="co">#&gt; geneset custom GO annotation 2026-12-03-6845e781944c for Example species</span></span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a><span class="fu">identical</span>(bp<span class="sc">$</span>geneset, my_go<span class="sc">$</span>bp<span class="sc">$</span>geneset)</span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p>To use the published <em>Lingula anatina</em> example, run this in
 the directory containing the downloaded annotation.</p>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>lingula <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(</span>
-<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>  <span class="st">&quot;lan_v3.0.eggnog.emapper.annotations&quot;</span>,</span>
-<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>  <span class="at">org =</span> <span class="st">&quot;Lingula anatina&quot;</span>,</span>
-<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="st">&quot;lingula_go&quot;</span></span>
-<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>)</span>
-<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a><span class="fu">head</span>(lingula<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>lingula <span class="ot">&lt;-</span> <span class="fu">buildGO</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>  <span class="st">&quot;lan_v3.0.eggnog.emapper.annotations&quot;</span>,</span>
+<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a>  <span class="at">org =</span> <span class="st">&quot;Lingula anatina&quot;</span>,</span>
+<span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a>  <span class="at">output_dir =</span> <span class="st">&quot;lingula_go&quot;</span></span>
+<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a>)</span>
+<span id="cb27-6"><a href="#cb27-6" tabindex="-1"></a><span class="fu">head</span>(lingula<span class="sc">$</span>bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div>
 </div>
 </div>
 <div id="example-versions" class="section level2" number="9">
