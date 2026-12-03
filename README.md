@@ -104,12 +104,12 @@ For your analysis, replace `express_data` with a numeric matrix of appropriately
 | Hallmark or other MSigDB collections | `getMsigdb()` | Native human and mouse collections. See `geneset::msigdb_org` for human-to-ortholog mappings. |
 | Enrichr libraries | `getEnrichrdb()` | Browse currently available libraries with `enrichrLibraries()`. |
 | MeSH terms | `getMesh()` | Coverage varies by method and category. See `geneset::mesh_metadata`. |
-| Human disease or phenotype sets | `getHgDisease()` | Includes HPO, Orphadata, Disease Ontology, DisGeNET, NCG and COVID-19. |
-| Protein complexes | `getComplexPortal()`, `buildComplexPortal()` | Use a published snapshot when available or import a ComplexTab file. Both use UniProt accessions. |
-| Signed regulons and weighted pathway footprints | `getRegulatorySet()` | CollecTRI for humans. PROGENy for humans and mice. |
+| Disease and phenotype | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` | Disease associations, cancer genes, signatures and phenotypes. |
+| Regulatory signatures | `getCollecTRI()`, `getPROGENy()` | Signed regulons and weighted pathway footprints. |
 | Custom pathways, markers or signatures | `makeGeneSet()` | Import a membership table or GMT file. |
-| Protein domains, tissue expression, subcellular locations, reactions and network modules | `getReferenceSet()` | InterPro, Bgee, Rhea and STRING for human and mouse. Human Protein Atlas for human. |
-| Brain cell-type markers | `getBrainMarkers()` | PanglaoDB brain marker sets for humans and mice. |
+| Protein domains, complexes and networks | `getInterPro()`, `getComplexPortal()`, `getSTRING()` | Protein families, complexes and network modules. |
+| Expression, localization and metabolism | `getBgee()`, `getHPA()`, `getRhea()` | Anatomical expression, cellular locations and reactions. |
+| Brain cell-type markers | `getPanglaoDB()` | Human and mouse. |
 
 Use `annotationCatalog("mouse")` to check data sources, available collections and gene identifiers for a species. WikiPathways and Reactome accept scientific names for newly published species. For legacy organism lists, see `geneset::wiki_org`, `geneset::reactome_org` and `geneset::mesh_org`.
 
@@ -138,9 +138,9 @@ For offline library discovery, use `enrichrLibraries("human", refresh = FALSE)`.
 <summary>Use a signed network or a brain marker collection</summary>
 
 ```r
-regulons <- geneset::getRegulatorySet("collectri")
-footprints <- geneset::getRegulatorySet("progeny", org = "mouse")
-markers <- geneset::getBrainMarkers("human")
+regulons <- geneset::getCollecTRI()
+footprints <- geneset::getPROGENy(org = "mouse")
+markers <- geneset::getPanglaoDB("human")
 ```
 
 Use the `network` table to retain CollecTRI regulation signs or PROGENy weights. PROGENy snapshots for human and mouse are checked monthly. Use `annotationVersions("progeny")` to find a release to pin. CollecTRI and PanglaoDB use a local cache that the project Mac refreshes monthly. PanglaoDB labels markers at the brain tissue level. Mouse marker identifiers are mapped with babelgene.

@@ -2,7 +2,7 @@
 % Please edit documentation in R/specialCollections.R
 \name{getBrainMarkers}
 \alias{getBrainMarkers}
-\title{Get brain cell-type marker sets from PanglaoDB}
+\title{Get brain cell-type markers from PanglaoDB}
 \usage{
 getBrainMarkers(
   org = "human",
@@ -21,14 +21,11 @@ getBrainMarkers(
 \item{offline}{Use cached data without connecting to PanglaoDB.}
 }
 \value{
-A gene-set object using gene symbols and a `markers` table.
+A gene-set object with a `markers` table.
 }
 \description{
-Get brain cell-type marker sets from PanglaoDB
+Get brain cell-type markers from PanglaoDB
 }
-\details{
-Selects PanglaoDB entries labelled Brain with the requested species.
-  Mouse symbols are mapped from the supplied human gene symbols using
-  babelgene. The reference organ is Brain. Anatomical subregions and
-  developmental stages are unavailable in this input.
+\seealso{
+\code{getPanglaoDB()}
 }

@@ -15,12 +15,17 @@
 #'   clusters and uses Ensembl protein IDs without the STRING taxonomy prefix.
 #'   Use the same identifiers for
 #'   enrichment input and background.
+#'   Direct database functions are `getInterPro()`, `getBgee()`, `getHPA()`,
+#'   `getRhea()` and `getSTRING()`.
 #' @md
 #' @export
 getReferenceSet <- function(source = c("interpro", "bgee", "hpa", "rhea", "string"),
                             org = "human", version = NULL, data_dir = NULL,
                             offline = FALSE) {
-  source <- match.arg(source)
+  read_reference_sets(match.arg(source), org, version, data_dir, offline)
+}
+
+read_reference_sets <- function(source, org, version, data_dir, offline) {
   org <- collection_organism(org, source)
   if (source == "hpa" && org != "human") {
     stop("HPA supports human.", call. = FALSE)
@@ -44,3 +49,53 @@ getReferenceSet <- function(source = c("interpro", "bgee", "hpa", "rhea", "strin
 
 reference_id_type <- c(interpro = "UNIPROT", bgee = "ENSEMBL", hpa = "ENSEMBL",
                        rhea = "UNIPROT", string = "ENSEMBLPROT")
+
+#' Get protein families and domains from InterPro
+#'
+#' @param org Human or mouse.
+#' @param version Release ID from `annotationVersions()` or `"latest"`.
+#' @param data_dir Data cache location.
+#' @param offline Read the verified local copy without accessing the network.
+#' @return A gene-set object with UniProt accessions from reviewed UniProtKB proteins.
+#' @md
+#' @export
+getInterPro <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
+  read_reference_sets("interpro", org, version, data_dir, offline)
+}
+
+#' Get anatomical expression gene sets from Bgee
+#'
+#' @inheritParams getInterPro
+#' @return A gene-set object with Ensembl gene IDs from gold-quality present calls.
+#' @export
+getBgee <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
+  read_reference_sets("bgee", org, version, data_dir, offline)
+}
+
+#' Get subcellular localization gene sets from the Human Protein Atlas
+#'
+#' @inheritParams getInterPro
+#' @param org Human.
+#' @return A gene-set object with human Ensembl gene IDs grouped by main location.
+#' @export
+getHPA <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
+  read_reference_sets("hpa", org, version, data_dir, offline)
+}
+
+#' Get biochemical reaction gene sets from Rhea
+#'
+#' @inheritParams getInterPro
+#' @return A gene-set object with reviewed UniProtKB accessions grouped by master reaction.
+#' @export
+getRhea <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
+  read_reference_sets("rhea", org, version, data_dir, offline)
+}
+
+#' Get local network modules from STRING
+#'
+#' @inheritParams getInterPro
+#' @return A gene-set object with Ensembl protein IDs.
+#' @export
+getSTRING <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
+  read_reference_sets("string", org, version, data_dir, offline)
+}

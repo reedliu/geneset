@@ -35,5 +35,6 @@ Get signed regulons or weighted pathway signatures
 }
 \details{
 PROGENy uses the versioned OSS snapshot when available.
-CollecTRI and the PROGENy upstream fallback use a local cache.
+  CollecTRI and the PROGENy upstream fallback use a local cache.
+  For direct access, use \code{getCollecTRI()} or \code{getPROGENy()}.
 }

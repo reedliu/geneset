@@ -112,3 +112,27 @@ test_that("PROGENy pins preserve weights and offline caches by organism", {
   expect_identical(unname(annotationCatalog(source = "progeny", data_dir = cache,
                                             offline = TRUE)$organism), "Mus musculus")
 })
+
+test_that("direct database getters use the same releases and metadata", {
+  read_snapshot <- function(source, paths, data_dir, method, version, offline = FALSE) {
+    structure(list(geneset = data.frame(id = "term", gene = "gene")),
+              annotation = list(source = source, date = "2026-12-01", version = version))
+  }
+  local_mocked_bindings(versioned_gene_sets = read_snapshot)
+  withr::local_options(geneset.annotation_message = FALSE)
+  reference <- list(interpro = getInterPro, bgee = getBgee, hpa = getHPA,
+                    rhea = getRhea, string = getSTRING)
+  for (source in names(reference)) {
+    expect_identical(reference[[source]](version = "latest"),
+                     getReferenceSet(source, version = "latest"))
+  }
+
+  disease <- list(do = getDO, disgenet = getDisGeNET, ncg_v7 = getNCG,
+                  covid19 = getCOVID19, hpo = getHPO, orphadata = getOrphadata)
+  for (source in names(disease)) {
+    expect_identical(disease[[source]](version = "latest"),
+                     getHgDisease(source, version = "latest"))
+  }
+  expect_identical(getNCG("v6"), getHgDisease("ncg_v6"))
+  expect_identical(getBrainMarkers, getPanglaoDB)
+})

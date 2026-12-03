@@ -13,6 +13,7 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL, offlin
   available <- unique(c(published, "kegg", "mesh", "msigdb", "enrichrdb", "disease_legacy",
                           "collectri", "brain_markers"))
   if (is.null(source)) source <- available
+  source[source %in% "panglaodb"] <- "brain_markers"
   if (!length(source) || !all(source %in% available)) {
     stop("Unknown annotation source. Choose from: ", paste(available, collapse = ", "), call. = FALSE)
   }

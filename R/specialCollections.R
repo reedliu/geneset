@@ -10,10 +10,37 @@
 #'   CollecTRI directions or numeric PROGENy weights and p-values.
 #' @details PROGENy uses the versioned OSS snapshot when available.
 #'   CollecTRI and the PROGENy upstream fallback use a local cache.
+#'   For direct access, use \code{getCollecTRI()} or \code{getPROGENy()}.
 #' @export
 getRegulatorySet <- function(source = c("collectri", "progeny"), org = "human",
                              top = 500L, version = NULL, data_dir = NULL, offline = FALSE) {
-  source <- match.arg(source)
+  read_regulatory_sets(match.arg(source), org, top, version, data_dir, offline)
+}
+
+#' Get signed transcription factor regulons from CollecTRI
+#'
+#' @inheritParams getRegulatorySet
+#' @param org Human.
+#' @return A gene-set object using gene symbols, with signed interactions in `network`.
+#' @md
+#' @export
+getCollecTRI <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
+  read_regulatory_sets("collectri", org, 500L, version, data_dir, offline)
+}
+
+#' Get weighted pathway footprints from PROGENy
+#'
+#' @inheritParams getRegulatorySet
+#' @param org Human or mouse.
+#' @return A gene-set object using gene symbols, with weights and p-values in `network`.
+#' @md
+#' @export
+getPROGENy <- function(org = "human", top = 500L, version = NULL, data_dir = NULL,
+                       offline = FALSE) {
+  read_regulatory_sets("progeny", org, top, version, data_dir, offline)
+}
+
+read_regulatory_sets <- function(source, org, top, version, data_dir, offline) {
   org <- collection_organism(org, source)
   if (!is.numeric(top) || length(top) != 1L || !is.finite(top) ||
       top < 1 || top != floor(top) || top > .Machine$integer.max) {
@@ -140,7 +167,7 @@ read_progeny_model <- function(org, revision = NULL) {
 #'   babelgene. The reference organ is Brain. Anatomical subregions and
 #'   developmental stages are unavailable in this input.
 #' @export
-getBrainMarkers <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
+getPanglaoDB <- function(org = "human", version = NULL, data_dir = NULL, offline = FALSE) {
   source <- "brain_markers"
   org <- collection_organism(org, source)
   result <- read_special_collection(source, org, version, data_dir, offline, function() {
@@ -152,6 +179,14 @@ getBrainMarkers <- function(org = "human", version = NULL, data_dir = NULL, offl
   attr(output, "annotation") <- attr(result, "annotation")
   invisible(output)
 }
+
+#' Get brain cell-type markers from PanglaoDB
+#'
+#' @inheritParams getPanglaoDB
+#' @return A gene-set object with a `markers` table.
+#' @seealso \code{getPanglaoDB()}
+#' @export
+getBrainMarkers <- getPanglaoDB
 
 brain_marker_payload <- function(org,
     url = "https://panglaodb.se/markers/PanglaoDB_markers_27_Mar_2020.tsv.gz",

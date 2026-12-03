@@ -140,11 +140,12 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
                                            "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed",
                                            "complexportal", "collectri", "progeny", "brain_markers",
                                            "do", "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet",
-                                           "interpro", "bgee", "hpa", "rhea", "string"),
+                                           "interpro", "bgee", "hpa", "rhea", "string", "panglaodb"),
                                org = "human", library = NULL, data_dir = NULL,
                                offline = FALSE) {
   source <- match.arg(source)
   if (source == "covid19") source <- "covid19_clinical"
+  if (source == "panglaodb") source <- "brain_markers"
   if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
   special <- source %in% c("collectri", "progeny", "brain_markers")
