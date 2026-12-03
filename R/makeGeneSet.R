@@ -1,14 +1,20 @@
 #' Make custom gene sets
 #'
-#' @param data A data frame or local CSV or TSV file with a header. Use one
-#'   row per gene in a set.
+#' @param data A data frame or a local CSV, TSV, tab-delimited TXT, Excel
+#'   (`.xlsx` or `.xls`), or GMT file.
 #' @param org Organism name, such as `"human"` or `"Lingula anatina"`.
 #' @param id_type Optional gene ID label, such as `"SYMBOL"` or `"ENTREZID"`.
+#' @param sheet Excel sheet name or number. Defaults to the first sheet.
 #'
-#' @details Prepare two columns, `id` for the set ID and `gene` for the
-#'   gene ID. Repeat the set ID on every row that belongs to that set.
-#'   An optional `name` column gives one display name per set. If the name
-#'   is missing, the set ID is used. Repeated set–gene pairs are collapsed.
+#' @details In a table, use headers `id` and `gene` and one row per gene
+#'   in a set. Add a `name` column for display names. Excel import uses
+#'   the optional `readxl` package.
+#'
+#'   In a GMT file, use one tab-delimited line per set with no header.
+#'   Put the set ID first, the description second, and the gene IDs
+#'   in the remaining fields. Use `na` for a missing description.
+#'   Missing display names default to the set ID. Repeated set–gene
+#'   pairs are collapsed.
 #'
 #'   Pass the result to `genekitr::genORA()` or `genekitr::genGSEA()`
 #'   as `geneset`. Use the same ID format in the table, input genes and
@@ -26,20 +32,16 @@
 #' sets$geneset
 #' @md
 #' @export
-makeGeneSet <- function(data, org, id_type = NULL) {
+makeGeneSet <- function(data, org, id_type = NULL, sheet = NULL) {
   org <- custom_go_label(org, "org")
   if (!is.null(id_type)) id_type <- custom_go_label(id_type, "id_type")
 
   if (!is.data.frame(data)) {
     path <- path.expand(custom_go_label(data, "data"))
-    sep <- switch(tolower(tools::file_ext(path)), csv = ",", tsv = "\t")
-    if (is.null(sep) || !file.exists(path) || dir.exists(path)) {
-      stop("Supply a data frame or an existing .csv or .tsv file.", call. = FALSE)
+    if (!file.exists(path) || dir.exists(path)) {
+      stop("File not found: ", path, call. = FALSE)
     }
-    data <- utils::read.table(path, header = TRUE, sep = sep, quote = '"',
-                              colClasses = "character", na.strings = NULL,
-                              check.names = FALSE, comment.char = "",
-                              fileEncoding = "UTF-8-BOM")
+    data <- read_gene_set_file(path, sheet)
   }
 
   columns <- c("id", "gene", intersect("name", names(data)))
@@ -73,4 +75,27 @@ makeGeneSet <- function(data, org, id_type = NULL) {
   }
   attr(result, "annotation") <- list(source = "custom", organism = org, id_type = id_type)
   result
+}
+
+read_gene_set_file <- function(path, sheet) {
+  ext <- tolower(tools::file_ext(path))
+  if (ext == "gmt") return(read_gmt_pairs(path, include_names = TRUE))
+  if (ext %in% c("xls", "xlsx")) {
+    if (!requireNamespace("readxl", quietly = TRUE)) {
+      stop("Install 'readxl' to import Excel files.", call. = FALSE)
+    }
+    return(readxl::read_excel(path, sheet = sheet, col_types = "text",
+                             .name_repair = "minimal"))
+  }
+  sep <- switch(ext, csv = ",", tsv = "\t", txt = "\t")
+  if (is.null(sep)) {
+    stop("Use a .csv, .tsv, .txt, .xls, .xlsx or .gmt file.", call. = FALSE)
+  }
+  bom <- readBin(path, "raw", 2L)
+  encoding <- if (identical(bom, as.raw(c(0xff, 0xfe)))) "UTF-16LE" else
+    if (identical(bom, as.raw(c(0xfe, 0xff)))) "UTF-16BE" else "UTF-8-BOM"
+  utils::read.table(path, header = TRUE, sep = sep, quote = '"',
+                    colClasses = "character", na.strings = NULL,
+                    check.names = FALSE, comment.char = "",
+                    fileEncoding = encoding)
 }

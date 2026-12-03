@@ -1,17 +1,24 @@
-read_gmt_pairs <- function(file) {
+read_gmt_pairs <- function(file, include_names = FALSE) {
   lines <- readLines(file, warn = FALSE, encoding = "UTF-8")
   records <- strsplit(lines[nzchar(lines)], "\t", fixed = TRUE)
-  valid <- lengths(records) >= 2L
+  valid <- lengths(records) >= (if (include_names) 3L else 2L)
+  origin <- if (include_names) "custom" else "upstream"
   if (!length(records) || !all(valid)) {
-    stop("Invalid or empty upstream GMT file.", call. = FALSE)
+    stop("Invalid or empty ", origin, " GMT file.", call. = FALSE)
   }
   terms <- vapply(records, "[[", character(1), 1L)
   members <- lapply(records, function(record) record[-c(1L, 2L)])
   ids <- rep(terms, lengths(members))
   genes <- unlist(members, use.names = FALSE)
   keep <- nzchar(ids) & nzchar(genes)
-  if (!any(keep)) stop("The upstream GMT has no gene associations.", call. = FALSE)
-  unique(data.frame(id = ids[keep], gene = genes[keep], stringsAsFactors = FALSE))
+  if (!any(keep)) stop("The ", origin, " GMT has no gene associations.", call. = FALSE)
+  pairs <- data.frame(id = ids[keep], gene = genes[keep], stringsAsFactors = FALSE)
+  if (include_names) {
+    descriptions <- trimws(vapply(records, "[[", character(1), 2L))
+    descriptions[tolower(descriptions) == "na"] <- ""
+    pairs$name <- rep(descriptions, lengths(members))[keep]
+  }
+  unique(pairs)
 }
 
 upstream_annotation_message <- function(annotation) {

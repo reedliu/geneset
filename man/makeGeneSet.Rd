@@ -4,15 +4,17 @@
 \alias{makeGeneSet}
 \title{Make custom gene sets}
 \usage{
-makeGeneSet(data, org, id_type = NULL)
+makeGeneSet(data, org, id_type = NULL, sheet = NULL)
 }
 \arguments{
-\item{data}{A data frame or local CSV or TSV file with a header. Use one
-row per gene in a set.}
+\item{data}{A data frame or a local CSV, TSV, tab-delimited TXT, Excel
+(\code{.xlsx} or \code{.xls}), or GMT file.}
 
 \item{org}{Organism name, such as \code{"human"} or \code{"Lingula anatina"}.}
 
 \item{id_type}{Optional gene ID label, such as \code{"SYMBOL"} or \code{"ENTREZID"}.}
+
+\item{sheet}{Excel sheet name or number. Defaults to the first sheet.}
 }
 \value{
 A list with the membership table \code{geneset}, label table
@@ -23,10 +25,15 @@ records the organism and any supplied ID type.
 Make custom gene sets
 }
 \details{
-Prepare two columns, \code{id} for the set ID and \code{gene} for the
-gene ID. Repeat the set ID on every row that belongs to that set.
-An optional \code{name} column gives one display name per set. If the name
-is missing, the set ID is used. Repeated set–gene pairs are collapsed.
+In a table, use headers \code{id} and \code{gene} and one row per gene
+in a set. Add a \code{name} column for display names. Excel import uses
+the optional \code{readxl} package.
+
+In a GMT file, use one tab-delimited line per set with no header.
+Put the set ID first, the description second, and the gene IDs
+in the remaining fields. Use \code{na} for a missing description.
+Missing display names default to the set ID. Repeated set–gene
+pairs are collapsed.
 
 Pass the result to \code{genekitr::genORA()} or \code{genekitr::genGSEA()}
 as \code{geneset}. Use the same ID format in the table, input genes and

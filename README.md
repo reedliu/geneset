@@ -107,7 +107,7 @@ For your analysis, replace `express_data` with a numeric matrix of appropriately
 | Human disease or phenotype sets | `getHgDisease()` | Includes HPO, Orphadata, Disease Ontology, DisGeNET, NCG and COVID-19. |
 | Protein complexes | `getComplexPortal()`, `buildComplexPortal()` | Use a published snapshot when available or import a ComplexTab file. Both use UniProt accessions. |
 | Signed regulons and weighted pathway footprints | `getRegulatorySet()` | CollecTRI for humans. PROGENy for humans and mice. |
-| Custom pathways, markers or signatures | `makeGeneSet()` | Import a table with `id` and `gene` columns. |
+| Custom pathways, markers or signatures | `makeGeneSet()` | Import a membership table or GMT file. |
 | Brain cell-type markers | `getBrainMarkers()` | PanglaoDB brain marker sets for humans and mice. |
 
 Use `annotationCatalog("mouse")` to check data sources, available collections and gene identifiers for a species. WikiPathways and Reactome accept scientific names for newly published species. For legacy organism lists, see `geneset::wiki_org`, `geneset::reactome_org` and `geneset::mesh_org`.
@@ -180,7 +180,7 @@ Record the database, organism, selection arguments and release ID when reporting
 
 ## Make your own gene sets
 
-Prepare a CSV or TSV with `id` and `gene` columns. Use one row per gene in a set. Add `name` for a display label.
+Use a CSV, TSV, tab-delimited TXT or Excel file with `id` and `gene` columns, or import a GMT file. Use one row per gene in a set. Add `name` for a display label.
 
 ```r
 my_sets <- geneset::makeGeneSet("my_sets.csv", org = "human")
