@@ -410,21 +410,22 @@ x$signatures[c(&quot;compound&quot;, &quot;cell_line&quot;, &quot;time&quot;, &q
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getPerturbSeqr.Rd">Arguments and options</a>
 </div></details>
-<details class="function-card" id="searchPerturbSeqr">
+<details class="function-card" id="perturbContrast">
 <summary class="function-summary">
-<code class="function-name">searchPerturbSeqr()</code>
+<code class="function-name">perturbContrast()</code>
 <span class="function-description">Search local signatures with a complete differential expression table or a single gene set.</span>
+<span id="searchPerturbSeqr"></span>
 </summary>
 <div class="function-example">
 <div class="example-columns">
 <div class="code-shell">
-<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy searchPerturbSeqr example">Copy</button></div>
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy perturbContrast example">Copy</button></div>
 <pre><code>de &lt;- genekitr::deg
 sets &lt;- geneset::getPerturbSeqr(offline = TRUE)
-print(geneset::searchPerturbSeqr(de = de, stat_col = &quot;t&quot;,
+print(geneset::perturbContrast(de = de, stat_col = &quot;t&quot;,
   sets = sets, direction = &quot;reverse&quot;, n = 2))
 genes &lt;- c(&quot;ISG15&quot;, &quot;MX1&quot;, &quot;IFIT1&quot;, &quot;IFIT2&quot;, &quot;OAS1&quot;, &quot;STAT1&quot;, &quot;IRF7&quot;)
-geneset::searchPerturbSeqr(genes = genes, sets = sets, direction = &quot;up&quot;, n = 2)</code></pre>
+geneset::perturbContrast(genes = genes, sets = sets, direction = &quot;up&quot;, n = 2)</code></pre>
 </div>
 <div class="example-result">
 <div class="output"><span class="output-label">R output</span><pre><code>                         signature        library     score   up_score
@@ -441,7 +442,7 @@ geneset::searchPerturbSeqr(genes = genes, sets = sets, direction = &quot;up&quot
 2 0.000471444</code></pre></div>
 <p class="result">Each row is one experiment. The examples show a reverse match for a DE table and an upregulated match for a gene list. Cache the reference data with getPerturbSeqr() before using them offline.</p>
 </div></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/searchPerturbSeqr.Rd">Arguments and options</a>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/perturbContrast.Rd">Arguments and options</a>
 </div></details>
 </div></section>
 <section class="function-group" id="disease">

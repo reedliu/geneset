@@ -7,16 +7,17 @@
       "x$signatures[c(\"compound\", \"cell_line\", \"time\", \"dose\", \"direction\")]"
     ]
   },
-  "searchPerturbSeqr": {
+  "perturbContrast": {
+    "aliases": ["searchPerturbSeqr"],
     "description": "Search local signatures with a complete differential expression table or a single gene set.",
     "returns": "Each row is one experiment. The examples show a reverse match for a DE table and an upregulated match for a gene list. Cache the reference data with getPerturbSeqr() before using them offline.",
     "code": [
       "de <- genekitr::deg",
       "sets <- geneset::getPerturbSeqr(offline = TRUE)",
-      "print(geneset::searchPerturbSeqr(de = de, stat_col = \"t\",",
+      "print(geneset::perturbContrast(de = de, stat_col = \"t\",",
       "  sets = sets, direction = \"reverse\", n = 2))",
       "genes <- c(\"ISG15\", \"MX1\", \"IFIT1\", \"IFIT2\", \"OAS1\", \"STAT1\", \"IRF7\")",
-      "geneset::searchPerturbSeqr(genes = genes, sets = sets, direction = \"up\", n = 2)"
+      "geneset::perturbContrast(genes = genes, sets = sets, direction = \"up\", n = 2)"
     ]
   },
   "getGO": {

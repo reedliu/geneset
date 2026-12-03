@@ -183,9 +183,9 @@ ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
 #>            ID       NES    p.adjust
-#> WP2446 WP2446 -3.034518 1.00375e-08
-#> WP179   WP179 -2.740711 1.00375e-08
-#> WP45     WP45 -2.717884 1.00375e-08
+#> WP2446 WP2446 -2.998946 1.00375e-08
+#> WP179   WP179 -2.751069 1.00375e-08
+#> WP466   WP466 -2.692080 1.00375e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -193,17 +193,19 @@ relative to the ranking.
 
 ## Compare your expression signature with perturbations
 
-Pass a differential expression table to find drug responses that go in
-the opposite direction. The table needs gene symbols and a signed
-statistic. The default column is `logFC`. This example uses genekitr’s
-`t` column. Run `getPerturbSeqr()` once to fill the local cache from the
-project’s OSS mirror. Both steps below can then run offline.
+PerturbContrast compares the up- and down-regulated sides of reference
+signatures. Pass a differential expression table to find drug responses
+that go in the opposite direction. The table needs gene symbols and a
+signed statistic. The default column is `logFC`. This example uses
+genekitr’s `t` column. Run `getPerturbSeqr()` once to fill the local
+cache from the project’s OSS mirror. Both steps below can then run
+offline.
 
 ``` r
 de <- genekitr::deg
 drug_sets <- getPerturbSeqr(offline = TRUE)
 #> geneset Perturb-Seqr annotation 2026-12-03-45e41a359431 (Ginkgo reFRAME deseq2-v1)
-searchPerturbSeqr(de = de, stat_col = "t", direction = "reverse", sets = drug_sets, n = 3)
+perturbContrast(de = de, stat_col = "t", direction = "reverse", sets = drug_sets, n = 3)
 #>                          signature        library     score   up_score
 #> 1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898
 #> 2   Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME -12.55889 -0.3474614
@@ -230,7 +232,7 @@ genes were eligible for selection.
 
 ``` r
 ifn <- c("ISG15", "MX1", "IFIT1", "IFIT2", "OAS1", "STAT1", "IRF7")
-searchPerturbSeqr(genes = ifn, direction = "up", sets = drug_sets, n = 3)
+perturbContrast(genes = ifn, direction = "up", sets = drug_sets, n = 3)
 #>                           signature        library    score   up_score
 #> 1     Bupropion::THP-1::::24H::10uM Ginkgo reFRAME 22.82224 0.09043765
 #> 2 Etelcalcetide::THP-1::::24H::10uM Ginkgo reFRAME 22.49013 0.10667141
@@ -243,7 +245,8 @@ searchPerturbSeqr(genes = ifn, direction = "up", sets = drug_sets, n = 3)
 
 The function also accepts a named numeric vector through `ranks` or two
 gene lists through `up` and `down`. The paired lists use the overlap
-test. All comparisons run inside R.
+test. All comparisons run inside R. Scripts can also use the alias
+`searchPerturbSeqr()`.
 
 The example uses a verified local Ginkgo reFRAME snapshot. The first
 public snapshot is scheduled for the monthly OSS update. You can also
@@ -376,9 +379,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.892778 4.639094e-05
-#> lipid           lipid -1.581454 3.207522e-02
-#> interferon interferon  1.300687 1.872587e-01
+#> cell_cycle cell_cycle -1.878064 3.077148e-05
+#> lipid           lipid -1.569161 3.860352e-02
+#> interferon interferon  1.280064 1.866913e-01
 ```
 
 ## Build GO gene sets for your species

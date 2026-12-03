@@ -27,7 +27,7 @@
   {
     "id": "perturbation",
     "title": "Perturbation signatures",
-    "functions": ["getPerturbSeqr", "searchPerturbSeqr"]
+    "functions": ["getPerturbSeqr", "perturbContrast"]
   },
   {
     "id": "disease",

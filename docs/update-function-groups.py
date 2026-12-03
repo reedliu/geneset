@@ -43,6 +43,7 @@ def function_entry(name, example, result):
         '<summary class="function-summary">',
         f'<code class="function-name">{name}()</code>',
         f'<span class="function-description">{description}</span>',
+        *(f'<span id="{escape(alias)}"></span>' for alias in example.get("aliases", [])),
         '</summary>',
         '<div class="function-example">',
     ]

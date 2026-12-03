@@ -29,7 +29,8 @@ function followSection() {
     location.replace("reference.html" + location.hash);
   }
 
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  const detail = target?.closest("details");
+  if (detail) detail.open = true;
   if (search && target?.closest("[hidden]")) {
     search.value = "";
     search.dispatchEvent(new Event("input"));

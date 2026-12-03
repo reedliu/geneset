@@ -7,8 +7,8 @@
       "2 Dexamethasone     THP-1  24H 10uM      down"
     ]
   },
-  "searchPerturbSeqr": {
-    "sha256": "9b46e9edc36ae4695971d4ed448e2a6c8cf80e31cfad4cd2e00e82d6d3751e2d",
+  "perturbContrast": {
+    "sha256": "8df7d0e305154d4fa0eb288b448d8f085ab76b03e369f88fd1105998b7cab287",
     "output": [
       "                         signature        library     score   up_score",
       "1 Pevonedistat::THP-1::::24H::10uM Ginkgo reFRAME -14.03167 -0.2853898",
