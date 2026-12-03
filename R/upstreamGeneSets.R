@@ -193,7 +193,9 @@ read_msigdb_native <- function(category, org, version, data_dir, method, show_me
       if (is.null(pairs)) next
       result <- list(geneset = stats::setNames(pairs, c("gs_name", "entrez_gene")),
                      geneset_name = NA)
-      attr(result, "annotation") <- list(source = source, date = NA_character_, version = id,
+      known <- cached_msigdb_versions(data_dir)
+      date <- if (is.null(known)) NA_character_ else known$date[match(id, known$id)]
+      attr(result, "annotation") <- list(source = source, date = date, version = id,
                                          cached = TRUE)
       break
     }
@@ -239,16 +241,33 @@ enrichr_sites <- c(human = "Enrichr", fly = "FlyEnrichr", yeast = "YeastEnrichr"
 
 enrichr_cache_dir <- function(org, library, data_dir) {
   if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
-  key <- digest::digest(library, algo = "sha256", serialize = FALSE)
+  key <- digest::digest(enc2utf8(library), algo = "sha256", serialize = FALSE)
   file.path(data_dir, "upstream", "enrichrdb", org, key)
 }
 
 cached_enrichr <- function(cache, version = NULL, limit = Inf) {
-  files <- list.files(cache, full.names = TRUE, pattern = "\\.rds$")
+  files <- list.files(cache, full.names = TRUE, pattern = "\\.(rds|gmt)$")
   files <- files[order(file.mtime(files), files, decreasing = TRUE)]
-  if (!is.null(version)) files <- files[basename(files) == paste0(version, ".rds")]
+  if (!is.null(version)) files <- files[tools::file_path_sans_ext(basename(files)) == version]
   versions <- list()
   for (path in files) {
+    if (endsWith(path, ".gmt")) {
+      id <- tools::file_path_sans_ext(basename(path))
+      hash <- annotation_sha256(path)
+      if (!grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", id) ||
+          !identical(substr(id, 12L, 23L), substr(hash, 1L, 12L))) next
+      pairs <- tryCatch(read_gmt_pairs(path), error = function(error) NULL)
+      if (is.null(pairs)) next
+      pairs$gene <- sub(",[+-]?[0-9.]+([eE][+-]?[0-9]+)?$", "", pairs$gene)
+      pairs <- unique(pairs[nzchar(pairs$gene), , drop = FALSE])
+      if (!nrow(pairs)) next
+      annotation <- list(source = "enrichrdb", date = substr(id, 1L, 10L),
+                         version = substr(hash, 1L, 12L), sha256 = hash, cached = TRUE)
+      versions <- c(versions, list(structure(list(geneset = pairs, geneset_name = NA),
+                                             annotation = annotation)))
+      if (length(versions) >= limit) break
+      next
+    }
     entry <- tryCatch(readRDS(path), error = function(e) NULL)
     annotation <- attr(entry, "annotation")
     if (is.list(entry) && is.list(annotation) &&

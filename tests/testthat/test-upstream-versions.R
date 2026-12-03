@@ -83,6 +83,27 @@ test_that("the packaged species baseline retains the advertised coverage", {
   expect_true(all(ortholog_species %in% babelgene::species()$scientific_name))
 })
 
+test_that("Enrichr loads and lists private monthly GMT snapshots without upstream access", {
+  cache <- withr::local_tempdir()
+  library <- "Example library"
+  folder <- enrichr_cache_dir("human", library, cache)
+  dir.create(folder, recursive = TRUE)
+  original <- file.path(folder, "input")
+  writeLines("term\t\tTP53,0.2\tBRCA1", original)
+  release <- paste0("2026-12-03-", substr(annotation_sha256(original), 1L, 12L))
+  file.rename(original, file.path(folder, paste0(release, ".gmt")))
+  catalog <- data.frame(library = library, term_number = 1L, gene_coverage = 2L,
+                        genes_per_term = 2L, organism = "human")
+  jsonlite::write_json(catalog, file.path(cache, "upstream", "enrichrdb", "catalog.json"))
+  local_mocked_bindings(fetch_annotation_index = function(...) NULL,
+                        geneset_download = function(...) stop("Expected a cached collection"))
+  result <- suppressMessages(getEnrichrdb(library = library, version = release, data_dir = cache))
+  expect_identical(result$geneset$gene, c("TP53", "BRCA1"))
+  expect_identical(enrichrLibraries(data_dir = cache, refresh = FALSE)$library, library)
+  expect_identical(annotationVersions("enrichrdb", library = library, data_dir = cache,
+                                      offline = TRUE)$id, release)
+})
+
 test_that("Hallmark respects monthly mirrors, upstream pins and verified offline caches", {
   cache <- withr::local_tempdir()
   file <- tempfile(fileext = ".fst")
