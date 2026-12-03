@@ -26,7 +26,7 @@
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
       <input type="search" id="function-search" placeholder="GO, mouse, KEGG or UniProt">
-      <p id="search-status" role="status">17 functions</p>
+      <p id="search-status" role="status">18 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
       <summary>Install the preview functions</summary>
@@ -35,7 +35,7 @@
         <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
         <pre><code>remotes::install_github(
   "reedliu/geneset",
-  ref = "1fed38c45c9da7b0b48987d6729b3c40ce4a7050"
+  ref = "7ce250577ff0155d10ae5ab7a90076a74d4b80a2"
 )</code></pre>
       </div>
     </details>
@@ -210,6 +210,16 @@ CPX-1  P84022</code></pre></div>
 </article>
 </div></section>
 <section class="function-group" id="special"><div class="group-heading"><h3>Specialized collections</h3><p>Explore networks, protein complexes and brain cell types.</p></div><div class="card-grid">
+<article class="function-card" id="getReferenceSet" data-category="special">
+<div class="card-top"><a class="function-name" href="#getReferenceSet">getReferenceSet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
+<h4>Get reference sets for domains, anatomy, localization or reactions</h4>
+<p>Choose InterPro, Bgee or Rhea for human and mouse, or the Human Protein Atlas for human.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getReferenceSet example">Copy</button></div><pre><code>x &lt;- geneset::getReferenceSet("interpro", org = "human")
+head(x$geneset_name)
+geneset::annotationVersions("interpro")</code></pre></div>
+<p class="result">InterPro and Rhea use UniProt accessions. Bgee and HPA use Ensembl gene IDs. Snapshots are checked monthly and available after their first publication.</p>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/7ce250577ff0155d10ae5ab7a90076a74d4b80a2/man/getReferenceSet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+</article>
 <article class="function-card" id="getComplexPortal" data-category="special">
 <div class="card-top"><a class="function-name" href="#getComplexPortal">getComplexPortal()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
 <h4>Load a published complex snapshot</h4><p>Request a snapshot by scientific name, common name or NCBI taxonomy ID.</p>

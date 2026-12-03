@@ -109,6 +109,8 @@ For your analysis, replace `express_data` with a numeric matrix of appropriately
 | Human disease or phenotype sets | `getHgDisease()` | Includes HPO, Orphadata, Disease Ontology, DisGeNET, NCG and COVID-19. |
 | Protein complexes | `buildComplexPortal()` | Import a single-organism ComplexTab file with UniProt accessions and evidence. |
 
+The development preview includes `getReferenceSet()` for protein domains, tissue expression, subcellular locations and biochemical reactions. [Reference sets](https://reedliu.github.io/geneset/reference.html#getReferenceSet)
+
 WikiPathways and Reactome accept scientific names for newly published species. For legacy organism lists, see `geneset::wiki_org`, `geneset::reactome_org` and `geneset::mesh_org`.
 
 <details>
