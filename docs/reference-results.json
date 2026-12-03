@@ -1,0 +1,181 @@
+{
+  "getGO": {
+    "sha256": "6b4d192661818d115ad0ae1b934bc3e301ae151f2b952851600b9d58e9df4fef",
+    "output": [
+      "          id  gene",
+      "1 GO:0000009 ALG12",
+      "2 GO:0000009  ALG2",
+      "3 GO:0000009  PIGV",
+      "          id                                   name",
+      "1 GO:0000009 alpha-1,6-mannosyltransferase activity"
+    ]
+  },
+  "getKEGG": {
+    "sha256": "3e2edef2633694f3bb6958d38c2683f7cc2f6f83b13af292ac7809a112ecd572",
+    "output": [
+      "        id  gene",
+      "1 hsa00010 10327",
+      "2 hsa00010   124",
+      "3 hsa00010   125"
+    ]
+  },
+  "getReactome": {
+    "sha256": "f97d52a2370a6d2b8cc55596df84812ba8573495151151b2a0418ec90aaffd4e",
+    "output": [
+      "             id gene",
+      "1 R-HSA-1059683 3569",
+      "2 R-HSA-1059683 3570",
+      "3 R-HSA-1059683 3572"
+    ]
+  },
+  "getWiki": {
+    "sha256": "93d96fa90bdba96969a8c85f384e6d83186152cd06701373ccadc7aa328d57b1",
+    "output": [
+      "     id   gene",
+      "1 WP100 221357",
+      "2 WP100   2539",
+      "3 WP100   2678"
+    ]
+  },
+  "getMesh": {
+    "sha256": "c42823d166591935be558bcfc0818eb75cb72aef99bf3d7fbcb0ca11b53d923e",
+    "output": [
+      "       id  gene",
+      "1 D000001   100",
+      "2 D000001 10016",
+      "3 D000001  1003"
+    ]
+  },
+  "getMsigdb": {
+    "sha256": "4067f2f7fed3a7ca09838251a5da5779916de633085bdf17b85c3fbd5543d220",
+    "output": [
+      "                gs_name entrez_gene",
+      "1 HALLMARK_ADIPOGENESIS       10010",
+      "2 HALLMARK_ADIPOGENESIS       10113",
+      "3 HALLMARK_ADIPOGENESIS       10124"
+    ]
+  },
+  "getEnrichrdb": {
+    "sha256": "bf5af70243bd9a6283bbf7dd28750047faf143d7713b54614b2a063bf4014a18",
+    "output": [
+      "                                   id  gene",
+      "1 BP1 19119308 ChIP-ChIP Hs578T Human  CBR1",
+      "2 BP1 19119308 ChIP-ChIP Hs578T Human OR1A1",
+      "3 BP1 19119308 ChIP-ChIP Hs578T Human HTR1B"
+    ]
+  },
+  "getPanglaoDB": {
+    "sha256": "f2285f39b16a17fe09041ca20139925cae0896d589f27dbf649f9b8cc17687dd",
+    "output": [
+      "           cell_type gene canonical",
+      "1 Adrenergic neurons  DBH      TRUE",
+      "2 Adrenergic neurons  DDC      TRUE",
+      "3 Adrenergic neurons NPFF      TRUE"
+    ]
+  },
+  "getCollecTRI": {
+    "sha256": "c8002ce1919158c6e277ea4e3aec241782a0a9ccb6ffe9f89847436fc26d97dc",
+    "output": [
+      "  source target mor",
+      "1   ABL1    BAX   1",
+      "2   ABL1   BCL2  -1",
+      "3   ABL1   BCL6  -1"
+    ]
+  },
+  "getPROGENy": {
+    "sha256": "d225ebdd9e75e5bcc2cf35a948d14fbc7b28967db4621a0dd47036fafeb9f047",
+    "output": [
+      "    source  target   weight      p_value",
+      "1 Androgen Tmprss2 11.49063 2.384806e-47",
+      "2 Androgen  Nkx3-1 10.62255 2.205102e-44",
+      "3 Androgen  Mboat2 10.47273 4.632376e-44"
+    ]
+  },
+  "getDisGeNET": {
+    "sha256": "86d83af2463cfa5f8f767a4249c1f684b2f5d8a084c8eeecbb35d80898b9c32f",
+    "output": [
+      "        id  gene",
+      "1 C0000727  1468",
+      "2 C0000727  4210",
+      "3 C0000729 54808"
+    ]
+  },
+  "getHPO": {
+    "sha256": "da22f10d11eba2fc66fffd379c7817b36bd8acddbad263797cd4eff797e19599",
+    "output": [
+      "          id gene",
+      "1 HP:0000007   10",
+      "2 HP:0001939   10",
+      "3 HP:0002460   16"
+    ]
+  },
+  "getOrphadata": {
+    "sha256": "ca9d928cb37b79d52f46c7e74b48c0a4797653c7d34efd3edaacbed31d7ad2ee",
+    "output": [
+      "            id gene",
+      "1    ORPHA:100  472",
+      "2   ORPHA:1000 8943",
+      "3 ORPHA:100006  351"
+    ]
+  },
+  "annotationCatalog": {
+    "sha256": "63a8eb0500d356779225e18f2de7e514b7a7720bc3008e789a091210673ed65c",
+    "output": [
+      "  source     organism                       id_type",
+      "1     go Mus musculus gene symbol / locus / UniProt",
+      "2     go Mus musculus gene symbol / locus / UniProt",
+      "3     go Mus musculus gene symbol / locus / UniProt"
+    ]
+  },
+  "annotationCoverage": {
+    "sha256": "9d28b40ce9524a363de416d5836ad456da241af16ed34d3adb9916cb3fa7efac",
+    "output": [
+      "  total matched fraction",
+      "1     2       1      0.5"
+    ]
+  },
+  "annotationVersions": {
+    "sha256": "3c34c5bd88dd8dd36003042621acbbaf5ed783c1f19e701d5355c9fed3e4dd74",
+    "output": [
+      "                       id       date latest",
+      "1 2026-12-01-806461a1b52c 2026-12-01   TRUE",
+      "2 2026-12-01-90b0a146baaf 2026-12-01  FALSE"
+    ]
+  },
+  "enrichrLibraries": {
+    "sha256": "e7a657958d3d32ca78b37666eade7f2c5ef73c0c6f5da6c6d56efd4d9e7ba6e5",
+    "output": [
+      "                                     library",
+      "20                 CellMarker_Augmented_2021",
+      "21                                 ChEA_2016",
+      "44 ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X"
+    ]
+  },
+  "makeGeneSet": {
+    "sha256": "e764cacf7aa9b9642cb82cdc959271eeec219f26da5029dc37c9c6c937b8856e",
+    "output": [
+      "     id  gene",
+      "1   ifn ISG15",
+      "2   ifn   MX1",
+      "3 cycle  CDK1"
+    ]
+  },
+  "buildGO": {
+    "sha256": "5aafa00033e9e31443e269b9dcecc520a57d5f3b2f7421ea7a42b62fe29efbe0",
+    "output": [
+      "[1] \"bp\" \"mf\"",
+      "          id     gene",
+      "1 GO:0006468 gene_001"
+    ]
+  },
+  "buildComplexPortal": {
+    "sha256": "4913610c450919e676a21d3655a0fce25753e3e376dd8a1010037075dd4cf74e",
+    "output": [
+      "     id   gene",
+      "1 CPX-1 P84022",
+      "2 CPX-1 P00533",
+      "     id        code",
+      "1 CPX-1 ECO:0000353"
+    ]
+  }
+}

@@ -1,12 +1,13 @@
 """Sync README and website groups from docs/function-groups.json.
 
 Run python3 docs/update-function-groups.py after changing the list.
-Existing website examples travel with their function cards. A new entry
-gets a card linked to its R help. Publish both branches from the same list.
+Edit reference-examples.json to add a call. Run the example capture script
+to refresh its output before generating the website.
 """
 
 import json
 import re
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 
@@ -30,37 +31,60 @@ def readme_table(groups):
     return "\n".join(lines)
 
 
-def update_reference(text, groups):
-    cards = {
-        name: markup
-        for markup, name in re.findall(
-            r'(<article class="function-card" id="([A-Za-z0-9]+)"[\s\S]*?</article>)', text
-        )
-    }
+def function_entry(name, example, result):
+    help_url = (
+        "https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections"
+        f"/man/{name}.Rd"
+    )
+    help_link = f'<a class="reference-link" href="{help_url}">Arguments and options</a>'
+    description = escape(example.get("description", ""))
+    lines = [
+        f'<details class="function-card" id="{name}">',
+        '<summary class="function-summary">',
+        f'<code class="function-name">{name}()</code>',
+        f'<span class="function-description">{description}</span>',
+        '</summary>',
+        '<div class="function-example">',
+    ]
+    if example:
+        code = "\n".join(example["code"])
+        returns = escape(example["returns"])
+        lines.extend([
+            '<div class="example-columns">',
+            '<div class="code-shell">',
+            '<div class="code-head"><span>R call</span>'
+            f'<button class="copy-code" type="button" hidden aria-label="Copy {name} example">'
+            'Copy</button></div>',
+            f'<pre><code>{escape(code)}</code></pre>',
+            '</div>',
+            '<div class="example-result">',
+        ])
+        if result.get("sha256") == sha256(code.encode()).hexdigest():
+            output = escape("\n".join(result["output"]))
+            lines.append(f'<div class="output"><span class="output-label">R output</span>'
+                         f'<pre><code>{output}</code></pre></div>')
+        elif example.get("pending"):
+            lines.append('<p class="availability">Available after the first public snapshot.</p>')
+        lines.extend([
+            f'<p class="result">{returns}</p>',
+            '</div></div>',
+        ])
+    lines.extend([help_link, '</div></details>'])
+    return "\n".join(lines)
+
+
+def update_reference(text, groups, examples, results):
     navigation = []
     sections = []
-    help_url = "https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man"
     for group in groups:
         key = group["id"]
         title = escape(group["title"])
         navigation.append(f'      <a href="#{key}">{title}</a>')
-        entries = []
-        for name in group["functions"]:
-            if name in cards:
-                card = re.sub(r'data-category="[^"]+"', f'data-category="{key}"',
-                              cards[name], count=1)
-            else:
-                card = (
-                    f'<article class="function-card" id="{name}" data-category="{key}">\n'
-                    f'<div class="card-top"><a class="function-name" href="#{name}">{name}()</a>'
-                    '<a class="preview-tag" href="#preview-install">Preview</a></div>\n'
-                    f'<a class="reference-link" href="{help_url}/{name}.Rd">R help</a>\n'
-                    '</article>'
-                )
-            entries.append(card)
+        entries = [function_entry(name, examples.get(name, {}), results.get(name, {}))
+                   for name in group["functions"]]
         sections.append(
             f'<section class="function-group" id="{key}">\n'
-            f'<div class="group-heading"><h3>{title}</h3></div><div class="card-grid">\n'
+            f'<h2>{title}</h2><div class="function-list">\n'
             + "\n".join(entries) + "\n</div></section>"
         )
     text = replace_block(text, "FUNCTION NAVIGATION", "\n".join(navigation))
@@ -78,7 +102,10 @@ def main():
     updates = {readme: replace_block(readme.read_text(encoding="utf-8"),
                                     "FUNCTION GROUPS", readme_table(groups))}
     if reference.exists():
-        updates[reference] = update_reference(reference.read_text(encoding="utf-8"), groups)
+        examples = json.loads((docs / "reference-examples.json").read_text(encoding="utf-8"))
+        results = json.loads((docs / "reference-results.json").read_text(encoding="utf-8"))
+        updates[reference] = update_reference(reference.read_text(encoding="utf-8"),
+                                              groups, examples, results)
     for path, content in updates.items():
         if path.read_text(encoding="utf-8") != content:
             path.write_text(content, encoding="utf-8")

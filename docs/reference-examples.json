@@ -1,0 +1,271 @@
+{
+  "getGO": {
+    "description": "Gene Ontology terms for molecular function, biological process, or cellular component.",
+    "returns": "$geneset contains GO memberships. $geneset_name gives the labels for those GO IDs.",
+    "code": [
+      "go <- geneset::getGO(\"human\", ont = \"mf\")",
+      "members <- head(go$geneset, 3)",
+      "print(members)",
+      "term_ids <- unique(members$id)",
+      "print(go$geneset_name[match(term_ids, go$geneset_name$id), ])"
+    ]
+  },
+  "getKEGG": {
+    "description": "KEGG pathways, modules, enzymes, and other KEGG collections.",
+    "returns": "$geneset contains term–gene pairs with KEGG gene identifiers. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getKEGG(\"hsa\", category = \"pathway\")",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getReactome": {
+    "description": "Pathways curated by Reactome.",
+    "returns": "$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getReactome(\"human\")",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getWiki": {
+    "description": "Community-curated WikiPathways pathways.",
+    "returns": "$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getWiki(\"human\")",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getMesh": {
+    "description": "MeSH anatomy sets for human genes, inferred from literature.",
+    "returns": "$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "library(geneset)",
+      "x <- geneset::getMesh(\"human\", method = \"gendoo\", category = \"A\")",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getMsigdb": {
+    "description": "Hallmark and other MSigDB collections, including native human and mouse sets.",
+    "returns": "$geneset has the columns gs_name and entrez_gene.",
+    "code": [
+      "x <- geneset::getMsigdb(\"human\", category = \"H\")",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getEnrichrdb": {
+    "description": "Get a library by name from the Enrichr catalog.",
+    "returns": "$geneset contains set–gene pairs. ChEA_2016 uses gene symbols.",
+    "code": [
+      "x <- geneset::getEnrichrdb(\"human\", library = \"ChEA_2016\")",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getInterPro": {
+    "description": "Protein families and domains for humans or mice.",
+    "returns": "$geneset contains term–gene pairs with UniProt accessions. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getInterPro(\"human\")",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getComplexPortal": {
+    "description": "Curated protein complexes from Complex Portal.",
+    "returns": "$geneset contains complex–protein pairs with UniProt accessions. $evidence gives evidence codes for each complex.",
+    "code": [
+      "x <- geneset::getComplexPortal(\"human\")",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getSTRING": {
+    "description": "Local protein network clusters for humans or mice.",
+    "returns": "$geneset contains term–gene pairs with Ensembl protein IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getSTRING(\"mouse\")",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getRhea": {
+    "description": "Biochemical reactions linked to reviewed proteins.",
+    "returns": "$geneset contains term–gene pairs with UniProt accessions. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getRhea(\"human\")",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getBgee": {
+    "description": "Genes with gold-quality evidence of expression in anatomical structures.",
+    "returns": "$geneset contains term–gene pairs with Ensembl gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getBgee(\"mouse\")",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getHPA": {
+    "description": "Human genes grouped by main subcellular protein location.",
+    "returns": "$geneset contains term–gene pairs with Ensembl gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getHPA()",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getPanglaoDB": {
+    "description": "Human and mouse brain cell-type markers from PanglaoDB.",
+    "returns": "$markers includes cell type, gene symbol, and canonical marker status. The same memberships are available in $geneset.",
+    "code": [
+      "x <- geneset::getPanglaoDB(\"human\")",
+      "head(x$markers[c(\"cell_type\", \"gene\", \"canonical\")], 3)"
+    ]
+  },
+  "getCollecTRI": {
+    "description": "Human transcription factors and their signed target interactions.",
+    "returns": "$network includes the transcription factor, target gene symbol, and regulation sign.",
+    "code": [
+      "x <- geneset::getCollecTRI()",
+      "head(x$network, 3)"
+    ]
+  },
+  "getPROGENy": {
+    "description": "Weighted downstream signatures of pathway activity.",
+    "returns": "$network contains pathways, target gene symbols, weights, and P values. top limits targets per pathway.",
+    "code": [
+      "x <- geneset::getPROGENy(\"mouse\", top = 50)",
+      "head(x$network, 3)"
+    ]
+  },
+  "getDO": {
+    "description": "Human genes grouped by Disease Ontology terms.",
+    "returns": "$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getDO()",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getDisGeNET": {
+    "description": "Human disease associations from the available DisGeNET archive.",
+    "returns": "$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getDisGeNET()",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getNCG": {
+    "description": "Human cancer genes from the Network of Cancer Genes.",
+    "returns": "$geneset contains cancer–gene pairs for the selected NCG edition.",
+    "code": [
+      "x <- geneset::getNCG(edition = \"v7\")",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getCOVID19": {
+    "description": "Human expression signatures from COVID-19 clinical studies.",
+    "returns": "$geneset contains term–gene pairs with gene symbols. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getCOVID19()",
+      "head(x$geneset, 3)"
+    ],
+    "pending": true
+  },
+  "getHPO": {
+    "description": "Human genes grouped by phenotype terms.",
+    "returns": "$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getHPO()",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "getOrphadata": {
+    "description": "Human genes associated with rare disorders in Orphanet.",
+    "returns": "$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.",
+    "code": [
+      "x <- geneset::getOrphadata()",
+      "head(x$geneset, 3)"
+    ]
+  },
+  "annotationCatalog": {
+    "description": "Find collections for a species and see which IDs they use.",
+    "returns": "A data frame of sources, species, subsets, ID types, and available versions.",
+    "code": [
+      "library(geneset)",
+      "catalog <- geneset::annotationCatalog(",
+      "  \"mouse\", source = \"go\", offline = TRUE",
+      ")",
+      "head(catalog[c(\"source\", \"organism\", \"id_type\")], 3)"
+    ]
+  },
+  "annotationCoverage": {
+    "description": "Check how many input IDs match a collection before enrichment.",
+    "returns": "A data frame of total IDs, matches, and the matched fraction. You can also supply an experimental background.",
+    "code": [
+      "x <- geneset::makeGeneSet(data.frame(",
+      "  id = c(\"ifn\", \"ifn\"), gene = c(\"ISG15\", \"MX1\")",
+      "))",
+      "geneset::annotationCoverage(x, genes = c(\"ISG15\", \"TP53\"))"
+    ]
+  },
+  "annotationVersions": {
+    "description": "Find available release IDs to reuse in your analysis.",
+    "returns": "A data frame with the release ID and date. Pass the chosen id to a getter's version argument.",
+    "code": [
+      "versions <- geneset::annotationVersions(\"wikipathway\")",
+      "head(versions[c(\"id\", \"date\", \"latest\")], 3)"
+    ]
+  },
+  "enrichrLibraries": {
+    "description": "Search Enrichr for the exact name of a library.",
+    "returns": "A data frame of matching library names and coverage statistics. Use a library name with getEnrichrdb().",
+    "code": [
+      "libraries <- geneset::enrichrLibraries(",
+      "  \"human\", refresh = FALSE, search = \"CellMarker|ChEA\"",
+      ")",
+      "head(libraries[\"library\"], 3)"
+    ]
+  },
+  "makeGeneSet": {
+    "description": "Turn your own table, GMT file, or folder of files into a collection.",
+    "returns": "$geneset contains one row per set–gene pair. Pass the object to genekitr as geneset.",
+    "code": [
+      "members <- data.frame(",
+      "  id = c(\"ifn\", \"ifn\", \"cycle\"),",
+      "  gene = c(\"ISG15\", \"MX1\", \"CDK1\")",
+      ")",
+      "x <- geneset::makeGeneSet(members, org = \"human\")",
+      "x$geneset"
+    ]
+  },
+  "buildGO": {
+    "description": "Build GO sets from a mapping table, eggNOG, or InterProScan.",
+    "returns": "A list of available GO aspects. Each aspect contains memberships and term labels.",
+    "code": [
+      "mapping <- data.frame(",
+      "  gene_id = c(\"gene_001\", \"gene_002\"),",
+      "  go_id = c(\"GO:0006468\", \"GO:0004672\")",
+      ")",
+      "x <- geneset::buildGO(mapping, org = \"Example species\", propagate = FALSE)",
+      "print(names(x))",
+      "print(x$bp$geneset)"
+    ]
+  },
+  "buildComplexPortal": {
+    "description": "Build protein complex sets from a local ComplexTab export.",
+    "returns": "$geneset contains complex–protein pairs. $evidence contains evidence codes. The example uses a small demonstration file.",
+    "code": [
+      "file <- tempfile(fileext = \".tsv\")",
+      "writeLines(c(",
+      "  paste(\"#Complex ac\", \"Recommended name\", \"Taxonomy identifier\",",
+      "        \"Expanded participant list\", \"Evidence Code\", sep = \"\\t\"),",
+      "  paste(\"CPX-1\", \"Example complex\", \"9606\",",
+      "        \"P84022(1)|P00533(1)\", \"ECO:0000353\", sep = \"\\t\")",
+      "), file)",
+      "x <- geneset::buildComplexPortal(file, org = \"human\")",
+      "print(x$geneset)",
+      "print(x$evidence)"
+    ]
+  }
+}

@@ -17,6 +17,7 @@
 <main id="main" class="shell">
   <section class="reference" id="reference">
     <h1>Function reference</h1>
+    <p class="intro">Expand a function to see a runnable example and what it returns.</p>
     <nav class="section-links" aria-label="Function groups">
 <!-- BEGIN FUNCTION NAVIGATION -->
       <a href="#retrieve">Pathways and ontologies</a>
@@ -31,7 +32,7 @@
     </nav>
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
-      <input type="search" id="function-search" placeholder="GO, mouse, KEGG or UniProt">
+      <input type="search" id="function-search" placeholder="Function, database or ID type">
       <p id="search-status" role="status">29 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
@@ -48,278 +49,637 @@
 <span id="special"></span>
 <!-- BEGIN FUNCTION GROUPS -->
 <section class="function-group" id="retrieve">
-<div class="group-heading"><h3>Pathways and ontologies</h3></div><div class="card-grid">
-<article class="function-card" id="getGO" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getGO">getGO()</a></div>
-<h4>Retrieve Gene Ontology sets</h4><p>Select an organism and one of bp, cc or mf.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getGO example">Copy</button></div><pre><code>x &lt;- geneset::getGO("human", ont = "mf")
-head(x$geneset)
-head(x$geneset_name)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id          gene
-GO:0000009  ALG12</code></pre></div>
-<p class="result">Returns GO term memberships and descriptions. Check gene identifier conventions for the selected organism.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getGO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getKEGG" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getKEGG">getKEGG()</a></div>
-<h4>Retrieve KEGG pathways and modules</h4><p>Choose an organism code and a category. This example uses the OSS archive.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getKEGG example">Copy</button></div><pre><code>x &lt;- geneset::getKEGG("hsa", category = "pathway")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id        gene
-hsa00010  10327</code></pre></div>
-<p class="result">Returns pathways and KEGG gene IDs. Academic users can request the official API with source = "kegg".</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getKEGG.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getReactome" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getReactome">getReactome()</a></div>
-<h4>Retrieve Reactome pathways</h4><p>Choose an organism and inspect Reactome pathway identifiers.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getReactome example">Copy</button></div><pre><code>x &lt;- geneset::getReactome("human")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id             gene
-R-HSA-1059683  3569</code></pre></div>
-<p class="result">Returns pathway memberships and descriptions. The human collection uses NCBI Gene IDs.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getReactome.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getWiki" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getWiki">getWiki()</a></div>
-<h4>Retrieve WikiPathways collections</h4><p>Get community-curated pathways for your organism. The human collection uses NCBI Gene IDs.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getWiki example">Copy</button></div><pre><code>x &lt;- geneset::getWiki("human")
-head(x$geneset)
-attr(x, "annotation")</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id     gene
-WP100  221357</code></pre></div>
-<p class="result">Returns pathway memberships, names and annotation metadata. This is the collection used in the walkthrough.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getWiki.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getMesh" data-category="retrieve">
-<div class="card-top"><a class="function-name" href="#getMesh">getMesh()</a></div>
-<h4>Retrieve MeSH annotations</h4><p>Choose an organism, association method and MeSH category.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getMesh example">Copy</button></div><pre><code>x &lt;- geneset::getMesh("human", method = "gendoo", category = "A")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id       gene
-D000001  100</code></pre></div>
-<p class="result">Returns MeSH term memberships and descriptions. Use geneset::mesh_metadata to check supported method and category combinations.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getMesh.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+<h2>Pathways and ontologies</h2><div class="function-list">
+<details class="function-card" id="getGO">
+<summary class="function-summary">
+<code class="function-name">getGO()</code>
+<span class="function-description">Gene Ontology terms for molecular function, biological process, or cellular component.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getGO example">Copy</button></div>
+<pre><code>go &lt;- geneset::getGO(&quot;human&quot;, ont = &quot;mf&quot;)
+members &lt;- head(go$geneset, 3)
+print(members)
+term_ids &lt;- unique(members$id)
+print(go$geneset_name[match(term_ids, go$geneset_name$id), ])</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>          id  gene
+1 GO:0000009 ALG12
+2 GO:0000009  ALG2
+3 GO:0000009  PIGV
+          id                                   name
+1 GO:0000009 alpha-1,6-mannosyltransferase activity</code></pre></div>
+<p class="result">$geneset contains GO memberships. $geneset_name gives the labels for those GO IDs.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getGO.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getKEGG">
+<summary class="function-summary">
+<code class="function-name">getKEGG()</code>
+<span class="function-description">KEGG pathways, modules, enzymes, and other KEGG collections.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getKEGG example">Copy</button></div>
+<pre><code>x &lt;- geneset::getKEGG(&quot;hsa&quot;, category = &quot;pathway&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>        id  gene
+1 hsa00010 10327
+2 hsa00010   124
+3 hsa00010   125</code></pre></div>
+<p class="result">$geneset contains term–gene pairs with KEGG gene identifiers. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getKEGG.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getReactome">
+<summary class="function-summary">
+<code class="function-name">getReactome()</code>
+<span class="function-description">Pathways curated by Reactome.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getReactome example">Copy</button></div>
+<pre><code>x &lt;- geneset::getReactome(&quot;human&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>             id gene
+1 R-HSA-1059683 3569
+2 R-HSA-1059683 3570
+3 R-HSA-1059683 3572</code></pre></div>
+<p class="result">$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getReactome.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getWiki">
+<summary class="function-summary">
+<code class="function-name">getWiki()</code>
+<span class="function-description">Community-curated WikiPathways pathways.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getWiki example">Copy</button></div>
+<pre><code>x &lt;- geneset::getWiki(&quot;human&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>     id   gene
+1 WP100 221357
+2 WP100   2539
+3 WP100   2678</code></pre></div>
+<p class="result">$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getWiki.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getMesh">
+<summary class="function-summary">
+<code class="function-name">getMesh()</code>
+<span class="function-description">MeSH anatomy sets for human genes, inferred from literature.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getMesh example">Copy</button></div>
+<pre><code>library(geneset)
+x &lt;- geneset::getMesh(&quot;human&quot;, method = &quot;gendoo&quot;, category = &quot;A&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>       id  gene
+1 D000001   100
+2 D000001 10016
+3 D000001  1003</code></pre></div>
+<p class="result">$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getMesh.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <section class="function-group" id="libraries">
-<div class="group-heading"><h3>Gene-set libraries</h3></div><div class="card-grid">
-<article class="function-card" id="getMsigdb" data-category="libraries">
-<div class="card-top"><a class="function-name" href="#getMsigdb">getMsigdb()</a></div>
-<h4>Retrieve Hallmark and MSigDB collections</h4><p>Ask for the human Hallmark collection H, or use mouse with MH for native mouse Hallmark.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getMsigdb example">Copy</button></div><pre><code>x &lt;- geneset::getMsigdb("human", category = "H")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>gs_name                 entrez_gene
-HALLMARK_ADIPOGENESIS  10010</code></pre></div>
-<p class="result">Returns MSigDB set names and NCBI Gene IDs. Choose an official release with annotationVersions("msigdb").</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getMsigdb.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getEnrichrdb" data-category="libraries">
-<div class="card-top"><a class="function-name" href="#getEnrichrdb">getEnrichrdb()</a></div>
-<h4>Download a specific Enrichr library</h4><p>Pick a library by its exact name from the catalog.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getEnrichrdb example">Copy</button></div><pre><code>x &lt;- geneset::getEnrichrdb("human", library = "GO_Biological_Process_2023")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id                                               gene
-'De Novo' AMP Biosynthetic Process (GO:0044208)  ADSS1</code></pre></div>
-<p class="result">Returns term-to-gene memberships for the selected library. Identifier conventions depend on the library.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/getEnrichrdb.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+<h2>Gene-set libraries</h2><div class="function-list">
+<details class="function-card" id="getMsigdb">
+<summary class="function-summary">
+<code class="function-name">getMsigdb()</code>
+<span class="function-description">Hallmark and other MSigDB collections, including native human and mouse sets.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getMsigdb example">Copy</button></div>
+<pre><code>x &lt;- geneset::getMsigdb(&quot;human&quot;, category = &quot;H&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>                gs_name entrez_gene
+1 HALLMARK_ADIPOGENESIS       10010
+2 HALLMARK_ADIPOGENESIS       10113
+3 HALLMARK_ADIPOGENESIS       10124</code></pre></div>
+<p class="result">$geneset has the columns gs_name and entrez_gene.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getMsigdb.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getEnrichrdb">
+<summary class="function-summary">
+<code class="function-name">getEnrichrdb()</code>
+<span class="function-description">Get a library by name from the Enrichr catalog.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getEnrichrdb example">Copy</button></div>
+<pre><code>x &lt;- geneset::getEnrichrdb(&quot;human&quot;, library = &quot;ChEA_2016&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>                                   id  gene
+1 BP1 19119308 ChIP-ChIP Hs578T Human  CBR1
+2 BP1 19119308 ChIP-ChIP Hs578T Human OR1A1
+3 BP1 19119308 ChIP-ChIP Hs578T Human HTR1B</code></pre></div>
+<p class="result">$geneset contains set–gene pairs. ChEA_2016 uses gene symbols.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getEnrichrdb.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <section class="function-group" id="protein">
-<div class="group-heading"><h3>Protein families, networks and reactions</h3></div><div class="card-grid">
-<article class="function-card" id="getInterPro" data-category="protein">
-<div class="card-top"><a class="function-name" href="#getInterPro">getInterPro()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>InterPro families and domains</h4><p>Human and mouse sets use UniProt accessions.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getInterPro(&quot;human&quot;)</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getInterPro.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getComplexPortal" data-category="protein">
-<div class="card-top"><a class="function-name" href="#getComplexPortal">getComplexPortal()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Load a published complex snapshot</h4><p>Request a snapshot by scientific name, common name or NCBI taxonomy ID.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy getComplexPortal example">Copy</button></div><pre><code>x &lt;- geneset::getComplexPortal("human")
-head(x$geneset)
-head(x$evidence)</code></pre></div>
-<div class="output"><span class="output-label">Expected structure</span><pre><code>Output columns
-$geneset   id · gene (UniProt)
-$evidence  id · code</code></pre></div>
-<p class="result">Returns versioned complex memberships and evidence. Use buildComplexPortal() to import a ComplexTab file.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/cdc99e8f4dc02df7e6cffcfa3c8ca48dd2cbce4b/man/getComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getSTRING" data-category="protein">
-<div class="card-top"><a class="function-name" href="#getSTRING">getSTRING()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>STRING network modules</h4><p>Human and mouse local clusters use Ensembl protein IDs.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getSTRING(&quot;mouse&quot;)</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getSTRING.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getRhea" data-category="protein">
-<div class="card-top"><a class="function-name" href="#getRhea">getRhea()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Rhea biochemical reactions</h4><p>Human and mouse sets use reviewed UniProt accessions.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getRhea(&quot;human&quot;)</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getRhea.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+<h2>Protein families, networks and reactions</h2><div class="function-list">
+<details class="function-card" id="getInterPro">
+<summary class="function-summary">
+<code class="function-name">getInterPro()</code>
+<span class="function-description">Protein families and domains for humans or mice.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getInterPro example">Copy</button></div>
+<pre><code>x &lt;- geneset::getInterPro(&quot;human&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains term–gene pairs with UniProt accessions. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getInterPro.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getComplexPortal">
+<summary class="function-summary">
+<code class="function-name">getComplexPortal()</code>
+<span class="function-description">Curated protein complexes from Complex Portal.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getComplexPortal example">Copy</button></div>
+<pre><code>x &lt;- geneset::getComplexPortal(&quot;human&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains complex–protein pairs with UniProt accessions. $evidence gives evidence codes for each complex.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getComplexPortal.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getSTRING">
+<summary class="function-summary">
+<code class="function-name">getSTRING()</code>
+<span class="function-description">Local protein network clusters for humans or mice.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getSTRING example">Copy</button></div>
+<pre><code>x &lt;- geneset::getSTRING(&quot;mouse&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains term–gene pairs with Ensembl protein IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getSTRING.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getRhea">
+<summary class="function-summary">
+<code class="function-name">getRhea()</code>
+<span class="function-description">Biochemical reactions linked to reviewed proteins.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getRhea example">Copy</button></div>
+<pre><code>x &lt;- geneset::getRhea(&quot;human&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains term–gene pairs with UniProt accessions. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getRhea.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <section class="function-group" id="expression">
-<div class="group-heading"><h3>Expression, localization and cell markers</h3></div><div class="card-grid">
-<article class="function-card" id="getBgee" data-category="expression">
-<div class="card-top"><a class="function-name" href="#getBgee">getBgee()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Bgee anatomical expression</h4><p>Gold-quality present calls for humans and mice use Ensembl gene IDs.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getBgee(&quot;mouse&quot;)</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getBgee.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getHPA" data-category="expression">
-<div class="card-top"><a class="function-name" href="#getHPA">getHPA()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Human Protein Atlas subcellular localization</h4><p>Human sets use Ensembl gene IDs grouped by main protein location.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getHPA()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getHPA.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getPanglaoDB" data-category="expression">
-<div class="card-top"><a class="function-name" href="#getPanglaoDB">getPanglaoDB()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>PanglaoDB brain cell markers</h4><p>Human and mouse gene symbols. Detailed marker annotations are in <code>$markers</code>.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getPanglaoDB(&quot;human&quot;)</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getPanglaoDB.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+<h2>Expression, localization and cell markers</h2><div class="function-list">
+<details class="function-card" id="getBgee">
+<summary class="function-summary">
+<code class="function-name">getBgee()</code>
+<span class="function-description">Genes with gold-quality evidence of expression in anatomical structures.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getBgee example">Copy</button></div>
+<pre><code>x &lt;- geneset::getBgee(&quot;mouse&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains term–gene pairs with Ensembl gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getBgee.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getHPA">
+<summary class="function-summary">
+<code class="function-name">getHPA()</code>
+<span class="function-description">Human genes grouped by main subcellular protein location.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getHPA example">Copy</button></div>
+<pre><code>x &lt;- geneset::getHPA()
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains term–gene pairs with Ensembl gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getHPA.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getPanglaoDB">
+<summary class="function-summary">
+<code class="function-name">getPanglaoDB()</code>
+<span class="function-description">Human and mouse brain cell-type markers from PanglaoDB.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getPanglaoDB example">Copy</button></div>
+<pre><code>x &lt;- geneset::getPanglaoDB(&quot;human&quot;)
+head(x$markers[c(&quot;cell_type&quot;, &quot;gene&quot;, &quot;canonical&quot;)], 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>           cell_type gene canonical
+1 Adrenergic neurons  DBH      TRUE
+2 Adrenergic neurons  DDC      TRUE
+3 Adrenergic neurons NPFF      TRUE</code></pre></div>
+<p class="result">$markers includes cell type, gene symbol, and canonical marker status. The same memberships are available in $geneset.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getPanglaoDB.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <section class="function-group" id="regulation">
-<div class="group-heading"><h3>Regulatory signatures</h3></div><div class="card-grid">
-<article class="function-card" id="getCollecTRI" data-category="regulation">
-<div class="card-top"><a class="function-name" href="#getCollecTRI">getCollecTRI()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>CollecTRI signed regulons</h4><p>Human transcription factor targets. Regulation signs are in <code>$network</code>.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getCollecTRI()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getCollecTRI.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getPROGENy" data-category="regulation">
-<div class="card-top"><a class="function-name" href="#getPROGENy">getPROGENy()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>PROGENy pathway footprints</h4><p>Human and mouse targets. Weights and P values are in <code>$network</code>.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getPROGENy(&quot;mouse&quot;, top = 50)</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getPROGENy.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+<h2>Regulatory signatures</h2><div class="function-list">
+<details class="function-card" id="getCollecTRI">
+<summary class="function-summary">
+<code class="function-name">getCollecTRI()</code>
+<span class="function-description">Human transcription factors and their signed target interactions.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getCollecTRI example">Copy</button></div>
+<pre><code>x &lt;- geneset::getCollecTRI()
+head(x$network, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>  source target mor
+1   ABL1    BAX   1
+2   ABL1   BCL2  -1
+3   ABL1   BCL6  -1</code></pre></div>
+<p class="result">$network includes the transcription factor, target gene symbol, and regulation sign.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getCollecTRI.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getPROGENy">
+<summary class="function-summary">
+<code class="function-name">getPROGENy()</code>
+<span class="function-description">Weighted downstream signatures of pathway activity.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getPROGENy example">Copy</button></div>
+<pre><code>x &lt;- geneset::getPROGENy(&quot;mouse&quot;, top = 50)
+head(x$network, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>    source  target   weight      p_value
+1 Androgen Tmprss2 11.49063 2.384806e-47
+2 Androgen  Nkx3-1 10.62255 2.205102e-44
+3 Androgen  Mboat2 10.47273 4.632376e-44</code></pre></div>
+<p class="result">$network contains pathways, target gene symbols, weights, and P values. top limits targets per pathway.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getPROGENy.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <section class="function-group" id="disease">
-<div class="group-heading"><h3>Disease and phenotype</h3></div><div class="card-grid">
-<article class="function-card" id="getDO" data-category="disease">
-<div class="card-top"><a class="function-name" href="#getDO">getDO()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Disease Ontology</h4><p>Human disease gene sets grouped by Disease Ontology terms.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getDO()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getDO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getDisGeNET" data-category="disease">
-<div class="card-top"><a class="function-name" href="#getDisGeNET">getDisGeNET()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>DisGeNET</h4><p>Human disease associations from the available 2022 archive.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getDisGeNET()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getDisGeNET.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getNCG" data-category="disease">
-<div class="card-top"><a class="function-name" href="#getNCG">getNCG()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Network of Cancer Genes</h4><p>Human cancer gene sets. The default edition is v7.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getNCG()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getNCG.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getCOVID19" data-category="disease">
-<div class="card-top"><a class="function-name" href="#getCOVID19">getCOVID19()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>COVID-19 clinical signatures</h4><p>Human expression signatures from clinical studies.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getCOVID19()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getCOVID19.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getHPO" data-category="disease">
-<div class="card-top"><a class="function-name" href="#getHPO">getHPO()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Human Phenotype Ontology</h4><p>Human phenotype associations use NCBI Gene IDs.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getHPO()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getHPO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="getOrphadata" data-category="disease">
-<div class="card-top"><a class="function-name" href="#getOrphadata">getOrphadata()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Orphadata</h4><p>Gene sets for human rare disorders.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div><pre><code>x &lt;- geneset::getOrphadata()</code></pre></div>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getOrphadata.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+<h2>Disease and phenotype</h2><div class="function-list">
+<details class="function-card" id="getDO">
+<summary class="function-summary">
+<code class="function-name">getDO()</code>
+<span class="function-description">Human genes grouped by Disease Ontology terms.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getDO example">Copy</button></div>
+<pre><code>x &lt;- geneset::getDO()
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getDO.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getDisGeNET">
+<summary class="function-summary">
+<code class="function-name">getDisGeNET()</code>
+<span class="function-description">Human disease associations from the available DisGeNET archive.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getDisGeNET example">Copy</button></div>
+<pre><code>x &lt;- geneset::getDisGeNET()
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>        id  gene
+1 C0000727  1468
+2 C0000727  4210
+3 C0000729 54808</code></pre></div>
+<p class="result">$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getDisGeNET.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getNCG">
+<summary class="function-summary">
+<code class="function-name">getNCG()</code>
+<span class="function-description">Human cancer genes from the Network of Cancer Genes.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getNCG example">Copy</button></div>
+<pre><code>x &lt;- geneset::getNCG(edition = &quot;v7&quot;)
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains cancer–gene pairs for the selected NCG edition.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getNCG.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getCOVID19">
+<summary class="function-summary">
+<code class="function-name">getCOVID19()</code>
+<span class="function-description">Human expression signatures from COVID-19 clinical studies.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getCOVID19 example">Copy</button></div>
+<pre><code>x &lt;- geneset::getCOVID19()
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<p class="availability">Available after the first public snapshot.</p>
+<p class="result">$geneset contains term–gene pairs with gene symbols. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getCOVID19.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getHPO">
+<summary class="function-summary">
+<code class="function-name">getHPO()</code>
+<span class="function-description">Human genes grouped by phenotype terms.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getHPO example">Copy</button></div>
+<pre><code>x &lt;- geneset::getHPO()
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>          id gene
+1 HP:0000007   10
+2 HP:0001939   10
+3 HP:0002460   16</code></pre></div>
+<p class="result">$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getHPO.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="getOrphadata">
+<summary class="function-summary">
+<code class="function-name">getOrphadata()</code>
+<span class="function-description">Human genes associated with rare disorders in Orphanet.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy getOrphadata example">Copy</button></div>
+<pre><code>x &lt;- geneset::getOrphadata()
+head(x$geneset, 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>            id gene
+1    ORPHA:100  472
+2   ORPHA:1000 8943
+3 ORPHA:100006  351</code></pre></div>
+<p class="result">$geneset contains term–gene pairs with NCBI Gene IDs. $geneset_name contains term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/getOrphadata.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <section class="function-group" id="discover">
-<div class="group-heading"><h3>Coverage, versions and library search</h3></div><div class="card-grid">
-<article class="function-card" id="annotationCatalog" data-category="discover">
-<div class="card-top"><a class="function-name" href="#annotationCatalog">annotationCatalog()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Check coverage for a species</h4><p>See which collections are available and which gene identifiers they use.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy annotationCatalog example">Copy</button></div><pre><code>catalog &lt;- geneset::annotationCatalog("mouse", source = "go", offline = TRUE)
-head(catalog[, c("source", "organism", "id_type", "access")])</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>source  organism      id_type                      access
-go      Mus musculus  gene symbol / locus / UniProt bundled inventory</code></pre></div>
-<p class="result">Returns a data frame with source, organism, subset, ID type, access route, version and check date. Set offline = FALSE for current published inventories.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/cdc99e8f4dc02df7e6cffcfa3c8ca48dd2cbce4b/man/annotationCatalog.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="annotationCoverage" data-category="discover">
-<div class="card-top"><a class="function-name" href="#annotationCoverage">annotationCoverage()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Check your gene IDs before enrichment</h4><p>Measure matching for a selected gene list and, optionally, an experimental background.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy annotationCoverage example">Copy</button></div><pre><code>x &lt;- geneset::getWiki("human")
-ids &lt;- c(x$geneset[[2]][1], "example_id")
-report &lt;- geneset::annotationCoverage(x, genes = ids)
-report</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>  id_type total matched fraction
-NCBI Gene     2       1      0.5</code></pre></div>
-<p class="result">Returns counts and fractions of matched identifiers. Pass <code>background = tested_ids</code> to check the background. Use <code>details = TRUE</code> to list unmatched IDs.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/cdc99e8f4dc02df7e6cffcfa3c8ca48dd2cbce4b/man/annotationCoverage.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="annotationVersions" data-category="discover">
-<div class="card-top"><a class="function-name" href="#annotationVersions">annotationVersions()</a></div>
-<h4>Find and pin an annotation release</h4><p>List available WikiPathways snapshots, then load the release you chose.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy annotationVersions example">Copy</button></div><pre><code>versions &lt;- geneset::annotationVersions("wikipathway")
-head(versions)
-x &lt;- geneset::getWiki("human", version = versions$id[1])</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id                         date        version       latest
-2026-12-01-806461a1b52c     2026-12-01  806461a1b52c  TRUE</code></pre></div>
-<p class="result">Returns a table of release IDs, snapshot dates, content versions, and the default release. The preview also accepts offline = TRUE to list cached versions.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/annotationVersions.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="enrichrLibraries" data-category="discover">
-<div class="card-top"><a class="function-name" href="#enrichrLibraries">enrichrLibraries()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Browse the Enrichr catalog</h4><p>Check exact library names and their size before downloading a collection.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy enrichrLibraries example">Copy</button></div><pre><code>libraries &lt;- geneset::enrichrLibraries(
-  "human", search = "CellMarker|Azimuth|LINCS|ChEA"
+<h2>Coverage, versions and library search</h2><div class="function-list">
+<details class="function-card" id="annotationCatalog">
+<summary class="function-summary">
+<code class="function-name">annotationCatalog()</code>
+<span class="function-description">Find collections for a species and see which IDs they use.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy annotationCatalog example">Copy</button></div>
+<pre><code>library(geneset)
+catalog &lt;- geneset::annotationCatalog(
+  &quot;mouse&quot;, source = &quot;go&quot;, offline = TRUE
 )
-head(libraries$library)</code></pre></div>
-<p class="result">Returns matching names from the available catalog. Pass a name to <code>getEnrichrdb()</code> or set <code>refresh = FALSE</code> to search the cached inventory.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/c95d15db977c64eecbdd8f5102ea8b93a5e9eece/man/enrichrLibraries.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+head(catalog[c(&quot;source&quot;, &quot;organism&quot;, &quot;id_type&quot;)], 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>  source     organism                       id_type
+1     go Mus musculus gene symbol / locus / UniProt
+2     go Mus musculus gene symbol / locus / UniProt
+3     go Mus musculus gene symbol / locus / UniProt</code></pre></div>
+<p class="result">A data frame of sources, species, subsets, ID types, and available versions.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/annotationCatalog.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="annotationCoverage">
+<summary class="function-summary">
+<code class="function-name">annotationCoverage()</code>
+<span class="function-description">Check how many input IDs match a collection before enrichment.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy annotationCoverage example">Copy</button></div>
+<pre><code>x &lt;- geneset::makeGeneSet(data.frame(
+  id = c(&quot;ifn&quot;, &quot;ifn&quot;), gene = c(&quot;ISG15&quot;, &quot;MX1&quot;)
+))
+geneset::annotationCoverage(x, genes = c(&quot;ISG15&quot;, &quot;TP53&quot;))</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>  total matched fraction
+1     2       1      0.5</code></pre></div>
+<p class="result">A data frame of total IDs, matches, and the matched fraction. You can also supply an experimental background.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/annotationCoverage.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="annotationVersions">
+<summary class="function-summary">
+<code class="function-name">annotationVersions()</code>
+<span class="function-description">Find available release IDs to reuse in your analysis.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy annotationVersions example">Copy</button></div>
+<pre><code>versions &lt;- geneset::annotationVersions(&quot;wikipathway&quot;)
+head(versions[c(&quot;id&quot;, &quot;date&quot;, &quot;latest&quot;)], 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>                       id       date latest
+1 2026-12-01-806461a1b52c 2026-12-01   TRUE
+2 2026-12-01-90b0a146baaf 2026-12-01  FALSE</code></pre></div>
+<p class="result">A data frame with the release ID and date. Pass the chosen id to a getter&#x27;s version argument.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/annotationVersions.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="enrichrLibraries">
+<summary class="function-summary">
+<code class="function-name">enrichrLibraries()</code>
+<span class="function-description">Search Enrichr for the exact name of a library.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy enrichrLibraries example">Copy</button></div>
+<pre><code>libraries &lt;- geneset::enrichrLibraries(
+  &quot;human&quot;, refresh = FALSE, search = &quot;CellMarker|ChEA&quot;
+)
+head(libraries[&quot;library&quot;], 3)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>                                     library
+20                 CellMarker_Augmented_2021
+21                                 ChEA_2016
+44 ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X</code></pre></div>
+<p class="result">A data frame of matching library names and coverage statistics. Use a library name with getEnrichrdb().</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/enrichrLibraries.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <section class="function-group" id="build">
-<div class="group-heading"><h3>Build your own sets</h3></div><div class="card-grid">
-<article class="function-card" id="makeGeneSet" data-category="build">
-<div class="card-top"><a class="function-name" href="#makeGeneSet">makeGeneSet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Make custom gene sets</h4><p>Give a file path, a folder path or a vector of selected paths. Supports GMT, CSV, TSV, tab-delimited TXT and Excel, as well as R data frames.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy makeGeneSet example">Copy</button></div><pre><code>sets &lt;- geneset::makeGeneSet("my_gmt_folder/")
-head(sets$geneset_name)</code></pre></div>
-<p class="result">Pass <code>sets</code> to genekitr as <code>geneset</code>. Use matching gene IDs in your input and background or ranking.</p>
-<a class="reference-link" href="quick-start.html#make-your-own-gene-sets">Worked example <span aria-hidden="true">↗</span></a>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/1fed38c45c9da7b0b48987d6729b3c40ce4a7050/man/makeGeneSet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="buildGO" data-category="build">
-<div class="card-top"><a class="function-name" href="#buildGO">buildGO()</a></div>
-<h4>Build GO sets for your own organism</h4><p>Use a gene-to-GO table or import InterProScan or eggNOG-mapper results. Install GO.db and AnnotationDbi with BiocManager for this example.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy buildGO example">Copy</button></div><pre><code>mapping &lt;- data.frame(
-  gene_id = c("gene01", "gene02"),
-  go_id = c("GO:0004672", "GO:0006468")
+<h2>Build your own sets</h2><div class="function-list">
+<details class="function-card" id="makeGeneSet">
+<summary class="function-summary">
+<code class="function-name">makeGeneSet()</code>
+<span class="function-description">Turn your own table, GMT file, or folder of files into a collection.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy makeGeneSet example">Copy</button></div>
+<pre><code>members &lt;- data.frame(
+  id = c(&quot;ifn&quot;, &quot;ifn&quot;, &quot;cycle&quot;),
+  gene = c(&quot;ISG15&quot;, &quot;MX1&quot;, &quot;CDK1&quot;)
 )
-sets &lt;- geneset::buildGO(mapping, "Example species", propagate = FALSE)
-names(sets)
-sets$mf$geneset</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>[1] "bp" "mf"
-id          gene
-GO:0004672  gene01</code></pre></div>
-<p class="result">Returns a list of GO aspects. Each aspect has memberships and names. Supply output_dir to save checksummed files and getGO(annotation_dir = ...) to reload them.</p>
-<a class="reference-link" href="custom-species-go.html">Tutorial from a species name</a> · <a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/buildGO.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
-<article class="function-card" id="buildComplexPortal" data-category="build">
-<div class="card-top"><a class="function-name" href="#buildComplexPortal">buildComplexPortal()</a></div>
-<h4>Import a Complex Portal file</h4><p>Use the official ComplexTab export for one species. This example downloads the human export.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy buildComplexPortal example">Copy</button></div><pre><code>file &lt;- tempfile(fileext = ".tsv")
-url &lt;- paste0("https://ftp.ebi.ac.uk/pub/databases/intact/complex/",
-              "current/complextab/9606.tsv")
-download.file(url, file, mode = "wb")
-x &lt;- geneset::buildComplexPortal(file, org = "human")
-head(x$geneset)</code></pre></div>
-<div class="output"><span class="output-label">Example output</span><pre><code>id     gene
-CPX-1  P84022</code></pre></div>
-<p class="result">Returns protein complex membership using UniProt accessions, plus descriptions and evidence.</p>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/master/man/buildComplexPortal.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
-</article>
+x &lt;- geneset::makeGeneSet(members, org = &quot;human&quot;)
+x$geneset</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>     id  gene
+1   ifn ISG15
+2   ifn   MX1
+3 cycle  CDK1</code></pre></div>
+<p class="result">$geneset contains one row per set–gene pair. Pass the object to genekitr as geneset.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/makeGeneSet.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="buildGO">
+<summary class="function-summary">
+<code class="function-name">buildGO()</code>
+<span class="function-description">Build GO sets from a mapping table, eggNOG, or InterProScan.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy buildGO example">Copy</button></div>
+<pre><code>mapping &lt;- data.frame(
+  gene_id = c(&quot;gene_001&quot;, &quot;gene_002&quot;),
+  go_id = c(&quot;GO:0006468&quot;, &quot;GO:0004672&quot;)
+)
+x &lt;- geneset::buildGO(mapping, org = &quot;Example species&quot;, propagate = FALSE)
+print(names(x))
+print(x$bp$geneset)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>[1] &quot;bp&quot; &quot;mf&quot;
+          id     gene
+1 GO:0006468 gene_001</code></pre></div>
+<p class="result">A list of available GO aspects. Each aspect contains memberships and term labels.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/buildGO.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="buildComplexPortal">
+<summary class="function-summary">
+<code class="function-name">buildComplexPortal()</code>
+<span class="function-description">Build protein complex sets from a local ComplexTab export.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy buildComplexPortal example">Copy</button></div>
+<pre><code>file &lt;- tempfile(fileext = &quot;.tsv&quot;)
+writeLines(c(
+  paste(&quot;#Complex ac&quot;, &quot;Recommended name&quot;, &quot;Taxonomy identifier&quot;,
+        &quot;Expanded participant list&quot;, &quot;Evidence Code&quot;, sep = &quot;\t&quot;),
+  paste(&quot;CPX-1&quot;, &quot;Example complex&quot;, &quot;9606&quot;,
+        &quot;P84022(1)|P00533(1)&quot;, &quot;ECO:0000353&quot;, sep = &quot;\t&quot;)
+), file)
+x &lt;- geneset::buildComplexPortal(file, org = &quot;human&quot;)
+print(x$geneset)
+print(x$evidence)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>     id   gene
+1 CPX-1 P84022
+2 CPX-1 P00533
+     id        code
+1 CPX-1 ECO:0000353</code></pre></div>
+<p class="result">$geneset contains complex–protein pairs. $evidence contains evidence codes. The example uses a small demonstration file.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/buildComplexPortal.Rd">Arguments and options</a>
+</div></details>
 </div></section>
 <!-- END FUNCTION GROUPS -->
 <p>Earlier entry points. <a id="getReferenceSet" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getReferenceSet.Rd"><code>getReferenceSet()</code></a> · <a id="getRegulatorySet" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getRegulatorySet.Rd"><code>getRegulatorySet()</code></a> · <a id="getBrainMarkers" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getBrainMarkers.Rd"><code>getBrainMarkers()</code></a> · <a id="getHgDisease" href="https://github.com/reedliu/geneset/blob/9ebce907f00ffcc6343af606ee96bdcbd37030e8/man/getHgDisease.Rd"><code>getHgDisease()</code></a></p>
