@@ -106,6 +106,7 @@ catalog_snapshot <- function(index) {
   }
   subset <- NA_character_
   id_type <- "NCBI Gene"
+  if (source %in% names(reference_id_type)) id_type <- reference_id_type[[source]]
   organism <- switch(source,
     go = {
       subset <- dirname(paths)

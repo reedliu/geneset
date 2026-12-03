@@ -1,5 +1,6 @@
 annotation_indexes <- new.env(parent = emptyenv())
-managed_annotations <- c("complexportal", "go", "reactome", "wikipathway", "hpo", "orphadata",
+managed_annotations <- c("interpro", "bgee", "hpa", "rhea",
+                         "complexportal", "go", "reactome", "wikipathway", "hpo", "orphadata",
                          "do", "covid19_clinical", "ncg_v6", "ncg_v7", "disgenet")
 
 annotation_sha256 <- function(path) {
@@ -102,7 +103,7 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
     annotation$id_type <- "NCBI Gene"
   }
   if (index$source == "progeny") annotation$id_type <- "SYMBOL"
-  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution", "status", "archive_modified_date")
+  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution", "status", "archive_modified_date", "protein_reference_version")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
   attr(tables, "annotation") <- annotation
@@ -138,7 +139,8 @@ annotation_base_urls <- function(source) {
 annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
                                            "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed",
                                            "complexportal", "collectri", "progeny", "brain_markers",
-                                           "do", "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet"),
+                                           "do", "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet",
+                                           "interpro", "bgee", "hpa", "rhea"),
                                org = "human", library = NULL, data_dir = NULL,
                                offline = FALSE) {
   source <- match.arg(source)
@@ -220,7 +222,7 @@ annotation_dates_message <- function(annotation) {
   }
 }
 
-versioned_gene_sets <- function(source, paths, data_dir, method, version) {
+versioned_gene_sets <- function(source, paths, data_dir, method, version, offline = FALSE) {
   pins <- getOption("geneset.annotation_versions")
   pin <- version
   if (is.null(pin) && source %in% names(pins)) pin <- pins[[source]]
@@ -231,7 +233,8 @@ versioned_gene_sets <- function(source, paths, data_dir, method, version) {
   }
 
   for (base_url in annotation_base_urls(source)) {
-    result <- read_published_gene_sets(source, paths, data_dir, method, pin, base_url)
+    result <- read_published_gene_sets(source, paths, data_dir, method, pin, base_url,
+                                       offline = offline)
     if (!is.null(result)) return(result)
   }
   if (!is.null(pin)) {
