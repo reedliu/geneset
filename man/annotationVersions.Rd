@@ -8,7 +8,7 @@ annotationVersions(
   source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb",
     "mesh_gene2pubmed", "complexportal", "collectri", "progeny", "brain_markers",
     "do", "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet",
-    "interpro", "bgee", "hpa", "rhea"),
+    "interpro", "bgee", "hpa", "rhea", "string"),
   org = "human",
   library = NULL,
   data_dir = NULL,

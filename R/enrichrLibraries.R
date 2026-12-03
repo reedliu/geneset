@@ -8,12 +8,14 @@
 #' @return A data frame of library names and coverage statistics. The
 #'   `catalog` attribute records its source, retrieval date and whether it
 #'   was read from cache.
+#' @param search Optional case-insensitive regular expression for library names.
 #' @md
 #' @export
 #' @examples
 #' libraries <- enrichrLibraries("human", refresh = FALSE)
 #' head(libraries)
-enrichrLibraries <- function(org = "human", data_dir = NULL, refresh = TRUE) {
+#' enrichrLibraries("human", refresh = FALSE, search = "CellMarker|LINCS|ChEA")
+enrichrLibraries <- function(org = "human", data_dir = NULL, refresh = TRUE, search = NULL) {
   org <- normalize_enrichr_org(org)
   if (!is.logical(refresh) || length(refresh) != 1L || is.na(refresh)) {
     stop("'refresh' must be TRUE or FALSE.", call. = FALSE)
@@ -48,6 +50,10 @@ enrichrLibraries <- function(org = "human", data_dir = NULL, refresh = TRUE) {
     table <- geneset::enrichr_metadata
     table <- table[table$organism == org, , drop = FALSE]
     info <- list(source = "bundled enrichr_metadata", date = NA_character_, cached = TRUE)
+  }
+  if (!is.null(search)) {
+    search <- custom_go_label(search, "search")
+    table <- table[grepl(search, table$library, ignore.case = TRUE), , drop = FALSE]
   }
   attr(table, "catalog") <- info
   table

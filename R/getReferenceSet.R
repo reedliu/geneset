@@ -1,6 +1,6 @@
 #' Get a versioned reference gene-set collection
 #'
-#' @param source Database to use. Choose InterPro, Bgee, HPA, or Rhea.
+#' @param source Database to use. Choose InterPro, Bgee, HPA, Rhea, or STRING.
 #' @param org Human or mouse. HPA is available for human.
 #' @param version Release ID from [annotationVersions()] or `"latest"`.
 #' @param data_dir Data cache location.
@@ -11,11 +11,13 @@
 #'   UniProtKB proteins. Bgee groups gold-quality present calls by anatomy.
 #'   HPA uses main subcellular protein locations. Rhea groups reviewed
 #'   UniProtKB proteins by master reaction. Bgee and HPA use Ensembl gene IDs.
-#'   InterPro and Rhea use UniProt accessions. Use the same identifiers for
+#'   InterPro and Rhea use UniProt accessions. STRING contains local network
+#'   clusters and uses Ensembl protein IDs without the STRING taxonomy prefix.
+#'   Use the same identifiers for
 #'   enrichment input and background.
 #' @md
 #' @export
-getReferenceSet <- function(source = c("interpro", "bgee", "hpa", "rhea"),
+getReferenceSet <- function(source = c("interpro", "bgee", "hpa", "rhea", "string"),
                             org = "human", version = NULL, data_dir = NULL,
                             offline = FALSE) {
   source <- match.arg(source)
@@ -40,4 +42,5 @@ getReferenceSet <- function(source = c("interpro", "bgee", "hpa", "rhea"),
   invisible(result)
 }
 
-reference_id_type <- c(interpro = "UNIPROT", bgee = "ENSEMBL", hpa = "ENSEMBL", rhea = "UNIPROT")
+reference_id_type <- c(interpro = "UNIPROT", bgee = "ENSEMBL", hpa = "ENSEMBL",
+                       rhea = "UNIPROT", string = "ENSEMBLPROT")

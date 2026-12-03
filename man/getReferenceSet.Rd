@@ -5,7 +5,7 @@
 \title{Get a versioned reference gene-set collection}
 \usage{
 getReferenceSet(
-  source = c("interpro", "bgee", "hpa", "rhea"),
+  source = c("interpro", "bgee", "hpa", "rhea", "string"),
   org = "human",
   version = NULL,
   data_dir = NULL,
@@ -13,7 +13,7 @@ getReferenceSet(
 )
 }
 \arguments{
-\item{source}{Database to use. Choose InterPro, Bgee, HPA, or Rhea.}
+\item{source}{Database to use. Choose InterPro, Bgee, HPA, Rhea, or STRING.}
 
 \item{org}{Human or mouse. HPA is available for human.}
 
@@ -35,7 +35,9 @@ InterPro contains protein families and domains from reviewed
 UniProtKB proteins. Bgee groups gold-quality present calls by anatomy.
 HPA uses main subcellular protein locations. Rhea groups reviewed
 UniProtKB proteins by master reaction. Bgee and HPA use Ensembl gene IDs.
-InterPro and Rhea use UniProt accessions. Use the same identifiers for
+InterPro and Rhea use UniProt accessions. STRING contains local network
+clusters and uses Ensembl protein IDs without the STRING taxonomy prefix.
+Use the same identifiers for
 enrichment input and background.
 }
 % Please edit documentation in R/getReferenceSet.R
