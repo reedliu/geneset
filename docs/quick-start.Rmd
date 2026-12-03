@@ -224,9 +224,63 @@ my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 
 ### Get a gene-to-GO file
 
-For a species with a published annotation, use a table with `gene_id` and `go_id` columns. For example, the *Lingula anatina* v3.0 proteome has a published eggNOG-mapper file named `lan_v3.0.eggnog.emapper.annotations`. [Lingula reference files](https://doi.org/10.5281/zenodo.16916709)
+If you already have GO annotations, pass a two-column `gene_id` and `go_id` table, an eggNOG-mapper `.emapper.annotations` file, or an InterProScan TSV containing GO terms to `buildGO()`. To try the R steps with the published *Lingula anatina* v3.0 annotation, download `lan_v3.0.eggnog.emapper.annotations` and go to [Build, inspect and save](#build-inspect-and-save). [Lingula reference files](https://doi.org/10.5281/zenodo.16916709)
 
-If you start with a protein FASTA, use InterProScan with `--goterms` or eggNOG-mapper to generate the annotation file. Keep the FASTA IDs consistent with the IDs in your analysis. [InterProScan TSV format](https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv) · [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper)
+If you start with a protein FASTA, generate GO annotations with eggNOG-mapper or InterProScan with `--goterms`. Use the same identifiers in your FASTA and your analysis. [InterProScan TSV format](https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv)
+
+<details id="lingula-from-fasta">
+<summary>From protein FASTA to GO gene sets with eggNOG-mapper</summary>
+
+**1. Download the reference proteins.** Search for your species and use the proteome for the same assembly as your experiment. For *Lingula anatina* v3.0, download `lan_v3.0_pep.fasta` into your working folder. In Terminal, change to that folder and count the FASTA headers. The example has 29,458 protein sequences with IDs such as `g1.t1`. [Lingula reference files](https://doi.org/10.5281/zenodo.16916709)
+
+```bash
+grep -c '^>' lan_v3.0_pep.fasta
+```
+
+**2. Set up eggNOG-mapper on Linux.** Install eggNOG-mapper 2.1.12 and prepare its 5.0.2 database once. Allow about 65 GB of disk space if you keep both the archives and the extracted database. If your server already has this database, use that directory in the next step. If the download script cannot reach its host, get `eggnog.db.gz`, `eggnog_proteins.dmnd.gz` and `eggnog.taxa.tar.gz` from the EMBL directory and extract them into `eggnog-db`. [eggNOG-mapper 2.1.12](https://github.com/eggnogdb/eggnog-mapper/tree/2.1.12) · [EMBL database files](https://eggnog5.embl.de/download/emapperdb-5.0.2/)
+
+```bash
+conda create -n geneset-eggnog -c conda-forge -c bioconda eggnog-mapper=2.1.12
+conda activate geneset-eggnog
+mkdir -p eggnog-db
+download_eggnog_data.py -y --data_dir eggnog-db
+```
+
+**3. Annotate the proteome.** Run the command from the FASTA folder. For your own species, change the FASTA name after `-i` and the output prefix after `-o`. The run produces `lingula-server.emapper.annotations`. Its `#query` and `GOs` columns contain the protein IDs and GO terms.
+
+```bash
+emapper.py -m diamond --itype proteins -i lan_v3.0_pep.fasta \
+  --data_dir eggnog-db --cpu 8 -o lingula-server
+grep -m 1 '^#query' lingula-server.emapper.annotations
+```
+
+**4. Save and reopen the GO sets in R.** Copy the annotation file to your RStudio project folder. Install the R dependencies in the next section, then run the code below. `propagate = FALSE` keeps the GO assignments supplied by eggNOG-mapper. The result contains BP, CC and MF, and you can reopen any of them from `lingula_go`.
+
+```{r lingula-from-fasta, eval=FALSE}
+lingula <- geneset::buildGO(
+  "lingula-server.emapper.annotations",
+  org = "Lingula anatina",
+  id_type = "protein_id",
+  output_dir = "lingula_go",
+  propagate = FALSE
+)
+names(lingula)
+bp <- geneset::getGO(ont = "bp", annotation_dir = "lingula_go")
+head(bp$geneset, 3)
+```
+
+**5. Use the sets in genekitr.** Put one protein ID per line in each of the two text files. The first file contains the proteins selected in your analysis. The second contains all tested proteins. Use the same FASTA IDs in both files.
+
+```{r lingula-ora, eval=FALSE}
+foreground <- scan("significant_proteins.txt", what = "", quiet = TRUE)
+background <- scan("tested_proteins.txt", what = "", quiet = TRUE)
+ora <- genekitr::genORA(id = foreground, geneset = bp, universe = background)
+head(ora)
+```
+
+Our run annotated the full reference FASTA in about 1 hour 50 minutes on 8 threads after the database was ready. Rebuilding with GO.db 3.23.1 yielded GO gene sets covering 15,586 of the 29,458 proteins. The installed GO vocabulary determines which GO IDs can be retained.
+
+</details>
 
 ### Build, inspect and save
 
