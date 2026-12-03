@@ -35,7 +35,7 @@
         <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
         <pre><code>remotes::install_github(
   "reedliu/geneset",
-  ref = "450411c480a619927537a469afc81ff0240d1c98"
+  ref = "1fed38c45c9da7b0b48987d6729b3c40ce4a7050"
 )</code></pre>
       </div>
     </details>
@@ -171,12 +171,12 @@ NCBI Gene     2       1      0.5</code></pre></div>
 <section class="function-group" id="build"><div class="group-heading"><h3>Build your own sets</h3><p>Use a membership table, functional annotations or a protein complex export.</p></div><div class="card-grid">
 <article class="function-card" id="makeGeneSet" data-category="build">
 <div class="card-top"><a class="function-name" href="#makeGeneSet">makeGeneSet()</a><a class="preview-tag" href="#preview-install">Preview</a></div>
-<h4>Make custom gene sets</h4><p>Use a CSV, TSV, tab-delimited TXT, Excel workbook or R data frame with <code>id</code> and <code>gene</code> headers. GMT files use one row per set.</p>
-<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy makeGeneSet example">Copy</button></div><pre><code>sets &lt;- geneset::makeGeneSet("my_sets.xlsx", org = "human", sheet = "Sets")
+<h4>Make custom gene sets</h4><p>Give a file path, a folder path or a vector of selected paths. Supports GMT, CSV, TSV, tab-delimited TXT and Excel, as well as R data frames.</p>
+<div class="code-shell"><div class="code-head"><span>R</span><button class="copy-code" type="button" hidden aria-label="Copy makeGeneSet example">Copy</button></div><pre><code>sets &lt;- geneset::makeGeneSet("my_gmt_folder/")
 head(sets$geneset_name)</code></pre></div>
 <p class="result">Pass <code>sets</code> to genekitr as <code>geneset</code>. Use matching gene IDs in your input and background or ranking.</p>
 <a class="reference-link" href="quick-start.html#make-your-own-gene-sets">Worked example <span aria-hidden="true">↗</span></a>
-<a class="reference-link" href="https://github.com/reedliu/geneset/blob/450411c480a619927537a469afc81ff0240d1c98/man/makeGeneSet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/1fed38c45c9da7b0b48987d6729b3c40ce4a7050/man/makeGeneSet.Rd">Arguments and options <span aria-hidden="true">↗</span></a>
 </article>
 <article class="function-card" id="buildGO" data-category="build">
 <div class="card-top"><a class="function-name" href="#buildGO">buildGO()</a></div>

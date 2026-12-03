@@ -29,7 +29,7 @@ collection catalog, ID coverage checks and makeGeneSet().
 
 ``` r
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "450411c480a619927537a469afc81ff0240d1c98")
+remotes::install_github("reedliu/geneset", ref = "1fed38c45c9da7b0b48987d6729b3c40ce4a7050")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the
@@ -180,10 +180,10 @@ names are Entrez IDs and the values are the `t` statistics.
 ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
-#>            ID       NES    p.adjust
-#> WP2446 WP2446 -3.042910 1.00375e-08
-#> WP466   WP466 -2.758092 1.00375e-08
-#> WP179   WP179 -2.733627 1.00375e-08
+#>            ID       NES     p.adjust
+#> WP2446 WP2446 -3.068713 1.147143e-08
+#> WP179   WP179 -2.741646 1.147143e-08
+#> WP466   WP466 -2.722814 1.147143e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -239,18 +239,23 @@ cell_cycle  na  CDK1    CCNB1
 
 ### Build and inspect the collection
 
-Pass the file path to `makeGeneSet()`. Excel files use the first
-worksheet by default. Use `sheet` to select a worksheet by name or
-number. Install `readxl` once for Excel import. Keep gene IDs with
-leading zeros as text in your workbook.
+Give `makeGeneSet()` a file path, a folder, or the paths of the files
+you selected. A folder imports its top-level CSV, TSV, TXT, Excel and
+GMT files as one collection. Shared set IDs get a filename prefix such
+as `lab::IFN`.
 
 ``` r
-makeGeneSet("my_sets.txt", org = "human")
-makeGeneSet("my_sets.xlsx", org = "human", sheet = "Sets")
-makeGeneSet("my_sets.gmt", org = "human")
+makeGeneSet("my_sets.gmt")
+makeGeneSet("my_gmt_folder/")
+makeGeneSet(c("lab.gmt", "published.gmt"))
+
+makeGeneSet("my_sets.txt")
+makeGeneSet("my_sets.xlsx", sheet = "Sets")
 ```
 
-The worked example below uses an R data frame.
+Excel import uses `readxl` and reads the first sheet by default. Keep
+IDs with leading zeros as text. The worked example below uses an R data
+frame.
 
 ``` r
 members <- data.frame(
@@ -296,9 +301,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.859519 6.010111e-05
-#> lipid           lipid -1.553665 5.874756e-02
-#> interferon interferon  1.302831 1.766917e-01
+#> cell_cycle cell_cycle -1.900822 9.251066e-05
+#> lipid           lipid -1.588175 5.173143e-02
+#> interferon interferon  1.274406 2.164179e-01
 ```
 
 ## Build GO gene sets for your species
