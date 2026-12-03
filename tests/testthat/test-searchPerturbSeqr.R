@@ -32,3 +32,24 @@ test_that("ranked search balances the two arms and ignores ambiguous genes", {
   expect_error(searchPerturbSeqr(ranks = ranks, sets = sets, min_size = 3),
                "No pairs")
 })
+
+test_that("standardized scores use matched arm sizes and can show one-sided matches", {
+  sets <- makeGeneSet(data.frame(
+    id = c("both up", "both up", "both down", "one side up", "one side down"),
+    gene = c("G7", "G8", "G1", "G8", "G5")
+  ))
+  ranks <- setNames(seq_len(8), paste0("G", 1:8))
+  scores <- stats::qnorm((seq_len(8) - 0.5) / 8)
+  same <- searchPerturbSeqr(ranks = ranks, sets = sets, min_size = 1,
+                            method = "standardized")
+  expect_identical(same$signature, "both")
+  expect_equal(same$score, (mean(scores[7:8]) - scores[1]) /
+                 sqrt(stats::var(scores) * (1 / 2 + 1)))
+
+  reversed <- searchPerturbSeqr(ranks = -ranks, sets = sets, min_size = 1,
+                                method = "standardized", direction = "reverse",
+                                require_both = FALSE)
+  expect_identical(reversed$signature, c("both", "one side"))
+  expect_equal(reversed$score[1], -same$score)
+  expect_gt(reversed$down_score[2], 0)
+})

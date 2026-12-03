@@ -15,6 +15,11 @@
 #'   The vector can be in any order. Missing and non-finite statistics are omitted.
 #' @param min_size Minimum number of ranked genes required in each direction of
 #'   a reference signature. Used with `ranks` only. Defaults to 10.
+#' @param method Ranked scoring method. `"mean_rank"` uses centered
+#'   percentiles. `"standardized"` uses normal quantiles of the ranks and
+#'   scales the contrast by its random gene-label standard deviation.
+#' @param require_both Require both sides to support the selected direction
+#'   for ranked input. Set to `FALSE` to select by the sign of the total score.
 #' @return A data frame with the signature and library, plus the total overlap
 #'   and adjusted p-value for list input or signed rank scores for ranked input.
 #'   The annotation attribute records the snapshot used when available.
@@ -29,23 +34,35 @@
 #'   between -1 and 1 with average ranks for ties. `up_score` is the mean
 #'   percentile rank of the reference up genes. `down_score` is the negative
 #'   mean percentile rank of the reference down genes. The overall `score`
-#'   is their average. Both scores must be positive for a mimic or negative
-#'   for a reverser. Genes present in both reference directions are excluded.
-#'   The scores describe the strength and direction of the match.
+#'   is their average with `method = "mean_rank"`. With `"standardized"`,
+#'   the side scores are means of centered normal quantiles and the total
+#'   is their sum divided by `sqrt(var(scores) * (1/n_up + 1/n_down))`,
+#'   where each count is the number of matched genes on that side.
+#'   With `require_both = TRUE`, both scores must be positive for a mimic
+#'   or negative for a reverser. Genes present in both reference directions
+#'   are excluded. Ranked scores describe the match and have no P values.
 #'
 #'   Pass a loaded `sets` object to run without a network connection.
 #' @md
 #' @export
 searchPerturbSeqr <- function(up = NULL, down = NULL, direction = c("mimic", "reverse"),
                               n = 10L, sets = NULL, universe = NULL, ranks = NULL,
-                              min_size = 10L) {
+                              min_size = 10L, method = c("mean_rank", "standardized"),
+                              require_both = TRUE) {
   direction <- match.arg(direction)
+  method <- match.arg(method)
+  if (!identical(require_both, TRUE) && !identical(require_both, FALSE)) {
+    stop("'require_both' must be TRUE or FALSE.", call. = FALSE)
+  }
   clean <- function(genes) {
     if (!is.character(genes)) stop("Supply gene symbols as character vectors.", call. = FALSE)
     genes <- toupper(trimws(genes))
     unique(genes[!is.na(genes) & nzchar(genes)])
   }
   if (is.null(ranks)) {
+    if (method != "mean_rank" || !require_both) {
+      stop("'method' and 'require_both' options apply to ranked input.", call. = FALSE)
+    }
     up <- clean(up)
     down <- clean(down)
     if (!length(up) || !length(down) || length(intersect(up, down))) {
@@ -98,7 +115,8 @@ searchPerturbSeqr <- function(up = NULL, down = NULL, direction = c("mimic", "re
 
   if (!is.null(ranks)) {
     result <- rank_perturbation_signatures(ranks, membership, ref_up, ref_down,
-                                           signatures, library, direction, min_size)
+                                           signatures, library, direction, min_size,
+                                           method, require_both)
   } else {
     result <- overlap_perturbation_signatures(up, down, background, membership, size,
                                               ref_up, ref_down, signatures, library, direction)
@@ -136,7 +154,8 @@ overlap_perturbation_signatures <- function(up, down, background, membership, si
 }
 
 rank_perturbation_signatures <- function(ranks, membership, ref_up, ref_down,
-                                         signatures, library, direction, min_size) {
+                                         signatures, library, direction, min_size,
+                                         method, require_both) {
   ref_sets <- c(ref_up, ref_down)
   arm <- match(membership$set, ref_sets)
   keep <- !is.na(arm)
@@ -159,17 +178,30 @@ rank_perturbation_signatures <- function(ranks, membership, ref_up, ref_down,
     stop("No pairs have 'min_size' ranked genes in both directions.", call. = FALSE)
   }
 
-  percentiles <- 2 * (rank(ranks, ties.method = "average") - 1) / (length(ranks) - 1) - 1
-  totals <- rowsum(matrix(percentiles[gene], ncol = 1L), arm, reorder = FALSE)
+  gene_ranks <- rank(ranks, ties.method = "average")
+  if (method == "standardized") {
+    scores <- stats::qnorm((gene_ranks - 0.5) / length(ranks))
+    scores <- scores - mean(scores)
+  } else {
+    scores <- 2 * (gene_ranks - 1) / (length(ranks) - 1) - 1
+  }
+  totals <- rowsum(matrix(scores[gene], ncol = 1L), arm, reorder = FALSE)
   arm_mean <- numeric(length(ref_sets))
   observed <- as.integer(rownames(totals))
   arm_mean[observed] <- totals[, 1L] / size[observed]
-  up_score <- arm_mean[up_index[eligible]]
-  down_score <- -arm_mean[down_index[eligible]]
+  up_index <- up_index[eligible]
+  down_index <- down_index[eligible]
+  up_score <- arm_mean[up_index]
+  down_score <- -arm_mean[down_index]
+  score <- (up_score + down_score) / 2
+  if (method == "standardized") {
+    contrast_sd <- sqrt(stats::var(scores) * (1 / size[up_index] + 1 / size[down_index]))
+    score <- (up_score + down_score) / contrast_sd
+  }
   sign <- if (direction == "mimic") 1 else -1
+  keep <- if (require_both) sign * up_score > 0 & sign * down_score > 0 else sign * score > 0
   result <- data.frame(signature = signatures[eligible], library = library,
-                       score = (up_score + down_score) / 2,
-                       up_score = up_score, down_score = down_score)
-  result <- result[sign * up_score > 0 & sign * down_score > 0, , drop = FALSE]
+                       score = score, up_score = up_score, down_score = down_score)
+  result <- result[keep, , drop = FALSE]
   result[order(-sign * result$score, result$signature), , drop = FALSE]
 }

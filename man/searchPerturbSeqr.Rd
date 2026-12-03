@@ -12,7 +12,9 @@ searchPerturbSeqr(
   sets = NULL,
   universe = NULL,
   ranks = NULL,
-  min_size = 10L
+  min_size = 10L,
+  method = c("mean_rank", "standardized"),
+  require_both = TRUE
 )
 }
 \arguments{
@@ -37,6 +39,13 @@ The vector can be in any order. Missing and non-finite statistics are omitted.}
 
 \item{min_size}{Minimum number of ranked genes required in each direction of
 a reference signature. Used with \code{ranks} only. Defaults to 10.}
+
+\item{method}{Ranked scoring method. \code{"mean_rank"} uses centered
+percentiles. \code{"standardized"} uses normal quantiles of the ranks and
+scales the contrast by its random gene-label standard deviation.}
+
+\item{require_both}{Require both sides to support the selected direction
+for ranked input. Set to \code{FALSE} to select by the sign of the total score.}
 }
 \value{
 A data frame with the signature and library, plus the total overlap
@@ -58,9 +67,13 @@ For ranked input, convert all statistics to centered percentile ranks
 between -1 and 1 with average ranks for ties. \code{up_score} is the mean
 percentile rank of the reference up genes. \code{down_score} is the negative
 mean percentile rank of the reference down genes. The overall \code{score}
-is their average. Both scores must be positive for a mimic or negative
-for a reverser. Genes present in both reference directions are excluded.
-The scores describe the strength and direction of the match.
+is their average with \code{method = "mean_rank"}. With \code{"standardized"},
+the side scores are means of centered normal quantiles and the total
+is their sum divided by \code{sqrt(var(scores) * (1/n_up + 1/n_down))},
+where each count is the number of matched genes on that side.
+With \code{require_both = TRUE}, both scores must be positive for a mimic
+or negative for a reverser. Genes present in both reference directions
+are excluded. Ranked scores describe the match and have no P values.
 
 Pass a loaded \code{sets} object to run without a network connection.
 }
