@@ -10,7 +10,7 @@
 #' @details The current collection is Ginkgo reFRAME (human THP-1 cells).
 #'   Each up- or down-regulated set can be used in
 #'   `genekitr::genORA()` or `genekitr::genGSEA()` with gene symbols. Use
-#'   [searchPerturbSeqr()] to compare paired signatures locally.
+#'   [perturbContrast()] to compare paired signatures locally.
 #' @md
 #' @export
 getPerturbSeqr <- function(compound = NULL, version = NULL, data_dir = NULL,

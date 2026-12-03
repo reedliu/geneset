@@ -1,4 +1,4 @@
-#' Find similar or opposite perturbation responses locally
+#' PerturbContrast: find similar or opposite perturbation responses locally
 #'
 #' @param up,down Character vectors of up- and down-regulated human gene symbols.
 #' @param direction Rank by `"mimic"` (same direction) or `"reverse"` (opposite
@@ -56,9 +56,10 @@
 #'   are excluded. Ranked scores describe the match and have no P values.
 #'
 #'   Pass a loaded `sets` object to run without a network connection.
+#'   `searchPerturbSeqr()` is an alias for `perturbContrast()`.
 #' @md
 #' @export
-searchPerturbSeqr <- function(up = NULL, down = NULL, direction = c("mimic", "reverse"),
+perturbContrast <- function(up = NULL, down = NULL, direction = c("mimic", "reverse"),
                               n = 10L, sets = NULL, universe = NULL, ranks = NULL,
                               min_size = 10L,
                               method = c("mean_rank", "standardized"),
@@ -131,9 +132,10 @@ searchPerturbSeqr <- function(up = NULL, down = NULL, direction = c("mimic", "re
   if (is.null(ids) || is.null(members$gene)) {
     stop("Use a gene-set object from getPerturbSeqr() or makeGeneSet().", call. = FALSE)
   }
-  reference_genes <- toupper(trimws(members$gene))
+  raw_symbols <- unique(members$gene)
+  reference_symbols <- toupper(trimws(raw_symbols))
   background <- if (!is.null(ranks)) names(ranks) else if (is.null(universe)) {
-    clean(reference_genes)
+    clean(reference_symbols)
   } else {
     clean(universe)
   }
@@ -144,8 +146,14 @@ searchPerturbSeqr <- function(up = NULL, down = NULL, direction = c("mimic", "re
     }
   }
 
-  membership <- unique(data.frame(set = match(members$id, ids), gene = match(reference_genes, background)))
-  membership <- membership[!is.na(membership$gene), , drop = FALSE]
+  gene_positions <- match(reference_symbols, background)[match(members$gene, raw_symbols)]
+  covered <- !is.na(gene_positions)
+  gene_positions <- gene_positions[covered]
+  set_positions <- match(members$id[covered], ids)
+  # Encode each integer (set, gene) pair without copying the membership table.
+  pair_key <- set_positions + as.double(length(ids)) * (gene_positions - 1L)
+  first <- !duplicated(pair_key)
+  membership <- data.frame(set = set_positions[first], gene = gene_positions[first])
   size <- tabulate(membership$set, nbins = length(ids))
   ref_up <- which(endsWith(ids, " up") & size > 0L)
   ref_down <- match(sub(" up$", " down", ids[ref_up]), ids)
@@ -171,6 +179,10 @@ searchPerturbSeqr <- function(up = NULL, down = NULL, direction = c("mimic", "re
   attr(result, "annotation") <- info
   result
 }
+
+#' @rdname perturbContrast
+#' @export
+searchPerturbSeqr <- perturbContrast
 
 overlap_perturbation_signatures <- function(up, down, background, membership, size,
                                            ref_up, ref_down, signatures, library, direction) {

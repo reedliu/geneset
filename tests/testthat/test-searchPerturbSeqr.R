@@ -73,3 +73,15 @@ test_that("a full DE table and a single gene list use the signed reference", {
                              sets = sets, universe = de$symbol, min_size = 1)
   expect_equal(down$score, -query$score)
 })
+
+test_that("normalized reference symbols are counted once per set", {
+  members <- data.frame(id = c("A up", "A up", "A down", "A down"),
+                        gene = c("G9", "G10", "G1", "G2"))
+  sets <- makeGeneSet(members)
+  repeated <- sets
+  repeated$geneset <- rbind(members, data.frame(id = "A up", gene = " g9 "))
+  de <- data.frame(symbol = paste0("G", 1:10), logFC = seq_len(10))
+
+  expect_identical(perturbContrast(de = de, sets = repeated, min_size = 1),
+                   searchPerturbSeqr(de = de, sets = sets, min_size = 1))
+})
