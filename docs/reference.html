@@ -413,7 +413,7 @@ x$signatures[c(&quot;compound&quot;, &quot;cell_line&quot;, &quot;time&quot;, &q
 <details class="function-card" id="searchPerturbSeqr">
 <summary class="function-summary">
 <code class="function-name">searchPerturbSeqr()</code>
-<span class="function-description">Find perturbations that mimic or reverse both sides of an expression signature.</span>
+<span class="function-description">Find perturbations that mimic or reverse both sides of an expression signature locally.</span>
 </summary>
 <div class="function-example">
 <div class="example-columns">
@@ -422,18 +422,16 @@ x$signatures[c(&quot;compound&quot;, &quot;cell_line&quot;, &quot;time&quot;, &q
 <pre><code>de &lt;- genekitr::deg
 up &lt;- subset(de, adj.P.Val &lt; 0.05 &amp; logFC &gt; 1)$symbol
 down &lt;- subset(de, adj.P.Val &lt; 0.05 &amp; logFC &lt; -1)$symbol
-geneset::searchPerturbSeqr(up, down, direction = &quot;reverse&quot;, n = 3)</code></pre>
+sets &lt;- geneset::getPerturbSeqr(offline = TRUE)
+geneset::searchPerturbSeqr(up, down, direction = &quot;reverse&quot;, n = 3,
+                         sets = sets, universe = de$symbol)</code></pre>
 </div>
 <div class="example-result">
-<div class="output"><span class="output-label">R output</span><pre><code>                                    signature       library overlap
-1 pirfenidone::::::::::human::GSE226249::0::1 RummaGEO Chem     401
-2 pirfenidone::::::::::human::GSE226249::0::4 RummaGEO Chem     394
-3 pirfenidone::::::::::human::GSE226249::0::7 RummaGEO Chem     381
-           padj
-1 3.743136e-105
-2  8.496318e-88
-3  1.867196e-87</code></pre></div>
-<p class="result">Each row is one matched experiment. The two gene lists are sent to the live Perturb-Seqr service.</p>
+<div class="output"><span class="output-label">R output</span><pre><code>                       signature        library overlap         padj
+1  Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME      77 5.150106e-09
+2 Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME      78 1.242909e-05
+3   Gdc-0425::THP-1::::24H::10uM Ginkgo reFRAME      55 1.785642e-05</code></pre></div>
+<p class="result">Each row is a matched experiment. Cache the reference data with getPerturbSeqr() before using the offline example.</p>
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/searchPerturbSeqr.Rd">Arguments and options</a>
 </div></details>

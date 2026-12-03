@@ -168,7 +168,7 @@ Record the database, organism, selection arguments and release ID when reporting
 
 ### Find similar or opposite perturbations
 
-`getPerturbSeqr()` reads the versioned Ginkgo reFRAME drug signatures for local enrichment with genekitr. `searchPerturbSeqr()` sends up- and down-regulated human gene symbols to the live Perturb-Seqr service to rank similar or opposite drug and genetic perturbations. [Worked example](https://reedliu.github.io/geneset/quick-start.html#compare-your-expression-signature-with-perturbations)
+`getPerturbSeqr()` loads versioned Ginkgo reFRAME drug signatures from the project's mirror or local cache. `searchPerturbSeqr()` compares up- and down-regulated human gene symbols against paired signatures in your R session. Use `getPerturbSeqr(offline = TRUE)` with a cached snapshot for a fully offline workflow. [Worked example](https://reedliu.github.io/geneset/quick-start.html#compare-your-expression-signature-with-perturbations)
 
 ## Make your own gene sets
 

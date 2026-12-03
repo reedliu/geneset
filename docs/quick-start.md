@@ -183,9 +183,9 @@ ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
 #>            ID       NES     p.adjust
-#> WP2446 WP2446 -3.050806 1.147143e-08
-#> WP179   WP179 -2.744345 1.147143e-08
-#> WP466   WP466 -2.736717 1.147143e-08
+#> WP2446 WP2446 -3.049670 1.147143e-08
+#> WP466   WP466 -2.756382 1.147143e-08
+#> WP179   WP179 -2.689780 1.147143e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -193,39 +193,41 @@ relative to the ranking.
 
 ## Compare your expression signature with perturbations
 
-Use the same human differential expression table to look for
-experimental responses that go in the opposite direction. Keep the gene
-symbols from each side of the comparison.
+Use the same human differential expression table to look for drug
+responses that go in the opposite direction. Run `getPerturbSeqr()` once
+to fill the local cache from the project’s OSS mirror. Then both the
+data load and the comparison can run offline.
 
 ``` r
 de <- genekitr::deg
 perturb_up <- subset(de, adj.P.Val < 0.05 & logFC > 1)$symbol
 perturb_down <- subset(de, adj.P.Val < 0.05 & logFC < -1)$symbol
-hits <- searchPerturbSeqr(perturb_up, perturb_down, direction = "reverse", n = 3)
+drug_sets <- getPerturbSeqr(offline = TRUE)
+#> geneset Perturb-Seqr annotation 2026-12-03-45e41a359431 (Ginkgo reFRAME deseq2-v1)
+hits <- searchPerturbSeqr(perturb_up, perturb_down, direction = "reverse", n = 3,
+                          sets = drug_sets, universe = de$symbol)
 hits
-#>                                     signature       library overlap
-#> 1 pirfenidone::::::::::human::GSE226249::0::1 RummaGEO Chem     401
-#> 2 pirfenidone::::::::::human::GSE226249::0::4 RummaGEO Chem     394
-#> 3 pirfenidone::::::::::human::GSE226249::0::7 RummaGEO Chem     381
-#>            padj
-#> 1 3.743136e-105
-#> 2  8.496318e-88
-#> 3  1.867196e-87
+#>                        signature        library overlap         padj
+#> 1  Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME      77 5.150106e-09
+#> 2 Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME      78 1.242909e-05
+#> 3   Gdc-0425::THP-1::::24H::10uM Ginkgo reFRAME      55 1.785642e-05
 ```
 
-`overlap` counts the genes matching in opposite directions. `padj` is
-the adjusted P value. Each row represents an experiment, so the same
-compound can appear multiple times. Use `direction = "mimic"` to look
-for the same direction. The two lists of gene symbols are submitted to
-the live Perturb-Seqr service. [Perturb-Seqr
-methods](https://doi.org/10.64898/2026.10.06.757137)
+`overlap` counts the genes matching in opposite directions. `padj`
+adjusts for the number of tested pairs and requires enrichment in both
+comparisons. Each row represents an experiment. Use
+`direction = "mimic"` to look for the same direction. All gene-list
+comparisons run inside R.
 
-To test individual signatures locally, load a Ginkgo reFRAME snapshot
-and pass it to genekitr with the same gene symbols. The first snapshot
-is scheduled for the monthly OSS update.
+The example uses a verified local Ginkgo reFRAME snapshot. The first
+public snapshot is scheduled for the monthly OSS update. You can also
+load a local `.gmt.gz` with `makeGeneSet()` and pass the result as
+`sets` if paired IDs end in `up` and `down`. [Perturb-Seqr
+downloads](https://perturbseqr.k8s.maayanlab.cloud/download)
+
+To test the individual signatures, pass the same collection to genekitr.
 
 ``` r
-drug_sets <- getPerturbSeqr()
 drug_ora <- genekitr::genORA(perturb_up, geneset = drug_sets, universe = de$symbol)
 head(drug_ora[c("ID", "Count", "p.adjust")], 3)
 ```
@@ -347,9 +349,9 @@ my_gsea <- genekitr::genGSEA(
 )
 my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
 #>                    ID       NES     p.adjust
-#> cell_cycle cell_cycle -1.911941 6.109669e-05
-#> lipid           lipid -1.597465 3.256335e-02
-#> interferon interferon  1.293210 1.992032e-01
+#> cell_cycle cell_cycle -1.923558 2.519574e-05
+#> lipid           lipid -1.607172 3.885638e-02
+#> interferon interferon  1.308213 1.966912e-01
 ```
 
 ## Build GO gene sets for your species
