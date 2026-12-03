@@ -8,12 +8,16 @@
     ]
   },
   "searchPerturbSeqr": {
-    "sha256": "dc8a3fdbb05bc914adf27aa27cfdff48d98db903aa71af0d2758345476434876",
+    "sha256": "0e49356df31d8070fe5f212cdd45eca73433e840d2ab144a6de592b4fd74a86a",
     "output": [
-      "                       signature        library overlap         padj",
-      "1  Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME      77 5.150106e-09",
-      "2 Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME      78 1.242909e-05",
-      "3   Gdc-0425::THP-1::::24H::10uM Ginkgo reFRAME      55 1.785642e-05"
+      "                                                                                                      signature",
+      "1                                                                                   Tas-119::THP-1::::24H::10uM",
+      "2 2-[[2-(dimethylcarbamoylamino)pyridin-4-yl]methylamino]-N-(2-methylindazol-6-yl)benzamide::THP-1::::24H::10uM",
+      "3                                                                                Ancitabine::THP-1::::24H::10uM",
+      "         library      score   up_score down_score",
+      "1 Ginkgo reFRAME -0.7388751 -0.9105715 -0.5671787",
+      "2 Ginkgo reFRAME -0.6697989 -0.7569575 -0.5826404",
+      "3 Ginkgo reFRAME -0.6144656 -0.8020937 -0.4268375"
     ]
   },
   "getGO": {

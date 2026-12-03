@@ -381,10 +381,10 @@ statistics.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>ranks <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">setNames</span>(deg<span class="sc">$</span>t, deg<span class="sc">$</span>entrezid), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>gsea <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genGSEA</span>(<span class="at">genelist =</span> ranks, <span class="at">geneset =</span> sets, <span class="at">set_seed =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">head</span>(gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;            ID       NES     p.adjust</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 -2.994211 1.147143e-08</span></span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.721105 1.147143e-08</span></span>
-<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP45     WP45 -2.721009 1.147143e-08</span></span></code></pre></div>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;            ID       NES    p.adjust</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; WP2446 WP2446 -3.010490 1.00375e-08</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; WP179   WP179 -2.729845 1.00375e-08</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.729020 1.00375e-08</span></span></code></pre></div>
 <p><code>NES</code> is the normalized enrichment score. Its sign gives
 the direction relative to the ranking.</p>
 </div>
@@ -392,28 +392,35 @@ the direction relative to the ranking.</p>
 <div id="compare-your-expression-signature-with-perturbations" class="section level2" number="6">
 <h2><span class="header-section-number">6</span> Compare your expression
 signature with perturbations</h2>
-<p>Use the same human differential expression table to look for drug
-responses that go in the opposite direction. Run
-<code>getPerturbSeqr()</code> once to fill the local cache from the
+<p>Use the full set of signed test statistics from genekitr’s human
+differential expression example to look for drug responses that go in
+the opposite direction. Each statistic is named with its gene symbol.
+Run <code>getPerturbSeqr()</code> once to fill the local cache from the
 project’s OSS mirror. Then both the data load and the comparison can run
 offline.</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>de <span class="ot">&lt;-</span> genekitr<span class="sc">::</span>deg</span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>perturb_up <span class="ot">&lt;-</span> <span class="fu">subset</span>(de, adj.P.Val <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> logFC <span class="sc">&gt;</span> <span class="dv">1</span>)<span class="sc">$</span>symbol</span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>perturb_down <span class="ot">&lt;-</span> <span class="fu">subset</span>(de, adj.P.Val <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> logFC <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">1</span>)<span class="sc">$</span>symbol</span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>drug_sets <span class="ot">&lt;-</span> <span class="fu">getPerturbSeqr</span>(<span class="at">offline =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; geneset Perturb-Seqr annotation 2026-12-03-45e41a359431 (Ginkgo reFRAME deseq2-v1)</span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>hits <span class="ot">&lt;-</span> <span class="fu">searchPerturbSeqr</span>(perturb_up, perturb_down, <span class="at">direction =</span> <span class="st">&quot;reverse&quot;</span>, <span class="at">n =</span> <span class="dv">3</span>,</span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>                          <span class="at">sets =</span> drug_sets, <span class="at">universe =</span> de<span class="sc">$</span>symbol)</span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>hits</span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;                        signature        library overlap         padj</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; 1  Lucitanib::THP-1::::24H::10uM Ginkgo reFRAME      77 5.150106e-09</span></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; 2 Enviroxime::THP-1::::24H::10uM Ginkgo reFRAME      78 1.242909e-05</span></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; 3   Gdc-0425::THP-1::::24H::10uM Ginkgo reFRAME      55 1.785642e-05</span></span></code></pre></div>
-<p><code>overlap</code> counts the genes matching in opposite
-directions. <code>padj</code> adjusts for the number of tested pairs and
-requires enrichment in both comparisons. Each row represents an
-experiment. Use <code>direction = &quot;mimic&quot;</code> to look for the same
-direction. All gene-list comparisons run inside R.</p>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>perturb_ranks <span class="ot">&lt;-</span> <span class="fu">setNames</span>(de<span class="sc">$</span>t, de<span class="sc">$</span>symbol)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>drug_sets <span class="ot">&lt;-</span> <span class="fu">getPerturbSeqr</span>(<span class="at">offline =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt; geneset Perturb-Seqr annotation 2026-12-03-45e41a359431 (Ginkgo reFRAME deseq2-v1)</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="fu">searchPerturbSeqr</span>(<span class="at">ranks =</span> perturb_ranks, <span class="at">direction =</span> <span class="st">&quot;reverse&quot;</span>, <span class="at">sets =</span> drug_sets, <span class="at">n =</span> <span class="dv">3</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;                                                                                                       signature</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; 1                                                                                   Tas-119::THP-1::::24H::10uM</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; 2 2-[[2-(dimethylcarbamoylamino)pyridin-4-yl]methylamino]-N-(2-methylindazol-6-yl)benzamide::THP-1::::24H::10uM</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; 3                                                                                Ancitabine::THP-1::::24H::10uM</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt;          library      score   up_score down_score</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; 1 Ginkgo reFRAME -0.7388751 -0.9105715 -0.5671787</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt; 2 Ginkgo reFRAME -0.6697989 -0.7569575 -0.5826404</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; 3 Ginkgo reFRAME -0.6144656 -0.8020937 -0.4268375</span></span></code></pre></div>
+<p><code>score</code> ranges from −1 to 1. More negative scores indicate
+a stronger opposite response. <code>up_score</code> and
+<code>down_score</code> show the contribution from each reference
+direction. By default, both sides need at least ten genes with a
+statistic. The values are descriptive match scores. Use
+<code>direction = &quot;mimic&quot;</code> to look for the same direction.</p>
+<p>If you only have up and down gene lists, call
+<code>searchPerturbSeqr(up, down, sets = drug_sets, universe = tested_symbols)</code>
+for the paired overlap test. Here <code>tested_symbols</code> holds all
+genes eligible for selection. All comparisons run inside R.</p>
 <p>The example uses a verified local Ginkgo reFRAME snapshot. The first
 public snapshot is scheduled for the monthly OSS update. You can also
 load a local <code>.gmt.gz</code> with <code>makeGeneSet()</code> and
@@ -422,8 +429,9 @@ pass the result as <code>sets</code> if paired IDs end in
 downloads</a></p>
 <p>To test the individual signatures, pass the same collection to
 genekitr.</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>drug_ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(perturb_up, <span class="at">geneset =</span> drug_sets, <span class="at">universe =</span> de<span class="sc">$</span>symbol)</span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">head</span>(drug_ora[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>perturb_up <span class="ot">&lt;-</span> <span class="fu">subset</span>(de, adj.P.Val <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> logFC <span class="sc">&gt;</span> <span class="dv">1</span>)<span class="sc">$</span>symbol</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>drug_ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(perturb_up, <span class="at">geneset =</span> drug_sets, <span class="at">universe =</span> de<span class="sc">$</span>symbol)</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">head</span>(drug_ora[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;Count&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)], <span class="dv">3</span>)</span></code></pre></div>
 <p>Each ORA row tests one up or down set. Use
 <code>getPerturbSeqr(&quot;Dexamethasone&quot;)$signatures</code> to see the dose,
 time and cell line for that compound. Use
@@ -548,9 +556,9 @@ symbols.</p>
 <span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>)</span>
 <span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>my_gsea<span class="sc">$</span>gsea_df[<span class="fu">c</span>(<span class="st">&quot;ID&quot;</span>, <span class="st">&quot;NES&quot;</span>, <span class="st">&quot;p.adjust&quot;</span>)]</span>
 <span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="co">#&gt;                    ID       NES     p.adjust</span></span>
-<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle -1.888915 5.068446e-05</span></span>
-<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt; lipid           lipid -1.578226 5.213803e-02</span></span>
-<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#&gt; interferon interferon  1.307689 1.842576e-01</span></span></code></pre></div>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt; cell_cycle cell_cycle -1.928624 5.763545e-05</span></span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt; lipid           lipid -1.611404 5.557210e-02</span></span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#&gt; interferon interferon  1.299839 1.748120e-01</span></span></code></pre></div>
 </div>
 </div>
 <div id="build-go-gene-sets-for-your-species" class="section level2" number="9">
