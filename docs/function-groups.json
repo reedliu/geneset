@@ -25,6 +25,11 @@
     "functions": ["getCollecTRI", "getPROGENy"]
   },
   {
+    "id": "perturbation",
+    "title": "Perturbation signatures",
+    "functions": ["getPerturbSeqr", "searchPerturbSeqr"]
+  },
+  {
     "id": "disease",
     "title": "Disease and phenotype",
     "functions": ["getDO", "getDisGeNET", "getNCG", "getCOVID19", "getHPO", "getOrphadata"]

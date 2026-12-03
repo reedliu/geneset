@@ -14,3 +14,16 @@ test_that("custom sets combine GMT files without merging shared IDs", {
   expect_identical(selected$geneset_name$name, c("Interferon", "lab::IFN", "Immune panel"))
   expect_identical(selected$organism, "custom")
 })
+
+test_that("compressed GMT works as a file or folder input", {
+  folder <- withr::local_tempdir()
+  path <- file.path(folder, "drug.GMT.GZ")
+  connection <- gzfile(path, "wt")
+  writeLines("Drug up\t\tSTAT1\tMX1", connection)
+  close(connection)
+
+  result <- makeGeneSet(path)
+  expect_identical(result$geneset$gene, c("STAT1", "MX1"))
+  expect_identical(result$geneset_name$name, "Drug up")
+  expect_identical(makeGeneSet(folder), result)
+})

@@ -105,6 +105,7 @@ The table includes functions from the [development preview](https://github.com/r
 | [Protein families, networks and reactions](https://reedliu.github.io/geneset/reference.html#protein) | `getInterPro()`, `getComplexPortal()`, `getSTRING()`, `getRhea()` |
 | [Expression, localization and cell markers](https://reedliu.github.io/geneset/reference.html#expression) | `getBgee()`, `getHPA()`, `getPanglaoDB()` |
 | [Regulatory signatures](https://reedliu.github.io/geneset/reference.html#regulation) | `getCollecTRI()`, `getPROGENy()` |
+| [Perturbation signatures](https://reedliu.github.io/geneset/reference.html#perturbation) | `getPerturbSeqr()`, `searchPerturbSeqr()` |
 | [Disease and phenotype](https://reedliu.github.io/geneset/reference.html#disease) | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` |
 | [Coverage, versions and library search](https://reedliu.github.io/geneset/reference.html#discover) | `annotationCatalog()`, `annotationCoverage()`, `annotationVersions()`, `enrichrLibraries()` |
 | [Build your own sets](https://reedliu.github.io/geneset/reference.html#build) | `makeGeneSet()`, `buildGO()`, `buildComplexPortal()` |
@@ -181,9 +182,13 @@ Record the database, organism, selection arguments and release ID when reporting
 </details>
 
 
+### Find similar or opposite perturbations
+
+`getPerturbSeqr()` reads the versioned Ginkgo reFRAME drug signatures for local enrichment with genekitr. `searchPerturbSeqr()` sends up- and down-regulated human gene symbols to the live Perturb-Seqr service to rank similar or opposite drug and genetic perturbations. [Worked example](https://reedliu.github.io/geneset/quick-start.html#compare-your-expression-signature-with-perturbations)
+
 ## Make your own gene sets
 
-Use a CSV, TSV, tab-delimited TXT or Excel file with `id` and `gene` columns, or import a GMT file. Use one row per gene in a set. Add `name` for a display label.
+Use a CSV, TSV, tab-delimited TXT or Excel file with `id` and `gene` columns, or import a `.gmt` or `.gmt.gz` file. Use one row per gene in a set. Add `name` for a display label.
 
 ```r
 my_sets <- geneset::makeGeneSet("my_sets.gmt")

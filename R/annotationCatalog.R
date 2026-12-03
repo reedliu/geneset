@@ -132,6 +132,11 @@ catalog_snapshot <- function(index) {
     ncg_v6 = "Homo sapiens",
     ncg_v7 = "Homo sapiens",
     disgenet = "Homo sapiens",
+    perturbseqr = {
+      id_type <- "gene symbol"
+      subset <- "Ginkgo reFRAME"
+      "Homo sapiens"
+    },
     covid19_clinical = {
       id_type <- "gene symbol"
       "Homo sapiens"

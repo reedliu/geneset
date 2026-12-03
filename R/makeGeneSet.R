@@ -1,7 +1,8 @@
 #' Make custom gene sets
 #'
 #' @param data A data frame, a folder path, or one or more local file paths.
-#'   Supports CSV, TSV, tab-delimited TXT, Excel (`.xlsx` or `.xls`), and GMT.
+#'   Supports CSV, TSV, tab-delimited TXT, Excel (`.xlsx` or `.xls`), and GMT
+#'   (`.gmt` or `.gmt.gz`).
 #' @param org Optional organism label, such as `"human"`.
 #' @param id_type Optional gene ID label, such as `"SYMBOL"` or `"ENTREZID"`.
 #' @param sheet Excel sheet name or number, applied to each workbook.
@@ -92,7 +93,7 @@ import_gene_set_tables <- function(paths, sheet) {
   paths <- path.expand(trimws(paths))
   if (length(paths) == 1L && dir.exists(paths)) {
     folder <- paths
-    paths <- list.files(folder, pattern = "\\.(csv|tsv|txt|xls|xlsx|gmt)$",
+    paths <- list.files(folder, pattern = "\\.(csv|tsv|txt|xls|xlsx|gmt(\\.gz)?)$",
                         ignore.case = TRUE, full.names = TRUE)
     paths <- paths[!dir.exists(paths) & !startsWith(basename(paths), "~$")]
     if (!length(paths)) stop("No supported files in folder: ", folder, call. = FALSE)
@@ -109,7 +110,8 @@ import_gene_set_tables <- function(paths, sheet) {
   all_ids <- unlist(ids, use.names = FALSE)
   if (anyDuplicated(all_ids)) {
     shared <- duplicated(all_ids) | duplicated(all_ids, fromLast = TRUE)
-    filenames <- rep(tools::file_path_sans_ext(basename(paths)), lengths(ids))
+    stems <- tools::file_path_sans_ext(sub("\\.gz$", "", basename(paths), ignore.case = TRUE))
+    filenames <- rep(stems, lengths(ids))
     assigned <- all_ids
     assigned[shared] <- paste(filenames[shared], all_ids[shared], sep = "::")
     priority <- c(which(!shared), which(shared))
@@ -125,6 +127,11 @@ import_gene_set_tables <- function(paths, sheet) {
 read_gene_set_file <- function(path, sheet) {
   ext <- tolower(tools::file_ext(path))
   if (ext == "gmt") return(read_gmt_pairs(path, include_names = TRUE))
+  if (endsWith(tolower(path), ".gmt.gz")) {
+    connection <- gzfile(path, open = "rt")
+    on.exit(close(connection))
+    return(read_gmt_pairs(connection, include_names = TRUE))
+  }
   if (ext %in% c("xls", "xlsx")) {
     if (!requireNamespace("readxl", quietly = TRUE)) {
       stop("Install 'readxl' to import Excel files.", call. = FALSE)
@@ -134,7 +141,7 @@ read_gene_set_file <- function(path, sheet) {
   }
   sep <- switch(ext, csv = ",", tsv = "\t", txt = "\t")
   if (is.null(sep)) {
-    stop("Use a .csv, .tsv, .txt, .xls, .xlsx or .gmt file.", call. = FALSE)
+    stop("Use a .csv, .tsv, .txt, .xls, .xlsx, .gmt or .gmt.gz file.", call. = FALSE)
   }
   bom <- readBin(path, "raw", 2L)
   encoding <- if (identical(bom, as.raw(c(0xff, 0xfe)))) "UTF-16LE" else
