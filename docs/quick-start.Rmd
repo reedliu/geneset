@@ -24,15 +24,15 @@ options(width = 80)
 
 [geneset home](https://reedliu.github.io/geneset/) · [Function reference](https://reedliu.github.io/geneset/reference.html)
 
-An introduction to `geneset` for R users. Start with a human WikiPathways collection, use it for enrichment, then build GO gene sets for a species of your own.
+Start with a human WikiPathways collection and run enrichment. Then use your own gene list to make custom sets or build GO sets for another species.
 
 ## Install and get your first gene sets
 
-Install the preview revision used in this guide. It includes the collection catalog and the concise ID coverage check.
+Install the preview revision used in this guide. It includes the collection catalog, ID coverage checks and makeGeneSet().
 
 ```{r install, eval=FALSE}
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "296baeb56f91373585524709b373f90e900a5602")
+remotes::install_github("reedliu/geneset", ref = "0ba425d0d8d6235ee229ed5f417c863900c1f29d")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the date and version it used.
@@ -150,6 +150,61 @@ same_release <- getWiki("human", version = release_id)
 ```
 
 Keep `release_id` in your analysis script or report to reproduce the run. Set `offline = TRUE` in `annotationVersions()` to list cached releases.
+
+## Make your own gene sets
+
+### Prepare a membership table
+
+Use one row for each gene in a set. Repeat `id` for genes in the same set. The `name` column is optional.
+
+| id | gene | name |
+| --- | --- | --- |
+| interferon | ISG15 | Interferon response |
+| interferon | MX1 | Interferon response |
+| cell_cycle | CDK1 | Cell cycle |
+
+### Build and inspect the collection
+
+Save your table as `my_sets.csv` or `my_sets.tsv`. Pass its path to `makeGeneSet()`, or use a data frame as in this example.
+
+```{r diy-build}
+members <- data.frame(
+  id = rep(c("interferon", "cell_cycle", "lipid"), each = 6),
+  gene = c("ISG15", "MX1", "IFIT1", "OAS1", "STAT1", "IFIT3",
+           "CDK1", "CCNB1", "MKI67", "CCNA2", "CDC20", "AURKB",
+           "FASN", "ACACA", "ACLY", "SCD", "HMGCR", "LDLR"),
+  name = rep(c("Interferon response", "Cell cycle", "Lipid metabolism"), each = 6)
+)
+my_sets <- makeGeneSet(members, org = "human", id_type = "SYMBOL")
+my_sets$geneset_name
+```
+
+```{r diy-csv, eval=FALSE}
+my_sets <- makeGeneSet("my_sets.csv", org = "human", id_type = "SYMBOL")
+```
+
+### Run enrichment in genekitr
+
+Use the same IDs in the custom sets and in your analysis. Here, both use gene symbols from the `deg` example above. The small example sets need a lower `min_gset_size`. Set the cutoffs to 1 to display the example results.
+
+```{r diy-ora}
+my_ora <- genekitr::genORA(
+  id = down$symbol, geneset = my_sets, universe = deg$symbol,
+  min_gset_size = 3, p_cutoff = 1, q_cutoff = 1
+)
+my_ora[c("ID", "Description", "Count", "p.adjust")]
+```
+
+For GSEA, use a ranked numeric vector named with the same gene symbols.
+
+```{r diy-gsea}
+symbol_ranks <- sort(setNames(deg$t, deg$symbol), decreasing = TRUE)
+my_gsea <- genekitr::genGSEA(
+  genelist = symbol_ranks, geneset = my_sets, min_gset_size = 3,
+  p_cutoff = 1, q_cutoff = 1, set_seed = TRUE
+)
+my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
+```
 
 ## Build GO gene sets for your species
 

@@ -10,6 +10,7 @@ geneset Quick Start
   enrichment](#check-id-coverage-before-enrichment)
 - [Run ORA and GSEA](#run-ora-and-gsea)
 - [Reuse an annotation release](#reuse-an-annotation-release)
+- [Make your own gene sets](#make-your-own-gene-sets)
 - [Build GO gene sets for your
   species](#build-go-gene-sets-for-your-species)
 - [Example versions](#example-versions)
@@ -17,18 +18,18 @@ geneset Quick Start
 [geneset home](https://reedliu.github.io/geneset/) · [Function
 reference](https://reedliu.github.io/geneset/reference.html)
 
-An introduction to `geneset` for R users. Start with a human
-WikiPathways collection, use it for enrichment, then build GO gene sets
-for a species of your own.
+Start with a human WikiPathways collection and run enrichment. Then use
+your own gene list to make custom sets or build GO sets for another
+species.
 
 ## Install and get your first gene sets
 
 Install the preview revision used in this guide. It includes the
-collection catalog and the concise ID coverage check.
+collection catalog, ID coverage checks and makeGeneSet().
 
 ``` r
 install.packages("remotes")
-remotes::install_github("reedliu/geneset", ref = "296baeb56f91373585524709b373f90e900a5602")
+remotes::install_github("reedliu/geneset", ref = "0ba425d0d8d6235ee229ed5f417c863900c1f29d")
 ```
 
 Load `geneset` and retrieve human WikiPathways. The getter prints the
@@ -39,6 +40,7 @@ library(geneset)
 
 sets <- getWiki("human")
 #> geneset wikipathway annotation 2026-12-01-806461a1b52c
+#> Official data 2026-11-10 | Local download unknown | OSS publication unknown
 head(sets$geneset, 3)
 #>      id   gene
 #> 1 WP100 221357
@@ -179,9 +181,9 @@ ranks <- sort(setNames(deg$t, deg$entrezid), decreasing = TRUE)
 gsea <- genekitr::genGSEA(genelist = ranks, geneset = sets, set_seed = TRUE)
 head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
 #>            ID       NES     p.adjust
-#> WP2446 WP2446 -3.036293 1.010516e-08
-#> WP466   WP466 -2.739733 1.010516e-08
-#> WP179   WP179 -2.734663 1.010516e-08
+#> WP2446 WP2446 -3.054869 1.147143e-08
+#> WP466   WP466 -2.774861 1.147143e-08
+#> WP179   WP179 -2.719063 1.147143e-08
 ```
 
 `NES` is the normalized enrichment score. Its sign gives the direction
@@ -194,18 +196,94 @@ already loaded.
 
 ``` r
 head(annotationVersions("wikipathway"), 3)
-#>                        id       date      version latest
-#> 1 2026-12-01-806461a1b52c 2026-12-01 806461a1b52c   TRUE
+#>                        id       date      version latest official_date
+#> 1 2026-12-01-806461a1b52c 2026-12-01 806461a1b52c   TRUE    2026-11-10
+#> 2 2026-12-01-90b0a146baaf 2026-12-01 90b0a146baaf  FALSE          <NA>
+#>   downloaded_date published_date
+#> 1            <NA>           <NA>
+#> 2            <NA>           <NA>
 
 info <- attr(sets, "annotation")
 release_id <- paste(info$date, info$version, sep = "-")
 same_release <- getWiki("human", version = release_id)
 #> geneset wikipathway annotation 2026-12-01-806461a1b52c
+#> Official data 2026-11-10 | Local download unknown | OSS publication unknown
 ```
 
 Keep `release_id` in your analysis script or report to reproduce the
 run. Set `offline = TRUE` in `annotationVersions()` to list cached
 releases.
+
+## Make your own gene sets
+
+### Prepare a membership table
+
+Use one row for each gene in a set. Repeat `id` for genes in the same
+set. The `name` column is optional.
+
+| id         | gene  | name                |
+|------------|-------|---------------------|
+| interferon | ISG15 | Interferon response |
+| interferon | MX1   | Interferon response |
+| cell_cycle | CDK1  | Cell cycle          |
+
+### Build and inspect the collection
+
+Save your table as `my_sets.csv` or `my_sets.tsv`. Pass its path to
+`makeGeneSet()`, or use a data frame as in this example.
+
+``` r
+members <- data.frame(
+  id = rep(c("interferon", "cell_cycle", "lipid"), each = 6),
+  gene = c("ISG15", "MX1", "IFIT1", "OAS1", "STAT1", "IFIT3",
+           "CDK1", "CCNB1", "MKI67", "CCNA2", "CDC20", "AURKB",
+           "FASN", "ACACA", "ACLY", "SCD", "HMGCR", "LDLR"),
+  name = rep(c("Interferon response", "Cell cycle", "Lipid metabolism"), each = 6)
+)
+my_sets <- makeGeneSet(members, org = "human", id_type = "SYMBOL")
+my_sets$geneset_name
+#>           id                name
+#> 1 interferon Interferon response
+#> 2 cell_cycle          Cell cycle
+#> 3      lipid    Lipid metabolism
+```
+
+``` r
+my_sets <- makeGeneSet("my_sets.csv", org = "human", id_type = "SYMBOL")
+```
+
+### Run enrichment in genekitr
+
+Use the same IDs in the custom sets and in your analysis. Here, both use
+gene symbols from the `deg` example above. The small example sets need a
+lower `min_gset_size`. Set the cutoffs to 1 to display the example
+results.
+
+``` r
+my_ora <- genekitr::genORA(
+  id = down$symbol, geneset = my_sets, universe = deg$symbol,
+  min_gset_size = 3, p_cutoff = 1, q_cutoff = 1
+)
+my_ora[c("ID", "Description", "Count", "p.adjust")]
+#>                    ID      Description Count    p.adjust
+#> cell_cycle cell_cycle       Cell cycle     5 0.007864684
+#> lipid           lipid Lipid metabolism     1 0.950226244
+```
+
+For GSEA, use a ranked numeric vector named with the same gene symbols.
+
+``` r
+symbol_ranks <- sort(setNames(deg$t, deg$symbol), decreasing = TRUE)
+my_gsea <- genekitr::genGSEA(
+  genelist = symbol_ranks, geneset = my_sets, min_gset_size = 3,
+  p_cutoff = 1, q_cutoff = 1, set_seed = TRUE
+)
+my_gsea$gsea_df[c("ID", "NES", "p.adjust")]
+#>                    ID       NES     p.adjust
+#> cell_cycle cell_cycle -1.863554 4.690387e-05
+#> lipid           lipid -1.557037 3.197073e-02
+#> interferon interferon  1.299261 1.678832e-01
+```
 
 ## Build GO gene sets for your species
 
@@ -257,7 +335,7 @@ pathway sets used above.
 
 ``` r
 bp <- getGO(ont = "bp", annotation_dir = bundle)
-#> geneset custom GO annotation 2026-12-02-6845e781944c for Example species
+#> geneset custom GO annotation 2026-12-03-6845e781944c for Example species
 identical(bp$geneset, my_go$bp$geneset)
 #> [1] TRUE
 ```

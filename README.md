@@ -158,6 +158,17 @@ Record the database, organism, selection arguments and release ID when reporting
 
 </details>
 
+
+## Make your own gene sets
+
+Prepare a CSV or TSV with `id` and `gene` columns. Add `name` for a display label. In the current [development preview](https://github.com/reedliu/geneset/tree/annotation-catalog-and-collections), use this call to load the table.
+
+```r
+my_sets <- geneset::makeGeneSet("my_sets.csv", org = "human")
+```
+
+Pass `my_sets` to genekitr as `geneset`. [Worked ORA and GSEA example](https://reedliu.github.io/geneset/quick-start.html#make-your-own-gene-sets)
+
 ## Build GO sets for your species
 
 Start with a species name and the reference assembly used in your analysis.
