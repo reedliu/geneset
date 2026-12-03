@@ -95,21 +95,21 @@ For your analysis, replace `express_data` with a numeric matrix of appropriately
 
 ## Choose a database
 
-| I need | Function | Organisms or collections |
-| --- | --- | --- |
-| GO biological process, cellular component or molecular function | `getGO()` | 143 organisms in the published snapshot. See `geneset::go_org`. |
-| KEGG pathways, modules or enzymes | `getKEGG()` | See `geneset::kegg_org`. Disease, drug and network sets are human only. |
-| Community-curated pathways | `getWiki()` | 18 organisms in the published WikiPathways snapshot. |
-| Reactome pathways | `getReactome()` | 16 organisms in the published snapshot. |
-| Hallmark or other MSigDB collections | `getMsigdb()` | Native human and mouse collections. See `geneset::msigdb_org` for human-to-ortholog mappings. |
-| Enrichr libraries | `getEnrichrdb()` | Browse currently available libraries with `enrichrLibraries()`. |
-| MeSH terms | `getMesh()` | Coverage varies by method and category. See `geneset::mesh_metadata`. |
-| Disease and phenotype | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` | Disease associations, cancer genes, signatures and phenotypes. |
-| Regulatory signatures | `getCollecTRI()`, `getPROGENy()` | Signed regulons and weighted pathway footprints. |
-| Custom pathways, markers or signatures | `makeGeneSet()` | Import a membership table or GMT file. |
-| Protein domains, complexes and networks | `getInterPro()`, `getComplexPortal()`, `getSTRING()` | Protein families, complexes and network modules. |
-| Expression, localization and metabolism | `getBgee()`, `getHPA()`, `getRhea()` | Anatomical expression, cellular locations and reactions. |
-| Brain cell-type markers | `getPanglaoDB()` | Human and mouse. |
+The table includes functions from the [development preview](https://github.com/reedliu/geneset/tree/annotation-catalog-and-collections).
+
+<!-- BEGIN FUNCTION GROUPS -->
+| Group | Functions |
+| --- | --- |
+| [Pathways and ontologies](https://reedliu.github.io/geneset/reference.html#retrieve) | `getGO()`, `getKEGG()`, `getReactome()`, `getWiki()`, `getMesh()` |
+| [Gene-set libraries](https://reedliu.github.io/geneset/reference.html#libraries) | `getMsigdb()`, `getEnrichrdb()` |
+| [Protein families, networks and reactions](https://reedliu.github.io/geneset/reference.html#protein) | `getInterPro()`, `getComplexPortal()`, `getSTRING()`, `getRhea()` |
+| [Expression, localization and cell markers](https://reedliu.github.io/geneset/reference.html#expression) | `getBgee()`, `getHPA()`, `getPanglaoDB()` |
+| [Regulatory signatures](https://reedliu.github.io/geneset/reference.html#regulation) | `getCollecTRI()`, `getPROGENy()` |
+| [Disease and phenotype](https://reedliu.github.io/geneset/reference.html#disease) | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` |
+| [Coverage, versions and library search](https://reedliu.github.io/geneset/reference.html#discover) | `annotationCatalog()`, `annotationCoverage()`, `annotationVersions()`, `enrichrLibraries()` |
+| [Build your own sets](https://reedliu.github.io/geneset/reference.html#build) | `makeGeneSet()`, `buildGO()`, `buildComplexPortal()` |
+<!-- END FUNCTION GROUPS -->
+<!-- Edit docs/function-groups.json and run python3 docs/update-function-groups.py. -->
 
 Use `annotationCatalog("mouse")` to check data sources, available collections and gene identifiers for a species. WikiPathways and Reactome accept scientific names for newly published species. For legacy organism lists, see `geneset::wiki_org`, `geneset::reactome_org` and `geneset::mesh_org`.
 
