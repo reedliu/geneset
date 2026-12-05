@@ -3,6 +3,7 @@
 export(annotationVersions)
 export(buildComplexPortal)
 export(buildGO)
+export(compareGeneSets)
 export(enrichrLibraries)
 export(getEnrichrdb)
 export(getGO)

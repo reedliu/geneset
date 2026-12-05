@@ -245,6 +245,17 @@
       "head(versions[c(\"id\", \"date\", \"latest\")], 3)"
     ]
   },
+  "compareGeneSets": {
+    "description": "See which genes were added or removed between two collection releases.",
+    "returns": "$summary counts shared, added and removed members. $members gives the changed gene IDs.",
+    "code": [
+      "old <- data.frame(id = \"ifn\", gene = c(\"ISG15\", \"OAS1\"))",
+      "new <- data.frame(id = \"ifn\", gene = c(\"ISG15\", \"MX1\"))",
+      "changes <- geneset::compareGeneSets(old, new, genes = \"MX1\")",
+      "changes$summary",
+      "changes$members"
+    ]
+  },
   "enrichrLibraries": {
     "description": "Search Enrichr for the exact name of a library.",
     "returns": "A data frame of matching library names and coverage statistics. Use a library name with getEnrichrdb().",

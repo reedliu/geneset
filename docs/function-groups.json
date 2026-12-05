@@ -37,7 +37,7 @@
   {
     "id": "discover",
     "title": "Coverage, versions and library search",
-    "functions": ["annotationCatalog", "annotationCoverage", "annotationVersions", "enrichrLibraries"]
+    "functions": ["annotationCatalog", "annotationCoverage", "annotationVersions", "compareGeneSets", "enrichrLibraries"]
   },
   {
     "id": "build",

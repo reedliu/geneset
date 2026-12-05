@@ -172,6 +172,14 @@
       "2 2026-12-01-90b0a146baaf 2026-12-01  FALSE"
     ]
   },
+  "compareGeneSets": {
+    "sha256": "1c1eb3a3c2be5d948b4a236154694f8ee751b584d0fef5db32aaa5073654461a",
+    "output": [
+      "   id gene  change   hit",
+      "1 ifn  MX1   added  TRUE",
+      "2 ifn OAS1 removed FALSE"
+    ]
+  },
   "enrichrLibraries": {
     "sha256": "e7a657958d3d32ca78b37666eade7f2c5ef73c0c6f5da6c6d56efd4d9e7ba6e5",
     "output": [

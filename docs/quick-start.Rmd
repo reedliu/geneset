@@ -193,6 +193,20 @@ same_release <- getWiki("human", version = release_id)
 
 Keep `release_id` in your analysis script or report to reproduce the run. Set `offline = TRUE` in `annotationVersions()` to list cached releases.
 
+### Compare two releases
+
+Load two releases of the same collection. Pass them to `compareGeneSets()` in chronological order. The example below uses two small versions of a custom set that you can run offline.
+
+```{r compare-releases}
+old <- data.frame(id = "ifn", gene = c("ISG15", "OAS1"))
+new <- data.frame(id = "ifn", gene = c("ISG15", "MX1"))
+changes <- compareGeneSets(old, new, genes = "MX1")
+changes$summary
+changes$members
+```
+
+The summary gives counts per set. The members table lists each added or removed gene and marks matches to your optional `genes` list. Pass `background` to count only genes measured in your experiment.
+
 ## Make your own gene sets
 
 ### Prepare a membership table

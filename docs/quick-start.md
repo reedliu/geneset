@@ -12,6 +12,7 @@ geneset Quick Start
 - [Compare your expression signature with
   perturbations](#compare-your-expression-signature-with-perturbations)
 - [Reuse an annotation release](#reuse-an-annotation-release)
+  - [Compare two releases](#compare-two-releases)
 - [Make your own gene sets](#make-your-own-gene-sets)
 - [Build GO gene sets for your
   species](#build-go-gene-sets-for-your-species)
@@ -294,6 +295,23 @@ same_release <- getWiki("human", version = release_id)
 Keep `release_id` in your analysis script or report to reproduce the
 run. Set `offline = TRUE` in `annotationVersions()` to list cached
 releases.
+
+### Compare two releases
+
+Load two releases of the same collection. Pass them to `compareGeneSets()` in chronological order. The example below uses two small versions of a custom set that you can run offline.
+
+``` r
+old <- data.frame(id = "ifn", gene = c("ISG15", "OAS1"))
+new <- data.frame(id = "ifn", gene = c("ISG15", "MX1"))
+changes <- compareGeneSets(old, new, genes = "MX1")
+changes$summary
+changes$members
+#>    id gene  change   hit
+#> 1 ifn  MX1   added  TRUE
+#> 2 ifn OAS1 removed FALSE
+```
+
+The summary gives counts per set. The members table lists each added or removed gene and marks matches to your optional `genes` list. Pass `background` to count only genes measured in your experiment.
 
 ## Make your own gene sets
 

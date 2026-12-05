@@ -482,6 +482,25 @@ you already loaded.</p>
 <p>Keep <code>release_id</code> in your analysis script or report to
 reproduce the run. Set <code>offline = TRUE</code> in
 <code>annotationVersions()</code> to list cached releases.</p>
+<div id="compare-two-releases" class="section level3" number="7.1">
+<h3><span class="header-section-number">7.1</span> Compare two releases</h3>
+<p>Load two releases of the same collection. Pass them to
+<code>compareGeneSets()</code> in chronological order. The example below
+uses two small versions of a custom set that you can run offline.</p>
+<div class="sourceCode" id="gene-set-releases-cb1"><pre
+class="sourceCode r"><code class="sourceCode r"><span id="gene-set-releases-cb1-1"><a href="#gene-set-releases-cb1-1" aria-hidden="true" tabindex="-1"></a>old <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="st">&quot;ifn&quot;</span>, <span class="at">gene =</span> <span class="fu">c</span>(<span class="st">&quot;ISG15&quot;</span>, <span class="st">&quot;OAS1&quot;</span>))</span>
+<span id="gene-set-releases-cb1-2"><a href="#gene-set-releases-cb1-2" aria-hidden="true" tabindex="-1"></a>new <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="st">&quot;ifn&quot;</span>, <span class="at">gene =</span> <span class="fu">c</span>(<span class="st">&quot;ISG15&quot;</span>, <span class="st">&quot;MX1&quot;</span>))</span>
+<span id="gene-set-releases-cb1-3"><a href="#gene-set-releases-cb1-3" aria-hidden="true" tabindex="-1"></a>changes <span class="ot">&lt;-</span> <span class="fu">compareGeneSets</span>(old, new, <span class="at">genes =</span> <span class="st">&quot;MX1&quot;</span>)</span>
+<span id="gene-set-releases-cb1-4"><a href="#gene-set-releases-cb1-4" aria-hidden="true" tabindex="-1"></a>changes<span class="sc">$</span>summary</span>
+<span id="gene-set-releases-cb1-5"><a href="#gene-set-releases-cb1-5" aria-hidden="true" tabindex="-1"></a>changes<span class="sc">$</span>members</span>
+<span id="gene-set-releases-cb1-6"><a href="#gene-set-releases-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    id gene  change   hit</span></span>
+<span id="gene-set-releases-cb1-7"><a href="#gene-set-releases-cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 ifn  MX1   added  TRUE</span></span>
+<span id="gene-set-releases-cb1-8"><a href="#gene-set-releases-cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 ifn OAS1 removed FALSE</span></span></code></pre></div>
+<p>The summary gives counts per set. The members table lists each added
+or removed gene and marks matches to your optional <code>genes</code>
+list. Pass <code>background</code> to count only genes measured in your
+experiment.</p>
+</div>
 </div>
 <div id="make-your-own-gene-sets" class="section level2" number="8">
 <h2><span class="header-section-number">8</span> Make your own gene

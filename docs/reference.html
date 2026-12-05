@@ -34,7 +34,7 @@
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
       <input type="search" id="function-search" placeholder="Function, database or ID type">
-      <p id="search-status" role="status">32 functions</p>
+      <p id="search-status" role="status">33 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
       <summary>Install the preview functions</summary>
@@ -648,6 +648,29 @@ head(versions[c(&quot;id&quot;, &quot;date&quot;, &quot;latest&quot;)], 3)</code
 <p class="result">A data frame with the release ID and date. Pass the chosen id to a getter&#x27;s version argument.</p>
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/annotationVersions.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="compareGeneSets">
+<summary class="function-summary">
+<code class="function-name">compareGeneSets()</code>
+<span class="function-description">See which genes were added or removed between two collection releases.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy compareGeneSets example">Copy</button></div>
+<pre><code>old &lt;- data.frame(id = &quot;ifn&quot;, gene = c(&quot;ISG15&quot;, &quot;OAS1&quot;))
+new &lt;- data.frame(id = &quot;ifn&quot;, gene = c(&quot;ISG15&quot;, &quot;MX1&quot;))
+changes &lt;- geneset::compareGeneSets(old, new, genes = &quot;MX1&quot;)
+changes$summary
+changes$members</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>   id gene  change   hit
+1 ifn  MX1   added  TRUE
+2 ifn OAS1 removed FALSE</code></pre></div>
+<p class="result">$summary counts shared, added and removed members. $members gives the changed gene IDs.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/compareGeneSets.Rd">Arguments and options</a>
 </div></details>
 <details class="function-card" id="enrichrLibraries">
 <summary class="function-summary">
