@@ -107,7 +107,7 @@ The table includes functions from the [development preview](https://github.com/r
 | [Regulatory signatures](https://reedliu.github.io/geneset/reference.html#regulation) | `getCollecTRI()`, `getPROGENy()` |
 | [Perturbation signatures](https://reedliu.github.io/geneset/reference.html#perturbation) | `getPerturbSeqr()`, `perturbSet()`, `perturbDE()` |
 | [Disease and phenotype](https://reedliu.github.io/geneset/reference.html#disease) | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` |
-| [Coverage, versions and library search](https://reedliu.github.io/geneset/reference.html#discover) | `annotationCatalog()`, `annotationCoverage()`, `annotationVersions()`, `enrichrLibraries()` |
+| [Coverage, versions and library search](https://reedliu.github.io/geneset/reference.html#discover) | `annotationCatalog()`, `annotationCoverage()`, `annotationVersions()`, `compareGeneSets()`, `enrichrLibraries()` |
 | [Build your own sets](https://reedliu.github.io/geneset/reference.html#build) | `makeGeneSet()`, `buildGO()`, `buildComplexPortal()` |
 <!-- END FUNCTION GROUPS -->
 <!-- Edit docs/function-groups.json and run python3 docs/update-function-groups.py. -->
