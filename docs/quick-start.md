@@ -83,6 +83,37 @@ length(pathways)
 #> [1] 991
 ```
 
+Use `traceGeneSet()` to compare the same pathway members across conditions.
+For two pathways, the row labeled `IFN + stress` shows their shared members.
+The other rows show the members unique to each pathway in this comparison.
+
+
+``` r
+small_sets <- geneset::makeGeneSet(data.frame(
+  id = c("IFN", "IFN", "stress", "stress"),
+  gene = c("MX1", "ISG15", "ISG15", "HSPB1")
+))
+effects <- data.frame(
+  gene = rep(c("MX1", "ISG15", "HSPB1"), 2),
+  effect = c(1.4, 0.8, -0.3, 0.2, 0.5, 1.1),
+  condition = rep(c("6 hours", "24 hours"), each = 3)
+)
+traced <- geneset::traceGeneSet(small_sets, c("IFN", "stress"), effects)
+traced$summary
+#>   condition      pathway members measured median_effect
+#> 1   6 hours          IFN       1        1           1.4
+#> 2   6 hours IFN + stress       1        1           0.8
+#> 3   6 hours       stress       1        1          -0.3
+#> 4  24 hours          IFN       1        1           0.2
+#> 5  24 hours IFN + stress       1        1           0.5
+#> 6  24 hours       stress       1        1           1.1
+```
+
+Use `traced$genes` for individual effects. The summary shows how many pathway
+members were measured and their median effect in each condition. Supply a gene
+list and its measured background to see counts of selected members. Supply a
+single pathway and omit the data to retrieve its members.
+
 ## Find collections for another organism
 
 Look up mouse WikiPathways and Reactome. The ID column tells you what to

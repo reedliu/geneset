@@ -189,6 +189,15 @@
       "44 ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X"
     ]
   },
+  "traceGeneSet": {
+    "sha256": "3075c68a6c1b75afd080ba604267f589c045584ba6ee79fe3a49d08d5e9c937e",
+    "output": [
+      "       pathway members measured median_effect",
+      "1          IFN       1        1           1.4",
+      "2 IFN + stress       1        1           0.8",
+      "3       stress       1        1          -0.3"
+    ]
+  },
   "makeGeneSet": {
     "sha256": "e764cacf7aa9b9642cb82cdc959271eeec219f26da5029dc37c9c6c937b8856e",
     "output": [

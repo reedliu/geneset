@@ -40,6 +40,11 @@
     "functions": ["annotationCatalog", "annotationCoverage", "annotationVersions", "compareGeneSets", "enrichrLibraries"]
   },
   {
+    "id": "trace",
+    "title": "Pathway members across conditions",
+    "functions": ["traceGeneSet"]
+  },
+  {
     "id": "build",
     "title": "Build your own sets",
     "functions": ["makeGeneSet", "buildGO", "buildComplexPortal"]

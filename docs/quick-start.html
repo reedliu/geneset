@@ -297,6 +297,33 @@ the same table by pathway ID.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>pathways <span class="ot">&lt;-</span> <span class="fu">split</span>(sets<span class="sc">$</span>geneset<span class="sc">$</span>gene, sets<span class="sc">$</span>geneset<span class="sc">$</span>id)</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">length</span>(pathways)</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; [1] 991</span></span></code></pre></div>
+<p>Use <code>traceGeneSet()</code> to compare the same pathway members
+across conditions. For two pathways, the row labeled
+<code>IFN + stress</code> shows their shared members. The other rows
+show the members unique to each pathway in this comparison.</p>
+<div class="sourceCode" id="trace-cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="trace-cb1-1"><a href="#trace-cb1-1" aria-hidden="true" tabindex="-1"></a>small_sets <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">makeGeneSet</span>(<span class="fu">data.frame</span>(</span>
+<span id="trace-cb1-2"><a href="#trace-cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="st">&quot;IFN&quot;</span>, <span class="st">&quot;IFN&quot;</span>, <span class="st">&quot;stress&quot;</span>, <span class="st">&quot;stress&quot;</span>),</span>
+<span id="trace-cb1-3"><a href="#trace-cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">c</span>(<span class="st">&quot;MX1&quot;</span>, <span class="st">&quot;ISG15&quot;</span>, <span class="st">&quot;ISG15&quot;</span>, <span class="st">&quot;HSPB1&quot;</span>)</span>
+<span id="trace-cb1-4"><a href="#trace-cb1-4" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="trace-cb1-5"><a href="#trace-cb1-5" aria-hidden="true" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="trace-cb1-6"><a href="#trace-cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;MX1&quot;</span>, <span class="st">&quot;ISG15&quot;</span>, <span class="st">&quot;HSPB1&quot;</span>), <span class="dv">2</span>),</span>
+<span id="trace-cb1-7"><a href="#trace-cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">effect =</span> <span class="fu">c</span>(<span class="fl">1.4</span>, <span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">0.3</span>, <span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">1.1</span>),</span>
+<span id="trace-cb1-8"><a href="#trace-cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">condition =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;6 hours&quot;</span>, <span class="st">&quot;24 hours&quot;</span>), <span class="at">each =</span> <span class="dv">3</span>)</span>
+<span id="trace-cb1-9"><a href="#trace-cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="trace-cb1-10"><a href="#trace-cb1-10" aria-hidden="true" tabindex="-1"></a>traced <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">traceGeneSet</span>(small_sets, <span class="fu">c</span>(<span class="st">&quot;IFN&quot;</span>, <span class="st">&quot;stress&quot;</span>), effects)</span>
+<span id="trace-cb1-11"><a href="#trace-cb1-11" aria-hidden="true" tabindex="-1"></a>traced<span class="sc">$</span>summary</span>
+<span id="trace-cb1-12"><a href="#trace-cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   condition      pathway members measured median_effect</span></span>
+<span id="trace-cb1-13"><a href="#trace-cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1   6 hours          IFN       1        1           1.4</span></span>
+<span id="trace-cb1-14"><a href="#trace-cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2   6 hours IFN + stress       1        1           0.8</span></span>
+<span id="trace-cb1-15"><a href="#trace-cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3   6 hours       stress       1        1          -0.3</span></span>
+<span id="trace-cb1-16"><a href="#trace-cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  24 hours          IFN       1        1           0.2</span></span>
+<span id="trace-cb1-17"><a href="#trace-cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  24 hours IFN + stress       1        1           0.5</span></span>
+<span id="trace-cb1-18"><a href="#trace-cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  24 hours       stress       1        1           1.1</span></span></code></pre></div>
+<p>Use <code>traced$genes</code> for individual effects. The summary
+shows how many pathway members were measured and their median effect in
+each condition. Supply a gene list and its measured background to see
+counts of selected members. Supply a single pathway and omit the data to
+retrieve its members.</p>
 </div>
 <div id="find-collections-for-another-organism" class="section level2" number="3">
 <h2><span class="header-section-number">3</span> Find collections for

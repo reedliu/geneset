@@ -28,13 +28,14 @@
       <a href="#perturbation">Perturbation signatures</a>
       <a href="#disease">Disease and phenotype</a>
       <a href="#discover">Coverage, versions and library search</a>
+      <a href="#trace">Pathway members across conditions</a>
       <a href="#build">Build your own sets</a>
 <!-- END FUNCTION NAVIGATION -->
     </nav>
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
       <input type="search" id="function-search" placeholder="Function, database or ID type">
-      <p id="search-status" role="status">33 functions</p>
+      <p id="search-status" role="status">34 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
       <summary>Install the preview functions</summary>
@@ -694,6 +695,34 @@ head(libraries[&quot;library&quot;], 3)</code></pre>
 <p class="result">A data frame of matching library names and coverage statistics. Use a library name with getEnrichrdb().</p>
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/enrichrLibraries.Rd">Arguments and options</a>
+</div></details>
+</div></section>
+<section class="function-group" id="trace">
+<h2>Pathway members across conditions</h2><div class="function-list">
+<details class="function-card" id="traceGeneSet">
+<summary class="function-summary">
+<code class="function-name">traceGeneSet()</code>
+<span class="function-description">Look up pathway members and compare their effects across conditions.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy traceGeneSet example">Copy</button></div>
+<pre><code>sets &lt;- geneset::makeGeneSet(data.frame(
+  id = c(&quot;IFN&quot;, &quot;IFN&quot;, &quot;stress&quot;, &quot;stress&quot;),
+  gene = c(&quot;MX1&quot;, &quot;ISG15&quot;, &quot;ISG15&quot;, &quot;HSPB1&quot;)
+))
+effects &lt;- c(MX1 = 1.4, ISG15 = 0.8, HSPB1 = -0.3)
+geneset::traceGeneSet(sets, c(&quot;IFN&quot;, &quot;stress&quot;), effects)$summary</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>       pathway members measured median_effect
+1          IFN       1        1           1.4
+2 IFN + stress       1        1           0.8
+3       stress       1        1          -0.3</code></pre></div>
+<p class="result">One row for each pathway&#x27;s unique genes and one for their shared genes, with the number measured and the median effect.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/traceGeneSet.Rd">Arguments and options</a>
 </div></details>
 </div></section>
 <section class="function-group" id="build">
