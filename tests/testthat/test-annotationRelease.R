@@ -30,7 +30,7 @@ test_that("GO uses a verified release and falls back as a complete set", {
   expect_message(found <- getGO("human", "mf", data_dir = cache), "2026-12-01-0123456789ab")
   expect_identical(index_url, paste0(
     "https://genekitr-china.oss-accelerate.aliyuncs.com/",
-    "anno/geneset/v1/staging/reedliu/go/latest.json"
+    "anno/geneset/v1/staging/reedliu/v2/go/latest.json"
   ))
   expect_identical(found$geneset, table)
   expect_identical(found$geneset_name, names)
@@ -52,6 +52,9 @@ test_that("GO uses a verified release and falls back as a complete set", {
   expect_identical(fallback$geneset_name, names)
 
   current <- NULL
+  expect_identical(annotationVersions("go", data_dir = cache, offline = TRUE)$id,
+                   "2026-12-01-0123456789ab")
+  expect_true(attr(annotationVersions("go", data_dir = cache), "cached"))
   withr::local_options(geneset.annotation_versions = c(go = "2026-12-01-0123456789ab"))
   expect_message(pinned <- getGO("human", "mf", data_dir = cache), "2026-12-01-0123456789ab")
   expect_identical(pinned$geneset, table)
@@ -79,4 +82,27 @@ test_that("versioned datasets do not fall back to unversioned files", {
                "No published or verified cached annotation")
   expect_error(getGO("e_coli", data_dir = cache, version = "latest"),
                "No published or verified cached annotation")
+})
+
+test_that("direct database getters use the same releases and metadata", {
+  read_snapshot <- function(source, paths, data_dir, method, version, offline = FALSE) {
+    structure(list(geneset = data.frame(id = "term", gene = "gene")),
+              annotation = list(source = source, date = "2026-12-01", version = version))
+  }
+  local_mocked_bindings(versioned_gene_sets = read_snapshot)
+  withr::local_options(geneset.annotation_message = FALSE)
+  reference <- list(interpro = getInterPro, bgee = getBgee, hpa = getHPA,
+                    rhea = getRhea, string = getSTRING)
+  for (source in names(reference)) {
+    expect_identical(reference[[source]](version = "latest"),
+                     getReferenceSet(source, version = "latest"))
+  }
+
+  disease <- list(do = getDO, disgenet = getDisGeNET, ncg_v7 = getNCG,
+                  covid19 = getCOVID19, hpo = getHPO, orphadata = getOrphadata)
+  for (source in names(disease)) {
+    expect_identical(disease[[source]](version = "latest"),
+                     getHgDisease(source, version = "latest"))
+  }
+  expect_identical(getNCG("v6"), getHgDisease("ncg_v6"))
 })

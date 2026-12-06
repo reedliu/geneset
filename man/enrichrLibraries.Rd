@@ -4,15 +4,18 @@
 \alias{enrichrLibraries}
 \title{List available Enrichr gene-set libraries}
 \usage{
-enrichrLibraries(org = "human", data_dir = NULL, refresh = TRUE)
+enrichrLibraries(org = "human", data_dir = NULL, refresh = TRUE, search = NULL)
 }
 \arguments{
 \item{org}{Enrichr organism, as in \code{\link[=getEnrichrdb]{getEnrichrdb()}}.}
 
 \item{data_dir}{Optional directory for the local catalog cache.}
 
-\item{refresh}{Fetch the current catalog when TRUE. Use FALSE to read the
-saved catalog offline. The bundled catalog is used if a saved catalog is unavailable.}
+\item{refresh}{Fetch the published OSS catalog when TRUE. Use FALSE to
+read the catalog offline. Both modes include libraries in the local
+research cache. The bundled inventory is used when neither is available.}
+
+\item{search}{Optional case-insensitive regular expression for library names.}
 }
 \value{
 A data frame of library names and coverage statistics. The
@@ -25,4 +28,5 @@ List available Enrichr gene-set libraries
 \examples{
 libraries <- enrichrLibraries("human", refresh = FALSE)
 head(libraries)
+enrichrLibraries("human", refresh = FALSE, search = "CellMarker|LINCS|ChEA")
 }

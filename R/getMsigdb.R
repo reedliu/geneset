@@ -18,10 +18,13 @@
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.
 #' @param version An official MSigDB release, such as "2026.2.Hs", or "latest".
-#'   Ortholog collections use a human release.
+#'   Find these releases with \code{annotationVersions("msigdb")}. Use an ID
+#'   from \code{annotationVersions("msigdb_archive")} to pin an archived collection.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset.
+#' @details Default queries use the latest available OSS collection, including a
+#'   versioned archive when a newer collection is unavailable.
 #' @export
 #' @examples
 #' \donttest{
@@ -119,6 +122,7 @@ getMsigdb <- function(org = 'human',
 
   res$organism <- add_org
   res$type <- "msigdb"
+  attr(res, "annotation")$id_type <- "NCBI Gene"
 
   invisible(res)
 }

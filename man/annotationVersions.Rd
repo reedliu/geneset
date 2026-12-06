@@ -5,25 +5,34 @@
 \title{List published gene set annotation versions}
 \usage{
 annotationVersions(
-  source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed"),
+  source = c("go", "reactome", "wikipathway", "hpo", "orphadata", "msigdb", "enrichrdb",
+    "mesh_gene2pubmed", "complexportal", "progeny", "do",
+    "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet", "interpro", "bgee",
+    "hpa", "rhea", "string", "perturbseqr", "kegg", "mesh", "msigdb_archive"),
   org = "human",
   library = NULL,
-  data_dir = NULL
+  data_dir = NULL,
+  offline = FALSE
 )
 }
 \arguments{
 \item{source}{Annotation source.}
 
-\item{org}{Enrichr organism. Used for Enrichr only.}
+\item{org}{Organism for Enrichr.}
 
 \item{library}{Enrichr library name. Used for Enrichr only.}
 
-\item{data_dir}{Cache location for Enrichr snapshots or the MSigDB release catalog.}
+\item{data_dir}{Data cache location.}
+
+\item{offline}{Read locally cached version information without accessing the network.}
 }
 \value{
-A data frame with \code{id}, \code{date}, \code{version}, and \code{latest}.
-Pass an \code{id} to the corresponding getter's \code{version} argument.
+A data frame with \code{id}, \code{date}, \code{version}, and
+  \code{latest}. Pass an \code{id} to the corresponding getter's
+  \code{version} argument. For versioned OSS snapshots, \code{official_date},
+  \code{downloaded_date} and \code{published_date} record the known upstream,
+  local download and OSS publication dates. Unknown dates are \code{NA}.
 }
 \description{
-List published gene set annotation versions.
+List published gene set annotation versions
 }

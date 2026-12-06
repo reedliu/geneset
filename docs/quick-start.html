@@ -510,6 +510,7 @@ pin for reruns.</p>
 <div id="reuse-an-annotation-release" class="section level2" number="7">
 <h2><span class="header-section-number">7</span> Reuse an annotation
 release</h2>
+<p>The package uses v2 OSS snapshots automatically when available. Versioned legacy collections retain their original file dates. Use <code>annotationVersions("kegg")</code> for KEGG archive releases or <code>annotationVersions("msigdb_archive")</code> for archived MSigDB collections, including KEGG Legacy and BioCarta.</p>
 <p>List the releases and read the date and version from the collection
 you already loaded.</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">annotationVersions</span>(<span class="st">&quot;wikipathway&quot;</span>), <span class="dv">3</span>)</span>

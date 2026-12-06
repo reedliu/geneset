@@ -320,6 +320,8 @@ find a snapshot ID to pin for reruns.
 
 ## Reuse an annotation release
 
+The package uses v2 OSS snapshots automatically when available. Versioned legacy collections retain their original file dates. Use `annotationVersions("kegg")` for KEGG archive releases or `annotationVersions("msigdb_archive")` for archived MSigDB collections, including KEGG Legacy and BioCarta.
+
 List the releases and read the date and version from the collection you
 already loaded.
 

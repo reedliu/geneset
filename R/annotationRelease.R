@@ -1,5 +1,7 @@
 annotation_indexes <- new.env(parent = emptyenv())
-managed_annotations <- c("go", "reactome", "wikipathway", "hpo", "orphadata")
+managed_annotations <- c("interpro", "bgee", "hpa", "rhea", "string",
+                         "complexportal", "go", "reactome", "wikipathway", "hpo", "orphadata",
+                         "do", "covid19_clinical", "ncg_v6", "ncg_v7", "disgenet", "perturbseqr")
 
 annotation_sha256 <- function(path) {
   digest::digest(path, algo = "sha256", file = TRUE)
@@ -94,11 +96,20 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
     )
   }
 
-  annotation <- index[intersect(c("source", "date", "version", "license", "checked_date"),
+  annotation <- index[intersect(c("source", "date", "version", "license", "checked_date",
+                                   "official_date", "downloaded_date", "published_date"),
                                 names(index))]
-  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed")
+  if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark", "do")) {
+    annotation$id_type <- "NCBI Gene"
+  }
+  if (index$source == "progeny") annotation$id_type <- "SYMBOL"
+  fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution", "status", "archive_modified_date", "protein_reference_version")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
+  if (!is.null(index$upstream$archive_modified_dates)) {
+    dates <- unlist(index$upstream$archive_modified_dates[unname(paths)], use.names = FALSE)
+    if (length(dates)) annotation$upstream$archive_modified_date <- max(dates)
+  }
   attr(tables, "annotation") <- annotation
   tables
 }
@@ -107,7 +118,8 @@ annotation_base_urls <- function(source) {
   endpoint <- getOption("geneset.annotation_url")
   if (is.null(endpoint)) {
     staging <- paste0(web.url(), "/anno/geneset/v1/staging")
-    return(paste(c(paste0(staging, "/reedliu"), staging), source, sep = "/"))
+    return(paste(c(paste0(staging, "/reedliu/v2"), paste0(staging, "/reedliu"), staging),
+                 source, sep = "/"))
   }
   if (!is.character(endpoint) || length(endpoint) != 1L || is.na(endpoint) ||
       !grepl("^https://[^/?#[:space:]]+(/[^?#[:space:]]*)?$", endpoint)) {
@@ -119,27 +131,52 @@ annotation_base_urls <- function(source) {
 #' List published gene set annotation versions
 #'
 #' @param source Annotation source.
-#' @param org Enrichr organism. Used for Enrichr only.
+#' @param org Organism for Enrichr.
 #' @param library Enrichr library name. Used for Enrichr only.
-#' @param data_dir Cache location for Enrichr snapshots or the MSigDB release catalog.
+#' @param data_dir Data cache location.
+#' @param offline Read locally cached version information without accessing the network.
 #' @return A data frame with \code{id}, \code{date}, \code{version}, and
 #'   \code{latest}. Pass an \code{id} to the corresponding getter's
-#'   \code{version} argument.
+#'   \code{version} argument. For versioned OSS snapshots, \code{official_date},
+#'   \code{downloaded_date} and \code{published_date} record the known upstream,
+#'   local download and OSS publication dates. Unknown dates are \code{NA}.
 #' @export
 annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
-                                           "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed"),
-                               org = "human", library = NULL, data_dir = NULL) {
+                                           "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed",
+                                           "complexportal", "progeny",
+                                           "do", "covid19_clinical", "covid19", "ncg_v6", "ncg_v7", "disgenet",
+                                           "interpro", "bgee", "hpa", "rhea", "string",
+                                           "perturbseqr", "kegg", "mesh", "msigdb_archive"),
+                               org = "human", library = NULL, data_dir = NULL,
+                               offline = FALSE) {
   source <- match.arg(source)
-  if (source == "msigdb") return(msigdb_versions(data_dir))
-  if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir))
-  urls <- paste0(annotation_base_urls(source), "/latest.json")
-  indexes <- Filter(Negate(is.null), lapply(urls, fetch_annotation_index, source = source))
-  if (!length(indexes)) {
-    stop("Could not read the published annotation versions for ", source, ".", call. = FALSE)
+  if (source == "covid19") source <- "covid19_clinical"
+  if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
+  if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
+  bases <- annotation_base_urls(source)
+  indexes <- if (!offline) Filter(Negate(is.null), lapply(
+    paste0(bases, "/latest.json"), fetch_annotation_index, source = source
+  ))
+  cached <- !length(indexes)
+  if (cached) {
+    indexes <- available_cached_indexes(source, bases, data_dir)
+    indexes <- indexes[order(vapply(indexes, annotation_release_id, ""), decreasing = TRUE)]
   }
 
-  # Older manifests contain only the current release.
-  releases <- do.call(c, lapply(indexes, function(index) c(list(index), index$releases)))
+  if (!length(indexes)) {
+    stop("No published or cached version information for ", source, ".", call. = FALSE)
+  }
+  versions <- annotation_version_table(indexes, include_history = !cached)
+  if (cached) attr(versions, "cached") <- TRUE
+  versions
+}
+
+annotation_version_table <- function(indexes, include_history = TRUE) {
+  releases <- if (include_history) {
+    do.call(c, lapply(indexes, function(index) c(list(index), index$releases)))
+  } else {
+    indexes
+  }
   ids <- vapply(releases, annotation_release_id, character(1))
   releases <- releases[!duplicated(ids)]
   data.frame(
@@ -147,11 +184,39 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
     date = vapply(releases, function(x) x$date, character(1)),
     version = vapply(releases, function(x) x$version, character(1)),
     latest = unique(ids) == annotation_release_id(indexes[[1L]]),
+    official_date = vapply(releases, function(x) annotation_date(x, "official_date"), ""),
+    downloaded_date = vapply(releases, function(x) annotation_date(x, "downloaded_date"), ""),
+    published_date = vapply(releases, function(x) annotation_date(x, "published_date"), ""),
     stringsAsFactors = FALSE
   )
 }
 
-versioned_gene_sets <- function(source, paths, data_dir, method, version) {
+annotation_date <- function(index, field) {
+  value <- index[[field]]
+  if (is.null(value) && field == "official_date") value <- index$upstream$date
+  if (is.null(value) && field == "official_date" && identical(index$source, "brain_markers")) {
+    value <- index$upstream$version
+  }
+  if (is.character(value) && length(value) == 1L) value else NA_character_
+}
+
+annotation_dates_message <- function(annotation) {
+  fields <- c("official_date", "downloaded_date", "published_date")
+  dates <- vapply(fields, function(field) annotation_date(annotation, field), "")
+  if (!any(!is.na(dates)) && !identical(annotation$upstream$status, "historical_archive")) {
+    return(invisible(NULL))
+  }
+  dates[is.na(dates)] <- "unknown"
+  message("Official data ", dates[[1L]], " | Local download ", dates[[2L]],
+          " | OSS publication ", dates[[3L]])
+  if (identical(annotation$upstream$status, "historical_archive")) {
+    message("Historical archive", if (!is.null(annotation$upstream$archive_modified_date)) {
+      paste0(" | Original OSS file date ", annotation$upstream$archive_modified_date)
+    })
+  }
+}
+
+versioned_gene_sets <- function(source, paths, data_dir, method, version, offline = FALSE) {
   pins <- getOption("geneset.annotation_versions")
   pin <- version
   if (is.null(pin) && source %in% names(pins)) pin <- pins[[source]]
@@ -162,7 +227,8 @@ versioned_gene_sets <- function(source, paths, data_dir, method, version) {
   }
 
   for (base_url in annotation_base_urls(source)) {
-    result <- read_published_gene_sets(source, paths, data_dir, method, pin, base_url)
+    result <- read_published_gene_sets(source, paths, data_dir, method, pin, base_url,
+                                       offline = offline)
     if (!is.null(result)) return(result)
   }
   if (!is.null(pin)) {
@@ -171,14 +237,47 @@ versioned_gene_sets <- function(source, paths, data_dir, method, version) {
   NULL
 }
 
-read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_url) {
-  cache_dir <- file.path(data_dir, "annotations",
-                         digest::digest(base_url, algo = "sha256", serialize = FALSE))
+annotation_cache_dir <- function(data_dir, base_url) {
+  if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
+  file.path(data_dir, "annotations", digest::digest(base_url, algo = "sha256", serialize = FALSE))
+}
+
+available_cached_indexes <- function(source, bases, data_dir, paths = NULL) {
+  unlist(lapply(bases, function(base) {
+    root <- annotation_cache_dir(data_dir, base)
+    cached <- cached_annotation_indexes(file.path(root, "indexes"), source, recursive = TRUE)
+    Filter(function(index) {
+      files <- if (is.null(paths)) names(index$files) else paths
+      files <- file.path(root, "releases", annotation_release_id(index), files)
+      if (is.null(paths)) any(file.exists(files)) else all(file.exists(files))
+    }, cached)
+  }), recursive = FALSE)
+}
+
+cached_annotation_indexes <- function(directory, source, pin = NULL, recursive = FALSE) {
+  files <- if (is.null(pin)) {
+    list.files(directory, pattern = "\\.json$", full.names = TRUE, recursive = recursive)
+  } else {
+    file.path(directory, paste0(pin, ".json"))
+  }
+  files <- files[order(basename(files), decreasing = TRUE)]
+  Filter(Negate(is.null), lapply(files[file.exists(files)], function(file) {
+    tryCatch({
+      index <- parse_annotation_index(file, source)
+      if (identical(basename(file), paste0(annotation_release_id(index), ".json"))) index
+    }, error = function(e) NULL)
+  }))
+}
+
+read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_url,
+                                     accepts = function(index) TRUE, offline = FALSE) {
+  cache_dir <- annotation_cache_dir(data_dir, base_url)
   set_id <- digest::digest(paths, algo = "sha256")
   indexes <- file.path(cache_dir, "indexes", set_id)
   index_path <- if (is.null(pin)) "latest.json" else paste0("releases/", pin, "/manifest.json")
-  index <- fetch_annotation_index(paste(base_url, index_path, sep = "/"), source)
+  index <- if (!offline) fetch_annotation_index(paste(base_url, index_path, sep = "/"), source)
   if (!is.null(index) && !is.null(pin) && annotation_release_id(index) != pin) index <- NULL
+  if (!is.null(index) && !accepts(index)) index <- NULL
   result <- tryCatch(read_annotation_release(index, paths, base_url, cache_dir, method),
                      error = function(e) NULL)
   if (!is.null(result)) {
@@ -191,19 +290,11 @@ read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_
     return(result)
   }
 
-  saved <- if (is.null(pin)) {
-    sort(list.files(indexes, pattern = "\\.json$", full.names = TRUE), decreasing = TRUE)
-  } else {
-    file.path(indexes, paste0(pin, ".json"))
-  }
-  for (file in saved[file.exists(saved)]) {
-    result <- tryCatch({
-      cached <- parse_annotation_index(file, source)
-      if (!identical(basename(file), paste0(annotation_release_id(cached), ".json"))) {
-        stop("Cached manifest does not match its release.")
-      }
-      read_annotation_release(cached, paths, base_url, cache_dir, method, download = FALSE)
-    }, error = function(e) NULL)
+  for (cached in cached_annotation_indexes(indexes, source, pin)) {
+    if (!accepts(cached)) next
+    result <- tryCatch(read_annotation_release(cached, paths, base_url, cache_dir,
+                                               method, download = FALSE),
+                       error = function(e) NULL)
     if (!is.null(result)) return(result)
   }
   NULL
@@ -223,11 +314,16 @@ read_gene_sets <- function(source, stem, data_dir, method,
   if (!versioned && !is.null(version)) {
     stop("Annotation version selection is unavailable for this ", source, " dataset.", call. = FALSE)
   }
-  result <- if (versioned) versioned_gene_sets(source, paths, data_dir, method, version)
+  published_paths <- paths
+  if (source == "mesh") {
+    published_paths[] <- paste0(gsub(".", "_", tools::file_path_sans_ext(paths), fixed = TRUE), ".fst")
+  }
+  result <- if (versioned) versioned_gene_sets(source, published_paths, data_dir, method, version)
   if (!is.null(result)) {
     annotation <- attr(result, "annotation")
     if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
       message("geneset ", source, " annotation ", annotation_release_id(annotation))
+      annotation_dates_message(annotation)
       if (source == "hpo") {
         message("Uses Human Phenotype Ontology ", annotation$upstream$version,
                 " (K\u00f6hler et al., doi:10.1093/nar/gkt1026).")
@@ -259,6 +355,9 @@ read_gene_sets <- function(source, stem, data_dir, method,
   names(result) <- parts
   if (!"geneset_name" %in% parts) result$geneset_name <- NA
   attr(result, "annotation") <- list(source = source, date = NA_character_, version = NA_character_)
+  if (source %in% c("wikipathway", "reactome")) {
+    attr(result, "annotation")$id_type <- "NCBI Gene"
+  }
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
     message("geneset ", source, " annotation from legacy OSS (date and version unavailable)")
   }

@@ -144,6 +144,8 @@ For offline library discovery, use `enrichrLibraries("human", refresh = FALSE)`.
 
 ## Pin a version
 
+The package uses v2 OSS snapshots automatically when available. Versioned legacy collections retain their original file dates. Use `annotationVersions("kegg")` for KEGG archive releases or `annotationVersions("msigdb_archive")` for archived MSigDB collections, including KEGG Legacy and BioCarta.
+
 GO, WikiPathways, Reactome, HPO and Orphadata use snapshots checked monthly. The getter selects the latest available snapshot by default and prints the version it used. The annotation metadata records the snapshot date, content version and upstream release details when available.
 
 ```r

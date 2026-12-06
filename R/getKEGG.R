@@ -7,8 +7,11 @@
 #' 'disease' (human only),'drug' (human only) or 'network' (human only)
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
-#' @param source Use the OSS archive or request current data from the KEGG API.
-#'   KEGG restricts use of its API to academic use by academic users.
+#' @param version A published OSS release ID or "latest".
+#' @param source Use the OSS archive or the official KEGG collection.
+#'   `"kegg"` uses the local nightly checkpoint when available and requests
+#'   the KEGG API for collections absent from that checkpoint. KEGG makes
+#'   its API available for academic use by academic users.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
@@ -20,7 +23,8 @@
 getKEGG <- function(org = 'hsa',
                     category = c('pathway','module','enzyme','disease','drug','network'),
                     download.method = NULL,
-                    data_dir = NULL, source = c("oss", "kegg")) {
+                    data_dir = NULL, source = c("oss", "kegg"),
+                    version = NULL) {
 
   #--- args ---#
   category <- match.arg(category)
@@ -32,9 +36,12 @@ getKEGG <- function(org = 'hsa',
   }
 
   res <- if (source == "kegg") {
+    if (!is.null(version)) stop("Select source = 'oss' to pin a KEGG release.", call. = FALSE)
     read_kegg_upstream(org, category, data_dir)
   } else {
-    read_gene_sets("kegg", file.path(category, org), data_dir, download.method)
+    read_gene_sets("kegg", file.path(category, org), data_dir, download.method,
+                   version = version, versioned = TRUE,
+                   allow_legacy = is.null(version) || identical(version, "latest"))
   }
 
   #--- add org for other use ---#

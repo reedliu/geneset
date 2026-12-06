@@ -9,22 +9,25 @@ Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description}
 \usage{
 getHgDisease(
-  source = c("do", "disgenet", "ncg_v7", "ncg_v6", "covid19", "hpo", "orphadata"),
+  source = c("do", "disgenet", "ncg_v7", "ncg_v6", "covid19", "hpo", "orphadata",
+    "covid19_clinical"),
   download.method = NULL,
   data_dir = NULL,
   version = NULL
 )
 }
 \arguments{
-\item{source}{Choose from 'do','ncg_v7','ncg_v6','disgenet','covid19', 'hpo', or 'orphadata'.}
+\item{source}{Choose from 'do', 'ncg_v7', 'ncg_v6', 'disgenet', 'covid19',
+'covid19_clinical', 'hpo', or 'orphadata'. Both COVID-19 options select
+the versioned human clinical expression collection.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{version}{An annotation release ID from \code{annotationVersions()}, or
-\code{"latest"}. A missing value uses the configured version, if set, or
-the latest release.}
+\item{version}{An annotation release ID from \code{annotationVersions()},
+or \code{"latest"}. A missing value uses the configured version, if
+set, or the latest release.}
 }
 \value{
 A list.
@@ -35,6 +38,10 @@ Human disease gene sets from Disease Ontology (DO),DisGeNET,
 Network of Cancer Genes (NCG) versions 6 and 7, COVID-19, the Human Phenotype Ontology (HPO), and Orphadata.
 Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description
+}
+\details{
+Use `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`,
+  `getHPO()` or `getOrphadata()` to call a database directly.
 }
 \examples{
 \donttest{

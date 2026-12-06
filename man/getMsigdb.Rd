@@ -27,7 +27,8 @@ as "MH", "M1", "M2-CP-REACTOME" and "M5-GO-BP" are also supported.}
 \item{data_dir}{Data cache location.}
 
 \item{version}{An official MSigDB release, such as "2026.2.Hs", or "latest".
-Ortholog collections use a human release.}
+Find these releases with \code{annotationVersions("msigdb")}. Use an ID
+from \code{annotationVersions("msigdb_archive")} to pin an archived collection.}
 }
 \value{
 A list including geneset.
@@ -44,6 +45,9 @@ data for species supported by `msigdb_org`.
 
 Native Mouse MSigDB collections (e.g. MH, M1, M2-CP-REACTOME,
 M5-GO-BP) are only support Mus musculus.
+
+Default queries use the latest available OSS collection, including a
+versioned archive when a newer collection is unavailable.
 }
 \examples{
 \donttest{

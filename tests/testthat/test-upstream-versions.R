@@ -1,73 +1,74 @@
-test_that("Enrichr versions pin locally captured content", {
+test_that("Enrichr gets a named library and its versions from the OSS mirror", {
   cache <- withr::local_tempdir()
-  downloads <- 0L
-  local_mocked_bindings(geneset_download = function(url, destfile, ...) {
-    downloads <<- downloads + 1L
-    expect_match(url, "libraryName=New%20Library", fixed = TRUE)
-    writeLines("term\t\tTP53,0.2\tBRCA1", destfile)
-    TRUE
-  })
+  file <- tempfile(fileext = ".fst")
+  fst::write.fst(data.frame(id = "term", gene = "TP53"), file)
+  path <- enrichr_mirror_path("human", "New Library")
+  index <- list(schema_version = 1L, source = "enrichrdb",
+                date = "2026-12-03", version = "0123456789ab",
+                files = setNames(list(annotation_sha256(file)), path))
+  online <- TRUE
+  local_mocked_bindings(
+    fetch_annotation_index = function(url, source) if (online) index,
+    geneset_download = function(url, destfile, ...) {
+      expect_true(online)
+      expect_true(endsWith(url, path))
+      file.copy(file, destfile)
+    }
+  )
   latest <- suppressMessages(getEnrichrdb(library = "New Library", data_dir = cache))
-  versions <- annotationVersions("enrichrdb", library = "New Library", data_dir = cache)
-  expect_identical(latest$geneset$gene, c("TP53", "BRCA1"))
+  expect_identical(latest$geneset$gene, "TP53")
+  online <- FALSE
+  versions <- annotationVersions("enrichrdb", library = "New Library", data_dir = cache,
+                                 offline = TRUE)
+  expect_identical(versions$id, "2026-12-03-0123456789ab")
   expect_identical(latest, suppressMessages(
-    getEnrichrdb(library = "New Library", version = versions$id[[1L]], data_dir = cache)
+    getEnrichrdb(library = "New Library", version = versions$id, data_dir = cache)
   ))
-  expect_identical(downloads, 1L)
 })
 
-test_that("native MSigDB uses the appropriate official versioned GMT", {
+test_that("MSigDB keeps official release pins when files come from OSS", {
   cache <- withr::local_tempdir()
+  file <- tempfile(fileext = ".fst")
+  fst::write.fst(data.frame(id = "HALLMARK_EXAMPLE", gene = "123"), file)
+  path <- "2026_2_Mm/mh-all_geneset.fst"
+  index <- list(schema_version = 1L, source = "msigdb",
+                date = "2026-12-03", version = "0123456789ab",
+                upstream = list(mouse_version = "2026.2.Mm", mouse_date = "2026-10"),
+                files = setNames(list(annotation_sha256(file)), path))
   local_mocked_bindings(
-    read_msigdb_hallmark = function(...) NULL,
-    msigdb_versions = function(...) data.frame(
-      version = c("2026.2.Hs", "2026.2.Mm"), latest = TRUE,
-      species = c("Human", "Mouse"), date = "2026-10"
-    ),
+    fetch_annotation_index = function(url, source) if (source == "msigdb") index,
     geneset_download = function(url, destfile, ...) {
-      expect_match(url, "2026.2.Mm/mh.all.v2026.2.Mm.entrez.gmt", fixed = TRUE)
-      writeLines("HALLMARK_EXAMPLE\tdescription\t123", destfile)
-      TRUE
+      expect_true(endsWith(url, path))
+      file.copy(file, destfile)
     }
   )
   result <- suppressMessages(getMsigdb("mouse", "MH", data_dir = cache))
   expect_identical(result$geneset$entrez_gene, "123")
   expect_identical(attr(result, "annotation")$version, "2026.2.Mm")
+  expect_identical(annotationVersions("msigdb", data_dir = cache)$id, "2026.2.Mm")
+  pinned <- suppressMessages(getMsigdb("mouse", "MH", version = "2026.2.Mm", data_dir = cache))
+  expect_identical(pinned, result)
   expect_error(getMsigdb("mouse", "MH", version = "2026.2.Hs", data_dir = cache),
-               "Select a Mouse MSigDB release")
+               "Select an MSigDB Mm release")
 })
 
-test_that("MSigDB uses older cached data if newer files cannot be downloaded", {
+test_that("MSigDB keeps versioned files cached by earlier clients", {
   cache <- withr::local_tempdir()
   cached_version <- "2025.1.Hs"
   cached_dir <- file.path(msigdb_cache_dir(cache), cached_version)
   dir.create(cached_dir, recursive = TRUE)
   writeLines("HALLMARK_EXAMPLE\tdescription\t123",
              file.path(cached_dir, "h.all.v2025.1.Hs.entrez.gmt"))
-
-  attempts <- 0L
   local_mocked_bindings(
-    read_msigdb_hallmark = function(...) NULL,
-    msigdb_versions = function(data_dir, refresh = TRUE) {
-      if (refresh) {
-        data.frame(version = c("2026.2.Hs", cached_version), latest = c(TRUE, FALSE),
-                   species = "Human", date = c("2026-10", "2025-06"))
-      }
-    },
-    geneset_download = function(...) {
-      attempts <<- attempts + 1L
-      FALSE
-    }
+    fetch_annotation_index = function(...) NULL,
+    geneset_download = function(...) stop("Expected a cached collection")
   )
-
-  pinned <- getMsigdb("human", "H", data_dir = cache, version = cached_version)
-  expect_identical(attempts, 0L)
+  pinned <- suppressMessages(getMsigdb("human", "H", data_dir = cache, version = cached_version))
   expect_identical(attr(pinned, "annotation")$version, cached_version)
   expect_message(latest <- getMsigdb("human", "H", data_dir = cache), "2025.1.Hs")
   expect_identical(latest$geneset, pinned$geneset)
-  expect_identical(attempts, 1L)
   expect_error(getMsigdb("human", "H", data_dir = cache, version = "2026.2.Hs"),
-               "unavailable in release 2026.2.Hs")
+               "no published OSS snapshot")
 })
 
 test_that("the packaged species baseline retains the advertised coverage", {
@@ -82,27 +83,48 @@ test_that("the packaged species baseline retains the advertised coverage", {
   expect_true(all(ortholog_species %in% babelgene::species()$scientific_name))
 })
 
-test_that("Hallmark uses a recently verified mirror and reports the upstream version", {
-  index <- list(source = "msigdb_hallmark", date = "2026-11-01", version = "0123456789ab",
-                checked_date = as.character(Sys.Date()),
-                upstream = list(human_version = "2026.2.Hs", human_date = "2026-10"))
+test_that("Enrichr loads and lists private monthly GMT snapshots without upstream access", {
+  cache <- withr::local_tempdir()
+  library <- "Example library"
+  folder <- enrichr_cache_dir("human", library, cache)
+  dir.create(folder, recursive = TRUE)
+  original <- file.path(folder, "input")
+  writeLines("term\t\tTP53,0.2\tBRCA1", original)
+  release <- paste0("2026-12-03-", substr(annotation_sha256(original), 1L, 12L))
+  file.rename(original, file.path(folder, paste0(release, ".gmt")))
+  catalog <- data.frame(library = library, term_number = 1L, gene_coverage = 2L,
+                        genes_per_term = 2L, organism = "human")
+  jsonlite::write_json(catalog, file.path(cache, "upstream", "enrichrdb", "catalog.json"))
+  local_mocked_bindings(fetch_annotation_index = function(...) NULL,
+                        geneset_download = function(...) stop("Expected a cached collection"))
+  result <- suppressMessages(getEnrichrdb(library = library, version = release, data_dir = cache))
+  expect_identical(result$geneset$gene, c("TP53", "BRCA1"))
+  expect_identical(enrichrLibraries(data_dir = cache, refresh = FALSE)$library, library)
+  expect_identical(annotationVersions("enrichrdb", library = library, data_dir = cache,
+                                      offline = TRUE)$id, release)
+})
+
+test_that("Hallmark respects monthly mirrors, upstream pins and verified offline caches", {
+  cache <- withr::local_tempdir()
+  file <- tempfile(fileext = ".fst")
+  fst::write.fst(data.frame(id = "HALLMARK_TEST", gene = "7157"), file)
+  index <- list(schema_version = 1L, source = "msigdb_hallmark",
+                date = "2026-11-01", version = "0123456789ab",
+                checked_date = "2026-11-12",
+                upstream = list(human_version = "2026.2.Hs", human_date = "2026-10"),
+                files = list(Homo_sapiens_geneset.fst = annotation_sha256(file)))
+  current <- index
   local_mocked_bindings(
-    fetch_annotation_index = function(...) index,
-    read_published_gene_sets = function(...) {
-      structure(list(geneset = data.frame(id = "HALLMARK_TEST", gene = "7157")),
-                annotation = index)
-    }
+    fetch_annotation_index = function(...) current,
+    geneset_download = function(url, destfile, ...) file.copy(file, destfile)
   )
-  result <- read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL)
+  result <- read_msigdb_hallmark("H", "Homo_sapiens", NULL, cache, NULL)
   expect_identical(attr(result, "annotation")$version, "2026.2.Hs")
   expect_identical(attr(result, "annotation")$snapshot, "2026-11-01-0123456789ab")
   expect_identical(result$geneset$entrez_gene, "7157")
-  index$checked_date <- as.character(Sys.Date() - 31)
-  expect_identical(attr(read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL),
-                        "annotation")$version, "2026.2.Hs")
-  index$checked_date <- as.character(Sys.Date() - 36)
-  expect_null(read_msigdb_hallmark("H", "Homo_sapiens", NULL, tempdir(), NULL))
-  expect_null(read_msigdb_hallmark("H", "Homo_sapiens", "2025.1.Hs", tempdir(), NULL))
+  expect_null(read_msigdb_hallmark("H", "Homo_sapiens", "2025.1.Hs", cache, NULL))
+  current <- NULL
+  expect_identical(read_msigdb_hallmark("H", "Homo_sapiens", "2026.2.Hs", cache, NULL), result)
 })
 
 test_that("pathway getters accept new species from the published inventory", {

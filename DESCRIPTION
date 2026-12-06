@@ -38,6 +38,7 @@ Imports:
     jsonlite,
     stringr
 Suggests: 
+    RSQLite,
     AnnotationDbi,
     GO.db,
     knitr,

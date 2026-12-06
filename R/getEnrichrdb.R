@@ -6,14 +6,17 @@
 #'   available libraries for the selected organism.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.
-#' @param version A locally cached Enrichr release ID, or "latest".
+#' @param version A published or locally cached Enrichr release ID, or "latest".
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
+#' @details New collections come from the versioned OSS mirror. The default
+#'   also accepts existing archives or local caches. Archive files without
+#'   release metadata are identified as legacy data.
 #' @export
 #' @examples
 #' \donttest{
-#' x = getEnrichrdb(org = "human", library = "COVID-19_Related_Gene_Sets",
+#' x = getEnrichrdb(org = "human", library = "GO_Biological_Process_2026",
 #' data_dir = tempdir())
 #' }
 
@@ -23,7 +26,7 @@ getEnrichrdb <- function(org = "human",
                          data_dir = NULL, version = NULL) {
 
   org <- normalize_enrichr_org(org)
-  res <- read_enrichr_upstream(org, library, version, data_dir, download.method)
+  res <- read_enrichr_mirror(org, library, version, data_dir, download.method)
 
   #--- add org for other use ---#
   add_org <- geneset::ensOrg_name %>%

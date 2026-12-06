@@ -23,7 +23,7 @@ available libraries for the selected organism.}
 
 \item{data_dir}{Data cache location.}
 
-\item{version}{A locally cached Enrichr release ID, or "latest".}
+\item{version}{A published or locally cached Enrichr release ID, or "latest".}
 }
 \value{
 A list including geneset and geneset name.
@@ -32,9 +32,14 @@ A list including geneset and geneset name.
 Get EnrichrDB geneset and geneset_name
 Geneset is a data.frame of 2 columns with term id and gene id
 }
+\details{
+New collections come from the versioned OSS mirror. The default
+  also accepts existing archives or local caches. Archive files without
+  release metadata are identified as legacy data.
+}
 \examples{
 \donttest{
-x = getEnrichrdb(org = "human", library = "COVID-19_Related_Gene_Sets",
+x = getEnrichrdb(org = "human", library = "GO_Biological_Process_2026",
 data_dir = tempdir())
 }
 }

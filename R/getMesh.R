@@ -9,7 +9,9 @@
 #' See also `mesh_metadata`.
 #' @param category MeSH descriptor categories from `mesh_metadata` (refer to: https://wikipedia.org/wiki/List_of_MeSH_codes).
 #' @param data_dir data saving location, default is the package data directory
-#' @param version Published gene2pubmed release ID, or "latest", for eligible organisms.
+#' @param version An ID from `annotationVersions("mesh_gene2pubmed")` for the
+#'   current gene2pubmed series, or from `annotationVersions("mesh")` for archived
+#'   mappings. Use `"latest"` to follow the default release.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
@@ -44,23 +46,29 @@ getMesh <- function(org = 'human',
   versioned_source <- "mesh_gene2pubmed"
   res <- NULL
   if (method == "gene2pubmed" && org %in% c("hsa", "mmu", "rno")) {
-    cache <- data_dir
-    if (is.null(cache)) cache <- tools::R_user_dir("geneset", which = "data")
     parts <- c("geneset", "geneset_name")
     paths <- stats::setNames(paste0(org, "/", category, "_", parts, ".fst"), parts)
-    res <- versioned_gene_sets(versioned_source, paths, cache, download.method, version)
-    if (!is.null(res) && isTRUE(getOption("geneset.annotation_message", TRUE))) {
-      message("geneset MeSH gene2pubmed annotation ",
-              annotation_release_id(attr(res, "annotation")))
+    pin <- if (!identical(version, "latest")) version
+    if (!is.null(pin) && (!is.character(pin) || length(pin) != 1L || is.na(pin) ||
+        !grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", pin))) {
+      stop("Invalid MeSH annotation version.", call. = FALSE)
     }
+    if (is.null(pin)) {
+      res <- versioned_gene_sets(versioned_source, paths, data_dir, download.method, version)
+    } else {
+      for (base in annotation_base_urls(versioned_source)) {
+        res <- read_published_gene_sets(versioned_source, paths, data_dir, download.method,
+                                        pin, base)
+        if (!is.null(res)) break
+      }
+    }
+    if (!is.null(res)) upstream_annotation_message(attr(res, "annotation"))
   }
   if (is.null(res)) {
-    if (!is.null(version)) {
-      stop("No published MeSH snapshot is available for this query.", call. = FALSE)
-    }
     res <- read_gene_sets("mesh", file.path(org, stem), data_dir, download.method,
                           name_stem = file.path(org, org), legacy_stem = stem,
-                          legacy_name_stem = org)
+                          legacy_name_stem = org, version = version, versioned = TRUE,
+                          allow_legacy = is.null(version) || identical(version, "latest"))
   }
   res[["geneset"]] <- dplyr::arrange(dplyr::select(res[["geneset"]], 1, 2), 1)
 

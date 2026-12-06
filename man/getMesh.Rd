@@ -28,7 +28,9 @@ See also `mesh_metadata`.}
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{version}{Published gene2pubmed release ID, or "latest", for eligible organisms.}
+\item{version}{An ID from \code{annotationVersions("mesh_gene2pubmed")} for
+the current gene2pubmed series, or from \code{annotationVersions("mesh")} for
+archived mappings. Use \code{"latest"} to follow the default release.}
 }
 \value{
 A list including geneset and geneset name.
