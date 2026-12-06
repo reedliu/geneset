@@ -28,14 +28,14 @@
       <a href="#perturbation">Perturbation signatures</a>
       <a href="#disease">Disease and phenotype</a>
       <a href="#discover">Coverage, versions and library search</a>
-      <a href="#trace">Pathway members across conditions</a>
+      <a href="#trace">Interpret pathway results</a>
       <a href="#build">Build your own sets</a>
 <!-- END FUNCTION NAVIGATION -->
     </nav>
     <div class="search-controls" hidden>
       <label for="function-search">Search functions</label>
       <input type="search" id="function-search" placeholder="Function, database or ID type">
-      <p id="search-status" role="status">34 functions</p>
+      <p id="search-status" role="status">36 functions</p>
     </div>
     <details class="preview-note" id="preview-install">
       <summary>Install the preview functions</summary>
@@ -698,7 +698,7 @@ head(libraries[&quot;library&quot;], 3)</code></pre>
 </div></details>
 </div></section>
 <section class="function-group" id="trace">
-<h2>Pathway members across conditions</h2><div class="function-list">
+<h2>Interpret pathway results</h2><div class="function-list">
 <details class="function-card" id="traceGeneSet">
 <summary class="function-summary">
 <code class="function-name">traceGeneSet()</code>
@@ -723,6 +723,51 @@ geneset::traceGeneSet(sets, c(&quot;IFN&quot;, &quot;stress&quot;), effects)$sum
 <p class="result">One row for each pathway&#x27;s unique genes and one for their shared genes, with the number measured and the median effect.</p>
 </div></div>
 <a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/traceGeneSet.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="rankPathways">
+<summary class="function-summary">
+<code class="function-name">rankPathways()</code>
+<span class="function-description">Rank pathways by the typical size of their measured gene effects.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy rankPathways example">Copy</button></div>
+<pre><code>sets &lt;- data.frame(id = c(&quot;IFN&quot;, &quot;IFN&quot;, &quot;stress&quot;, &quot;stress&quot;),
+                   gene = c(&quot;MX1&quot;, &quot;ISG15&quot;, &quot;ISG15&quot;, &quot;HSPB1&quot;))
+effects &lt;- c(MX1 = 1.4, ISG15 = 0.8, HSPB1 = -0.3)
+geneset::rankPathways(effects, sets, min_genes = 2)</code></pre>
+</div>
+<div class="example-result">
+<div class="output"><span class="output-label">R output</span><pre><code>  rank     id   name typical_change    direction measured members
+1    1    IFN    IFN           1.10           Up        2       2
+2    2 stress stress           0.55 Undetermined        2       2
+  represented_by
+1           &lt;NA&gt;
+2           &lt;NA&gt;</code></pre></div>
+<p class="result">Ranks with effect size, direction, coverage and any representative pathway.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/rankPathways.Rd">Arguments and options</a>
+</div></details>
+<details class="function-card" id="plotPathwayRank">
+<summary class="function-summary">
+<code class="function-name">plotPathwayRank()</code>
+<span class="function-description">Plot representative pathways from an effect-size ranking.</span>
+</summary>
+<div class="function-example">
+<div class="example-columns">
+<div class="code-shell">
+<div class="code-head"><span>R call</span><button class="copy-code" type="button" hidden aria-label="Copy plotPathwayRank example">Copy</button></div>
+<pre><code>sets &lt;- data.frame(id = c(&quot;IFN&quot;, &quot;IFN&quot;, &quot;stress&quot;, &quot;stress&quot;),
+                   gene = c(&quot;MX1&quot;, &quot;ISG15&quot;, &quot;ISG15&quot;, &quot;HSPB1&quot;))
+effects &lt;- c(MX1 = 1.4, ISG15 = 0.8, HSPB1 = -0.3)
+ranked &lt;- geneset::rankPathways(effects, sets, min_genes = 2)
+geneset::plotPathwayRank(ranked)</code></pre>
+</div>
+<div class="example-result">
+<p class="result">An editable ggplot with effect size, direction and measured coverage.</p>
+</div></div>
+<a class="reference-link" href="https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections/man/plotPathwayRank.Rd">Arguments and options</a>
 </div></details>
 </div></section>
 <section class="function-group" id="build">

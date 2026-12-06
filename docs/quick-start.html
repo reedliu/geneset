@@ -414,6 +414,25 @@ statistics.</p>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; WP466   WP466 -2.696445 1.00375e-08</span></span></code></pre></div>
 <p><code>NES</code> is the normalized enrichment score. Its sign gives
 the direction relative to the ranking.</p>
+<p><strong>Prioritize and plot pathways by effect size</strong></p>
+<p>Use <code>rankPathways()</code> when many pathways pass your
+enrichment cutoff. The median absolute log fold change describes the
+typical size of the measured member changes. Direction, measured
+coverage and the representative pathway are shown separately.</p>
+<div class="sourceCode" id="rank-cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="rank-cb1-1"><a href="#rank-cb1-1" aria-hidden="true" tabindex="-1"></a>effects <span class="ot">&lt;-</span> <span class="fu">setNames</span>(deg<span class="sc">$</span>logFC, deg<span class="sc">$</span>entrezid)</span>
+<span id="rank-cb1-2"><a href="#rank-cb1-2" aria-hidden="true" tabindex="-1"></a>candidates <span class="ot">&lt;-</span> <span class="fu">subset</span>(ora, p.adjust <span class="sc">&lt;</span> <span class="fl">0.05</span>)<span class="sc">$</span>ID</span>
+<span id="rank-cb1-3"><a href="#rank-cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="rank-cb1-4"><a href="#rank-cb1-4" aria-hidden="true" tabindex="-1"></a>ranked <span class="ot">&lt;-</span> <span class="fu">rankPathways</span>(effects, sets, <span class="at">pathways =</span> candidates)</span>
+<span id="rank-cb1-5"><a href="#rank-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ranked)</span>
+<span id="rank-cb1-6"><a href="#rank-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plotPathwayRank</span>(ranked, <span class="at">top =</span> <span class="dv">10</span>,</span>
+<span id="rank-cb1-7"><a href="#rank-cb1-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">effect_label =</span> <span class="st">&quot;Median absolute log2 fold change&quot;</span>)</span></code></pre></div>
+<p>Supply the full differential expression table, with one fold change
+per tested gene. If no pathways pass your cutoff, use your chosen
+pathway IDs or omit <code>pathways</code> to explore the full
+collection. The plot shows representative pathways and marks the typical
+change across all tested genes with a dashed line. Use
+<code>traceGeneSet(sets, ranked$id[1], effects)</code> to inspect the
+genes in the top pathway.</p>
 </div>
 </div>
 <div id="compare-your-expression-signature-with-perturbations" class="section level2" number="6">

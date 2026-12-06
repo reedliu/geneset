@@ -198,6 +198,17 @@
       "3       stress       1        1          -0.3"
     ]
   },
+  "rankPathways": {
+    "sha256": "8eb74c141f235d57f8f03c736d092a8eadfb877035a5d940336a26f937faed9a",
+    "output": [
+      "  rank     id   name typical_change    direction measured members",
+      "1    1    IFN    IFN           1.10           Up        2       2",
+      "2    2 stress stress           0.55 Undetermined        2       2",
+      "  represented_by",
+      "1           <NA>",
+      "2           <NA>"
+    ]
+  },
   "makeGeneSet": {
     "sha256": "e764cacf7aa9b9642cb82cdc959271eeec219f26da5029dc37c9c6c937b8856e",
     "output": [

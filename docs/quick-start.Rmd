@@ -160,6 +160,22 @@ head(gsea$gsea_df[c("ID", "NES", "p.adjust")], 3)
 
 `NES` is the normalized enrichment score. Its sign gives the direction relative to the ranking.
 
+**Prioritize and plot pathways by effect size**
+
+Use `rankPathways()` when many pathways pass your enrichment cutoff. The median absolute log fold change describes the typical size of the measured member changes. Direction, measured coverage and the representative pathway are shown separately.
+
+```r
+effects <- setNames(deg$logFC, deg$entrezid)
+candidates <- subset(ora, p.adjust < 0.05)$ID
+
+ranked <- rankPathways(effects, sets, pathways = candidates)
+head(ranked)
+plotPathwayRank(ranked, top = 10,
+                effect_label = "Median absolute log2 fold change")
+```
+
+Supply the full differential expression table, with one fold change per tested gene. If no pathways pass your cutoff, use your chosen pathway IDs or omit `pathways` to explore the full collection. The plot shows representative pathways and marks the typical change across all tested genes with a dashed line. Use `traceGeneSet(sets, ranked$id[1], effects)` to inspect the genes in the top pathway.
+
 ## Compare your expression signature with perturbations
 
 PerturbContrast compares the up- and down-regulated sides of reference signatures. Run `getPerturbSeqr()` once to fill the local cache from the project's OSS mirror. You can then load the data and run either search offline.
