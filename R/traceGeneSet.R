@@ -102,11 +102,8 @@ traceGeneSet <- function(sets, pathways, data = NULL, background = NULL) {
     }
   }
 
-  pathway_names <- if (is.data.frame(labels) && ncol(labels) >= 2L)
-    as.character(labels[[2L]][match(selected, as.character(labels[[1L]]))]) else selected
-  pathway_names[is.na(pathway_names) | !nzchar(pathway_names)] <-
-    selected[is.na(pathway_names) | !nzchar(pathway_names)]
-  attr(traced, "pathways") <- data.frame(id = selected, name = pathway_names)
+  attr(traced, "pathways") <- data.frame(id = selected,
+                                         name = comparison_pathway_names(sets, selected))
   attr(traced, "annotation") <- attr(sets, "annotation", exact = TRUE)
   traced
 }

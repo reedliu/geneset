@@ -81,3 +81,12 @@ comparison_gene_ids <- function(ids, label) {
   }
   as.character(ids)
 }
+
+comparison_pathway_names <- function(sets, ids) {
+  labels <- if (is.list(sets)) sets[["geneset_name"]]
+  if (!is.data.frame(labels) || ncol(labels) < 2L) return(ids)
+  display <- as.character(labels[[2L]][match(ids, as.character(labels[[1L]]))])
+  missing <- is.na(display) | !nzchar(display)
+  display[missing] <- ids[missing]
+  display
+}

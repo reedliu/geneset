@@ -41,8 +41,8 @@
   },
   {
     "id": "trace",
-    "title": "Pathway members across conditions",
-    "functions": ["traceGeneSet"]
+    "title": "Interpret pathway results",
+    "functions": ["traceGeneSet", "rankPathways", "plotPathwayRank"]
   },
   {
     "id": "build",

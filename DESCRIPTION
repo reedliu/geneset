@@ -39,6 +39,7 @@ Imports:
     stringr
 Suggests: 
     AnnotationDbi,
+    ggplot2 (>= 3.4.0),
     GO.db,
     readxl,
     RSQLite,
