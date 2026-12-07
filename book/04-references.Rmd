@@ -1,0 +1,109 @@
+# Reference collections {#references}
+
+## getInterPro() {#getinterpro}
+
+Look up memberships in protein families and domains. Match input proteins by UniProt accession.
+
+```r
+sets <- getInterPro("human")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+         id   gene
+1 IPR000001 P00734
+2 IPR000001 P00747
+3 IPR000001 P00748
+```
+
+## getSTRING() {#getstring}
+
+Retrieve STRING network clusters. The mouse gene column contains Ensembl protein IDs.
+
+```r
+sets <- getSTRING("mouse")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+        id               gene
+1 CL:10026 ENSMUSP00000006991
+2 CL:10026 ENSMUSP00000029422
+3 CL:10026 ENSMUSP00000029686
+```
+
+## getRhea() {#getrhea}
+
+Retrieve reference sets for biochemical reactions. The gene column contains UniProt accessions.
+
+```r
+sets <- getRhea("human")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+          id   gene
+1 RHEA:10024 Q13029
+2 RHEA:10024 Q9Y5N5
+3 RHEA:10028 Q99489
+```
+
+## getBgee() {#getbgee}
+
+Retrieve sets grouped by anatomy from gold-quality present expression calls. The gene column uses Ensembl gene IDs.
+
+```r
+sets <- getBgee("mouse")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+              id               gene
+1 UBERON:0000002 ENSMUSG00000000001
+2 UBERON:0000002 ENSMUSG00000000031
+3 UBERON:0000002 ENSMUSG00000000056
+```
+
+## getHPA() {#gethpa}
+
+Retrieve human protein localization sets from the Human Protein Atlas. Memberships are indexed by Ensembl gene ID.
+
+```r
+sets <- getHPA()
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+        id            gene
+1 Acrosome ENSG00000005448
+2 Acrosome ENSG00000006283
+3 Acrosome ENSG00000042781
+```
+
+## getReferenceSet() {#getreferenceset}
+
+Use this shared getter when the database is a variable in a script. Accepted sources are InterPro, Bgee, HPA, Rhea and STRING. The `annotation` attribute records the returned identifier type.
+
+```r
+sets <- getReferenceSet("interpro", org = "human")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+         id   gene
+1 IPR000001 P00734
+2 IPR000001 P00747
+3 IPR000001 P00748
+```

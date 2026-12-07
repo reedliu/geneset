@@ -1,65 +1,188 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Find and version gene sets in R. A complete function reference and a real pathway enrichment walkthrough.">
-  <title>Quick start · geneset</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>1 Welcome | geneset User Guide</title>
+<meta name="author" content="Yunze Liu">
+<meta name="description" content="Install geneset, retrieve published gene sets, pin releases and run enrichment in R.">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="1 Welcome | geneset User Guide">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Install geneset, retrieve published gene sets, pin releases and run enrichment in R.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1 Welcome | geneset User Guide">
+<meta name="twitter:description" content="Install geneset, retrieve published gene sets, pin releases and run enrichment in R.">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="guide.css">
 </head>
-<body>
-<a href="#main" class="skip">Skip to content</a>
-<header class="site-header"><div class="shell header-inner">
-  <a href="./" class="wordmark" aria-label="geneset home">geneset</a>
-  <nav aria-label="Main navigation"><a href="quick-start.html">Quick Start</a><a href="reference.html">Functions</a><a href="pathway-enrichment.html">Walkthrough</a></nav>
-</div></header>
-<main id="main" class="shell quick-start">
-  <h1>Gene sets for enrichment in R</h1>
-  <p class="intro"><code>geneset</code> gives you the term-to-gene tables you need for ORA, GSEA and gene set scoring. Start with a database such as GO, KEGG or WikiPathways, or build a collection from your own annotations.</p>
-  <p><a href="quick-start.html"><strong>Follow the step-by-step Quick Start</strong></a></p>
+<body data-spy="scroll" data-target="#toc">
 
-  <section id="start">
-    <h2>Get your first gene set</h2>
-    <p>Install the package, then retrieve human WikiPathways.</p>
-    <div class="code-shell">
-      <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
-      <pre><code>install.packages("geneset")
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
 
-sets &lt;- geneset::getWiki("human")
-head(sets$geneset)
-head(sets$geneset_name)</code></pre>
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">geneset User Guide</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
     </div>
-    <p>Use the <a href="#development">GitHub version</a> if you want the current annotation releases and version selection shown in the full guide.</p>
 
-    <h3>What you get</h3>
-    <table>
-      <thead><tr><th scope="col">Result</th><th scope="col">What it contains</th><th scope="col">Example row</th></tr></thead>
-      <tbody>
-        <tr><td><code>sets$geneset</code></td><td>Pathway ID and gene ID</td><td><code>WP100</code>, <code>221357</code></td></tr>
-        <tr><td><code>sets$geneset_name</code></td><td>Pathway ID and name</td><td><code>WP100</code>, Glutathione metabolism</td></tr>
-      </tbody>
-    </table>
-    <p>Human WikiPathways uses NCBI Gene IDs. Use the same identifier type for your input genes and your experimental background.</p>
-  </section>
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
 
-  <section id="reference">
-    <h2>Work with your data</h2>
-    <ul class="guide-links">
-      <li><a href="pathway-enrichment.html">Run a complete enrichment analysis</a><p>Follow a real differential expression dataset through ORA, GSEA and version selection.</p></li>
-      <li><a href="reference.html">Find a function by database or task</a><p>Look up examples and return values.</p></li>
-    </ul>
-  </section>
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="active" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
+<li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
+<li><a class="" href="versions.html"><span class="header-section-number">7</span> Annotation versions</a></li>
+<li><a class="" href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></li>
+</ul>
 
-  <details id="development">
-    <summary>Install from GitHub</summary>
-    <div class="code-shell">
-      <div class="code-head"><span>R</span><button class="copy-code" type="button" hidden>Copy</button></div>
-      <pre><code>install.packages("remotes")
-remotes::install_github("reedliu/geneset")</code></pre>
-    </div>
-  </details>
-</main>
-<footer><div class="shell"><a href="https://github.com/reedliu/geneset">GitHub</a><a href="https://github.com/reedliu/geneset/issues">Report an issue</a></div></footer>
+        <div class="book-extra">
+
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><!--bookdown:title:end--><!--bookdown:title:start--><div id="welcome" class="section level1" number="1">
+<h1>
+<span class="header-section-number">1</span> Welcome<a class="anchor" aria-label="anchor" href="#welcome"><i class="fas fa-link"></i></a>
+</h1>
+<p>Use geneset to retrieve published gene sets, check their identifiers and reuse the same annotation release in R.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>What you want to do</th>
+<th>Chapter</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Install the package and make your first query</td>
+<td><a href="get-started.html#get-started">Get started</a></td>
+</tr>
+<tr class="even">
+<td>Load pathways, GO terms or MeSH descriptors</td>
+<td><a href="pathways.html#pathways">Pathways and ontologies</a></td>
+</tr>
+<tr class="odd">
+<td>Find a library by name or retrieve its sets</td>
+<td><a href="libraries.html#libraries">Gene-set libraries</a></td>
+</tr>
+<tr class="even">
+<td>Find protein, expression or localization sets</td>
+<td><a href="references.html#references">Reference collections</a></td>
+</tr>
+<tr class="odd">
+<td>Retrieve disease, cancer or phenotype associations</td>
+<td><a href="disease.html#disease">Disease and phenotype</a></td>
+</tr>
+<tr class="even">
+<td>Pin a release or compare memberships</td>
+<td><a href="versions.html#versions">Annotation versions</a></td>
+</tr>
+<tr class="odd">
+<td>Follow a real dataset through ORA and GSEA</td>
+<td><a href="enrichment.html#enrichment">Enrichment walkthrough</a></td>
+</tr>
+</tbody>
+</table></div>
+<div id="find-a-function" class="section level2" number="1.1">
+<h2>
+<span class="header-section-number">1.1</span> Find a function<a class="anchor" aria-label="anchor" href="#find-a-function"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Task</th>
+<th>Functions</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Pathways and ontologies</td>
+<td>
+<a href="pathways.html#getgo"><code>getGO()</code></a>, <a href="pathways.html#getkegg"><code>getKEGG()</code></a>, <a href="pathways.html#getreactome"><code>getReactome()</code></a>, <a href="pathways.html#getwiki"><code>getWiki()</code></a>, <a href="pathways.html#getmesh"><code>getMesh()</code></a>
+</td>
+</tr>
+<tr class="even">
+<td>Gene-set libraries</td>
+<td>
+<a href="libraries.html#getmsigdb"><code>getMsigdb()</code></a>, <a href="libraries.html#getenrichrdb"><code>getEnrichrdb()</code></a>, <a href="libraries.html#enrichrlibraries"><code>enrichrLibraries()</code></a>
+</td>
+</tr>
+<tr class="odd">
+<td>Reference collections</td>
+<td>
+<a href="references.html#getinterpro"><code>getInterPro()</code></a>, <a href="references.html#getstring"><code>getSTRING()</code></a>, <a href="references.html#getrhea"><code>getRhea()</code></a>, <a href="references.html#getbgee"><code>getBgee()</code></a>, <a href="references.html#gethpa"><code>getHPA()</code></a>, <a href="references.html#getreferenceset"><code>getReferenceSet()</code></a>
+</td>
+</tr>
+<tr class="even">
+<td>Disease and phenotype</td>
+<td>
+<a href="disease.html#getdo"><code>getDO()</code></a>, <a href="disease.html#getdisgenet"><code>getDisGeNET()</code></a>, <a href="disease.html#getncg"><code>getNCG()</code></a>, <a href="disease.html#getcovid19"><code>getCOVID19()</code></a>, <a href="disease.html#gethpo"><code>getHPO()</code></a>, <a href="disease.html#getorphadata"><code>getOrphadata()</code></a>, <a href="disease.html#gethgdisease"><code>getHgDisease()</code></a>
+</td>
+</tr>
+<tr class="odd">
+<td>Annotation versions</td>
+<td>
+<a href="versions.html#annotationversions"><code>annotationVersions()</code></a>, <a href="versions.html#comparegenesets"><code>compareGeneSets()</code></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="empty"></div>
+<div class="next"><a href="get-started.html"><span class="header-section-number">2</span> Get started</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#welcome"><span class="header-section-number">1</span> Welcome</a></li>
+<li><a class="nav-link" href="#find-a-function"><span class="header-section-number">1.1</span> Find a function</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>geneset User Guide</strong>" was written by Yunze Liu. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
 </body>
 </html>

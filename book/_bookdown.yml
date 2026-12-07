@@ -1,0 +1,12 @@
+book_filename: "geneset-guide"
+delete_merged_file: true
+output_dir: "../docs"
+rmd_files:
+  - "index.Rmd"
+  - "01-start.Rmd"
+  - "02-pathways.Rmd"
+  - "03-libraries.Rmd"
+  - "04-references.Rmd"
+  - "05-disease.Rmd"
+  - "06-versions.Rmd"
+  - "07-enrichment.Rmd"

@@ -1,0 +1,19 @@
+
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: #182b2a;
+}
+pre {
+  border: 1px solid #dce7e4;
+  border-radius: .45rem;
+}
+main table {
+  font-size: .95rem;
+}
+main h2 {
+  margin-top: 2.3rem;
+}
+main figure img, main .figure img {
+  max-width: 100%;
+  height: auto;
+}

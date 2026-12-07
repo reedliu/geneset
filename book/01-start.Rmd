@@ -1,0 +1,31 @@
+# Get started {#get-started}
+
+The examples use geneset 1.0.0 from GitHub. Install it in R and load the package.
+
+```r
+install.packages("remotes")
+remotes::install_github("reedliu/geneset")
+library(geneset)
+```
+
+## Retrieve a set
+
+```r
+sets <- getWiki("human")
+head(sets$geneset, 3)
+head(sets$geneset_name, 3)
+```
+
+Each row of `geneset` pairs a term with a member gene. The `geneset_name` table gives term descriptions when the source supplies them. Here, match your input and experimental background to NCBI Gene IDs.
+
+## Reuse the same annotation
+
+```r
+info <- attr(sets, "annotation")
+release <- paste(info$date, info$version, sep = "-")
+same_sets <- getWiki("human", version = release)
+```
+
+Save the release ID with your script and results. The first query downloads the files. Later queries can reuse a verified copy from the package cache. Pass `data_dir` to choose where a getter stores its cache.
+
+If a collaborator gives you a prebuilt GO bundle, pass its directory to `getGO(annotation_dir = "path/to/go-bundle")`.

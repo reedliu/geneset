@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>7 Annotation versions | geneset User Guide</title>
+<meta name="author" content="Yunze Liu">
+<meta name="description" content="7.1 annotationVersions() List available releases and the default selection. Pass an id to the matching getter’s version argument. Where available, the table gives the upstream, download and...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="7 Annotation versions | geneset User Guide">
+<meta property="og:type" content="book">
+<meta property="og:description" content="7.1 annotationVersions() List available releases and the default selection. Pass an id to the matching getter’s version argument. Where available, the table gives the upstream, download and...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="7 Annotation versions | geneset User Guide">
+<meta name="twitter:description" content="7.1 annotationVersions() List available releases and the default selection. Pass an id to the matching getter’s version argument. Where available, the table gives the upstream, download and...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">geneset User Guide</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
+<li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
+<li><a class="active" href="versions.html"><span class="header-section-number">7</span> Annotation versions</a></li>
+<li><a class="" href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></li>
+</ul>
+
+        <div class="book-extra">
+
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="versions" class="section level1" number="7">
+<h1>
+<span class="header-section-number">7</span> Annotation versions<a class="anchor" aria-label="anchor" href="#versions"><i class="fas fa-link"></i></a>
+</h1>
+<div id="annotationversions" class="section level2" number="7.1">
+<h2>
+<span class="header-section-number">7.1</span> annotationVersions()<a class="anchor" aria-label="anchor" href="#annotationversions"><i class="fas fa-link"></i></a>
+</h2>
+<p>List available releases and the default selection. Pass an <code>id</code> to the matching getter’s <code>version</code> argument. Where available, the table gives the upstream, download and publication dates. For Enrichr, supply the organism and the library.</p>
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">versions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/annotationVersions.html">annotationVersions</a></span><span class="op">(</span><span class="st">"wikipathway"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">versions</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"date"</span>, <span class="st">"latest"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<p><strong>Example output</strong></p>
+<pre class="text"><code>                       id       date latest
+1 2026-12-01-806461a1b52c 2026-12-01   TRUE
+2 2026-12-01-90b0a146baaf 2026-12-01  FALSE</code></pre>
+</div>
+<div id="comparegenesets" class="section level2" number="7.2">
+<h2>
+<span class="header-section-number">7.2</span> compareGeneSets()<a class="anchor" aria-label="anchor" href="#comparegenesets"><i class="fas fa-link"></i></a>
+</h2>
+<p>Compare two memberships with the same term and gene identifier system. The summary counts retained, added and removed members for each term. The member table records their individual status.</p>
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">previous</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"IFN"</span>, gene <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ISG15"</span>, <span class="st">"OAS1"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">current</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"IFN"</span>, gene <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ISG15"</span>, <span class="st">"MX1"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">changes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/compareGeneSets.html">compareGeneSets</a></span><span class="op">(</span><span class="va">previous</span>, <span class="va">current</span>, genes <span class="op">=</span> <span class="st">"MX1"</span><span class="op">)</span></span>
+<span><span class="va">changes</span><span class="op">$</span><span class="va">summary</span></span>
+<span><span class="va">changes</span><span class="op">$</span><span class="va">members</span></span></code></pre></div>
+<p><strong>Example output</strong></p>
+<pre class="text"><code>   id shared added removed added_hits removed_hits
+1 IFN      1     1       1          1            0
+   id gene  change   hit
+1 IFN  MX1   added  TRUE
+2 IFN OAS1 removed FALSE</code></pre>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></div>
+<div class="next"><a href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#versions"><span class="header-section-number">7</span> Annotation versions</a></li>
+<li><a class="nav-link" href="#annotationversions"><span class="header-section-number">7.1</span> annotationVersions()</a></li>
+<li><a class="nav-link" href="#comparegenesets"><span class="header-section-number">7.2</span> compareGeneSets()</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>geneset User Guide</strong>" was written by Yunze Liu. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

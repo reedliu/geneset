@@ -1,0 +1,54 @@
+# Gene-set libraries {#libraries}
+
+## getMsigdb() {#getmsigdb}
+
+Use H for human Hallmark and MH for native mouse Hallmark. The two columns contain the MSigDB set name and NCBI Gene ID. For archived ortholog collections, supply the target organism and select a release from `annotationVersions("msigdb_archive")`.
+
+```r
+sets <- getMsigdb("human", category = "H")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+                gs_name entrez_gene
+1 HALLMARK_ADIPOGENESIS       10010
+2 HALLMARK_ADIPOGENESIS       10113
+3 HALLMARK_ADIPOGENESIS       10124
+```
+
+## getEnrichrdb() {#getenrichrdb}
+
+Pass one library name and its organism. Choose the ID type from the library itself. ChEA_2016 uses gene symbols. The term names are in the first column of the returned membership table.
+
+```r
+sets <- getEnrichrdb("human", library = "ChEA_2016")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+                                   id  gene
+1 BP1 19119308 ChIP-ChIP Hs578T Human  CBR1
+2 BP1 19119308 ChIP-ChIP Hs578T Human OR1A1
+3 BP1 19119308 ChIP-ChIP Hs578T Human HTR1B
+```
+
+## enrichrLibraries() {#enrichrlibraries}
+
+Search the available library names with a case-insensitive regular expression. Pass a selected `library` value directly to `getEnrichrdb()`. Use `refresh = FALSE` for offline discovery.
+
+```r
+libraries <- enrichrLibraries("human", search = "ChEA")
+head(libraries["library"], 3)
+```
+
+**Example output**
+
+```text
+                                     library
+44                                 ChEA_2016
+67 ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X
+```

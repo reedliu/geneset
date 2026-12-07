@@ -1,0 +1,91 @@
+# Pathways and ontologies {#pathways}
+
+## getGO() {#getgo}
+
+Choose a species and a GO ontology. Use `bp` for biological process, `cc` for cellular component and `mf` for molecular function. Check the gene identifier format for the selected species.
+
+```r
+sets <- getGO("human", ont = "mf")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+          id  gene
+1 GO:0000009 ALG12
+2 GO:0000009  ALG2
+3 GO:0000009  PIGV
+```
+
+## getKEGG() {#getkegg}
+
+Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. The example uses human KEGG gene identifiers.
+
+```r
+sets <- getKEGG("hsa", category = "pathway")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+        id  gene
+1 hsa00010 10327
+2 hsa00010   124
+3 hsa00010   125
+```
+
+## getReactome() {#getreactome}
+
+Retrieve curated Reactome pathways by species. The returned gene column uses NCBI Gene IDs.
+
+```r
+sets <- getReactome("human")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+             id gene
+1 R-HSA-1059683 3569
+2 R-HSA-1059683 3570
+3 R-HSA-1059683 3572
+```
+
+## getWiki() {#getwiki}
+
+Retrieve community-curated WikiPathways by species. The human collection uses NCBI Gene IDs, as in the enrichment walkthrough.
+
+```r
+sets <- getWiki("human")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+     id   gene
+1 WP100 221357
+2 WP100   2539
+3 WP100   2678
+```
+
+## getMesh() {#getmesh}
+
+Select an organism, a mapping method and a MeSH category. Category A contains anatomy descriptors. For available combinations see `geneset::mesh_metadata`. The gene column uses NCBI Gene IDs.
+
+```r
+sets <- getMesh("human", method = "gene2pubmed", category = "A")
+head(sets$geneset, 3)
+```
+
+**Example output**
+
+```text
+       id  gene
+1 D000005 10406
+2 D000005  1045
+3 D000005 10481
+```

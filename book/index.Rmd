@@ -1,0 +1,31 @@
+---
+title: "geneset User Guide"
+author: "Yunze Liu"
+description: "Install geneset, retrieve published gene sets, pin releases and run enrichment in R."
+site: bookdown::bookdown_site
+documentclass: book
+---
+
+# Welcome {#welcome}
+
+Use geneset to retrieve published gene sets, check their identifiers and reuse the same annotation release in R.
+
+| What you want to do | Chapter |
+| --- | --- |
+| Install the package and make your first query | [Get started](#get-started) |
+| Load pathways, GO terms or MeSH descriptors | [Pathways and ontologies](#pathways) |
+| Find a library by name or retrieve its sets | [Gene-set libraries](#libraries) |
+| Find protein, expression or localization sets | [Reference collections](#references) |
+| Retrieve disease, cancer or phenotype associations | [Disease and phenotype](#disease) |
+| Pin a release or compare memberships | [Annotation versions](#versions) |
+| Follow a real dataset through ORA and GSEA | [Enrichment walkthrough](#enrichment) |
+
+## Find a function {#find-a-function}
+
+| Task | Functions |
+| --- | --- |
+| Pathways and ontologies | [`getGO()`](#getgo), [`getKEGG()`](#getkegg), [`getReactome()`](#getreactome), [`getWiki()`](#getwiki), [`getMesh()`](#getmesh) |
+| Gene-set libraries | [`getMsigdb()`](#getmsigdb), [`getEnrichrdb()`](#getenrichrdb), [`enrichrLibraries()`](#enrichrlibraries) |
+| Reference collections | [`getInterPro()`](#getinterpro), [`getSTRING()`](#getstring), [`getRhea()`](#getrhea), [`getBgee()`](#getbgee), [`getHPA()`](#gethpa), [`getReferenceSet()`](#getreferenceset) |
+| Disease and phenotype | [`getDO()`](#getdo), [`getDisGeNET()`](#getdisgenet), [`getNCG()`](#getncg), [`getCOVID19()`](#getcovid19), [`getHPO()`](#gethpo), [`getOrphadata()`](#getorphadata), [`getHgDisease()`](#gethgdisease) |
+| Annotation versions | [`annotationVersions()`](#annotationversions), [`compareGeneSets()`](#comparegenesets) |
