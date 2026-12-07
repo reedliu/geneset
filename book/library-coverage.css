@@ -70,6 +70,7 @@
   padding: .48rem .75rem;
   border-bottom: 1px solid var(--coverage-rule);
   text-align: left;
+  vertical-align: middle;
 }
 
 .coverage-table thead th {
@@ -96,6 +97,70 @@
   font-variant-numeric: tabular-nums;
 }
 
+.coverage-date {
+  font-size: .85em;
+}
+
+.coverage-date small {
+  display: block;
+  color: var(--coverage-muted);
+  font-size: .9em;
+}
+
+.coverage-database {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.coverage-toggle {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: .2rem;
+  background: transparent;
+  color: var(--coverage-ink);
+  cursor: pointer;
+}
+
+.coverage-toggle:hover,
+.coverage-toggle:focus-visible {
+  background: #e4eee8;
+}
+
+.coverage-toggle::before {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateX(-1px) rotate(-45deg);
+}
+
+.coverage-toggle[aria-expanded="true"]::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.coverage-subset {
+  background: #f8faf8;
+}
+
+.coverage-subset th[scope="row"] {
+  padding-left: 1.45rem;
+}
+
+.coverage-table .coverage-subset-note {
+  padding-left: 1.45rem;
+  color: var(--coverage-muted);
+  font-size: .83em;
+  text-align: left;
+  white-space: normal;
+}
+
 .coverage-table caption {
   caption-side: bottom;
   padding: .5rem .75rem 0;
@@ -117,5 +182,51 @@
   .coverage-table :is(th, td, caption) {
     padding-left: .45rem;
     padding-right: .45rem;
+  }
+
+  #library-coverage .coverage-table {
+    table-layout: fixed;
+    font-size: .85rem;
+  }
+
+  .coverage-table thead th:nth-child(2),
+  .coverage-table thead th:nth-child(3) {
+    width: 22%;
+  }
+
+  .coverage-table thead th:last-child {
+    width: 24%;
+  }
+
+  .coverage-table .coverage-date {
+    white-space: normal;
+  }
+
+  .coverage-date time {
+    white-space: nowrap;
+  }
+
+  .coverage-subset th[scope="row"],
+  .coverage-table .coverage-subset-note {
+    padding-left: .85rem;
+  }
+}
+
+@media (max-width: 374px) {
+  #library-coverage .coverage-table {
+    font-size: .77rem;
+  }
+
+  .coverage-table :is(th, td, caption) {
+    padding-left: .3rem;
+    padding-right: .3rem;
+  }
+
+  .coverage-table thead th {
+    font-size: .92em;
+  }
+
+  .coverage-date {
+    font-size: .81em;
   }
 }

@@ -19,117 +19,278 @@
 </dl>
 
 <table class="coverage-table">
-  <caption>Versioned snapshots. Gene sets are counted per organism.</caption>
+  <caption>Updated <time datetime="2026-12-07">2026-12-07</time>. Counts cover versioned snapshots and are per organism. Dates refer to upstream releases, archived files, or downloads as labeled.</caption>
   <thead>
     <tr>
       <th scope="col">Database</th>
       <th scope="col">Organisms</th>
       <th scope="col">Gene sets</th>
+      <th scope="col">Data date</th>
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="rowgroup" colspan="3">Pathways and ontologies</th></tr>
+    <tr><th scope="rowgroup" colspan="4">Pathways and ontologies</th></tr>
     <tr>
-      <th scope="row"><a href="pathways.html#getgo">GO</a></th>
+      <th scope="row"><span class="coverage-database"><a href="pathways.html#getgo">GO</a>
+        <button type="button" class="coverage-toggle" aria-label="GO subsets" aria-expanded="false" aria-controls="coverage-go-bp coverage-go-cc coverage-go-mf coverage-go-note"></button></span></th>
       <td>143</td>
       <td>1,001,207</td>
+      <td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-go-bp" hidden>
+      <th scope="row">Biological process</th>
+      <td>143</td>
+      <td>550,342</td>
+      <td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-go-cc" hidden>
+      <th scope="row">Cellular component</th>
+      <td>143</td>
+      <td>113,013</td>
+      <td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-go-mf" hidden>
+      <th scope="row">Molecular function</th>
+      <td>143</td>
+      <td>337,852</td>
+      <td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-go-note" hidden>
+      <td class="coverage-subset-note" colspan="4">Across species, the snapshot contains 29,917 distinct GO terms. Human has 20,823 terms with gene annotations.</td>
     </tr>
     <tr>
-      <th scope="row"><a href="pathways.html#getkegg">KEGG</a></th>
+      <th scope="row"><span class="coverage-database"><a href="pathways.html#getkegg">KEGG</a>
+        <button type="button" class="coverage-toggle" aria-label="KEGG subsets" aria-expanded="false" aria-controls="coverage-kegg-pathway coverage-kegg-module coverage-kegg-enzyme coverage-kegg-disease coverage-kegg-drug coverage-kegg-network coverage-kegg-note"></button></span></th>
       <td>95</td>
       <td>140,284</td>
+      <td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Mixed dates</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-kegg-pathway" hidden>
+      <th scope="row">Pathway</th>
+      <td>95</td>
+      <td>17,144</td>
+      <td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-kegg-module" hidden>
+      <th scope="row">Module</th>
+      <td>95</td>
+      <td>9,149</td>
+      <td class="coverage-date"><time datetime="2023-05-25">2023-05-25</time><br><time datetime="2026-07-27">2026-07-27</time><small>Archive range</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-kegg-enzyme" hidden>
+      <th scope="row">Enzyme</th>
+      <td>95</td>
+      <td>103,793</td>
+      <td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-kegg-disease" hidden>
+      <th scope="row">Disease (human)</th>
+      <td>1</td>
+      <td>2,549</td>
+      <td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-kegg-drug" hidden>
+      <th scope="row">Drug (human)</th>
+      <td>1</td>
+      <td>6,032</td>
+      <td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-kegg-network" hidden>
+      <th scope="row">Network (human)</th>
+      <td>1</td>
+      <td>1,617</td>
+      <td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-kegg-note" hidden>
+      <td class="coverage-subset-note" colspan="4">The versioned snapshot covers 95 organisms. The legacy OSS fallback has paired files for 8,213 organism codes, including 8,207 for pathways and 8,213 each for modules and enzymes.</td>
     </tr>
     <tr>
       <th scope="row"><a href="pathways.html#getreactome">Reactome</a></th>
       <td>16</td>
       <td>23,262</td>
+      <td class="coverage-date"><time datetime="2026-10-18">2026-10-18</time></td>
     </tr>
     <tr>
       <th scope="row"><a href="pathways.html#getwiki">WikiPathways</a></th>
       <td>18</td>
       <td>1,956</td>
+      <td class="coverage-date"><time datetime="2026-11-10">2026-11-10</time></td>
     </tr>
     <tr>
-      <th scope="row"><a href="pathways.html#getmesh">MeSH</a></th>
+      <th scope="row"><span class="coverage-database"><a href="pathways.html#getmesh">MeSH</a>
+        <button type="button" class="coverage-toggle" aria-label="MeSH subsets" aria-expanded="false" aria-controls="coverage-mesh-mesh_gene2pubmed coverage-mesh-gene2pubmed coverage-mesh-gendoo coverage-mesh-rbbh"></button></span></th>
       <td>71</td>
       <td>971,433</td>
+      <td class="coverage-date"><time datetime="2026-12-01">2026-12-01</time><small>Mixed dates</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-mesh-mesh_gene2pubmed" hidden>
+      <th scope="row">gene2pubmed (2026)</th>
+      <td>3</td>
+      <td>68,012</td>
+      <td class="coverage-date"><time datetime="2026-12-01">2026-12-01</time></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-mesh-gene2pubmed" hidden>
+      <th scope="row">gene2pubmed (archive)</th>
+      <td>64</td>
+      <td>146,280</td>
+      <td class="coverage-date"><time datetime="2022-07-09">2022-07-09</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-mesh-gendoo" hidden>
+      <th scope="row">Gendoo</th>
+      <td>9</td>
+      <td>54,009</td>
+      <td class="coverage-date"><time datetime="2022-07-09">2022-07-09</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-mesh-rbbh" hidden>
+      <th scope="row">RBBH</th>
+      <td>52</td>
+      <td>842,585</td>
+      <td class="coverage-date"><time datetime="2022-07-09">2022-07-09</time><small>Archive</small></td>
     </tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" colspan="3">Gene-set libraries</th></tr>
+    <tr><th scope="rowgroup" colspan="4">Gene-set libraries</th></tr>
     <tr>
-      <th scope="row"><a href="#getmsigdb">MSigDB</a></th>
+      <th scope="row"><span class="coverage-database"><a href="#getmsigdb">MSigDB</a>
+        <button type="button" class="coverage-toggle" aria-label="MSigDB subsets" aria-expanded="false" aria-controls="coverage-msigdb-hs coverage-msigdb-mm coverage-msigdb-msigdb_archive"></button></span></th>
       <td>20</td>
       <td>706,437</td>
+      <td class="coverage-date"><time datetime="2026-10">2026-10</time><small>Mixed dates</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-msigdb-hs" hidden>
+      <th scope="row">Human 2026.2</th>
+      <td>1</td>
+      <td>34,595</td>
+      <td class="coverage-date"><time datetime="2026-10">2026-10</time></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-msigdb-mm" hidden>
+      <th scope="row">Mouse 2026.2</th>
+      <td>1</td>
+      <td>23,629</td>
+      <td class="coverage-date"><time datetime="2026-10">2026-10</time></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-msigdb-msigdb_archive" hidden>
+      <th scope="row">Archived collections</th>
+      <td>20</td>
+      <td>695,527</td>
+      <td class="coverage-date"><time datetime="2022-07-08">2022-07-08</time><br><time datetime="2026-07-27">2026-07-27</time><small>Archive range</small></td>
     </tr>
     <tr>
-      <th scope="row"><a href="#getenrichrdb">Enrichr</a></th>
+      <th scope="row"><span class="coverage-database"><a href="#getenrichrdb">Enrichr</a>
+        <button type="button" class="coverage-toggle" aria-label="Enrichr subsets" aria-expanded="false" aria-controls="coverage-enrichr-enrichrdb coverage-enrichr-enrichrdb_archive"></button></span></th>
       <td>5</td>
       <td>460,459</td>
+      <td class="coverage-date"><time datetime="2026-12-04">2026-12-04</time><small>Mixed dates</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-enrichr-enrichrdb" hidden>
+      <th scope="row">Current libraries</th>
+      <td>5</td>
+      <td>50,504</td>
+      <td class="coverage-date"><time datetime="2026-12-04">2026-12-04</time><small>Download</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-enrichr-enrichrdb_archive" hidden>
+      <th scope="row">Archived libraries</th>
+      <td>5</td>
+      <td>409,955</td>
+      <td class="coverage-date"><time datetime="2022-07-09">2022-07-09</time><small>Archive</small></td>
     </tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" colspan="3">Reference collections</th></tr>
+    <tr><th scope="rowgroup" colspan="4">Reference collections</th></tr>
     <tr>
       <th scope="row"><a href="references.html#getinterpro">InterPro</a></th>
       <td>2</td>
       <td>39,321</td>
+      <td class="coverage-date"><time datetime="2026-12-04">2026-12-04</time><small>Download</small></td>
     </tr>
     <tr>
       <th scope="row"><a href="references.html#getstring">STRING</a></th>
       <td>2</td>
       <td>9,495</td>
+      <td class="coverage-date"><time datetime="2026-12-04">2026-12-04</time><small>Download</small></td>
     </tr>
     <tr>
       <th scope="row"><a href="references.html#getrhea">Rhea</a></th>
       <td>2</td>
       <td>12,192</td>
+      <td class="coverage-date"><time datetime="2026-11-04">2026-11-04</time></td>
     </tr>
     <tr>
       <th scope="row"><a href="references.html#getbgee">Bgee</a></th>
       <td>2</td>
       <td>2,664</td>
+      <td class="coverage-date"><time datetime="2026-11-11">2026-11-11</time></td>
     </tr>
     <tr>
       <th scope="row"><a href="references.html#gethpa">Human Protein Atlas</a></th>
       <td>1</td>
       <td>49</td>
+      <td class="coverage-date"><time datetime="2026-12-04">2026-12-04</time><small>Download</small></td>
     </tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" colspan="3">Disease and phenotype</th></tr>
+    <tr><th scope="rowgroup" colspan="4">Disease and phenotype</th></tr>
     <tr>
       <th scope="row"><a href="disease.html#getdo">Disease Ontology</a></th>
       <td>1</td>
       <td>5,777</td>
+      <td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td>
     </tr>
     <tr>
       <th scope="row"><a href="disease.html#getdisgenet">DisGeNET</a></th>
       <td>1</td>
       <td>30,127</td>
+      <td class="coverage-date"><time datetime="2022-07-11">2022-07-11</time><small>Archive</small></td>
     </tr>
     <tr>
-      <th scope="row"><a href="disease.html#getncg">NCG</a></th>
+      <th scope="row"><span class="coverage-database"><a href="disease.html#getncg">NCG</a>
+        <button type="button" class="coverage-toggle" aria-label="NCG subsets" aria-expanded="false" aria-controls="coverage-ncg-ncg_v7 coverage-ncg-ncg_v6"></button></span></th>
       <td>1</td>
       <td>133</td>
+      <td class="coverage-date"><time datetime="2022-07-10">2022-07-10</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-ncg-ncg_v7" hidden>
+      <th scope="row">Version 7</th>
+      <td>1</td>
+      <td>130</td>
+      <td class="coverage-date"><time datetime="2022-07-10">2022-07-10</time><small>Archive</small></td>
+    </tr>
+    <tr class="coverage-subset" id="coverage-ncg-ncg_v6" hidden>
+      <th scope="row">Version 6</th>
+      <td>1</td>
+      <td>119</td>
+      <td class="coverage-date"><time datetime="2022-07-10">2022-07-10</time><small>Archive</small></td>
     </tr>
     <tr>
       <th scope="row"><a href="disease.html#getcovid19">COVID-19 signatures</a></th>
       <td>1</td>
       <td>11</td>
+      <td class="coverage-date"><time datetime="2026-12-04">2026-12-04</time><small>Download</small></td>
     </tr>
     <tr>
       <th scope="row"><a href="disease.html#gethpo">HPO</a></th>
       <td>1</td>
       <td>10,563</td>
+      <td class="coverage-date"><time datetime="2026-09-01">2026-09-01</time></td>
     </tr>
     <tr>
       <th scope="row"><a href="disease.html#getorphadata">Orphadata</a></th>
       <td>1</td>
       <td>4,222</td>
+      <td class="coverage-date"><time datetime="2026-06-23">2026-06-23</time></td>
     </tr>
   </tbody>
 </table>
+<script>
+document.querySelectorAll(".coverage-toggle").forEach(button => {
+  const rows = button.getAttribute("aria-controls").split(" ").map(id => document.getElementById(id));
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") === "false";
+    button.setAttribute("aria-expanded", String(expanded));
+    rows.forEach(row => { row.hidden = !expanded; });
+  });
+});
+</script>
 ```
 
 ## getMsigdb() {#getmsigdb}
