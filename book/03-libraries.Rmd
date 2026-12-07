@@ -5,21 +5,21 @@
 ```{=html}
 <dl class="coverage-totals">
   <div>
-    <dt>Data resources</dt>
-    <dd><strong>18</strong><span>Across 4 categories</span></dd>
+    <dt>Databases</dt>
+    <dd><strong>18</strong></dd>
   </div>
   <div>
-    <dt>Enrichr libraries</dt>
-    <dd><strong>299</strong><span>Across 5 organisms</span></dd>
+    <dt>Organisms</dt>
+    <dd><strong>178</strong></dd>
   </div>
   <div>
-    <dt>MSigDB collections</dt>
-    <dd><strong>48</strong><span>30 human · 18 mouse</span></dd>
+    <dt>Gene sets</dt>
+    <dd><strong title="3,419,592" aria-hidden="true">3.42M</strong><span class="sr-only">3,419,592</span></dd>
   </div>
 </dl>
 
 <table class="coverage-table">
-  <caption>Updated <time datetime="2026-12-07">2026-12-07</time>. Counts cover versioned snapshots and are per organism. Dates refer to upstream releases, archived files, or downloads as labeled.</caption>
+  <caption>Updated <time datetime="2026-12-07">2026-12-07</time>. Totals cover versioned snapshots. The organism total is deduplicated across databases. Gene sets are counted per organism within each database. Dates refer to upstream releases, archived files, or downloads as labeled.</caption>
   <thead>
     <tr>
       <th scope="col">Database</th>

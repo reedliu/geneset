@@ -51,13 +51,6 @@
   letter-spacing: -.045em;
 }
 
-.coverage-totals span {
-  margin-top: .14rem;
-  color: var(--coverage-muted);
-  font-size: .78rem;
-  line-height: 1.35;
-}
-
 .coverage-table {
   width: 100%;
   margin: 0 0 1rem;
@@ -174,8 +167,7 @@
     padding: .65rem .48rem;
   }
 
-  .coverage-totals dt,
-  .coverage-totals span {
+  .coverage-totals dt {
     overflow-wrap: anywhere;
   }
 
