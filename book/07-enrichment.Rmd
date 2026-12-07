@@ -150,7 +150,7 @@ the pathways over-represented among the downregulated genes.
 
 ### Plot the ORA results
 
-![ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.](figures/ora-dotplot.png)
+![ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.](figures/ora-dotplot.png){.enrichment-figure .ora-figure width=432}
 
 <details>
 <summary>R code for the ORA plot</summary>
@@ -224,7 +224,7 @@ ranking. Explore the contributing genes in `gsea$gsea_df$geneID`.
 
 ### Inspect the DNA replication enrichment curve
 
-![DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.](figures/gsea-dna-replication.png)
+![DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.](figures/gsea-dna-replication.png){.enrichment-figure width=480}
 
 <details>
 <summary>R code for the GSEA plot</summary>

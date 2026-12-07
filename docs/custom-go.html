@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>9 Custom GO annotation | geneset User Guide</title>
+<meta name="author" content="Yunze Liu">
+<meta name="description" content="Use a GO annotation bundle when your study species or reference assembly is missing from the published GO collections. This chapter follows the marine brachiopod Lingula anatina from a species...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="9 Custom GO annotation | geneset User Guide">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Use a GO annotation bundle when your study species or reference assembly is missing from the published GO collections. This chapter follows the marine brachiopod Lingula anatina from a species...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="9 Custom GO annotation | geneset User Guide">
+<meta name="twitter:description" content="Use a GO annotation bundle when your study species or reference assembly is missing from the published GO collections. This chapter follows the marine brachiopod Lingula anatina from a species...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">geneset User Guide</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li class="book-part">Published gene sets</li>
+<li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
+<li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
+<li class="book-part">Analysis workflows</li>
+<li><a class="" href="versions.html"><span class="header-section-number">7</span> Annotation versions</a></li>
+<li><a class="" href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></li>
+<li><a class="active" href="custom-go.html"><span class="header-section-number">9</span> Custom GO annotation</a></li>
+</ul>
+
+        <div class="book-extra">
+
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="custom-go" class="section level1" number="9">
+<h1>
+<span class="header-section-number">9</span> Custom GO annotation<a class="anchor" aria-label="anchor" href="#custom-go"><i class="fas fa-link"></i></a>
+</h1>
+<p>Use a GO annotation bundle when your study species or reference assembly is missing from the published GO collections. This chapter follows the marine brachiopod <em>Lingula anatina</em> from a species name to a GO bundle you can open in R. The downloadable example is ready to inspect.</p>
+<div id="custom-go-reference" class="section level2" number="9.1">
+<h2>
+<span class="header-section-number">9.1</span> Find the reference for your species<a class="anchor" aria-label="anchor" href="#custom-go-reference"><i class="fas fa-link"></i></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li>Search for the scientific name in NCBI Datasets or in the study that published the reference. Record the assembly accession or release used in your analysis. <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/">NCBI Datasets</a>
+</li>
+<li>Find the protein FASTA for that release and the matching functional annotation, when available. For <em>Lingula anatina</em> v3.0, the authors provide <code>lan_v3.0_pep.fasta</code> and <code>lan_v3.0.eggnog.emapper.annotations</code>. The FASTA contains 29,458 proteins, with identifiers such as <code>g1.t1</code>. <a href="https://doi.org/10.5281/zenodo.16916709">Reference proteome and annotation</a>
+</li>
+<li>Check what the IDs in your analysis represent. The example uses protein or transcript IDs. If your expression results use gene IDs such as <code>g1</code>, retrieve the gene-to-protein mapping from the same assembly and agree on the ID type for the bundle.</li>
+</ol>
+</div>
+<div id="prepare-custom-go-bundle" class="section level2" number="9.2">
+<h2>
+<span class="header-section-number">9.2</span> Prepare the annotation and get a bundle<a class="anchor" aria-label="anchor" href="#prepare-custom-go-bundle"><i class="fas fa-link"></i></a>
+</h2>
+<p>Use a functional annotation file from the same release as your reference. If the release has only a proteome, the person preparing your bundle can use an annotation tool such as eggNOG-mapper or InterProScan.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>What you have</th>
+<th>What to provide</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>eggNOG-mapper results</td>
+<td>The <code>.emapper.annotations</code> file with the query IDs and <code>GOs</code> column</td>
+</tr>
+<tr class="even">
+<td>InterProScan results</td>
+<td>A TSV that includes GO terms and the query IDs</td>
+</tr>
+<tr class="odd">
+<td>Existing gene-to-GO assignments</td>
+<td>A TSV with <code>gene_id</code> and <code>go_id</code>. Use one row per assignment.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Give the bundle maintainer the species name, assembly or proteome release, annotation file and your analysis ID type. Include the mapping file if the IDs in the annotation and analysis differ. Record the selected GO vocabulary version and whether the bundle includes ancestor terms.</p>
+<p>For this walkthrough, download the prebuilt bundle. It contains the manifest, per-ontology membership and label tables, and source attribution. Keep the extracted subdirectories together. <a href="downloads/lingula-go-v3.zip">Download the Lingula v3.0 GO bundle (6.9 MB)</a></p>
+</div>
+<div id="open-custom-go-bundle" class="section level2" number="9.3">
+<h2>
+<span class="header-section-number">9.3</span> Open the bundle in R<a class="anchor" aria-label="anchor" href="#open-custom-go-bundle"><i class="fas fa-link"></i></a>
+</h2>
+<p>From the folder containing the downloaded ZIP, extract it and open the biological process sets. The <code>annotation_dir</code> argument points to the directory that contains <code>manifest.json</code>. Use <code>ont = "cc"</code> for cellular component or <code>ont = "mf"</code> for molecular function.</p>
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html">unzip</a></span><span class="op">(</span><span class="st">"lingula-go-v3.zip"</span><span class="op">)</span></span>
+<span><span class="va">bp</span> <span class="op">&lt;-</span> <span class="fu">geneset</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getGO.html">getGO</a></span><span class="op">(</span>ont <span class="op">=</span> <span class="st">"bp"</span>, annotation_dir <span class="op">=</span> <span class="st">"lingula-go"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">geneset_name</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code>          id      gene
+1 GO:0000001 g12450.t1
+2 GO:0000001 g12961.t1
+3 GO:0000001 g24290.t1
+
+          id                       name
+1 GO:0000001  mitochondrion inheritance
+2 GO:0000011        vacuole inheritance
+3 GO:0000012 single strand break repair</code></pre>
+<p>We verified all three ontologies by reading the bundle back with geneset 1.0.0. The bundle keeps the direct annotations resolved with GO.db 3.23.1.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="20%">
+<col width="26%">
+<col width="26%">
+<col width="26%">
+</colgroup>
+<thead><tr class="header">
+<th>GO ontology</th>
+<th align="right">Terms</th>
+<th align="right">GO-to-protein pairs</th>
+<th align="right">Proteins in the reference</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Biological process</td>
+<td align="right">13,881</td>
+<td align="right">1,431,484</td>
+<td align="right">14,947</td>
+</tr>
+<tr class="even">
+<td>Cellular component</td>
+<td align="right">1,803</td>
+<td align="right">305,444</td>
+<td align="right">14,772</td>
+</tr>
+<tr class="odd">
+<td>Molecular function</td>
+<td align="right">3,743</td>
+<td align="right">201,153</td>
+<td align="right">13,331</td>
+</tr>
+</tbody>
+</table></div>
+<p>In total, 15,663 of 29,458 reference proteins have at least one term in the bundle. The ontology-specific counts overlap.</p>
+</div>
+<div id="custom-go-enrichment" class="section level2" number="9.4">
+<h2>
+<span class="header-section-number">9.4</span> Check the IDs before enrichment<a class="anchor" aria-label="anchor" href="#custom-go-enrichment"><i class="fas fa-link"></i></a>
+</h2>
+<p>For a real ORA analysis, start with a differential expression table containing one row per tested protein and columns named <code>protein_id</code>, <code>padj</code> and <code>log2FoldChange</code>. Use the same <code>g….t…</code> identifier format as the bundle.</p>
+<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">de</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"differential-expression.csv"</span><span class="op">)</span></span>
+<span><span class="va">tested</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">protein_id</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">padj</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">down</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">protein_id</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">padj</span><span class="op">)</span> <span class="op">&amp;</span></span>
+<span>                              <span class="va">de</span><span class="op">$</span><span class="va">padj</span> <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="op">&amp;</span> <span class="va">de</span><span class="op">$</span><span class="va">log2FoldChange</span> <span class="op">&lt;</span> <span class="fl">0</span><span class="op">]</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>selected <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">down</span><span class="op">)</span>,</span>
+<span>  selected_in_bp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">down</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">bp</span><span class="op">$</span><span class="va">geneset</span><span class="op">$</span><span class="va">gene</span><span class="op">)</span>,</span>
+<span>  tested_in_bp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">tested</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">bp</span><span class="op">$</span><span class="va">geneset</span><span class="op">$</span><span class="va">gene</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ora</span> <span class="op">&lt;-</span> <span class="fu">genekitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/genekitr/man/genORA.html">genORA</a></span><span class="op">(</span>id <span class="op">=</span> <span class="va">down</span>, geneset <span class="op">=</span> <span class="va">bp</span>, universe <span class="op">=</span> <span class="va">tested</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">ora</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Description"</span>, <span class="st">"Count"</span>, <span class="st">"p.adjust"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<p>The downloadable example supplies annotation. Use your own contrast to define the foreground and tested background. If overlap is unexpectedly low, check the ID type and assembly before interpreting enrichment. <a href="enrichment.html#enrichment">Worked ORA and GSEA case</a></p>
+</div>
+<div id="pin-custom-go-bundle" class="section level2" number="9.5">
+<h2>
+<span class="header-section-number">9.5</span> Save the release with your analysis<a class="anchor" aria-label="anchor" href="#pin-custom-go-bundle"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">bp</span>, <span class="st">"annotation"</span><span class="op">)</span></span>
+<span><span class="va">release</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">date</span>, <span class="va">info</span><span class="op">$</span><span class="va">version</span>, sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span></span>
+<span><span class="va">release</span></span>
+<span><span class="co">#&gt; [1] "2026-12-07-12772f9af2c5"</span></span>
+<span></span>
+<span><span class="va">same_bp</span> <span class="op">&lt;-</span> <span class="fu">geneset</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getGO.html">getGO</a></span><span class="op">(</span>ont <span class="op">=</span> <span class="st">"bp"</span>, annotation_dir <span class="op">=</span> <span class="st">"lingula-go"</span>,</span>
+<span>                          version <span class="op">=</span> <span class="va">release</span><span class="op">)</span></span></code></pre></div>
+<p>Keep the ZIP or extracted bundle with your analysis files. The release identifies the tables, and geneset verifies their checksums as it reads them. The example derives from the data of Lewin et al. and carries the source attribution in its README. <a href="https://doi.org/10.5281/zenodo.16916709">Source dataset, CC BY 4.0</a></p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></div>
+<div class="empty"></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#custom-go"><span class="header-section-number">9</span> Custom GO annotation</a></li>
+<li><a class="nav-link" href="#custom-go-reference"><span class="header-section-number">9.1</span> Find the reference for your species</a></li>
+<li><a class="nav-link" href="#prepare-custom-go-bundle"><span class="header-section-number">9.2</span> Prepare the annotation and get a bundle</a></li>
+<li><a class="nav-link" href="#open-custom-go-bundle"><span class="header-section-number">9.3</span> Open the bundle in R</a></li>
+<li><a class="nav-link" href="#custom-go-enrichment"><span class="header-section-number">9.4</span> Check the IDs before enrichment</a></li>
+<li><a class="nav-link" href="#pin-custom-go-bundle"><span class="header-section-number">9.5</span> Save the release with your analysis</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>geneset User Guide</strong>" was written by Yunze Liu. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

@@ -1,19 +1,91 @@
-
 body {
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  color: #182b2a;
+  line-height: 1.6;
+  color: #212529;
 }
-pre {
-  border: 1px solid #dce7e4;
-  border-radius: .45rem;
+
+body > .container-fluid {
+  max-width: 83rem;
 }
-main table {
+
+main#content {
+  margin-top: 1.5rem;
+  min-width: 0;
+}
+
+main#content h1 {
+  font-size: clamp(2rem, 3.2vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+main#content h2 {
+  margin-top: 2rem;
+  letter-spacing: -.012em;
+}
+
+main#content pre {
+  border: 1px solid #e9ecef;
+  border-radius: .25rem;
+  overflow-x: auto;
+}
+
+main#content table {
   font-size: .95rem;
 }
-main h2 {
-  margin-top: 2.3rem;
+
+main#content .figure {
+  margin: 1.25rem 0 1.5rem;
+  max-width: 100%;
 }
-main figure img, main .figure img {
+
+main#content .figure img {
+  display: block;
   max-width: 100%;
   height: auto;
+}
+
+main#content img.enrichment-figure {
+  width: min(100%, 30rem);
+  height: auto;
+}
+
+main#content img.ora-figure {
+  width: min(100%, 27rem);
+}
+
+@media (min-width: 992px) {
+  body > .container-fluid > .row {
+    display: grid;
+    grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr) minmax(9.5rem, 12rem);
+    column-gap: clamp(1.1rem, 2.8vw, 2.3rem);
+  }
+
+  body > .container-fluid > .row > :is(.sidebar, main#content) {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  body > .container-fluid > .row > .sidebar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body > .container-fluid > .row > main#content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  main#content h2 {
+    margin-top: 1.6rem;
+  }
+
+  main#content .table {
+    display: block;
+    overflow-x: auto;
+  }
 }

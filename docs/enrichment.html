@@ -45,12 +45,15 @@
         <ul class="book-toc list-unstyled">
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
 <li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li class="book-part">Published gene sets</li>
 <li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
 <li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
 <li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
 <li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
+<li class="book-part">Analysis workflows</li>
 <li><a class="" href="versions.html"><span class="header-section-number">7</span> Annotation versions</a></li>
 <li><a class="active" href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></li>
+<li><a class="" href="custom-go.html"><span class="header-section-number">9</span> Custom GO annotation</a></li>
 </ul>
 
         <div class="book-extra">
@@ -291,7 +294,7 @@ the pathways over-represented among the downregulated genes.</p>
 <span class="header-section-number">8.4.1</span> Plot the ORA results<a class="anchor" aria-label="anchor" href="#plot-the-ora-results"><i class="fas fa-link"></i></a>
 </h3>
 <div class="float">
-<img src="figures/ora-dotplot.png" alt="ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size."><div class="figcaption">ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.</div>
+<img src="figures/ora-dotplot.png" class="enrichment-figure ora-figure" width="432" alt="ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size."><div class="figcaption">ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.</div>
 </div>
 <details><summary>
 R code for the ORA plot
@@ -387,7 +390,7 @@ ranking. Explore the contributing genes in <code>gsea$gsea_df$geneID</code>.</p>
 <span class="header-section-number">8.5.1</span> Inspect the DNA replication enrichment curve<a class="anchor" aria-label="anchor" href="#inspect-the-dna-replication-enrichment-curve"><i class="fas fa-link"></i></a>
 </h3>
 <div class="float">
-<img src="figures/gsea-dna-replication.png" alt="DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking."><div class="figcaption">DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.</div>
+<img src="figures/gsea-dna-replication.png" class="enrichment-figure" width="480" alt="DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking."><div class="figcaption">DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.</div>
 </div>
 <details><summary>
 R code for the GSEA plot
@@ -468,7 +471,7 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 </div>
   <div class="chapter-nav">
 <div class="prev"><a href="versions.html"><span class="header-section-number">7</span> Annotation versions</a></div>
-<div class="empty"></div>
+<div class="next"><a href="custom-go.html"><span class="header-section-number">9</span> Custom GO annotation</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">

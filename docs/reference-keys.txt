@@ -41,3 +41,9 @@ run-gsea-on-the-full-ranking
 inspect-the-dna-replication-enrichment-curve
 save-and-reuse-the-analysis
 further-reading
+custom-go
+custom-go-reference
+prepare-custom-go-bundle
+open-custom-go-bundle
+custom-go-enrichment
+pin-custom-go-bundle

@@ -28,4 +28,4 @@ same_sets <- getWiki("human", version = release)
 
 Save the release ID with your script and results. The first query downloads the files. Later queries can reuse a verified copy from the package cache. Pass `data_dir` to choose where a getter stores its cache.
 
-If a collaborator gives you a prebuilt GO bundle, pass its directory to `getGO(annotation_dir = "path/to/go-bundle")`.
+If your species needs its own GO annotation, follow the reference-to-analysis walkthrough. [Custom GO annotation](#custom-go)

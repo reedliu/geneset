@@ -1,0 +1,90 @@
+# Custom GO annotation {#custom-go}
+
+Use a GO annotation bundle when your study species or reference assembly is missing from the published GO collections. This chapter follows the marine brachiopod *Lingula anatina* from a species name to a GO bundle you can open in R. The downloadable example is ready to inspect.
+
+## Find the reference for your species {#custom-go-reference}
+
+1. Search for the scientific name in NCBI Datasets or in the study that published the reference. Record the assembly accession or release used in your analysis. [NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/genome/)
+2. Find the protein FASTA for that release and the matching functional annotation, when available. For *Lingula anatina* v3.0, the authors provide `lan_v3.0_pep.fasta` and `lan_v3.0.eggnog.emapper.annotations`. The FASTA contains 29,458 proteins, with identifiers such as `g1.t1`. [Reference proteome and annotation](https://doi.org/10.5281/zenodo.16916709)
+3. Check what the IDs in your analysis represent. The example uses protein or transcript IDs. If your expression results use gene IDs such as `g1`, retrieve the gene-to-protein mapping from the same assembly and agree on the ID type for the bundle.
+
+## Prepare the annotation and get a bundle {#prepare-custom-go-bundle}
+
+Use a functional annotation file from the same release as your reference. If the release has only a proteome, the person preparing your bundle can use an annotation tool such as eggNOG-mapper or InterProScan.
+
+| What you have | What to provide |
+| --- | --- |
+| eggNOG-mapper results | The `.emapper.annotations` file with the query IDs and `GOs` column |
+| InterProScan results | A TSV that includes GO terms and the query IDs |
+| Existing gene-to-GO assignments | A TSV with `gene_id` and `go_id`. Use one row per assignment. |
+
+Give the bundle maintainer the species name, assembly or proteome release, annotation file and your analysis ID type. Include the mapping file if the IDs in the annotation and analysis differ. Record the selected GO vocabulary version and whether the bundle includes ancestor terms.
+
+For this walkthrough, download the prebuilt bundle. It contains the manifest, per-ontology membership and label tables, and source attribution. Keep the extracted subdirectories together. [Download the Lingula v3.0 GO bundle (6.9 MB)](downloads/lingula-go-v3.zip)
+
+## Open the bundle in R {#open-custom-go-bundle}
+
+From the folder containing the downloaded ZIP, extract it and open the biological process sets. The `annotation_dir` argument points to the directory that contains `manifest.json`. Use `ont = "cc"` for cellular component or `ont = "mf"` for molecular function.
+
+```r
+unzip("lingula-go-v3.zip")
+bp <- geneset::getGO(ont = "bp", annotation_dir = "lingula-go")
+head(bp$geneset, 3)
+head(bp$geneset_name, 3)
+```
+
+```text
+          id      gene
+1 GO:0000001 g12450.t1
+2 GO:0000001 g12961.t1
+3 GO:0000001 g24290.t1
+
+          id                       name
+1 GO:0000001  mitochondrion inheritance
+2 GO:0000011        vacuole inheritance
+3 GO:0000012 single strand break repair
+```
+
+We verified all three ontologies by reading the bundle back with geneset 1.0.0. The bundle keeps the direct annotations resolved with GO.db 3.23.1.
+
+| GO ontology | Terms | GO-to-protein pairs | Proteins in the reference |
+| --- | ---: | ---: | ---: |
+| Biological process | 13,881 | 1,431,484 | 14,947 |
+| Cellular component | 1,803 | 305,444 | 14,772 |
+| Molecular function | 3,743 | 201,153 | 13,331 |
+
+In total, 15,663 of 29,458 reference proteins have at least one term in the bundle. The ontology-specific counts overlap.
+
+## Check the IDs before enrichment {#custom-go-enrichment}
+
+For a real ORA analysis, start with a differential expression table containing one row per tested protein and columns named `protein_id`, `padj` and `log2FoldChange`. Use the same `g….t…` identifier format as the bundle.
+
+```r
+de <- read.csv("differential-expression.csv")
+tested <- unique(de$protein_id[!is.na(de$padj)])
+down <- unique(de$protein_id[!is.na(de$padj) &
+                              de$padj < 0.05 & de$log2FoldChange < 0])
+
+c(selected = length(down),
+  selected_in_bp = sum(down %in% bp$geneset$gene),
+  tested_in_bp = sum(tested %in% bp$geneset$gene))
+
+ora <- genekitr::genORA(id = down, geneset = bp, universe = tested)
+head(ora[c("Description", "Count", "p.adjust")])
+```
+
+The downloadable example supplies annotation. Use your own contrast to define the foreground and tested background. If overlap is unexpectedly low, check the ID type and assembly before interpreting enrichment. [Worked ORA and GSEA case](#enrichment)
+
+## Save the release with your analysis {#pin-custom-go-bundle}
+
+```r
+info <- attr(bp, "annotation")
+release <- paste(info$date, info$version, sep = "-")
+release
+#> [1] "2026-12-07-12772f9af2c5"
+
+same_bp <- geneset::getGO(ont = "bp", annotation_dir = "lingula-go",
+                          version = release)
+```
+
+Keep the ZIP or extracted bundle with your analysis files. The release identifies the tables, and geneset verifies their checksums as it reads them. The example derives from the data of Lewin et al. and carries the source attribution in its README. [Source dataset, CC BY 4.0](https://doi.org/10.5281/zenodo.16916709)

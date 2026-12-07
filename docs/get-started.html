@@ -45,12 +45,15 @@
         <ul class="book-toc list-unstyled">
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
 <li><a class="active" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li class="book-part">Published gene sets</li>
 <li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
 <li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
 <li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
 <li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
+<li class="book-part">Analysis workflows</li>
 <li><a class="" href="versions.html"><span class="header-section-number">7</span> Annotation versions</a></li>
 <li><a class="" href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></li>
+<li><a class="" href="custom-go.html"><span class="header-section-number">9</span> Custom GO annotation</a></li>
 </ul>
 
         <div class="book-extra">
@@ -86,10 +89,13 @@
 <span><span class="va">release</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">date</span>, <span class="va">info</span><span class="op">$</span><span class="va">version</span>, sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span></span>
 <span><span class="va">same_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span>, version <span class="op">=</span> <span class="va">release</span><span class="op">)</span></span></code></pre></div>
 <p>Save the release ID with your script and results. The first query downloads the files. Later queries can reuse a verified copy from the package cache. Pass <code>data_dir</code> to choose where a getter stores its cache.</p>
-<p>If a collaborator gives you a prebuilt GO bundle, pass its directory to <code>getGO(annotation_dir = "path/to/go-bundle")</code>.</p>
+<p>If your species needs its own GO annotation, follow the reference-to-analysis walkthrough. <a href="custom-go.html#custom-go">Custom GO annotation</a></p>
 
 </div>
 </div>
+
+
+
   <div class="chapter-nav">
 <div class="prev"><a href="index.html"><span class="header-section-number">1</span> Welcome</a></div>
 <div class="next"><a href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></div>

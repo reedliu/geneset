@@ -19,6 +19,7 @@ Use geneset to retrieve published gene sets, check their identifiers and reuse t
 | Retrieve disease, cancer or phenotype associations | [Disease and phenotype](#disease) |
 | Pin a release or compare memberships | [Annotation versions](#versions) |
 | Follow a real dataset through ORA and GSEA | [Enrichment walkthrough](#enrichment) |
+| Read a GO bundle for your own species | [Custom GO annotation](#custom-go) |
 
 ## Find a function {#find-a-function}
 

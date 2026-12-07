@@ -1,5 +1,5 @@
 bookdown::bs4_book:
   theme:
-    primary: "#17534d"
+    primary: "#008550"
   css: guide.css
   split_bib: false

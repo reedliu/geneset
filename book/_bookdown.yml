@@ -10,3 +10,4 @@ rmd_files:
   - "05-disease.Rmd"
   - "06-versions.Rmd"
   - "07-enrichment.Rmd"
+  - "08-custom-go.Rmd"

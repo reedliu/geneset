@@ -1,3 +1,5 @@
+# (PART) Published gene sets {-}
+
 # Pathways and ontologies {#pathways}
 
 ## getGO() {#getgo}
