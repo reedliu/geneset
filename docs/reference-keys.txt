@@ -10,6 +10,7 @@ getreactome
 getwiki
 getmesh
 libraries
+library-coverage
 getmsigdb
 getenrichrdb
 enrichrlibraries

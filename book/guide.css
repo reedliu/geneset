@@ -89,3 +89,34 @@ main#content img.ora-figure {
     overflow-x: auto;
   }
 }
+
+.library-coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .65rem;
+  margin: .9rem 0 1.25rem;
+}
+
+.library-coverage > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: .65rem .8rem;
+  border: 1px solid #dce9e1;
+  border-radius: .25rem;
+  background: #f3f9f5;
+}
+
+.library-coverage dt {
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.library-coverage dd {
+  margin: 0 0 .15rem;
+  color: #145f3f;
+  font-size: 1.9rem;
+  font-weight: 650;
+  line-height: 1.1;
+}

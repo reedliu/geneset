@@ -1,8 +1,46 @@
 # Gene-set libraries {#libraries}
 
+## Coverage at a glance {#library-coverage}
+
+<dl class="library-coverage">
+<div><dt>Data resources in geneset</dt><dd>18</dd></div>
+<div><dt>Enrichr libraries across 5 organisms</dt><dd>299</dd></div>
+<div><dt>MSigDB collections and subcollections in 2026.2</dt><dd>48</dd></div>
+</dl>
+
+| Category | Resources | Coverage highlights |
+| --- | --- | --- |
+| [Pathways and ontologies](#pathways) | GO, KEGG, Reactome, WikiPathways, MeSH | GO covers 143 organisms and three ontologies. The versioned MeSH archive covers 71 organism entries. |
+| Gene-set libraries | MSigDB, Enrichr | MSigDB spans human and native mouse editions. Enrichr covers human, fly, worm, zebrafish and yeast. |
+| [Reference collections](#references) | InterPro, STRING, Rhea, Bgee, Human Protein Atlas | Protein families, network clusters, biochemical reactions, anatomical expression and protein localization. |
+| [Disease and phenotype](#disease) | Disease Ontology, DisGeNET, NCG, COVID-19 signatures, HPO, Orphadata | Human disease and phenotype associations, cancer genes and clinical expression signatures. |
+
+Counts reflect the public geneset snapshots checked on December 7, 2026. An Enrichr library is counted once per organism, including when both the current and archived copies are available. The MSigDB count includes collections and subcollections from the human and native mouse editions.
+
 ## getMsigdb() {#getmsigdb}
 
 Use H for human Hallmark and MH for native mouse Hallmark. The two columns contain the MSigDB set name and NCBI Gene ID. For archived ortholog collections, supply the target organism and select a release from `annotationVersions("msigdb_archive")`.
+
+<details>
+<summary>MSigDB collections by edition</summary>
+
+| Family | Human | Native mouse |
+| --- | ---: | ---: |
+| Hallmark | 1 | 1 |
+| Positional | 1 | 1 |
+| Curated | 5 | 3 |
+| Regulatory targets | 7 | 3 |
+| Computational | 4 | — |
+| Ontology and phenotype | 6 | 8 |
+| Oncogenic signatures | 1 | — |
+| Immunologic signatures | 3 | 1 |
+| Cell type signatures | 1 | 1 |
+| Computational perturbation signatures (C9) | 1 | — |
+| **Total in MSigDB 2026.2** | **30** | **18** |
+
+The Hallmark collection contains 50 gene sets in each edition. Archived human collections are available for 20 organisms, including precomputed ortholog sets.
+
+</details>
 
 ```r
 sets <- getMsigdb("human", category = "H")
@@ -21,6 +59,15 @@ head(sets$geneset, 3)
 ## getEnrichrdb() {#getenrichrdb}
 
 Pass one library name and its organism. Choose the ID type from the library itself. ChEA_2016 uses gene symbols. The term names are in the first column of the returned membership table.
+
+| Organism | Libraries | Value for `org` |
+| --- | ---: | --- |
+| Human | 173 | `human` |
+| Fruit fly | 38 | `fly` |
+| Nematode worm | 37 | `worm` |
+| Zebrafish | 30 | `zebrafish` |
+| Budding yeast | 21 | `yeast` |
+| **Total** | **299** | |
 
 ```r
 sets <- getEnrichrdb("human", library = "ChEA_2016")
