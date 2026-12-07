@@ -38,7 +38,7 @@ New collections come from the versioned OSS mirror. The default
   release metadata are identified as legacy data.
 }
 \examples{
-\donttest{
+\dontrun{
 x = getEnrichrdb(org = "human", library = "GO_Biological_Process_2026",
 data_dir = tempdir())
 }

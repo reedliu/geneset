@@ -2,51 +2,58 @@
   {
     "id": "retrieve",
     "title": "Pathways and ontologies",
-    "functions": ["getGO", "getKEGG", "getReactome", "getWiki", "getMesh"]
+    "functions": [
+      "getGO",
+      "getKEGG",
+      "getReactome",
+      "getWiki",
+      "getMesh"
+    ]
   },
   {
     "id": "libraries",
     "title": "Gene-set libraries",
-    "functions": ["getMsigdb", "getEnrichrdb"]
+    "functions": [
+      "getMsigdb",
+      "getEnrichrdb"
+    ]
   },
   {
     "id": "protein",
     "title": "Protein families, networks and reactions",
-    "functions": ["getInterPro", "getComplexPortal", "getSTRING", "getRhea"]
+    "functions": [
+      "getInterPro",
+      "getSTRING",
+      "getRhea"
+    ]
   },
   {
     "id": "expression",
     "title": "Expression, localization and cell markers",
-    "functions": ["getBgee", "getHPA", "getPanglaoDB"]
-  },
-  {
-    "id": "regulation",
-    "title": "Regulatory signatures",
-    "functions": ["getCollecTRI", "getPROGENy"]
-  },
-  {
-    "id": "perturbation",
-    "title": "Perturbation signatures",
-    "functions": ["getPerturbSeqr", "perturbSet", "perturbDE"]
+    "functions": [
+      "getBgee",
+      "getHPA"
+    ]
   },
   {
     "id": "disease",
     "title": "Disease and phenotype",
-    "functions": ["getDO", "getDisGeNET", "getNCG", "getCOVID19", "getHPO", "getOrphadata"]
+    "functions": [
+      "getDO",
+      "getDisGeNET",
+      "getNCG",
+      "getCOVID19",
+      "getHPO",
+      "getOrphadata"
+    ]
   },
   {
     "id": "discover",
     "title": "Coverage, versions and library search",
-    "functions": ["annotationCatalog", "annotationCoverage", "annotationVersions", "compareGeneSets", "enrichrLibraries"]
-  },
-  {
-    "id": "trace",
-    "title": "Interpret pathway results",
-    "functions": ["traceGeneSet", "rankPathways", "plotPathwayRank"]
-  },
-  {
-    "id": "build",
-    "title": "Build your own sets",
-    "functions": ["makeGeneSet", "buildGO", "buildComplexPortal"]
+    "functions": [
+      "annotationVersions",
+      "compareGeneSets",
+      "enrichrLibraries"
+    ]
   }
 ]

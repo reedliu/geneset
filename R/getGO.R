@@ -10,14 +10,14 @@
 #'   or \code{"latest"}. A missing value uses the configured version, if
 #'   set, or the latest release.
 #' @param annotation_dir Optional directory containing a local
-#'   \code{\link{buildGO}} bundle. The bundle supplies the organism name when
+#'   prebuilt GO bundle. The bundle supplies the organism name when
 #'   \code{org} is omitted.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' x = getGO(org = "human",ont = "mf", data_dir = tempdir())
 #' }
 getGO <- function(org = "human",

@@ -23,7 +23,7 @@ The example uses a processed differential expression table bundled with
 `genekitr` as `deg`. The original study compared vehicle and 24-hour
 vemurafenib treatment in human A375 melanoma cells carrying **BRAF V600E**.
 The original experiment used three paired replicates. The walkthrough starts
-from the supplied statistics. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://pubmed.ncbi.nlm.nih.gov/24469106/)
+from the supplied statistics. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://doi.org/10.1158/2159-8290.CD-13-0440)
 
 Run the code blocks in order in the same R session. The tables and figures
 show what to expect from the pinned WikiPathways release. The tutorial can

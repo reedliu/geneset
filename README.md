@@ -3,11 +3,11 @@
 [![CRAN version](https://www.r-pkg.org/badges/version/geneset)](https://cran.r-project.org/package=geneset)
 [![R package checks](https://github.com/reedliu/geneset/actions/workflows/check.yaml/badge.svg?branch=master)](https://github.com/reedliu/geneset/actions/workflows/check.yaml)
 
-**Gene sets for enrichment analysis in R.** Retrieve gene sets from GO, KEGG, Reactome, MSigDB and other public resources, or build GO gene sets for your own species. Use the results with genekitr for ORA or GSEA, or with GSVA for gene set scoring.
+**Gene sets for enrichment analysis in R.** Retrieve gene sets from GO, KEGG, Reactome, MSigDB and other public resources, and pin annotation releases for reproducible analysis. Use the results with genekitr for ORA or GSEA, or with GSVA for gene set scoring.
 
 **[Quick Start with worked examples](https://reedliu.github.io/geneset/quick-start.html)** · [Documentation and function reference](https://reedliu.github.io/geneset/)
 
-[Install](#install) · [Quick start](#quick-start) · [Choose a database](#choose-a-database) · [Pin a version](#pin-a-version) · [Build GO sets for your species](#build-go-sets-for-your-species)
+[Install](#install) · [Quick start](#quick-start) · [Choose a database](#choose-a-database) · [Pin a version](#pin-a-version)
 
 ## Install
 
@@ -97,24 +97,19 @@ For your analysis, replace `express_data` with a numeric matrix of appropriately
 
 ## Choose a database
 
-The table includes functions from the [development preview](https://github.com/reedliu/geneset/tree/annotation-catalog-and-collections).
+The table lists functions available in version 1.0.0.
 
 <!-- BEGIN FUNCTION GROUPS -->
 | Group | Functions |
 | --- | --- |
 | [Pathways and ontologies](https://reedliu.github.io/geneset/reference.html#retrieve) | `getGO()`, `getKEGG()`, `getReactome()`, `getWiki()`, `getMesh()` |
 | [Gene-set libraries](https://reedliu.github.io/geneset/reference.html#libraries) | `getMsigdb()`, `getEnrichrdb()` |
-| [Protein families, networks and reactions](https://reedliu.github.io/geneset/reference.html#protein) | `getInterPro()`, `getComplexPortal()`, `getSTRING()`, `getRhea()` |
-| [Expression, localization and cell markers](https://reedliu.github.io/geneset/reference.html#expression) | `getBgee()`, `getHPA()`, `getPanglaoDB()` |
-| [Regulatory signatures](https://reedliu.github.io/geneset/reference.html#regulation) | `getCollecTRI()`, `getPROGENy()` |
-| [Perturbation signatures](https://reedliu.github.io/geneset/reference.html#perturbation) | `getPerturbSeqr()`, `perturbSet()`, `perturbDE()` |
+| [Protein families, networks and reactions](https://reedliu.github.io/geneset/reference.html#protein) | `getInterPro()`, `getSTRING()`, `getRhea()` |
+| [Expression, localization and cell markers](https://reedliu.github.io/geneset/reference.html#expression) | `getBgee()`, `getHPA()` |
 | [Disease and phenotype](https://reedliu.github.io/geneset/reference.html#disease) | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` |
-| [Coverage, versions and library search](https://reedliu.github.io/geneset/reference.html#discover) | `annotationCatalog()`, `annotationCoverage()`, `annotationVersions()`, `compareGeneSets()`, `enrichrLibraries()` |
-| [Interpret pathway results](https://reedliu.github.io/geneset/reference.html#trace) | `traceGeneSet()`, `rankPathways()`, `plotPathwayRank()` |
-| [Build your own sets](https://reedliu.github.io/geneset/reference.html#build) | `makeGeneSet()`, `buildGO()`, `buildComplexPortal()` |
+| [Coverage, versions and library search](https://reedliu.github.io/geneset/reference.html#discover) | `annotationVersions()`, `compareGeneSets()`, `enrichrLibraries()` |
 <!-- END FUNCTION GROUPS -->
 
-Use `traceGeneSet()` to look up pathway members or compare their effects across conditions. Use `rankPathways()` and `plotPathwayRank()` to shortlist and plot pathways by the typical size of their member effects. [Quick Start example](https://reedliu.github.io/geneset/quick-start.html#inspect-a-pathway)
 <!-- Edit docs/function-groups.json and run python3 docs/update-function-groups.py. -->
 
 Use `enrichrLibraries("human", search = "CellMarker|Azimuth|LINCS|ChEA")` to find matching libraries in the available Enrichr catalog.
@@ -122,23 +117,15 @@ Use `enrichrLibraries("human", search = "CellMarker|Azimuth|LINCS|ChEA")` to fin
 WikiPathways and Reactome accept scientific names for newly published species. For legacy organism lists, see `geneset::wiki_org`, `geneset::reactome_org` and `geneset::mesh_org`.
 
 <details>
-<summary>Find an Enrichr library, query KEGG directly or import protein complexes</summary>
+<summary>Find an Enrichr library</summary>
 
 ```r
 libraries <- geneset::enrichrLibraries("human")
 head(libraries)
 sets <- geneset::getEnrichrdb("human", library = libraries$library[[1]])
-
-# Direct KEGG API access for academic users
-kegg <- geneset::getKEGG("eco", "pathway", source = "kegg")
-
-# Import a Complex Portal file downloaded for your species
-complexes <- geneset::buildComplexPortal("9606.tsv", org = "human")
 ```
 
-For offline library discovery, use `enrichrLibraries("human", refresh = FALSE)`. Use UniProt accessions as input and background for enrichment with Complex Portal.
-
-[KEGG API terms](https://www.kegg.jp/kegg/rest/) · [Complex Portal downloads](https://ftp.ebi.ac.uk/pub/databases/intact/complex/current/complextab/)
+For offline library discovery, use `enrichrLibraries("human", refresh = FALSE)`.
 
 </details>
 
@@ -164,69 +151,18 @@ Record the database, organism, selection arguments and release ID when reporting
 
 - **Managed snapshots.** A verified local snapshot can be reused when the server is unavailable. Use `data_dir` to choose a cache location. The default is `tools::R_user_dir("geneset", which = "data")`.
 - **MSigDB.** Human and mouse Hallmark collections are mirrored and checked monthly. Other collections use the official versioned archive. `annotationVersions("msigdb")` lists official release IDs such as `"2026.2.Hs"`. Use `getMsigdb("mouse", "MH")` for native mouse Hallmark.
-- **Enrichr.** Queries use the official library endpoint. `annotationVersions("enrichrdb", library = "GO_Biological_Process_2023")` lists locally captured versions. To reuse one on another machine, copy the cache or save the returned object.
-- **Legacy sources.** KEGG uses the legacy archive by default. MeSH uses a versioned `gene2pubmed` snapshot for eligible organisms when one is available. Legacy results report when a date and version are unavailable.
+- **Enrichr.** Queries read published OSS collections and their verified local copies. `annotationVersions("enrichrdb", library = "GO_Biological_Process_2023")` lists available versions. To reuse one on another machine, copy the cache or save the returned object.
+- **Legacy sources.** KEGG uses the versioned archive when available. MeSH uses a versioned `gene2pubmed` snapshot for eligible organisms when one is available. Legacy results report when a date and version are unavailable.
 - **Session preferences.** Set `options(geneset.annotation_versions = c(wikipathway = version_used))` to reuse a release across calls. Pass `version = "latest"` to request the latest release explicitly. Set `options(geneset.annotation_message = FALSE)` to quiet version messages.
 
 </details>
 
 
-### Find similar or opposite perturbations with PerturbContrast
-
-`getPerturbSeqr()` loads versioned reference signatures from the project's mirror or local cache. PerturbContrast provides two search functions.
-
-- `perturbSet()` takes one set of gene symbols and finds perturbations that shift it up or down.
-- `perturbDE()` takes a full differential expression table and finds similar or opposite responses.
-
-[Offline examples](https://reedliu.github.io/geneset/quick-start.html#compare-your-expression-signature-with-perturbations)
-
-## Make your own gene sets
-
-Use a CSV, TSV, tab-delimited TXT or Excel file with `id` and `gene` columns, or import a `.gmt` or `.gmt.gz` file. Add `name` for a display label. In the current [development preview](https://github.com/reedliu/geneset/tree/annotation-catalog-and-collections), use this call to load the table.
-
-```r
-my_sets <- geneset::makeGeneSet("my_sets.gmt")
-my_sets <- geneset::makeGeneSet("my_gmt_folder/")
-```
-
-Pass `my_sets` to genekitr as `geneset`. You can also pass selected file paths with `c("lab.gmt", "published.gmt")`. [Worked ORA and GSEA example](https://reedliu.github.io/geneset/quick-start.html#make-your-own-gene-sets)
-
-## Build GO sets for your species
-
-Start with a species name and the reference assembly used in your analysis.
-The walkthrough shows how to find its protein FASTA, obtain GO annotations
-with eggNOG-mapper or InterProScan, and turn the annotation file into GO
-gene sets in RStudio. It includes the exact files for *Lingula anatina* and
-shows how to reopen the saved gene sets with `getGO()`.
-[Step-by-step tutorial](https://reedliu.github.io/geneset/custom-species-go.html)
-
-<details>
-<summary>Validation on a non-model species</summary>
-
-We tested `buildGO()` on the v3.0 reference proteome of the brachiopod
-*Lingula anatina* (29,458 proteins). The published InterProScan file has an
-empty GO column, so we mapped its InterPro accessions to GO terms using
-InterPro2GO and imported the resulting two-column table. The published
-eggNOG-mapper output was imported directly. Both runs used `GO.db` 3.23.1
-and `propagate = FALSE`. [Reference proteome and annotations](https://doi.org/10.5281/zenodo.16916709) · [InterPro2GO mapping](https://current.geneontology.org/ontology/external2go/interpro2go)
-
-| Annotation route | Proteins with GO annotations | Distinct GO terms |
-| --- | ---: | ---: |
-| InterProScan + InterPro2GO | 16,514 (56.1%) | 2,665 |
-| eggNOG-mapper | 15,663 (53.2%) | 19,427 |
-
-The two routes shared 11,975 annotated proteins. Both produced BP, CC and MF
-FST tables that matched the in-memory results after reloading with `getGO()`.
-Both also ran in `genekitr::genORA()` using the same 60 proteins selected
-from a shared GO term and the reference proteome as the background.
-
-</details>
-
 ## Help and attribution
 
 - Follow a real GEO dataset through pathway selection, background coverage, ORA, GSEA and version pinning. To include this tutorial when installing from GitHub, pass `build_vignettes = TRUE` and open it with `vignette("pathway-enrichment", package = "geneset")`. [Online tutorial](https://reedliu.github.io/geneset/pathway-enrichment.html) · [R Markdown source](vignettes/pathway-enrichment.Rmd)
 
-- See the R help pages for function arguments and more examples, such as `?geneset::getMsigdb` and `?geneset::buildGO`. [genekitr gene sets guide](https://www.genekitr.fun/get-gene-sets-1.html)
+- See the R help pages for function arguments and more examples, such as `?geneset::getMsigdb` and `?geneset::annotationVersions`. [genekitr gene sets guide](https://www.genekitr.fun/get-gene-sets-1.html)
 - When reporting a problem, include the function call, organism and the version shown by the getter. [Report an issue](https://github.com/reedliu/geneset/issues)
 - geneset is maintained by Yunze Liu and released under GPL-3. [Author](https://www.jieandze1314.com/) · [License](LICENSE.md)
 
@@ -235,7 +171,7 @@ from a shared GO term and the reference proteome as the background.
 
 - GO tables are adapted from the Gene Ontology Resource under CC BY 4.0. [GO citation policy](https://geneontology.org/docs/go-citation-policy/)
 - HPO sets map human phenotype IDs to NCBI Gene IDs. This product uses the Human Phenotype Ontology. Please cite Köhler et al., *The Human Phenotype Ontology project*. The official tag is recorded in the annotation metadata. [HPO paper](https://doi.org/10.1093/nar/gkt1026)
-- Orphadata tables map ORPHA IDs to NCBI Gene IDs and are adapted from Orphanet/Orphadata under CC BY 4.0. [Orphadata](https://www.orphadata.com/genes/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Orphadata tables map ORPHA IDs to NCBI Gene IDs and are adapted from Orphanet/Orphadata under CC BY 4.0. [Orphadata](https://sciences.orphadata.com/genes/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - MSigDB Hallmark copyright (c) 2004–2026 Broad Institute, Inc., Massachusetts Institute of Technology, and Regents of the University of California. [MSigDB license](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp)
 
 </details>

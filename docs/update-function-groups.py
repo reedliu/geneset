@@ -33,7 +33,7 @@ def readme_table(groups):
 
 def function_entry(name, example, result):
     help_url = (
-        "https://github.com/reedliu/geneset/blob/annotation-catalog-and-collections"
+        "https://github.com/reedliu/geneset/blob/master"
         f"/man/{name}.Rd"
     )
     help_link = f'<a class="reference-link" href="{help_url}">Arguments and options</a>'

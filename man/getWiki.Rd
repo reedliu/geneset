@@ -28,7 +28,7 @@ Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description
 }
 \examples{
-\donttest{
+\dontrun{
 x = getWiki(org = "human", data_dir = tempdir())
 }
 }

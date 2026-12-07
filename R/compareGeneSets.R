@@ -1,6 +1,6 @@
 #' Compare membership in two gene set collections
 #'
-#' @param old,new Results from a geneset getter or \code{makeGeneSet()}.
+#' @param old,new Results from a geneset getter or a membership table.
 #'   You can also supply tables with the set ID and gene ID as the first two
 #'   columns. Use the same organism and gene ID type for both versions.
 #' @param genes Optional vector of gene IDs to flag among the changes.

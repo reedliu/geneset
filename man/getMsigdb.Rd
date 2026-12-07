@@ -28,7 +28,7 @@ as "MH", "M1", "M2-CP-REACTOME" and "M5-GO-BP" are also supported.}
 
 \item{version}{An official MSigDB release, such as "2026.2.Hs", or "latest".
 Find these releases with \code{annotationVersions("msigdb")}. Use an ID
-from \code{annotationVersions("msigdb_archive")} to pin an archived collection.}
+from \code{annotationVersions("msigdb_archive")} to pin an archived collection. For a precomputed ortholog collection, use an archive release ID or latest.}
 }
 \value{
 A list including geneset.
@@ -41,7 +41,7 @@ collections by `category`.
 }
 \details{
 Human MSigDB collections (e.g. H, C1, C2-CP-REACTOME, C5-GO-BP) may contain ortholog-converted
-data for species supported by `msigdb_org`.
+data in the archive for species supported by `msigdb_org`.
 
 Native Mouse MSigDB collections (e.g. MH, M1, M2-CP-REACTOME,
 M5-GO-BP) are only support Mus musculus.
@@ -50,7 +50,7 @@ Default queries use the latest available OSS collection, including a
 versioned archive when a newer collection is unavailable.
 }
 \examples{
-\donttest{
+\dontrun{
 # Human native Hallmark
 x <- getMsigdb(org = "human", category = "H", data_dir = tempdir())
 

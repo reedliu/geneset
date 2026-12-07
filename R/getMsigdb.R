@@ -6,7 +6,7 @@
 #' collections by `category`.
 #'
 #' Human MSigDB collections (e.g. H, C1, C2-CP-REACTOME, C5-GO-BP) may contain ortholog-converted
-#' data for species supported by `msigdb_org`.
+#' data in the archive for species supported by `msigdb_org`.
 #'
 #' Native Mouse MSigDB collections (e.g. MH, M1, M2-CP-REACTOME,
 #' M5-GO-BP) are only support Mus musculus.
@@ -20,6 +20,7 @@
 #' @param version An official MSigDB release, such as "2026.2.Hs", or "latest".
 #'   Find these releases with \code{annotationVersions("msigdb")}. Use an ID
 #'   from \code{annotationVersions("msigdb_archive")} to pin an archived collection.
+#'   For a precomputed ortholog collection, use an archive release ID or latest.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset.
@@ -27,7 +28,7 @@
 #'   versioned archive when a newer collection is unavailable.
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # Human native Hallmark
 #' x <- getMsigdb(org = "human", category = "H", data_dir = tempdir())
 #'
@@ -50,9 +51,7 @@ getMsigdb <- function(org = 'human',
   # 1. Validate arguments
   #------------------------------#
   # Keep the historical default behavior: if category is omitted, use "H".
-  # Do not use match.arg() here, because 04-msigdb_data.R discovers MSigDB
-  # collections dynamically and newer HS/MM collections should work without
-  # requiring this function to be edited every time MSigDB changes.
+  # Accept collection names introduced in later data releases.
   if (missing(category)) {
     category <- "H"
   }
@@ -88,7 +87,7 @@ getMsigdb <- function(org = 'human',
   if (org == "Homo_sapiens" || is_mouse_db) {
     res <- read_msigdb_native(category, org, version, data_dir, download.method)
   } else {
-    res <- read_msigdb_orthologs(category, org, version, data_dir, download.method)
+    res <- read_msigdb_projection(category, org, version, data_dir, download.method)
   }
   geneset <- res[["geneset"]]
 

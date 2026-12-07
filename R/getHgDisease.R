@@ -19,7 +19,7 @@
 #' @return A list.
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' x = getHgDisease(source = "do", data_dir = tempdir())
 #' }
 getHgDisease <- function(source = c('do','disgenet','ncg_v7','ncg_v6','covid19','hpo','orphadata',

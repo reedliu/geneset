@@ -13,7 +13,7 @@
 #' @return A list including geneset and geneset name.
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' x = getReactome(org = "human", data_dir = tempdir())
 #' }
 getReactome <- function(org = 'human',

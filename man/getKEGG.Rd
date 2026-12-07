@@ -11,7 +11,7 @@ getKEGG(
   category = c("pathway", "module", "enzyme", "disease", "drug", "network"),
   download.method = NULL,
   data_dir = NULL,
-  source = c("oss", "kegg"),
+  source = "oss",
   version = NULL
 )
 }
@@ -25,12 +25,9 @@ getKEGG(
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{source}{Use the OSS archive or the official KEGG collection.
-`"kegg"` uses the local nightly checkpoint when available and requests
-the KEGG API for collections absent from that checkpoint. KEGG makes
-its API available for academic use by academic users.}
+\item{version}{A published OSS release ID or "latest".}
 
-\item{version}{A published OSS release ID or \code{"latest"}.}
+\item{source}{Read the published KEGG archive using \code{"oss"}.}
 }
 \value{
 A list including geneset and geneset name.
@@ -41,7 +38,7 @@ Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description
 }
 \examples{
-\donttest{
+\dontrun{
 x = getKEGG(org = "hsa",category = "pathway", data_dir = tempdir())
 }
 }

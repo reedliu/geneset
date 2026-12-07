@@ -79,8 +79,6 @@ test_that("the packaged species baseline retains the advertised coverage", {
     enrichr = length(unique(geneset::enrichr_metadata$organism))
   )
   expect_true(all(counts >= c(143L, 8213L, 71L, 20L, 16L, 11L, 5L)))
-  ortholog_species <- setdiff(geneset::msigdb_org$latin_full_name, "Homo sapiens")
-  expect_true(all(ortholog_species %in% babelgene::species()$scientific_name))
 })
 
 test_that("Enrichr loads and lists private monthly GMT snapshots without upstream access", {

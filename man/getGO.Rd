@@ -29,7 +29,7 @@ or \code{"latest"}. A missing value uses the configured version, if
 set, or the latest release.}
 
 \item{annotation_dir}{Optional directory containing a local
-\code{\link{buildGO}} bundle. The bundle supplies the organism name when
+prebuilt GO bundle. The bundle supplies the organism name when
 \code{org} is omitted.}
 }
 \value{
@@ -41,7 +41,7 @@ Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description
 }
 \examples{
-\donttest{
+\dontrun{
 x = getGO(org = "human",ont = "mf", data_dir = tempdir())
 }
 }

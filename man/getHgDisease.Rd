@@ -44,7 +44,7 @@ Use `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`,
   `getHPO()` or `getOrphadata()` to call a database directly.
 }
 \examples{
-\donttest{
+\dontrun{
 x = getHgDisease(source = "do", data_dir = tempdir())
 }
 }

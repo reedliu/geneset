@@ -7,7 +7,7 @@
 compareGeneSets(old, new, genes = NULL, background = NULL)
 }
 \arguments{
-\item{old, new}{Results from a geneset getter or \code{makeGeneSet()}.
+\item{old, new}{Results from a geneset getter or a membership table.
 You can also supply tables with the set ID and gene ID as the first two
 columns. Use the same organism and gene ID type for both versions.}
 

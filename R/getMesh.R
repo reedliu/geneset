@@ -17,7 +17,7 @@
 #' @return A list including geneset and geneset name.
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' x = getMesh(org = "human", method = "gendoo", category = "A", data_dir = tempdir())
 #' }
 getMesh <- function(org = 'human',
