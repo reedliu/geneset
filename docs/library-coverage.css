@@ -1,0 +1,118 @@
+#library-coverage {
+  --coverage-ink: #183d33;
+  --coverage-muted: #486157;
+  --coverage-rule: #dce7e0;
+}
+
+#library-coverage > h2 {
+  margin-top: 1.25rem;
+}
+
+.coverage-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1rem 0 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--coverage-rule);
+  border-radius: .45rem;
+  background: #f2f7f3;
+}
+
+.coverage-totals > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: .85rem 1rem .75rem;
+}
+
+.coverage-totals > div + div {
+  border-left: 1px solid var(--coverage-rule);
+}
+
+.coverage-totals dt {
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.coverage-totals dd {
+  display: contents;
+}
+
+.coverage-totals strong {
+  order: -1;
+  margin-bottom: .28rem;
+  color: var(--coverage-ink);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.coverage-totals span {
+  margin-top: .14rem;
+  color: var(--coverage-muted);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+.coverage-resources {
+  margin: 0 0 .6rem;
+}
+
+.coverage-resources > div {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, .85fr) minmax(0, 2fr);
+  gap: .85rem;
+  padding: .58rem 0;
+  border-bottom: 1px solid var(--coverage-rule);
+  font-size: .94rem;
+  line-height: 1.42;
+}
+
+.coverage-resources dt {
+  font-weight: 620;
+}
+
+.coverage-resources dd {
+  margin: 0;
+}
+
+.coverage-resources small {
+  display: block;
+  margin-top: .15rem;
+  color: var(--coverage-muted);
+  font-size: .79rem;
+}
+
+.coverage-note {
+  color: var(--coverage-muted);
+  font-size: .84rem;
+}
+
+.coverage-note summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.coverage-note p {
+  margin: .5rem 0 0;
+}
+
+@media (max-width: 575.98px) {
+  .coverage-totals > div {
+    padding: .65rem .48rem;
+  }
+
+  .coverage-totals dt,
+  .coverage-totals span {
+    overflow-wrap: anywhere;
+  }
+
+  .coverage-resources > div {
+    grid-template-columns: 1fr;
+    gap: .14rem;
+  }
+}

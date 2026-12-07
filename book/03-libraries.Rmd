@@ -2,20 +2,51 @@
 
 ## Coverage at a glance {#library-coverage}
 
-<dl class="library-coverage">
-<div><dt>Data resources in geneset</dt><dd>18</dd></div>
-<div><dt>Enrichr libraries across 5 organisms</dt><dd>299</dd></div>
-<div><dt>MSigDB collections and subcollections in 2026.2</dt><dd>48</dd></div>
+```{=html}
+<dl class="coverage-totals">
+  <div>
+    <dt>Data resources</dt>
+    <dd><strong>18</strong><span>Across 4 categories</span></dd>
+  </div>
+  <div>
+    <dt>Enrichr libraries</dt>
+    <dd><strong>299</strong><span>Across 5 organisms</span></dd>
+  </div>
+  <div>
+    <dt>MSigDB collections</dt>
+    <dd><strong>48</strong><span>30 human · 18 mouse</span></dd>
+  </div>
 </dl>
 
-| Category | Resources | Coverage highlights |
-| --- | --- | --- |
-| [Pathways and ontologies](#pathways) | GO, KEGG, Reactome, WikiPathways, MeSH | GO covers 143 organisms and three ontologies. The versioned MeSH archive covers 71 organism entries. |
-| Gene-set libraries | MSigDB, Enrichr | MSigDB spans human and native mouse editions. Enrichr covers human, fly, worm, zebrafish and yeast. |
-| [Reference collections](#references) | InterPro, STRING, Rhea, Bgee, Human Protein Atlas | Protein families, network clusters, biochemical reactions, anatomical expression and protein localization. |
-| [Disease and phenotype](#disease) | Disease Ontology, DisGeNET, NCG, COVID-19 signatures, HPO, Orphadata | Human disease and phenotype associations, cancer genes and clinical expression signatures. |
+<dl class="coverage-resources">
+  <div>
+    <dt><a href="pathways.html#pathways">Pathways and ontologies</a></dt>
+    <dd>
+      GO, KEGG, Reactome, WikiPathways, MeSH
+      <small>143 GO organisms · 71 MeSH archive entries</small>
+    </dd>
+  </div>
+  <div>
+    <dt>Gene-set libraries</dt>
+    <dd>MSigDB, Enrichr</dd>
+  </div>
+  <div>
+    <dt><a href="references.html#references">Reference collections</a></dt>
+    <dd>InterPro, STRING, Rhea, Bgee, Human Protein Atlas</dd>
+  </div>
+  <div>
+    <dt><a href="disease.html#disease">Disease and phenotype</a></dt>
+    <dd>Disease Ontology, DisGeNET, NCG, COVID-19 signatures, HPO, Orphadata</dd>
+  </div>
+</dl>
+```
 
-Counts reflect the public geneset snapshots checked on December 7, 2026. An Enrichr library is counted once per organism, including when both the current and archived copies are available. The MSigDB count includes collections and subcollections from the human and native mouse editions.
+<details class="coverage-note">
+<summary>Snapshot date and counting details</summary>
+
+Public snapshots checked on December 7, 2026. Each Enrichr library is counted once per organism across current and archived copies. The MSigDB total combines collections and subcollections from the human and native mouse 2026.2 editions.
+
+</details>
 
 ## getMsigdb() {#getmsigdb}
 
