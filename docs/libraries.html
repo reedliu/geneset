@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>4 Gene-set libraries | geneset User Guide</title>
 <meta name="author" content="Yunze Liu">
-<meta name="description" content="4.1 Coverage at a glance    Data resources   18Across 4 categories      Enrichr libraries   299Across 5 organisms      MSigDB collections   4830 human · 18 mouse     Pathways and ontologies     ...">
+<meta name="description" content="4.1 Coverage at a glance    Data resources   18Across 4 categories      Enrichr libraries   299Across 5 organisms      MSigDB collections   4830 human · 18 mouse   Versioned snapshots. Gene sets...">
 <meta name="generator" content="bookdown 0.48 with bs4_book()">
 <meta property="og:title" content="4 Gene-set libraries | geneset User Guide">
 <meta property="og:type" content="book">
-<meta property="og:description" content="4.1 Coverage at a glance    Data resources   18Across 4 categories      Enrichr libraries   299Across 5 organisms      MSigDB collections   4830 human · 18 mouse     Pathways and ontologies     ...">
+<meta property="og:description" content="4.1 Coverage at a glance    Data resources   18Across 4 categories      Enrichr libraries   299Across 5 organisms      MSigDB collections   4830 human · 18 mouse   Versioned snapshots. Gene sets...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="4 Gene-set libraries | geneset User Guide">
-<meta name="twitter:description" content="4.1 Coverage at a glance    Data resources   18Across 4 categories      Enrichr libraries   299Across 5 organisms      MSigDB collections   4830 human · 18 mouse     Pathways and ontologies     ...">
+<meta name="twitter:description" content="4.1 Coverage at a glance    Data resources   18Across 4 categories      Enrichr libraries   299Across 5 organisms      MSigDB collections   4830 human · 18 mouse   Versioned snapshots. Gene sets...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -90,31 +90,116 @@
 </dd>
   </div>
 </dl>
-<dl class="coverage-resources">
-<div>
-    <dt><a href="pathways.html#pathways">Pathways and ontologies</a></dt>
-    <dd>
-      GO, KEGG, Reactome, WikiPathways, MeSH
-      <small>143 GO organisms · 71 MeSH archive entries</small>
-    </dd>
-  </div>
-  <div>
-    <dt>Gene-set libraries</dt>
-    <dd>MSigDB, Enrichr</dd>
-  </div>
-  <div>
-    <dt><a href="references.html#references">Reference collections</a></dt>
-    <dd>InterPro, STRING, Rhea, Bgee, Human Protein Atlas</dd>
-  </div>
-  <div>
-    <dt><a href="disease.html#disease">Disease and phenotype</a></dt>
-    <dd>Disease Ontology, DisGeNET, NCG, COVID-19 signatures, HPO, Orphadata</dd>
-  </div>
-</dl>
-<details class="coverage-note"><summary>
-Snapshot date and counting details
-</summary><p>Public snapshots checked on December 7, 2026. Each Enrichr library is counted once per organism across current and archived copies. The MSigDB total combines collections and subcollections from the human and native mouse 2026.2 editions.</p>
-</details>
+<div class="inline-table"><table class="coverage-table">
+<caption>Versioned snapshots. Gene sets are counted per organism.</caption>
+  <thead><tr>
+<th scope="col">Database</th>
+      <th scope="col">Organisms</th>
+      <th scope="col">Gene sets</th>
+    </tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="3">Pathways and ontologies</th></tr>
+<tr>
+<th scope="row"><a href="pathways.html#getgo">GO</a></th>
+      <td>143</td>
+      <td>1,001,207</td>
+    </tr>
+<tr>
+<th scope="row"><a href="pathways.html#getkegg">KEGG</a></th>
+      <td>95</td>
+      <td>140,284</td>
+    </tr>
+<tr>
+<th scope="row"><a href="pathways.html#getreactome">Reactome</a></th>
+      <td>16</td>
+      <td>23,262</td>
+    </tr>
+<tr>
+<th scope="row"><a href="pathways.html#getwiki">WikiPathways</a></th>
+      <td>18</td>
+      <td>1,956</td>
+    </tr>
+<tr>
+<th scope="row"><a href="pathways.html#getmesh">MeSH</a></th>
+      <td>71</td>
+      <td>971,433</td>
+    </tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="3">Gene-set libraries</th></tr>
+<tr>
+<th scope="row"><a href="libraries.html#getmsigdb">MSigDB</a></th>
+      <td>20</td>
+      <td>706,437</td>
+    </tr>
+<tr>
+<th scope="row"><a href="libraries.html#getenrichrdb">Enrichr</a></th>
+      <td>5</td>
+      <td>460,459</td>
+    </tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="3">Reference collections</th></tr>
+<tr>
+<th scope="row"><a href="references.html#getinterpro">InterPro</a></th>
+      <td>2</td>
+      <td>39,321</td>
+    </tr>
+<tr>
+<th scope="row"><a href="references.html#getstring">STRING</a></th>
+      <td>2</td>
+      <td>9,495</td>
+    </tr>
+<tr>
+<th scope="row"><a href="references.html#getrhea">Rhea</a></th>
+      <td>2</td>
+      <td>12,192</td>
+    </tr>
+<tr>
+<th scope="row"><a href="references.html#getbgee">Bgee</a></th>
+      <td>2</td>
+      <td>2,664</td>
+    </tr>
+<tr>
+<th scope="row"><a href="references.html#gethpa">Human Protein Atlas</a></th>
+      <td>1</td>
+      <td>49</td>
+    </tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="3">Disease and phenotype</th></tr>
+<tr>
+<th scope="row"><a href="disease.html#getdo">Disease Ontology</a></th>
+      <td>1</td>
+      <td>5,777</td>
+    </tr>
+<tr>
+<th scope="row"><a href="disease.html#getdisgenet">DisGeNET</a></th>
+      <td>1</td>
+      <td>30,127</td>
+    </tr>
+<tr>
+<th scope="row"><a href="disease.html#getncg">NCG</a></th>
+      <td>1</td>
+      <td>133</td>
+    </tr>
+<tr>
+<th scope="row"><a href="disease.html#getcovid19">COVID-19 signatures</a></th>
+      <td>1</td>
+      <td>11</td>
+    </tr>
+<tr>
+<th scope="row"><a href="disease.html#gethpo">HPO</a></th>
+      <td>1</td>
+      <td>10,563</td>
+    </tr>
+<tr>
+<th scope="row"><a href="disease.html#getorphadata">Orphadata</a></th>
+      <td>1</td>
+      <td>4,222</td>
+    </tr>
+</tbody>
+</table></div>
 </div>
 <div id="getmsigdb" class="section level2" number="4.2">
 <h2>
