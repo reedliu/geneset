@@ -1,30 +1,75 @@
 # geneset
 
+<img src="docs/geneset-hex.png" width="120" align="right" alt="geneset hex logo" />
+
 [![CRAN version](https://www.r-pkg.org/badges/version/geneset)](https://cran.r-project.org/package=geneset)
 [![R package checks](https://github.com/reedliu/geneset/actions/workflows/check.yaml/badge.svg?branch=master)](https://github.com/reedliu/geneset/actions/workflows/check.yaml)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/geneset)](https://cran.r-project.org/package=geneset)
 
-Retrieve published gene sets for enrichment analysis in R. Choose a database and organism, then save the annotation release ID to reproduce your analysis.
+Find gene sets for your organism in R, reuse a specific annotation release, and pass the sets to genekitr for enrichment analysis.
 
-**[geneset User Guide](https://reedliu.github.io/geneset/)**
+[User guide](https://reedliu.github.io/geneset/) · [Database coverage](https://reedliu.github.io/geneset/libraries.html#library-coverage)
 
-## Install
+## Install and try
+
+### CRAN release
 
 ```r
 install.packages("geneset")
 ```
 
-The guide covers version 1.0.0, currently available from GitHub.
+### Current version from GitHub
+
+The examples below use the GitHub version, which supports release selection.
 
 ```r
 install.packages("remotes")
 remotes::install_github("reedliu/geneset")
 ```
 
-## First query
+### Look up a pathway
+
+Find the genes in the human DNA replication pathway using a fixed WikiPathways release.
 
 ```r
-sets <- geneset::getWiki("human")
-head(sets$geneset)
+sets <- geneset::getWiki("human", version = "2026-12-01-806461a1b52c")
+pathway <- subset(sets$geneset_name, id == "WP466")
+members <- head(subset(sets$geneset, id == "WP466"), 3)
+
+print(pathway, row.names = FALSE)
+print(members, row.names = FALSE)
 ```
 
-The first column identifies the pathway. The second contains the member gene ID. Human WikiPathways uses NCBI Gene IDs.
+```text
+    id            name
+ WP466 DNA replication
+
+    id  gene
+ WP466  1017
+ WP466 10714
+ WP466 10926
+```
+
+`geneset_name` holds the pathway label. `geneset` holds its member IDs, here NCBI Gene IDs. [Quick start](https://reedliu.github.io/geneset/look-up.html)
+
+## Basic
+
+| Task | What you get |
+| --- | --- |
+| Find gene sets by database and organism | GO, KEGG, Reactome, WikiPathways, MSigDB, Enrichr, and protein, expression, and disease collections. [Gene-set catalog](https://reedliu.github.io/geneset/libraries.html) |
+| Match gene IDs before analysis | Compare how two collections represent the same gene and choose the one that fits your input. [Choose a collection](https://reedliu.github.io/geneset/libraries.html#choose-a-collection) |
+| Save an annotation release | Use `annotationVersions()` to find a release ID and pass it back to the same getter. [Annotation versions](https://reedliu.github.io/geneset/enrichment.html#annotationversions) |
+
+## Workflows
+
+| Task | What you get |
+| --- | --- |
+| Run ORA and GSEA with genekitr | Follow the same DNA replication pathway through a real drug-response dataset. [Worked analysis](https://reedliu.github.io/geneset/enrichment.html) |
+| Compare two releases | Use `compareGeneSets()` to see which members were retained, added, or removed. [Compare gene sets](https://reedliu.github.io/geneset/enrichment.html#comparegenesets) |
+| Use GO for your own species | Choose a reference proteome, prepare gene-to-GO annotations, and open a local bundle. [Custom GO walkthrough](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
+
+## Support and citation
+
+For a bug report, include a short example and the output of `sessionInfo()`. [Report an issue](https://github.com/reedliu/geneset/issues) · [Changelog](NEWS.md) · [License](LICENSE.md)
+
+Liu, Y. *geneset: Get Gene Sets for Gene Enrichment Analysis*. [CRAN package record](https://cran.r-project.org/package=geneset)
