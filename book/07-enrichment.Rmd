@@ -4,24 +4,37 @@
 knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
 ```
 
-Did DNA replication genes tend to go down after treatment? Follow one pathway, `WP466`, from [Chapter 1](#retrieve-a-set) through ORA and GSEA.
+Human melanoma cells were treated with vemurafenib or vehicle for 24 hours. The study used three paired replicates. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://doi.org/10.1158/2159-8290.CD-13-0440)
 
-This example uses `deg` from genekitr. It compares human A375 melanoma cells treated with vemurafenib for 24 hours with vehicle-treated cells. The study used three paired replicates. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://doi.org/10.1158/2159-8290.CD-13-0440)
+> Did DNA replication genes tend to be expressed at lower levels after treatment?
 
-Run the blocks in order in one R session. The example uses genekitr 1.3.0.9047, fgsea 1.38.0 and a fixed WikiPathways release.
+Follow the DNA replication set (`WP466`) from the first chapter. Run the R blocks in order in one session. [Look up WP466](#retrieve-a-set)
 
-| Analysis | Input | Question |
-| --- | --- | --- |
-| ORA | Selected genes and tested genes | Is the pathway over-represented in the selected genes? |
-| GSEA | All tested genes ranked by statistic | Do pathway genes cluster toward either end of the ranking? |
+::: {.analysis-nav role="navigation" aria-label="Analysis steps"}
+- [Prepare inputs](#prepare-inputs)
+- [Run ORA](#run-ora-on-the-downregulated-genes)
+- [Run GSEA](#run-gsea-on-the-full-ranking)
+- [Read and save](#save-and-reuse-the-analysis)
+:::
 
-## Load the differential expression table
+## Prepare the inputs {#prepare-inputs}
 
-Install the genekitr version used below. It includes the example data and analysis functions. [Install geneset and remotes](#get-started)
+Use the same organism and gene ID type in the experiment and the gene sets.
+
+<details>
+<summary>Install packages for this example</summary>
+
+Install geneset and remotes from Chapter 1. The examples were run with genekitr 1.3.0.9047 and fgsea 1.38.0. [Chapter 1 installation](#get-started)
 
 ```{r install, purl=FALSE}
 remotes::install_github("reedliu/genekitr@3946eb8")
 ```
+
+</details>
+
+### Read the differential expression table {#load-the-differential-expression-table}
+
+The genekitr package includes the processed differential expression table `deg`.
 
 ```{r input}
 data("deg", package = "genekitr")
@@ -29,7 +42,7 @@ data("deg", package = "genekitr")
 head(deg[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")], 4)
 ```
 
-The table has one row per tested gene. Here are the first four rows, rounded for display.
+Each row is one tested gene.
 
 | Entrez ID | Symbol | log2 fold change | Adjusted P | t statistic |
 | --- | --- | ---: | ---: | ---: |
@@ -40,7 +53,7 @@ The table has one row per tested gene. Here are the first four rows, rounded for
 
 Match genes by `entrezid`. Use `logFC` and `adj.P.Val` to select genes for ORA. Use `t` to rank genes for GSEA.
 
-## Retrieve human WikiPathways
+### Load human WikiPathways {#retrieve-human-wikipathways}
 
 Human WikiPathways uses the same NCBI Gene IDs as `deg$entrezid`. Download the release from Chapter 1 and look up the pathway by ID.
 
@@ -54,9 +67,9 @@ annotation <- attr(pathways, "annotation")
 
 `WP466` is **DNA replication**. The getter prints the release ID when it loads the collection.
 
-## Define the foreground and check the background
+### Select genes and check their IDs {#define-the-foreground-and-check-the-background}
 
-Use all 18,039 tested genes as the background. Select genes with adjusted P ≤ 0.05 and log2 fold change ≤ −1 for ORA.
+Use all 18,039 tested genes as the background. Select genes with adjusted P ≤ 0.05 and log2 fold change ≤ −1 for ORA. Keep the full ranking for GSEA.
 
 ```{r coverage}
 tested <- deg$entrezid
@@ -79,10 +92,11 @@ coverage
 
 Of the 451 selected genes, 262 match a WikiPathways set. If the overlap is unexpectedly small, check the organism and gene ID type in both tables.
 
-## Run ORA on the downregulated genes
+## Run ORA {#run-ora-on-the-downregulated-genes}
 
-Give `genORA()` the selected genes, the full tested background and the
-WikiPathways object.
+> Is DNA replication over-represented among the selected downregulated genes?
+
+Give `genORA()` the selected genes, all tested genes and the WikiPathways sets.
 
 ```{r ora}
 ora <- genekitr::genORA(
@@ -103,9 +117,11 @@ subset(ora, ID == pathway_id, c("Description", "Count", "BgRatio", "p.adjust"))
 
 DNA replication contains 23 of the 262 selected genes with pathway annotations. It contains 41 of the 7,983 background genes with annotations. The adjusted P value accounts for testing many pathways.
 
-### Plot the ORA results
+### Read the ORA dot plot {#plot-the-ora-results}
 
 ![ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.](figures/ora-dotplot.png){.enrichment-figure .ora-figure width=432}
+
+The plot shows the eight pathways with the smallest adjusted P values. Larger dots have more selected genes.
 
 <details>
 <summary>R code for the ORA plot</summary>
@@ -142,14 +158,17 @@ ora_plot
 
 </details>
 
-The plot shows the eight pathways with the smallest adjusted P values. Larger dots have more selected genes.
+## Run GSEA {#run-gsea-on-the-full-ranking}
 
-## Run GSEA on the full ranking
+> Where do DNA replication genes fall in the full ranking?
 
 Rank all tested genes by their signed `t` statistic. Name each value with its Entrez ID.
 
 ```{r gsea}
-ranked <- sort(stats::setNames(deg$t, deg$entrezid), decreasing = TRUE)
+ranked <- sort(
+  stats::setNames(deg$t, deg$entrezid),
+  decreasing = TRUE
+)
 set.seed(42)
 
 gsea <- genekitr::genGSEA(
@@ -159,18 +178,23 @@ gsea <- genekitr::genGSEA(
   q_cutoff = 0.05
 )
 
-subset(gsea$gsea_df, ID == pathway_id, c("Description", "NES", "p.adjust"))
+subset(
+  gsea$gsea_df, ID == pathway_id,
+  c("Description", "NES", "p.adjust")
+)
 ```
 
-| Pathway | Normalized enrichment score (NES) | Adjusted P |
+| Pathway | NES | Adjusted P |
 | --- | ---: | ---: |
 | DNA replication | −2.74 | 1.12 × 10⁻⁸ |
 
-The negative NES puts DNA replication toward the downregulated end of the ranking. See `core_enriched_geneID` for the genes that contribute most to this result.
+The normalized enrichment score (NES) is negative. DNA replication genes tend to fall toward the downregulated end. Find the leading-edge genes in `core_enriched_geneID`.
 
-### Inspect the DNA replication enrichment curve
+### Read the GSEA curve {#inspect-the-dna-replication-enrichment-curve}
 
 ![DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.](figures/gsea-dna-replication.png){.enrichment-figure width=480}
+
+Each tick marks a DNA replication gene. Many ticks fall on the right, where the most negative statistics are.
 
 <details>
 <summary>R code for the GSEA plot</summary>
@@ -207,9 +231,9 @@ gsea_plot
 
 </details>
 
-Each tick marks a DNA replication gene. Many ticks fall on the right, where the most negative statistics are. ORA and GSEA both point to lower expression of DNA replication genes after treatment.
+## Interpret and save the results {#save-and-reuse-the-analysis}
 
-## Save and reuse the analysis
+ORA found DNA replication genes over-represented in the selected list. GSEA showed that they tended to have negative statistics across the full ranking. Together, the results support lower expression of DNA replication genes after treatment.
 
 Save the gene sets, release ID and results together. Use the release ID to download the same sets in a later session.
 
@@ -237,11 +261,14 @@ saveRDS(
 Open the file with `readRDS("gse42872-wikipathways.rds")`. For your own experiment, replace `deg` with your results and choose a collection that matches your organism and gene IDs.
 
 
-## Further reading
+<details id="further-reading">
+<summary>Further reading</summary>
 
-For examples of the preceding differential expression workflow, see the
-DESeq2 vignette. For additional enrichment visualizations and leading-edge
-analysis, see the fgsea tutorial and enrichplot documentation. [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) · [fgsea tutorial](https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html) · [enrichplot documentation](https://bioconductor.org/packages/release/bioc/html/enrichplot.html)
+- [DESeq2 differential expression workflow](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)
+- [fgsea tutorial](https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html)
+- [clusterProfiler book on reading enrichment results](https://yulab-smu.top/biomedical-knowledge-mining-book/interpretation-reading.html)
+
+</details>
 
 ## Annotation versions {#versions}
 

@@ -89,3 +89,55 @@ main#content img.ora-figure {
     overflow-x: auto;
   }
 }
+
+#enrichment blockquote {
+  margin: 1rem 0 1.25rem;
+  padding: .85rem 1rem;
+  border-left: .25rem solid #008550;
+  background: #f0f7f3;
+  color: #174533;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+#enrichment blockquote p {
+  margin: 0;
+}
+
+#enrichment .analysis-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .95rem;
+  margin: 1.1rem 0 1.65rem;
+  padding: .75rem 0;
+  list-style: none;
+  border-block: 1px solid #dfe8e3;
+}
+
+#enrichment .analysis-nav li {
+  margin: 0;
+}
+
+#enrichment .analysis-nav a {
+  display: inline-block;
+  padding: .2rem 0;
+  font-weight: 600;
+}
+
+#enrichment details {
+  margin: 1rem 0 1.25rem;
+}
+
+#enrichment summary {
+  color: #165a3c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#enrichment details[open] summary {
+  margin-bottom: .6rem;
+}
+
+#enrichment .inline-table {
+  margin-bottom: .9rem;
+}

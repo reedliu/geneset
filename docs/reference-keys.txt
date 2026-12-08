@@ -24,6 +24,7 @@ getcovid19
 gethpo
 getorphadata
 enrichment
+prepare-inputs
 load-the-differential-expression-table
 retrieve-human-wikipathways
 define-the-foreground-and-check-the-background
@@ -32,7 +33,6 @@ plot-the-ora-results
 run-gsea-on-the-full-ranking
 inspect-the-dna-replication-enrichment-curve
 save-and-reuse-the-analysis
-further-reading
 versions
 annotationversions
 comparegenesets

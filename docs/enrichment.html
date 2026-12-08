@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>3 Analyze a real dataset | geneset User Guide</title>
 <meta name="author" content="Yunze Liu">
-<meta name="description" content="Did DNA replication genes tend to go down after treatment? Follow one pathway, WP466, from Chapter 1 through ORA and GSEA. This example uses deg from genekitr. It compares human A375 melanoma...">
+<meta name="description" content="Human melanoma cells were treated with vemurafenib or vehicle for 24 hours. The study used three paired replicates. GEO GSE42872 · Study Did DNA replication genes tend to be expressed at lower...">
 <meta name="generator" content="bookdown 0.48 with bs4_book()">
 <meta property="og:title" content="3 Analyze a real dataset | geneset User Guide">
 <meta property="og:type" content="book">
-<meta property="og:description" content="Did DNA replication genes tend to go down after treatment? Follow one pathway, WP466, from Chapter 1 through ORA and GSEA. This example uses deg from genekitr. It compares human A375 melanoma...">
+<meta property="og:description" content="Human melanoma cells were treated with vemurafenib or vehicle for 24 hours. The study used three paired replicates. GEO GSE42872 · Study Did DNA replication genes tend to be expressed at lower...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="3 Analyze a real dataset | geneset User Guide">
-<meta name="twitter:description" content="Did DNA replication genes tend to go down after treatment? Follow one pathway, WP466, from Chapter 1 through ORA and GSEA. This example uses deg from genekitr. It compares human A375 melanoma...">
+<meta name="twitter:description" content="Human melanoma cells were treated with vemurafenib or vehicle for 24 hours. The study used three paired replicates. GEO GSE42872 · Study Did DNA replication genes tend to be expressed at lower...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -58,45 +58,39 @@
 <h1>
 <span class="header-section-number">3</span> Analyze a real dataset<a class="anchor" aria-label="anchor" href="#enrichment"><i class="fas fa-link"></i></a>
 </h1>
-<p>Did DNA replication genes tend to go down after treatment? Follow one pathway, <code>WP466</code>, from <a href="index.html#retrieve-a-set">Chapter 1</a> through ORA and GSEA.</p>
-<p>This example uses <code>deg</code> from genekitr. It compares human A375 melanoma cells treated with vemurafenib for 24 hours with vehicle-treated cells. The study used three paired replicates. <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872">GEO GSE42872</a> · <a href="https://doi.org/10.1158/2159-8290.CD-13-0440">Study</a></p>
-<p>Run the blocks in order in one R session. The example uses genekitr 1.3.0.9047, fgsea 1.38.0 and a fixed WikiPathways release.</p>
-<div class="inline-table"><table class="table table-sm">
-<colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
-</colgroup>
-<thead><tr class="header">
-<th>Analysis</th>
-<th>Input</th>
-<th>Question</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>ORA</td>
-<td>Selected genes and tested genes</td>
-<td>Is the pathway over-represented in the selected genes?</td>
-</tr>
-<tr class="even">
-<td>GSEA</td>
-<td>All tested genes ranked by statistic</td>
-<td>Do pathway genes cluster toward either end of the ranking?</td>
-</tr>
-</tbody>
-</table></div>
-<div id="load-the-differential-expression-table" class="section level2" number="3.1">
+<p>Human melanoma cells were treated with vemurafenib or vehicle for 24 hours. The study used three paired replicates. <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872">GEO GSE42872</a> · <a href="https://doi.org/10.1158/2159-8290.CD-13-0440">Study</a></p>
+<blockquote>
+<p>Did DNA replication genes tend to be expressed at lower levels after treatment?</p>
+</blockquote>
+<p>Follow the DNA replication set (<code>WP466</code>) from the first chapter. Run the R blocks in order in one session. <a href="index.html#retrieve-a-set">Look up WP466</a></p>
+<div class="analysis-nav" role="navigation" aria-label="Analysis steps">
+<ul>
+<li><a href="enrichment.html#prepare-inputs">Prepare inputs</a></li>
+<li><a href="enrichment.html#run-ora-on-the-downregulated-genes">Run ORA</a></li>
+<li><a href="enrichment.html#run-gsea-on-the-full-ranking">Run GSEA</a></li>
+<li><a href="enrichment.html#save-and-reuse-the-analysis">Read and save</a></li>
+</ul>
+</div>
+<div id="prepare-inputs" class="section level2" number="3.1">
 <h2>
-<span class="header-section-number">3.1</span> Load the differential expression table<a class="anchor" aria-label="anchor" href="#load-the-differential-expression-table"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.1</span> Prepare the inputs<a class="anchor" aria-label="anchor" href="#prepare-inputs"><i class="fas fa-link"></i></a>
 </h2>
-<p>Install the genekitr version used below. It includes the example data and analysis functions. <a href="index.html#get-started">Install geneset and remotes</a></p>
+<p>Use the same organism and gene ID type in the experiment and the gene sets.</p>
+<details><summary>
+Install packages for this example
+</summary><p>Install geneset and remotes from Chapter 1. The examples were run with genekitr 1.3.0.9047 and fgsea 1.38.0. <a href="index.html#get-started">Chapter 1 installation</a></p>
 <div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/remotes/man/install_github.html">install_github</a></span><span class="op">(</span><span class="st">"reedliu/genekitr@3946eb8"</span><span class="op">)</span></span></code></pre></div>
+</details><div id="load-the-differential-expression-table" class="section level3" number="3.1.1">
+<h3>
+<span class="header-section-number">3.1.1</span> Read the differential expression table<a class="anchor" aria-label="anchor" href="#load-the-differential-expression-table"><i class="fas fa-link"></i></a>
+</h3>
+<p>The genekitr package includes the processed differential expression table <code>deg</code>.</p>
 <div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"deg"</span>, package <span class="op">=</span> <span class="st">"genekitr"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">deg</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"entrezid"</span>, <span class="st">"symbol"</span>, <span class="st">"logFC"</span>, <span class="st">"adj.P.Val"</span>, <span class="st">"t"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
-<p>The table has one row per tested gene. Here are the first four rows, rounded for display.</p>
+<p>Each row is one tested gene.</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
 <th>Entrez ID</th>
@@ -138,10 +132,10 @@
 </table></div>
 <p>Match genes by <code>entrezid</code>. Use <code>logFC</code> and <code>adj.P.Val</code> to select genes for ORA. Use <code>t</code> to rank genes for GSEA.</p>
 </div>
-<div id="retrieve-human-wikipathways" class="section level2" number="3.2">
-<h2>
-<span class="header-section-number">3.2</span> Retrieve human WikiPathways<a class="anchor" aria-label="anchor" href="#retrieve-human-wikipathways"><i class="fas fa-link"></i></a>
-</h2>
+<div id="retrieve-human-wikipathways" class="section level3" number="3.1.2">
+<h3>
+<span class="header-section-number">3.1.2</span> Load human WikiPathways<a class="anchor" aria-label="anchor" href="#retrieve-human-wikipathways"><i class="fas fa-link"></i></a>
+</h3>
 <p>Human WikiPathways uses the same NCBI Gene IDs as <code>deg$entrezid</code>. Download the release from Chapter 1 and look up the pathway by ID.</p>
 <div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">snapshot</span> <span class="op">&lt;-</span> <span class="st">"2026-12-01-806461a1b52c"</span></span>
@@ -151,11 +145,11 @@
 <span><span class="va">annotation</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">pathways</span>, <span class="st">"annotation"</span><span class="op">)</span></span></code></pre></div>
 <p><code>WP466</code> is <strong>DNA replication</strong>. The getter prints the release ID when it loads the collection.</p>
 </div>
-<div id="define-the-foreground-and-check-the-background" class="section level2" number="3.3">
-<h2>
-<span class="header-section-number">3.3</span> Define the foreground and check the background<a class="anchor" aria-label="anchor" href="#define-the-foreground-and-check-the-background"><i class="fas fa-link"></i></a>
-</h2>
-<p>Use all 18,039 tested genes as the background. Select genes with adjusted P ≤ 0.05 and log2 fold change ≤ −1 for ORA.</p>
+<div id="define-the-foreground-and-check-the-background" class="section level3" number="3.1.3">
+<h3>
+<span class="header-section-number">3.1.3</span> Select genes and check their IDs<a class="anchor" aria-label="anchor" href="#define-the-foreground-and-check-the-background"><i class="fas fa-link"></i></a>
+</h3>
+<p>Use all 18,039 tested genes as the background. Select genes with adjusted P ≤ 0.05 and log2 fold change ≤ −1 for ORA. Keep the full ranking for GSEA.</p>
 <div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tested</span> <span class="op">&lt;-</span> <span class="va">deg</span><span class="op">$</span><span class="va">entrezid</span></span>
 <span><span class="va">down</span> <span class="op">&lt;-</span> <span class="va">deg</span><span class="op">$</span><span class="va">entrezid</span><span class="op">[</span><span class="va">deg</span><span class="op">$</span><span class="va">adj.P.Val</span> <span class="op">&lt;=</span> <span class="fl">0.05</span> <span class="op">&amp;</span> <span class="va">deg</span><span class="op">$</span><span class="va">logFC</span> <span class="op">&lt;=</span> <span class="op">-</span><span class="fl">1</span><span class="op">]</span></span>
@@ -192,12 +186,15 @@
 </table></div>
 <p>Of the 451 selected genes, 262 match a WikiPathways set. If the overlap is unexpectedly small, check the organism and gene ID type in both tables.</p>
 </div>
-<div id="run-ora-on-the-downregulated-genes" class="section level2" number="3.4">
+</div>
+<div id="run-ora-on-the-downregulated-genes" class="section level2" number="3.2">
 <h2>
-<span class="header-section-number">3.4</span> Run ORA on the downregulated genes<a class="anchor" aria-label="anchor" href="#run-ora-on-the-downregulated-genes"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.2</span> Run ORA<a class="anchor" aria-label="anchor" href="#run-ora-on-the-downregulated-genes"><i class="fas fa-link"></i></a>
 </h2>
-<p>Give <code>genORA()</code> the selected genes, the full tested background and the
-WikiPathways object.</p>
+<blockquote>
+<p>Is DNA replication over-represented among the selected downregulated genes?</p>
+</blockquote>
+<p>Give <code>genORA()</code> the selected genes, all tested genes and the WikiPathways sets.</p>
 <div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ora</span> <span class="op">&lt;-</span> <span class="fu">genekitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/genekitr/man/genORA.html">genORA</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="va">down</span>,</span>
@@ -230,13 +227,14 @@ WikiPathways object.</p>
 </tr></tbody>
 </table></div>
 <p>DNA replication contains 23 of the 262 selected genes with pathway annotations. It contains 41 of the 7,983 background genes with annotations. The adjusted P value accounts for testing many pathways.</p>
-<div id="plot-the-ora-results" class="section level3" number="3.4.1">
+<div id="plot-the-ora-results" class="section level3" number="3.2.1">
 <h3>
-<span class="header-section-number">3.4.1</span> Plot the ORA results<a class="anchor" aria-label="anchor" href="#plot-the-ora-results"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.2.1</span> Read the ORA dot plot<a class="anchor" aria-label="anchor" href="#plot-the-ora-results"><i class="fas fa-link"></i></a>
 </h3>
 <div class="float">
 <img src="figures/ora-dotplot.png" class="enrichment-figure ora-figure" width="432" alt="ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size."><div class="figcaption">ORA dot plot with adjusted pathway significance on the horizontal axis and selected-gene counts represented by point size.</div>
 </div>
+<p>The plot shows the eight pathways with the smallest adjusted P values. Larger dots have more selected genes.</p>
 <details><summary>
 R code for the ORA plot
 </summary><p>Install <code>ggplot2</code> from CRAN to run this block.</p>
@@ -266,16 +264,22 @@ R code for the ORA plot
 <span>  <span class="va">tutorial_theme</span></span>
 <span></span>
 <span><span class="va">ora_plot</span></span></code></pre></div>
-</details><p>The plot shows the eight pathways with the smallest adjusted P values. Larger dots have more selected genes.</p>
+</details>
 </div>
 </div>
-<div id="run-gsea-on-the-full-ranking" class="section level2" number="3.5">
+<div id="run-gsea-on-the-full-ranking" class="section level2" number="3.3">
 <h2>
-<span class="header-section-number">3.5</span> Run GSEA on the full ranking<a class="anchor" aria-label="anchor" href="#run-gsea-on-the-full-ranking"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.3</span> Run GSEA<a class="anchor" aria-label="anchor" href="#run-gsea-on-the-full-ranking"><i class="fas fa-link"></i></a>
 </h2>
+<blockquote>
+<p>Where do DNA replication genes fall in the full ranking?</p>
+</blockquote>
 <p>Rank all tested genes by their signed <code>t</code> statistic. Name each value with its Entrez ID.</p>
 <div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ranked</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="va">deg</span><span class="op">$</span><span class="va">t</span>, <span class="va">deg</span><span class="op">$</span><span class="va">entrezid</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">ranked</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span></span>
+<span>  <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="va">deg</span><span class="op">$</span><span class="va">t</span>, <span class="va">deg</span><span class="op">$</span><span class="va">entrezid</span><span class="op">)</span>,</span>
+<span>  decreasing <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">gsea</span> <span class="op">&lt;-</span> <span class="fu">genekitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/genekitr/man/genGSEA.html">genGSEA</a></span><span class="op">(</span></span>
@@ -285,11 +289,14 @@ R code for the ORA plot
 <span>  q_cutoff <span class="op">=</span> <span class="fl">0.05</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">gsea</span><span class="op">$</span><span class="va">gsea_df</span>, <span class="va">ID</span> <span class="op">==</span> <span class="va">pathway_id</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Description"</span>, <span class="st">"NES"</span>, <span class="st">"p.adjust"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span></span>
+<span>  <span class="va">gsea</span><span class="op">$</span><span class="va">gsea_df</span>, <span class="va">ID</span> <span class="op">==</span> <span class="va">pathway_id</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Description"</span>, <span class="st">"NES"</span>, <span class="st">"p.adjust"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
 <th>Pathway</th>
-<th align="right">Normalized enrichment score (NES)</th>
+<th align="right">NES</th>
 <th align="right">Adjusted P</th>
 </tr></thead>
 <tbody><tr class="odd">
@@ -298,14 +305,15 @@ R code for the ORA plot
 <td align="right">1.12 × 10⁻⁸</td>
 </tr></tbody>
 </table></div>
-<p>The negative NES puts DNA replication toward the downregulated end of the ranking. See <code>core_enriched_geneID</code> for the genes that contribute most to this result.</p>
-<div id="inspect-the-dna-replication-enrichment-curve" class="section level3" number="3.5.1">
+<p>The normalized enrichment score (NES) is negative. DNA replication genes tend to fall toward the downregulated end. Find the leading-edge genes in <code>core_enriched_geneID</code>.</p>
+<div id="inspect-the-dna-replication-enrichment-curve" class="section level3" number="3.3.1">
 <h3>
-<span class="header-section-number">3.5.1</span> Inspect the DNA replication enrichment curve<a class="anchor" aria-label="anchor" href="#inspect-the-dna-replication-enrichment-curve"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.3.1</span> Read the GSEA curve<a class="anchor" aria-label="anchor" href="#inspect-the-dna-replication-enrichment-curve"><i class="fas fa-link"></i></a>
 </h3>
 <div class="float">
 <img src="figures/gsea-dna-replication.png" class="enrichment-figure" width="480" alt="DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking."><div class="figcaption">DNA replication GSEA running-score curve with a negative minimum toward the lower end of the gene ranking.</div>
 </div>
+<p>Each tick marks a DNA replication gene. Many ticks fall on the right, where the most negative statistics are.</p>
 <details><summary>
 R code for the GSEA plot
 </summary><p>Run the ORA plotting block first to set the theme. The GSEA plot uses <code>plotEnrichmentData()</code> from <a href="https://bioconductor.org/packages/fgsea/">fgsea</a>.</p>
@@ -335,13 +343,14 @@ R code for the GSEA plot
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/theme.html">theme</a></span><span class="op">(</span>panel.grid.major.x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/element.html">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">gsea_plot</span></span></code></pre></div>
-</details><p>Each tick marks a DNA replication gene. Many ticks fall on the right, where the most negative statistics are. ORA and GSEA both point to lower expression of DNA replication genes after treatment.</p>
+</details>
 </div>
 </div>
-<div id="save-and-reuse-the-analysis" class="section level2" number="3.6">
+<div id="save-and-reuse-the-analysis" class="section level2" number="3.4">
 <h2>
-<span class="header-section-number">3.6</span> Save and reuse the analysis<a class="anchor" aria-label="anchor" href="#save-and-reuse-the-analysis"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.4</span> Interpret and save the results<a class="anchor" aria-label="anchor" href="#save-and-reuse-the-analysis"><i class="fas fa-link"></i></a>
 </h2>
+<p>ORA found DNA replication genes over-represented in the selected list. GSEA showed that they tended to have negative statistics across the full ranking. Together, the results support lower expression of DNA replication genes after treatment.</p>
 <p>Save the gene sets, release ID and results together. Use the release ID to download the same sets in a later session.</p>
 <div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">release_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">annotation</span><span class="op">$</span><span class="va">date</span>, <span class="va">annotation</span><span class="op">$</span><span class="va">version</span>, sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span></span>
@@ -363,22 +372,21 @@ R code for the GSEA plot
 <span>  <span class="st">"gse42872-wikipathways.rds"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Open the file with <code>readRDS("gse42872-wikipathways.rds")</code>. For your own experiment, replace <code>deg</code> with your results and choose a collection that matches your organism and gene IDs.</p>
+<details id="further-reading"><summary>
+Further reading
+</summary><ul>
+<li><a href="https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html">DESeq2 differential expression workflow</a></li>
+<li><a href="https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html">fgsea tutorial</a></li>
+<li><a href="https://yulab-smu.top/biomedical-knowledge-mining-book/interpretation-reading.html">clusterProfiler book on reading enrichment results</a></li>
+</ul></details>
 </div>
-<div id="further-reading" class="section level2" number="3.7">
+<div id="versions" class="section level2" number="3.5">
 <h2>
-<span class="header-section-number">3.7</span> Further reading<a class="anchor" aria-label="anchor" href="#further-reading"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.5</span> Annotation versions<a class="anchor" aria-label="anchor" href="#versions"><i class="fas fa-link"></i></a>
 </h2>
-<p>For examples of the preceding differential expression workflow, see the
-DESeq2 vignette. For additional enrichment visualizations and leading-edge
-analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html">DESeq2 vignette</a> · <a href="https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html">fgsea tutorial</a> · <a href="https://bioconductor.org/packages/release/bioc/html/enrichplot.html">enrichplot documentation</a></p>
-</div>
-<div id="versions" class="section level2" number="3.8">
-<h2>
-<span class="header-section-number">3.8</span> Annotation versions<a class="anchor" aria-label="anchor" href="#versions"><i class="fas fa-link"></i></a>
-</h2>
-<div id="annotationversions" class="section level3" number="3.8.1">
+<div id="annotationversions" class="section level3" number="3.5.1">
 <h3>
-<span class="header-section-number">3.8.1</span> annotationVersions()<a class="anchor" aria-label="anchor" href="#annotationversions"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.5.1</span> annotationVersions()<a class="anchor" aria-label="anchor" href="#annotationversions"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use <code>latest</code> to see the default release. Copy an <code>id</code> into the getter’s <code>version</code> argument to reuse it. For Enrichr, also give the organism and library.</p>
 <div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
@@ -389,9 +397,9 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 1 2026-12-01-806461a1b52c 2026-12-01   TRUE
 2 2026-12-01-90b0a146baaf 2026-12-01  FALSE</code></pre>
 </div>
-<div id="comparegenesets" class="section level3" number="3.8.2">
+<div id="comparegenesets" class="section level3" number="3.5.2">
 <h3>
-<span class="header-section-number">3.8.2</span> compareGeneSets()<a class="anchor" aria-label="anchor" href="#comparegenesets"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.5.2</span> compareGeneSets()<a class="anchor" aria-label="anchor" href="#comparegenesets"><i class="fas fa-link"></i></a>
 </h3>
 <p>Compare two memberships with the same term and gene identifier system. The summary counts retained, added and removed members for each term. The member table records their individual status.</p>
 <div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
@@ -408,13 +416,13 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 2 IFN OAS1 removed FALSE</code></pre>
 </div>
 </div>
-<div id="getters-in-scripts" class="section level2" number="3.9">
+<div id="getters-in-scripts" class="section level2" number="3.6">
 <h2>
-<span class="header-section-number">3.9</span> Choose a database in a script<a class="anchor" aria-label="anchor" href="#getters-in-scripts"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.6</span> Choose a database in a script<a class="anchor" aria-label="anchor" href="#getters-in-scripts"><i class="fas fa-link"></i></a>
 </h2>
-<div id="getreferenceset" class="section level3" number="3.9.1">
+<div id="getreferenceset" class="section level3" number="3.6.1">
 <h3>
-<span class="header-section-number">3.9.1</span> getReferenceSet()<a class="anchor" aria-label="anchor" href="#getreferenceset"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.6.1</span> getReferenceSet()<a class="anchor" aria-label="anchor" href="#getreferenceset"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use this shared getter when the database is a variable in a script. Accepted sources are InterPro, Bgee, HPA, Rhea and STRING. The <code>annotation</code> attribute records the returned identifier type.</p>
 <div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
@@ -426,9 +434,9 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 2 IPR000001 P00747
 3 IPR000001 P00748</code></pre>
 </div>
-<div id="gethgdisease" class="section level3" number="3.9.2">
+<div id="gethgdisease" class="section level3" number="3.6.2">
 <h3>
-<span class="header-section-number">3.9.2</span> getHgDisease()<a class="anchor" aria-label="anchor" href="#gethgdisease"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.6.2</span> getHgDisease()<a class="anchor" aria-label="anchor" href="#gethgdisease"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use this shared getter when the disease database is a variable in a script. It accepts the same release and cache arguments as the individual disease getters.</p>
 <div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
@@ -441,14 +449,14 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 3 DOID:0001816 2099</code></pre>
 </div>
 </div>
-<div id="custom-go" class="section level2" number="3.10">
+<div id="custom-go" class="section level2" number="3.7">
 <h2>
-<span class="header-section-number">3.10</span> Custom GO annotation<a class="anchor" aria-label="anchor" href="#custom-go"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.7</span> Custom GO annotation<a class="anchor" aria-label="anchor" href="#custom-go"><i class="fas fa-link"></i></a>
 </h2>
 <p>Use a GO bundle when your species or assembly is missing from the catalog. This example uses the marine brachiopod <em>Lingula anatina</em>.</p>
-<div id="custom-go-reference" class="section level3" number="3.10.1">
+<div id="custom-go-reference" class="section level3" number="3.7.1">
 <h3>
-<span class="header-section-number">3.10.1</span> Find the reference for your species<a class="anchor" aria-label="anchor" href="#custom-go-reference"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.7.1</span> Find the reference for your species<a class="anchor" aria-label="anchor" href="#custom-go-reference"><i class="fas fa-link"></i></a>
 </h3>
 <ol style="list-style-type: decimal">
 <li>Search for the scientific name in NCBI Datasets or in the study that published the reference. Record the assembly accession or release used in your analysis. <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/">NCBI Datasets</a>
@@ -458,9 +466,9 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 <li>Check what the IDs in your analysis represent. The example uses protein or transcript IDs. If your expression results use gene IDs such as <code>g1</code>, retrieve the gene-to-protein mapping from the same assembly and agree on the ID type for the bundle.</li>
 </ol>
 </div>
-<div id="prepare-custom-go-bundle" class="section level3" number="3.10.2">
+<div id="prepare-custom-go-bundle" class="section level3" number="3.7.2">
 <h3>
-<span class="header-section-number">3.10.2</span> Prepare the annotation and get a bundle<a class="anchor" aria-label="anchor" href="#prepare-custom-go-bundle"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.7.2</span> Prepare the annotation and get a bundle<a class="anchor" aria-label="anchor" href="#prepare-custom-go-bundle"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use a functional annotation file from the same release as your reference. If the release has only a proteome, the person preparing your bundle can use an annotation tool such as eggNOG-mapper or InterProScan.</p>
 <div class="inline-table"><table class="table table-sm">
@@ -490,9 +498,9 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 <p>Give the bundle maintainer the species name, assembly or proteome release, annotation file and your analysis ID type. Include the mapping file if the IDs in the annotation and analysis differ. Record the selected GO vocabulary version and whether the bundle includes ancestor terms.</p>
 <p>For this walkthrough, download the prebuilt bundle. It contains the manifest, per-ontology membership and label tables, and source attribution. Keep the extracted subdirectories together. <a href="downloads/lingula-go-v3.zip">Download the Lingula v3.0 GO bundle (6.9 MB)</a></p>
 </div>
-<div id="open-custom-go-bundle" class="section level3" number="3.10.3">
+<div id="open-custom-go-bundle" class="section level3" number="3.7.3">
 <h3>
-<span class="header-section-number">3.10.3</span> Open the bundle in R<a class="anchor" aria-label="anchor" href="#open-custom-go-bundle"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.7.3</span> Open the bundle in R<a class="anchor" aria-label="anchor" href="#open-custom-go-bundle"><i class="fas fa-link"></i></a>
 </h3>
 <p>From the folder containing the downloaded ZIP, extract it and open the biological process sets. The <code>annotation_dir</code> argument points to the directory that contains <code>manifest.json</code>. Use <code>ont = "cc"</code> for cellular component or <code>ont = "mf"</code> for molecular function.</p>
 <div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
@@ -546,9 +554,9 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 </table></div>
 <p>In total, 15,663 of 29,458 reference proteins have at least one term in the bundle. The ontology-specific counts overlap.</p>
 </div>
-<div id="custom-go-enrichment" class="section level3" number="3.10.4">
+<div id="custom-go-enrichment" class="section level3" number="3.7.4">
 <h3>
-<span class="header-section-number">3.10.4</span> Check the IDs before enrichment<a class="anchor" aria-label="anchor" href="#custom-go-enrichment"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.7.4</span> Check the IDs before enrichment<a class="anchor" aria-label="anchor" href="#custom-go-enrichment"><i class="fas fa-link"></i></a>
 </h3>
 <p>Use your own differential expression table for this step. Give it one row per tested protein and the same protein IDs as the GO bundle.</p>
 <div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
@@ -565,9 +573,9 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">ora</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Description"</span>, <span class="st">"Count"</span>, <span class="st">"p.adjust"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <p>The downloadable example supplies annotation. Use your own contrast to define the foreground and tested background. If overlap is unexpectedly low, check the ID type and assembly before interpreting enrichment. <a href="enrichment.html#enrichment">Worked ORA and GSEA case</a></p>
 </div>
-<div id="pin-custom-go-bundle" class="section level3" number="3.10.5">
+<div id="pin-custom-go-bundle" class="section level3" number="3.7.5">
 <h3>
-<span class="header-section-number">3.10.5</span> Save the release with your analysis<a class="anchor" aria-label="anchor" href="#pin-custom-go-bundle"><i class="fas fa-link"></i></a>
+<span class="header-section-number">3.7.5</span> Save the release with your analysis<a class="anchor" aria-label="anchor" href="#pin-custom-go-bundle"><i class="fas fa-link"></i></a>
 </h3>
 <div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">bp</span>, <span class="st">"annotation"</span><span class="op">)</span></span>
@@ -589,36 +597,39 @@ analysis, see the fgsea tutorial and enrichplot documentation. <a href="https://
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#enrichment"><span class="header-section-number">3</span> Analyze a real dataset</a></li>
-<li><a class="nav-link" href="#load-the-differential-expression-table"><span class="header-section-number">3.1</span> Load the differential expression table</a></li>
-<li><a class="nav-link" href="#retrieve-human-wikipathways"><span class="header-section-number">3.2</span> Retrieve human WikiPathways</a></li>
-<li><a class="nav-link" href="#define-the-foreground-and-check-the-background"><span class="header-section-number">3.3</span> Define the foreground and check the background</a></li>
 <li>
-<a class="nav-link" href="#run-ora-on-the-downregulated-genes"><span class="header-section-number">3.4</span> Run ORA on the downregulated genes</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#plot-the-ora-results"><span class="header-section-number">3.4.1</span> Plot the ORA results</a></li></ul>
-</li>
-<li>
-<a class="nav-link" href="#run-gsea-on-the-full-ranking"><span class="header-section-number">3.5</span> Run GSEA on the full ranking</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#inspect-the-dna-replication-enrichment-curve"><span class="header-section-number">3.5.1</span> Inspect the DNA replication enrichment curve</a></li></ul>
-</li>
-<li><a class="nav-link" href="#save-and-reuse-the-analysis"><span class="header-section-number">3.6</span> Save and reuse the analysis</a></li>
-<li><a class="nav-link" href="#further-reading"><span class="header-section-number">3.7</span> Further reading</a></li>
-<li>
-<a class="nav-link" href="#versions"><span class="header-section-number">3.8</span> Annotation versions</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#annotationversions"><span class="header-section-number">3.8.1</span> annotationVersions()</a></li>
-<li><a class="nav-link" href="#comparegenesets"><span class="header-section-number">3.8.2</span> compareGeneSets()</a></li>
+<a class="nav-link" href="#prepare-inputs"><span class="header-section-number">3.1</span> Prepare the inputs</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-differential-expression-table"><span class="header-section-number">3.1.1</span> Read the differential expression table</a></li>
+<li><a class="nav-link" href="#retrieve-human-wikipathways"><span class="header-section-number">3.1.2</span> Load human WikiPathways</a></li>
+<li><a class="nav-link" href="#define-the-foreground-and-check-the-background"><span class="header-section-number">3.1.3</span> Select genes and check their IDs</a></li>
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#getters-in-scripts"><span class="header-section-number">3.9</span> Choose a database in a script</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#getreferenceset"><span class="header-section-number">3.9.1</span> getReferenceSet()</a></li>
-<li><a class="nav-link" href="#gethgdisease"><span class="header-section-number">3.9.2</span> getHgDisease()</a></li>
+<a class="nav-link" href="#run-ora-on-the-downregulated-genes"><span class="header-section-number">3.2</span> Run ORA</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#plot-the-ora-results"><span class="header-section-number">3.2.1</span> Read the ORA dot plot</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#run-gsea-on-the-full-ranking"><span class="header-section-number">3.3</span> Run GSEA</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#inspect-the-dna-replication-enrichment-curve"><span class="header-section-number">3.3.1</span> Read the GSEA curve</a></li></ul>
+</li>
+<li><a class="nav-link" href="#save-and-reuse-the-analysis"><span class="header-section-number">3.4</span> Interpret and save the results</a></li>
+<li>
+<a class="nav-link" href="#versions"><span class="header-section-number">3.5</span> Annotation versions</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#annotationversions"><span class="header-section-number">3.5.1</span> annotationVersions()</a></li>
+<li><a class="nav-link" href="#comparegenesets"><span class="header-section-number">3.5.2</span> compareGeneSets()</a></li>
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#custom-go"><span class="header-section-number">3.10</span> Custom GO annotation</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#custom-go-reference"><span class="header-section-number">3.10.1</span> Find the reference for your species</a></li>
-<li><a class="nav-link" href="#prepare-custom-go-bundle"><span class="header-section-number">3.10.2</span> Prepare the annotation and get a bundle</a></li>
-<li><a class="nav-link" href="#open-custom-go-bundle"><span class="header-section-number">3.10.3</span> Open the bundle in R</a></li>
-<li><a class="nav-link" href="#custom-go-enrichment"><span class="header-section-number">3.10.4</span> Check the IDs before enrichment</a></li>
-<li><a class="nav-link" href="#pin-custom-go-bundle"><span class="header-section-number">3.10.5</span> Save the release with your analysis</a></li>
+<a class="nav-link" href="#getters-in-scripts"><span class="header-section-number">3.6</span> Choose a database in a script</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#getreferenceset"><span class="header-section-number">3.6.1</span> getReferenceSet()</a></li>
+<li><a class="nav-link" href="#gethgdisease"><span class="header-section-number">3.6.2</span> getHgDisease()</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#custom-go"><span class="header-section-number">3.7</span> Custom GO annotation</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#custom-go-reference"><span class="header-section-number">3.7.1</span> Find the reference for your species</a></li>
+<li><a class="nav-link" href="#prepare-custom-go-bundle"><span class="header-section-number">3.7.2</span> Prepare the annotation and get a bundle</a></li>
+<li><a class="nav-link" href="#open-custom-go-bundle"><span class="header-section-number">3.7.3</span> Open the bundle in R</a></li>
+<li><a class="nav-link" href="#custom-go-enrichment"><span class="header-section-number">3.7.4</span> Check the IDs before enrichment</a></li>
+<li><a class="nav-link" href="#pin-custom-go-bundle"><span class="header-section-number">3.7.5</span> Save the release with your analysis</a></li>
 </ul>
 </li>
 </ul>
