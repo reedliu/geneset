@@ -370,33 +370,165 @@ Give `makeGO()` your annotation file. It preserves your feature IDs and returns 
 
 ### Prepare your two inputs {#custom-go-reference}
 
-- **GO annotations.** Download [`lan_v3.0.eggnog.emapper.annotations`](https://zenodo.org/records/16916709/files/lan_v3.0.eggnog.emapper.annotations?download=1). For your own species, use eggNOG-mapper output, InterProScan 5 TSV with GO terms, or a TSV with columns `gene_id` and `go_id`.
-- **Differential expression.** Download [`lingula-de.csv`](downloads/lingula-de.csv). It contains one row per tested feature. Your own table needs `gene_id` in the same ID system as the annotation, `padj` and `log2FoldChange` for ORA, and a signed statistic `stat` for GSEA.
+You need a **GO annotation file** and a **differential expression table**. Use the same feature IDs in both. For the published Lingula result, start with the authors' eggNOG file and rebuild `lingula-de.csv` below. To annotate a proteome yourself, choose one of the two Linux routes. Both start with a protein FASTA and feed their output directly to `makeGO()`. New database releases and the choice of annotation tool can change which GO terms are assigned. [Lingula files and study](https://doi.org/10.5281/zenodo.16916709)
+
+On a Linux server, open Bash, create a working directory, and download the reference proteome. The commands below use eight CPU cores. Set `threads` to the number allocated to your job. Check free disk space before downloading the annotation databases. Allow room for both the archives and their extracted files.
+
+```bash
+mkdir -p ~/lingula-go
+cd ~/lingula-go
+threads=8
+zenodo=https://zenodo.org/records/16916709/files
+curl -fL --retry 3 -o lan_v3.0_pep.fasta "$zenodo/lan_v3.0_pep.fasta?download=1"
+grep -c '^>' lan_v3.0_pep.fasta   # 29458
+df -h .
+```
+
+For your own species, replace the FASTA with the predicted proteins from the same assembly used for expression analysis. If your expression table uses gene IDs and the files below use protein or transcript IDs, use the mapping in that assembly's GFF or GTF before running enrichment.
+
+<details>
+<summary>Linux route A · eggNOG-mapper</summary>
+
+**Install.** With Conda or Miniforge already available, create an environment with the version recorded in the authors' output. Run `conda activate` again after opening a new shell. [Bioconda package](https://bioconda.github.io/recipes/eggnog-mapper/README.html)
+
+```bash
+conda create -y -n lingula-eggnog --strict-channel-priority \
+    -c conda-forge -c bioconda eggnog-mapper=2.1.12
+conda activate lingula-eggnog
+emapper.py --version
+```
+
+**Download the databases once.** This version uses eggNOG 5.0.2. The three compressed files are about 12 GB in total. These HTTPS URLs can also be used to finish a partial download. [eggNOG-mapper 2.1.12](https://github.com/eggnogdb/eggnog-mapper/tree/2.1.12)
+
+```bash
+mkdir -p db/eggnog-5.0.2
+eggnog_db="$PWD/db/eggnog-5.0.2"
+eggnog_url=https://eggnog5.embl.de/download/emapperdb-5.0.2
+wget -c -P "$eggnog_db" "$eggnog_url/eggnog.db.gz" \
+    "$eggnog_url/eggnog.taxa.tar.gz" "$eggnog_url/eggnog_proteins.dmnd.gz"
+gzip -d "$eggnog_db/eggnog.db.gz" "$eggnog_db/eggnog_proteins.dmnd.gz"
+tar -xzf "$eggnog_db/eggnog.taxa.tar.gz" -C "$eggnog_db"
+```
+
+**Annotate the FASTA.** The first check prints the header containing `query` and `GOs`. The second prints a record with a GO assignment. Use the `.emapper.annotations` file in 3.7.2.
+
+```bash
+mkdir -p runs/eggnog
+emapper.py -i lan_v3.0_pep.fasta --itype proteins -m diamond \
+    --cpu "$threads" --data_dir "$eggnog_db" --output_dir runs/eggnog -o lingula
+grep -m 1 '^#query' runs/eggnog/lingula.emapper.annotations
+grep -m 1 'GO:[0-9]' runs/eggnog/lingula.emapper.annotations
+```
+
+</details>
+
+<details>
+<summary>Linux route B · InterProScan 5</summary>
+
+**Install.** This example uses the official 64-bit Linux archive (5.78-109.0) and Java 11. Check that Perl 5 and Python 3.8 are available. On Debian or Ubuntu, install Java 11 with `sudo apt-get install openjdk-11-jre-headless` where available. On a cluster, load the equivalent Java and Python modules. Set `JAVA_HOME` to that Java 11 installation. The example below uses the standard Debian or Ubuntu path on x86-64. Change it if your server uses another path. The archive is about 6.6 GB and includes the member databases. [System requirements](https://interproscan-docs.readthedocs.io/en/v5/UserDocs.html) · [Official download](https://interproscan-docs.readthedocs.io/en/v5/HowToDownload.html)
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+python3 --version
+perl -v
+mkdir -p tools
+interpro_version=5.78-109.0
+interpro_url="https://ftp.ebi.ac.uk/pub/software/unix/iprscan/5/$interpro_version"
+archive="interproscan-$interpro_version-64-bit.tar.gz"
+wget -c -P tools "$interpro_url/$archive" "$interpro_url/$archive.md5"
+(cd tools && md5sum -c "$archive.md5" && tar -xzf "$archive")
+scan="$PWD/tools/interproscan-$interpro_version/interproscan.sh"
+bash "$scan" --version
+```
+
+**Annotate the FASTA.** `--goterms` adds GO assignments to column 14 of the TSV. The command below uses local matching with `--disable-precalc`. A 100-protein run lets you check the installation before submitting the complete reference. The output for 3.7.2 is `runs/interproscan/lingula.tsv`. [InterProScan command options](https://interproscan-docs.readthedocs.io/en/v5/HowToRun.html)
+
+```bash
+mkdir -p runs/interproscan
+awk '/^>/ {if (++n > 100) exit} {print}' lan_v3.0_pep.fasta \
+    > runs/interproscan/test-100.faa
+bash "$scan" -i runs/interproscan/test-100.faa -f TSV --goterms \
+    --disable-precalc -cpu "$threads" -o runs/interproscan/test-100.tsv
+
+bash "$scan" -i lan_v3.0_pep.fasta -f TSV --goterms \
+    --disable-precalc -cpu "$threads" -o runs/interproscan/lingula.tsv
+awk -F '\t' '$14 ~ /GO:/ {print $1, $14; exit}' runs/interproscan/lingula.tsv
+```
+
+</details>
 
 <details id="prepare-custom-go-bundle">
-<summary>Install the packages or prepare annotations from a FASTA</summary>
+<summary>Reproduce the Lingula results from the published source files</summary>
 
-Use the current GitHub versions of geneset and genekitr. Install the GO dictionary and analysis packages from Bioconductor.
+**Install the R packages.** Use the GitHub versions of geneset and genekitr. The tutorial table was prepared with limma 3.68.5 under Bioconductor 3.23. The GO results quoted in 3.7.2 use GO.db 3.23.1. Record your package versions when comparing outputs.
 
 ```r
 install.packages(c("BiocManager", "remotes"))
-BiocManager::install(c("GO.db", "AnnotationDbi", "edgeR", "fgsea", "qvalue"))
+BiocManager::install(c("GO.db", "AnnotationDbi", "limma", "edgeR", "fgsea", "qvalue"))
 remotes::install_github("reedliu/geneset")
 remotes::install_github("reedliu/genekitr", ref = "8f20c7e")
 ```
 
-If you only have sequences, use the protein FASTA for the same assembly. Run eggNOG-mapper or InterProScan with GO terms enabled. Use the assembly's GFF or GTF mapping first if your experiment uses gene IDs and the annotation uses protein or transcript IDs. [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper) · [InterProScan](https://interproscan-docs.readthedocs.io/en/v5/)
+**Get the exact inputs for the main example.** From the working directory above, download the authors' eggNOG annotations, transcriptome proteins, and normalized expression matrix. The functional annotation file retains the authors' original predictions. [Study archive](https://doi.org/10.5281/zenodo.16916709)
+
+```bash
+zenodo=https://zenodo.org/records/16916709/files
+for file in lan_v3.0.eggnog.emapper.annotations lan_transcriptome_prot.fa \
+    trans_counts_LG.TMM.EXPR.matrix; do
+  curl -fL --retry 3 -o "$file" "$zenodo/$file?download=1" || exit 1
+done
+```
+
+**Rebuild `lingula-de.csv`.** Download both scripts to the working directory and run the commands below. The first script maps expression clusters to Lingula v3.0 reference proteins by one-to-one exact peptide matches. The second compares three `LG_BMP_C200` against three `LG_BMP_C000` samples with limma after applying the expression filter. The verification run found **2,848 matches, 2,486 tested features, and 267 downregulated features**. You can compare your CSV with the reference download. [Matching script](downloads/lingula-match.py) · [Analysis script](downloads/lingula-de.R) · [Reference CSV](downloads/lingula-de.csv)
+
+```bash
+python3 lingula-match.py
+Rscript lingula-de.R
+```
+
+**Run the archived InterProScan route.** The authors' TSV contains InterPro accessions in column 12 and has an empty GO column. Join those accessions to the fixed InterPro 109.0 InterPro2GO mapping. This produces the two-column file `lingula-interpro-go.tsv` for `makeGO()`. It yields **1,079 BP terms and 11,933 protein–GO pairs** with the tutorial GO dictionary. [InterPro2GO release 109.0](https://ftp.ebi.ac.uk/pub/databases/interpro/releases/109.0/interpro2go)
+
+```bash
+curl -fL --retry 3 -o lan_v3.0_interproscan.tsv \
+    "$zenodo/lan_v3.0_interproscan.tsv?download=1"
+curl -fL --retry 3 -o interpro2go-109.0 \
+    https://ftp.ebi.ac.uk/pub/databases/interpro/releases/109.0/interpro2go
+
+{
+  printf 'gene_id\tgo_id\n'
+  awk -F '\t' '
+    NR == FNR {
+      if ($0 ~ /^InterPro:IPR/) {
+        n = split($0, fields, " ")
+        if (fields[n] ~ /^GO:[0-9]+$/) {
+          ipr = substr(fields[1], 10)
+          count[ipr]++
+          go[ipr, count[ipr]] = fields[n]
+        }
+      }
+      next
+    }
+    { for (i = 1; i <= count[$12]; i++) print $1 "\t" go[$12, i] }
+  ' interpro2go-109.0 lan_v3.0_interproscan.tsv | LC_ALL=C sort -u
+} > lingula-interpro-go.tsv
+```
 
 </details>
+
+Continue to 3.7.2 when your working directory has `lingula-de.csv` and an annotation file. To reproduce the main example, use `lan_v3.0.eggnog.emapper.annotations`. The alternatives are `runs/eggnog/lingula.emapper.annotations`, `runs/interproscan/lingula.tsv`, or `lingula-interpro-go.tsv`. If you already have your own gene-to-GO TSV, its required column names are `gene_id` and `go_id`.
 
 ### Make and save the GO collection {#open-custom-go-bundle}
 
 ```r
-go <- geneset::makeGO("lan_v3.0.eggnog.emapper.annotations",
-                      output = "lingula-bp.rds", org = "Lingula anatina")
+annotation_file <- "lan_v3.0.eggnog.emapper.annotations"
+go <- geneset::makeGO(annotation_file, output = "lingula-bp.rds",
+                      org = "Lingula anatina")
+c(terms = nrow(go$geneset_name), pairs = nrow(go$geneset))
 ```
 
-BP is the default. Use `ont = "cc"` or `ont = "mf"` for the other ontologies. Reopen the saved collection later with `readRDS("lingula-bp.rds")`. Its annotation metadata records the input checksum and GO.db version.
+The published eggNOG input and GO.db 3.23.1 give **13,868 BP terms and 1,428,001 protein–GO pairs**. To use your own result, change `annotation_file` and the organism label. BP is the default. Use `ont = "cc"` or `ont = "mf"` for the other ontologies. Reopen the saved collection later with `readRDS("lingula-bp.rds")`. Its annotation metadata records the input checksum and GO.db version.
 
 <details>
 <summary>See coverage of the Lingula reference</summary>
