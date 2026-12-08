@@ -416,14 +416,20 @@ BP is the default. Use `ont = "cc"` or `ont = "mf"` for the other ontologies. Re
 de <- read.csv("lingula-de.csv", colClasses = c(gene_id = "character"))
 down <- subset(de, padj < 0.05 & log2FoldChange < 0)$gene_id
 ora <- genekitr::genORA(down, go, universe = de$gene_id)
-genekitr::plotEnrich(ora, plot_type = "dot", n_term = 6)
+top <- head(ora[order(ora$p.adjust), ], 6)
+genekitr::plotEnrich(top, plot_type = "dot")
 ```
 
-The ORA uses the 267 downregulated features and all 2,486 tested features as the submitted background. Of the tested features, 1,807 occur in the BP annotation. DNA replication has 20 selected members.
+The ORA uses the 267 downregulated features and all 2,486 tested features as the submitted background. Of the tested features, 1,807 occur in the BP annotation. The plot shows the six terms with the smallest adjusted P values. DNA replication has 20 selected members and 5.60-fold enrichment.
 
 <figure class="analysis-figure">
-<a href="figures/enrichment/lingula-ora.svg"><img src="figures/enrichment/lingula-ora.svg" alt="Genekitr ORA dot plot of the top six GO terms in the Lingula example."></a>
+<a href="figures/enrichment/lingula-ora.svg?v=top6"><img src="figures/enrichment/lingula-ora.svg?v=top6" alt="Six GO terms ranked by adjusted P. DNA replication has 5.60-fold enrichment and 20 selected members."></a>
+<figcaption>Point area shows the number of selected genes. Darker points mark smaller adjusted P values. The dashed line marks onefold enrichment.</figcaption>
 </figure>
+
+::: {.figure-files}
+[PDF](figures/enrichment/lingula-ora.pdf) · [Source data](figures/enrichment/lingula-ora-top6.csv) · [Figure code](figures/enrichment/plot-lingula-ora.R)
+:::
 
 <details>
 <summary>Run GSEA and plot DNA replication</summary>

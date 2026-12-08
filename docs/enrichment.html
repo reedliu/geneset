@@ -771,11 +771,18 @@ Proteins with at least one direct GO term in each ontology. Proteins can appear 
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>de <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"lingula-de.csv"</span>, <span class="at">colClasses =</span> <span class="fu">c</span>(<span class="at">gene_id =</span> <span class="st">"character"</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>down <span class="ot">&lt;-</span> <span class="fu">subset</span>(de, padj <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> log2FoldChange <span class="sc">&lt;</span> <span class="dv">0</span>)<span class="sc">$</span>gene_id</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(down, go, <span class="at">universe =</span> de<span class="sc">$</span>gene_id)</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>genekitr<span class="sc">::</span><span class="fu">plotEnrich</span>(ora, <span class="at">plot_type =</span> <span class="st">"dot"</span>, <span class="at">n_term =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The ORA uses the 267 downregulated features and all 2,486 tested features as the submitted background. Of the tested features, 1,807 occur in the BP annotation. DNA replication has 20 selected members.</p>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>top <span class="ot">&lt;-</span> <span class="fu">head</span>(ora[<span class="fu">order</span>(ora<span class="sc">$</span>p.adjust), ], <span class="dv">6</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>genekitr<span class="sc">::</span><span class="fu">plotEnrich</span>(top, <span class="at">plot_type =</span> <span class="st">"dot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The ORA uses the 267 downregulated features and all 2,486 tested features as the submitted background. Of the tested features, 1,807 occur in the BP annotation. The plot shows the six terms with the smallest adjusted P values. DNA replication has 20 selected members and 5.60-fold enrichment.</p>
 <figure class="analysis-figure figure">
-<a href="figures/enrichment/lingula-ora.svg"><img src="figures/enrichment/lingula-ora.svg" alt="Genekitr ORA dot plot of the top six GO terms in the Lingula example." class="figure-img"></a>
+<a href="figures/enrichment/lingula-ora.svg?v=top6"><img src="figures/enrichment/lingula-ora.svg?v=top6" alt="Six GO terms ranked by adjusted P. DNA replication has 5.60-fold enrichment and 20 selected members." class="figure-img"></a>
+<figcaption>
+Point area shows the number of selected genes. Darker points mark smaller adjusted P values. The dashed line marks onefold enrichment.
+</figcaption>
 </figure>
+<div class="figure-files">
+<p><a href="figures/enrichment/lingula-ora.pdf">PDF</a> · <a href="figures/enrichment/lingula-ora-top6.csv">Source data</a> · <a href="figures/enrichment/plot-lingula-ora.R">Figure code</a></p>
+</div>
 <details>
 <summary>
 Run GSEA and plot DNA replication

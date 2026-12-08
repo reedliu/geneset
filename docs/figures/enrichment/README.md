@@ -28,3 +28,12 @@ The workflow schematic and the Lingula coverage plot were drafted with Claude Pa
 ```sh
 Rscript docs/figures/enrichment/plot-lingula-coverage.R docs/figures/enrichment/lingula-go-coverage.csv output
 ```
+
+
+## Lingula ORA dot plot
+
+The source table contains the six smallest Benjamini–Hochberg adjusted P values from the BP ORA. Point position is fold enrichment, point area represents selected members, and colour represents the adjusted P value on a negative log scale. The dashed reference marks fold enrichment of 1. [Lingula workflow and inputs](https://reedliu.github.io/geneset/enrichment.html#custom-go)
+
+```sh
+Rscript docs/figures/enrichment/plot-lingula-ora.R docs/figures/enrichment/lingula-ora-top6.csv output
+```

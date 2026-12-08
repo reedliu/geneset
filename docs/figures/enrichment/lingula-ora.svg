@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='504.00pt' height='273.60pt' viewBox='0 0 504.00 273.60'>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='518.74pt' height='283.46pt' viewBox='0 0 518.74 283.46'>
 <g class='svglite'>
 <defs>
   <style type='text/css'><![CDATA[
@@ -21,566 +21,69 @@
 </defs>
 <rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
 <defs>
-  <clipPath id='cpMC4wMHw1MDQuMDB8MC4wMHwyNzMuNjA='>
-    <rect x='0.00' y='0.00' width='504.00' height='273.60' />
+  <clipPath id='cpMC4wMHw1MTguNzR8MC4wMHwyODMuNDY='>
+    <rect x='0.00' y='0.00' width='518.74' height='283.46' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwyNzMuNjA=)'>
-<rect x='0.00' y='-0.000000000000057' width='504.00' height='273.60' style='stroke-width: 1.07; stroke: #FFFFFF; fill: #FFFFFF;' />
+<g clip-path='url(#cpMC4wMHw1MTguNzR8MC4wMHwyODMuNDY=)'>
+<rect x='0.00' y='0.00' width='518.74' height='283.46' style='stroke-width: 0.97; stroke: none; fill: #FFFFFF;' />
 </g>
 <defs>
-  <clipPath id='cpMzE1LjY4fDQxOC4xNXw1LjQ4fDI0MC4yOQ=='>
-    <rect x='315.68' y='5.48' width='102.47' height='234.81' />
+  <clipPath id='cpMTM1LjU2fDUwNC41N3wxMS4zNHwyMDkuMjI='>
+    <rect x='135.56' y='11.34' width='369.01' height='197.88' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMzE1LjY4fDQxOC4xNXw1LjQ4fDI0MC4yOQ==)'>
-<rect x='315.68' y='5.48' width='102.47' height='234.81' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-<circle cx='339.92' cy='239.45' r='13.26' style='stroke-width: 0.71; stroke: #806B8D; fill: #806B8D;' />
-<circle cx='340.52' cy='238.06' r='12.73' style='stroke-width: 0.71; stroke: #9F6174; fill: #9F6174;' />
-<circle cx='340.77' cy='236.66' r='11.95' style='stroke-width: 0.71; stroke: #726E97; fill: #726E97;' />
-<circle cx='340.78' cy='235.27' r='11.60' style='stroke-width: 0.71; stroke: #1F78B4; fill: #1F78B4;' />
-<circle cx='341.07' cy='233.87' r='11.48' style='stroke-width: 0.71; stroke: #66719D; fill: #66719D;' />
-<circle cx='341.54' cy='232.47' r='11.36' style='stroke-width: 0.71; stroke: #94657E; fill: #94657E;' />
-<circle cx='341.55' cy='231.08' r='12.62' style='stroke-width: 0.71; stroke: #CA4443; fill: #CA4443;' />
-<circle cx='341.65' cy='229.68' r='10.72' style='stroke-width: 0.71; stroke: #5673A5; fill: #5673A5;' />
-<circle cx='342.17' cy='228.29' r='13.26' style='stroke-width: 0.71; stroke: #DB2E2A; fill: #DB2E2A;' />
-<circle cx='342.41' cy='226.89' r='15.25' style='stroke-width: 0.71; stroke: #E31B1C; fill: #E31B1C;' />
-<circle cx='342.44' cy='225.49' r='11.83' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='342.94' cy='224.10' r='10.59' style='stroke-width: 0.71; stroke: #B7545A; fill: #B7545A;' />
-<circle cx='343.02' cy='222.70' r='15.86' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='343.14' cy='221.31' r='9.76' style='stroke-width: 0.71; stroke: #886987; fill: #886987;' />
-<circle cx='343.27' cy='219.91' r='9.31' style='stroke-width: 0.71; stroke: #5873A4; fill: #5873A4;' />
-<circle cx='343.45' cy='218.51' r='10.05' style='stroke-width: 0.71; stroke: #B05863; fill: #B05863;' />
-<circle cx='343.91' cy='217.12' r='9.00' style='stroke-width: 0.71; stroke: #6F6F98; fill: #6F6F98;' />
-<circle cx='344.26' cy='215.72' r='10.98' style='stroke-width: 0.71; stroke: #D63531; fill: #D63531;' />
-<circle cx='344.38' cy='214.33' r='12.84' style='stroke-width: 0.71; stroke: #E21D1E; fill: #E21D1E;' />
-<circle cx='344.47' cy='212.93' r='10.85' style='stroke-width: 0.71; stroke: #D73531; fill: #D73531;' />
-<circle cx='344.58' cy='211.53' r='10.46' style='stroke-width: 0.71; stroke: #D23B37; fill: #D23B37;' />
-<circle cx='344.80' cy='210.14' r='11.48' style='stroke-width: 0.71; stroke: #DE2725; fill: #DE2725;' />
-<circle cx='344.82' cy='208.74' r='10.72' style='stroke-width: 0.71; stroke: #D8332F; fill: #D8332F;' />
-<circle cx='344.86' cy='207.35' r='15.94' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='344.95' cy='205.95' r='10.46' style='stroke-width: 0.71; stroke: #D63632; fill: #D63632;' />
-<circle cx='345.16' cy='204.55' r='9.31' style='stroke-width: 0.71; stroke: #C24C4E; fill: #C24C4E;' />
-<circle cx='345.16' cy='203.16' r='9.31' style='stroke-width: 0.71; stroke: #C24C4E; fill: #C24C4E;' />
-<circle cx='345.25' cy='201.76' r='8.50' style='stroke-width: 0.71; stroke: #96647C; fill: #96647C;' />
-<circle cx='345.44' cy='200.37' r='8.50' style='stroke-width: 0.71; stroke: #9F6073; fill: #9F6073;' />
-<circle cx='346.04' cy='198.97' r='7.78' style='stroke-width: 0.71; stroke: #706F98; fill: #706F98;' />
-<circle cx='346.04' cy='197.57' r='13.36' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='346.07' cy='196.18' r='9.00' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='346.15' cy='194.78' r='9.31' style='stroke-width: 0.71; stroke: #CE403E; fill: #CE403E;' />
-<circle cx='346.21' cy='193.39' r='7.97' style='stroke-width: 0.71; stroke: #94657E; fill: #94657E;' />
-<circle cx='346.35' cy='191.99' r='10.98' style='stroke-width: 0.71; stroke: #E12120; fill: #E12120;' />
-<circle cx='346.65' cy='190.59' r='8.50' style='stroke-width: 0.71; stroke: #C14C4E; fill: #C14C4E;' />
-<circle cx='346.71' cy='189.20' r='7.39' style='stroke-width: 0.71; stroke: #65719E; fill: #65719E;' />
-<circle cx='346.91' cy='187.80' r='15.16' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='347.05' cy='186.41' r='8.15' style='stroke-width: 0.71; stroke: #B95358; fill: #B95358;' />
-<circle cx='347.06' cy='185.01' r='9.61' style='stroke-width: 0.71; stroke: #DA302C; fill: #DA302C;' />
-<circle cx='347.11' cy='183.61' r='7.18' style='stroke-width: 0.71; stroke: #5F72A1; fill: #5F72A1;' />
-<circle cx='347.15' cy='182.22' r='15.07' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='347.18' cy='180.82' r='15.94' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='347.29' cy='179.43' r='16.68' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='347.30' cy='178.03' r='8.84' style='stroke-width: 0.71; stroke: #D03E3A; fill: #D03E3A;' />
-<circle cx='347.33' cy='176.63' r='10.32' style='stroke-width: 0.71; stroke: #E02322; fill: #E02322;' />
-<circle cx='347.96' cy='175.24' r='13.46' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='348.07' cy='173.84' r='8.67' style='stroke-width: 0.71; stroke: #D33A36; fill: #D33A36;' />
-<circle cx='348.23' cy='172.44' r='9.00' style='stroke-width: 0.71; stroke: #D9312D; fill: #D9312D;' />
-<circle cx='348.32' cy='171.05' r='15.25' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='348.61' cy='169.65' r='13.36' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='348.67' cy='168.26' r='9.00' style='stroke-width: 0.71; stroke: #DB2E2B; fill: #DB2E2B;' />
-<circle cx='348.67' cy='166.86' r='9.00' style='stroke-width: 0.71; stroke: #DB2E2B; fill: #DB2E2B;' />
-<circle cx='348.68' cy='165.46' r='11.36' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='348.72' cy='164.07' r='13.36' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='349.57' cy='162.67' r='6.75' style='stroke-width: 0.71; stroke: #9F6073; fill: #9F6073;' />
-<circle cx='349.72' cy='161.28' r='10.59' style='stroke-width: 0.71; stroke: #E31B1C; fill: #E31B1C;' />
-<circle cx='349.74' cy='159.88' r='10.72' style='stroke-width: 0.71; stroke: #E31B1C; fill: #E31B1C;' />
-<circle cx='349.83' cy='158.48' r='7.78' style='stroke-width: 0.71; stroke: #CF3F3C; fill: #CF3F3C;' />
-<circle cx='350.14' cy='157.09' r='11.23' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='350.24' cy='155.69' r='8.50' style='stroke-width: 0.71; stroke: #DB2D2A; fill: #DB2D2A;' />
-<circle cx='350.29' cy='154.30' r='6.02' style='stroke-width: 0.71; stroke: #5873A4; fill: #5873A4;' />
-<circle cx='350.42' cy='152.90' r='12.94' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='350.79' cy='151.50' r='6.02' style='stroke-width: 0.71; stroke: #726E97; fill: #726E97;' />
-<circle cx='350.79' cy='150.11' r='6.02' style='stroke-width: 0.71; stroke: #726E97; fill: #726E97;' />
-<circle cx='351.10' cy='148.71' r='8.15' style='stroke-width: 0.71; stroke: #DB2E2A; fill: #DB2E2A;' />
-<circle cx='351.32' cy='147.32' r='10.98' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='351.34' cy='145.92' r='5.75' style='stroke-width: 0.71; stroke: #5F72A1; fill: #5F72A1;' />
-<circle cx='351.45' cy='144.52' r='12.73' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='351.47' cy='143.13' r='7.78' style='stroke-width: 0.71; stroke: #D8332F; fill: #D8332F;' />
-<circle cx='351.57' cy='141.73' r='7.18' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='351.71' cy='140.34' r='6.52' style='stroke-width: 0.71; stroke: #B95358; fill: #B95358;' />
-<circle cx='351.77' cy='138.94' r='12.40' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='351.77' cy='137.54' r='6.27' style='stroke-width: 0.71; stroke: #AD5A65; fill: #AD5A65;' />
-<circle cx='351.82' cy='136.15' r='7.78' style='stroke-width: 0.71; stroke: #DA302C; fill: #DA302C;' />
-<circle cx='351.82' cy='134.75' r='7.78' style='stroke-width: 0.71; stroke: #DA302C; fill: #DA302C;' />
-<circle cx='352.45' cy='133.36' r='8.84' style='stroke-width: 0.71; stroke: #E21E1E; fill: #E21E1E;' />
-<circle cx='353.13' cy='131.96' r='5.75' style='stroke-width: 0.71; stroke: #9F6073; fill: #9F6073;' />
-<circle cx='353.26' cy='130.56' r='7.18' style='stroke-width: 0.71; stroke: #D73531; fill: #D73531;' />
-<circle cx='353.37' cy='129.17' r='6.27' style='stroke-width: 0.71; stroke: #C24C4D; fill: #C24C4D;' />
-<circle cx='354.55' cy='127.77' r='8.15' style='stroke-width: 0.71; stroke: #E11F1F; fill: #E11F1F;' />
-<circle cx='355.14' cy='126.38' r='6.27' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='355.14' cy='124.98' r='5.16' style='stroke-width: 0.71; stroke: #916680; fill: #916680;' />
-<circle cx='355.60' cy='123.58' r='4.82' style='stroke-width: 0.71; stroke: #6C709A; fill: #6C709A;' />
-<circle cx='356.88' cy='122.19' r='5.16' style='stroke-width: 0.71; stroke: #B05863; fill: #B05863;' />
-<circle cx='357.16' cy='120.79' r='5.46' style='stroke-width: 0.71; stroke: #C24C4D; fill: #C24C4D;' />
-<circle cx='358.04' cy='119.40' r='5.46' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='358.62' cy='118.00' r='9.46' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='358.80' cy='116.60' r='5.16' style='stroke-width: 0.71; stroke: #C24C4E; fill: #C24C4E;' />
-<circle cx='359.63' cy='115.21' r='7.18' style='stroke-width: 0.71; stroke: #E21E1E; fill: #E21E1E;' />
-<circle cx='360.94' cy='113.81' r='5.46' style='stroke-width: 0.71; stroke: #D33A36; fill: #D33A36;' />
-<circle cx='360.94' cy='112.42' r='4.03' style='stroke-width: 0.71; stroke: #886988; fill: #886988;' />
-<circle cx='361.60' cy='111.02' r='7.39' style='stroke-width: 0.71; stroke: #E31B1D; fill: #E31B1D;' />
-<circle cx='361.93' cy='109.62' r='5.75' style='stroke-width: 0.71; stroke: #DA302C; fill: #DA302C;' />
-<circle cx='362.01' cy='108.23' r='5.46' style='stroke-width: 0.71; stroke: #D63632; fill: #D63632;' />
-<circle cx='362.50' cy='106.83' r='4.03' style='stroke-width: 0.71; stroke: #9F6073; fill: #9F6073;' />
-<circle cx='362.71' cy='105.44' r='3.53' style='stroke-width: 0.71; stroke: #66719D; fill: #66719D;' />
-<circle cx='362.71' cy='104.04' r='3.53' style='stroke-width: 0.71; stroke: #66719D; fill: #66719D;' />
-<circle cx='362.97' cy='102.64' r='5.75' style='stroke-width: 0.71; stroke: #DB2D2A; fill: #DB2D2A;' />
-<circle cx='363.33' cy='101.25' r='5.16' style='stroke-width: 0.71; stroke: #D33935; fill: #D33935;' />
-<circle cx='363.48' cy='99.85' r='6.52' style='stroke-width: 0.71; stroke: #E21F1F; fill: #E21F1F;' />
-<circle cx='363.56' cy='98.46' r='4.82' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='363.56' cy='97.06' r='4.82' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='363.56' cy='95.66' r='4.82' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='363.56' cy='94.27' r='4.82' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='363.56' cy='92.87' r='4.82' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='364.63' cy='91.48' r='12.84' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='364.63' cy='90.08' r='3.53' style='stroke-width: 0.71; stroke: #906681; fill: #906681;' />
-<circle cx='365.00' cy='88.68' r='4.82' style='stroke-width: 0.71; stroke: #D23C38; fill: #D23C38;' />
-<circle cx='365.00' cy='87.29' r='4.82' style='stroke-width: 0.71; stroke: #D23C38; fill: #D23C38;' />
-<circle cx='365.22' cy='85.89' r='5.75' style='stroke-width: 0.71; stroke: #DF2624; fill: #DF2624;' />
-<circle cx='365.45' cy='84.49' r='4.45' style='stroke-width: 0.71; stroke: #CA4443; fill: #CA4443;' />
-<circle cx='366.02' cy='83.10' r='5.16' style='stroke-width: 0.71; stroke: #DA302C; fill: #DA302C;' />
-<circle cx='366.43' cy='81.70' r='5.75' style='stroke-width: 0.71; stroke: #E02422; fill: #E02422;' />
-<circle cx='366.74' cy='80.31' r='3.53' style='stroke-width: 0.71; stroke: #A85C6A; fill: #A85C6A;' />
-<circle cx='366.74' cy='78.91' r='3.53' style='stroke-width: 0.71; stroke: #A85C6A; fill: #A85C6A;' />
-<circle cx='366.74' cy='77.51' r='3.53' style='stroke-width: 0.71; stroke: #A85C6A; fill: #A85C6A;' />
-<circle cx='367.49' cy='76.12' r='5.16' style='stroke-width: 0.71; stroke: #DB2D2A; fill: #DB2D2A;' />
-<circle cx='368.00' cy='74.72' r='4.03' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='368.00' cy='73.33' r='4.03' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='368.00' cy='71.93' r='4.03' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='368.00' cy='70.53' r='4.03' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='368.00' cy='69.14' r='4.03' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='368.60' cy='67.74' r='10.72' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='369.06' cy='66.35' r='3.53' style='stroke-width: 0.71; stroke: #B95358; fill: #B95358;' />
-<circle cx='369.06' cy='64.95' r='3.53' style='stroke-width: 0.71; stroke: #B95358; fill: #B95358;' />
-<circle cx='369.06' cy='63.55' r='3.53' style='stroke-width: 0.71; stroke: #B95358; fill: #B95358;' />
-<circle cx='369.53' cy='62.16' r='10.72' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='370.50' cy='60.76' r='2.88' style='stroke-width: 0.71; stroke: #9F6073; fill: #9F6073;' />
-<circle cx='371.63' cy='59.37' r='3.53' style='stroke-width: 0.71; stroke: #C44A4A; fill: #C44A4A;' />
-<circle cx='372.54' cy='57.97' r='4.03' style='stroke-width: 0.71; stroke: #D33A36; fill: #D33A36;' />
-<circle cx='372.54' cy='56.57' r='4.03' style='stroke-width: 0.71; stroke: #D33A36; fill: #D33A36;' />
-<circle cx='373.63' cy='55.18' r='2.88' style='stroke-width: 0.71; stroke: #B7545A; fill: #B7545A;' />
-<circle cx='374.48' cy='53.78' r='3.53' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='374.48' cy='52.39' r='3.53' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='374.48' cy='50.99' r='3.53' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='374.48' cy='49.59' r='3.53' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='375.15' cy='48.20' r='4.03' style='stroke-width: 0.71; stroke: #D73430; fill: #D73430;' />
-<circle cx='376.56' cy='46.80' r='1.31' style='stroke-width: 0.71; stroke: #9C6277; fill: #9C6277;' />
-<circle cx='376.79' cy='45.41' r='6.97' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='377.18' cy='44.01' r='2.88' style='stroke-width: 0.71; stroke: #C44A4A; fill: #C44A4A;' />
-<circle cx='377.18' cy='42.61' r='2.88' style='stroke-width: 0.71; stroke: #C44A4A; fill: #C44A4A;' />
-<circle cx='377.18' cy='41.22' r='2.88' style='stroke-width: 0.71; stroke: #C44A4A; fill: #C44A4A;' />
-<circle cx='377.66' cy='39.82' r='3.53' style='stroke-width: 0.71; stroke: #D33A36; fill: #D33A36;' />
-<circle cx='378.20' cy='38.43' r='6.97' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='378.34' cy='37.03' r='4.45' style='stroke-width: 0.71; stroke: #DF2624; fill: #DF2624;' />
-<circle cx='378.60' cy='35.63' r='7.59' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='378.60' cy='34.24' r='4.82' style='stroke-width: 0.71; stroke: #E1201F; fill: #E1201F;' />
-<circle cx='381.25' cy='32.84' r='2.88' style='stroke-width: 0.71; stroke: #CE413E; fill: #CE413E;' />
-<circle cx='381.25' cy='31.45' r='1.31' style='stroke-width: 0.71; stroke: #B85359; fill: #B85359;' />
-<circle cx='381.25' cy='30.05' r='1.31' style='stroke-width: 0.71; stroke: #B85359; fill: #B85359;' />
-<circle cx='381.25' cy='28.65' r='1.31' style='stroke-width: 0.71; stroke: #B85359; fill: #B85359;' />
-<circle cx='381.25' cy='27.26' r='1.31' style='stroke-width: 0.71; stroke: #B85359; fill: #B85359;' />
-<circle cx='381.25' cy='25.86' r='1.31' style='stroke-width: 0.71; stroke: #B85359; fill: #B85359;' />
-<circle cx='385.31' cy='24.47' r='3.53' style='stroke-width: 0.71; stroke: #DB2D2A; fill: #DB2D2A;' />
-<circle cx='385.31' cy='23.07' r='3.53' style='stroke-width: 0.71; stroke: #DB2D2A; fill: #DB2D2A;' />
-<circle cx='385.93' cy='21.67' r='2.88' style='stroke-width: 0.71; stroke: #D43834; fill: #D43834;' />
-<circle cx='385.93' cy='20.28' r='2.88' style='stroke-width: 0.71; stroke: #D43834; fill: #D43834;' />
-<circle cx='386.78' cy='18.88' r='1.31' style='stroke-width: 0.71; stroke: #C74746; fill: #C74746;' />
-<circle cx='388.41' cy='17.49' r='6.97' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='391.07' cy='16.09' r='6.75' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='391.40' cy='14.69' r='2.88' style='stroke-width: 0.71; stroke: #DA302C; fill: #DA302C;' />
-<circle cx='391.40' cy='13.30' r='2.88' style='stroke-width: 0.71; stroke: #DA302C; fill: #DA302C;' />
-<circle cx='392.32' cy='11.90' r='5.46' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='397.86' cy='10.51' r='2.88' style='stroke-width: 0.71; stroke: #DE2826; fill: #DE2826;' />
-<circle cx='401.55' cy='9.11' r='7.18' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='405.08' cy='7.71' r='6.27' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<circle cx='413.49' cy='6.32' r='5.46' style='stroke-width: 0.71; stroke: #E31A1C; fill: #E31A1C;' />
-<rect x='315.68' y='5.48' width='102.47' height='234.81' style='stroke-width: 3.20;' />
+<g clip-path='url(#cpMTM1LjU2fDUwNC41N3wxMS4zNHwyMDkuMjI=)'>
+<polyline points='158.83,209.22 158.83,11.34 ' style='stroke-width: 0.64; stroke: #EDF1F3; stroke-linecap: butt;' />
+<polyline points='225.32,209.22 225.32,11.34 ' style='stroke-width: 0.64; stroke: #EDF1F3; stroke-linecap: butt;' />
+<polyline points='291.80,209.22 291.80,11.34 ' style='stroke-width: 0.64; stroke: #EDF1F3; stroke-linecap: butt;' />
+<polyline points='358.29,209.22 358.29,11.34 ' style='stroke-width: 0.64; stroke: #EDF1F3; stroke-linecap: butt;' />
+<polyline points='424.78,209.22 424.78,11.34 ' style='stroke-width: 0.64; stroke: #EDF1F3; stroke-linecap: butt;' />
+<polyline points='491.27,209.22 491.27,11.34 ' style='stroke-width: 0.64; stroke: #EDF1F3; stroke-linecap: butt;' />
+<line x1='158.83' y1='209.22' x2='158.83' y2='11.34' style='stroke-width: 0.81; stroke: #969FA7; stroke-dasharray: 4.32,4.32; stroke-linecap: butt;' />
+<circle cx='295.54' cy='30.49' r='5.44' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #173954;' />
+<circle cx='318.01' cy='62.40' r='4.60' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #3B8787;' />
+<circle cx='313.75' cy='94.32' r='4.60' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #3D8C88;' />
+<circle cx='215.98' cy='126.24' r='7.01' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #4D9590;' />
+<circle cx='464.88' cy='158.15' r='3.26' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #80B4AF;' />
+<circle cx='215.49' cy='190.07' r='6.70' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #8EBDB8;' />
 </g>
-<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwyNzMuNjA=)'>
-<text x='310.65' y='242.32' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='201.12px' lengthAdjust='spacingAndGlyphs'>Negative regulation of macromolecule metabolic process</text>
-<text x='310.65' y='240.92' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='71.34px' lengthAdjust='spacingAndGlyphs'>Tissue development</text>
-<text x='310.65' y='239.53' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='75.66px' lengthAdjust='spacingAndGlyphs'>Embryo development</text>
-<text x='310.65' y='238.13' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='138.84px' lengthAdjust='spacingAndGlyphs'>Negative regulation of gene expression</text>
-<text x='310.65' y='236.74' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='129.05px' lengthAdjust='spacingAndGlyphs'>Multi-organism reproductive process</text>
-<text x='310.65' y='235.34' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='71.22px' lengthAdjust='spacingAndGlyphs'>Sexual reproduction</text>
-<text x='310.65' y='233.94' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='129.03px' lengthAdjust='spacingAndGlyphs'>Macromolecule biosynthetic process</text>
-<text x='310.65' y='232.55' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='68.53px' lengthAdjust='spacingAndGlyphs'>Gamete generation</text>
-<text x='310.65' y='231.15' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='77.42px' lengthAdjust='spacingAndGlyphs'>Reproductive process</text>
-<text x='310.65' y='229.76' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='197.56px' lengthAdjust='spacingAndGlyphs'>Positive regulation of macromolecule metabolic process</text>
-<text x='310.65' y='228.36' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='160.20px' lengthAdjust='spacingAndGlyphs'>Multicellular organismal reproductive process</text>
-<text x='310.65' y='226.96' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='81.86px' lengthAdjust='spacingAndGlyphs'>Regulation of cell cycle</text>
-<text x='310.65' y='225.57' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='187.80px' lengthAdjust='spacingAndGlyphs'>Nucleobase-containing compound metabolic process</text>
-<text x='310.65' y='224.17' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='103.69px' lengthAdjust='spacingAndGlyphs'>Post-embryonic development</text>
-<text x='310.65' y='222.78' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='153.50px' lengthAdjust='spacingAndGlyphs'>Regulation of nervous system development</text>
-<text x='310.65' y='221.38' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='205.58px' lengthAdjust='spacingAndGlyphs'>Anatomical structure formation involved in morphogenesis</text>
-<text x='310.65' y='219.98' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='94.80px' lengthAdjust='spacingAndGlyphs'>Embryonic morphogenesis</text>
-<text x='310.65' y='218.59' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='152.61px' lengthAdjust='spacingAndGlyphs'>Negative regulation of biosynthetic process</text>
-<text x='310.65' y='217.19' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='83.20px' lengthAdjust='spacingAndGlyphs'>RNA metabolic process</text>
-<text x='310.65' y='215.80' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='34.25px' lengthAdjust='spacingAndGlyphs'>Cell cycle</text>
-<text x='310.65' y='214.40' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='64.50px' lengthAdjust='spacingAndGlyphs'>Cell cycle process</text>
-<text x='310.65' y='213.00' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='104.16px' lengthAdjust='spacingAndGlyphs'>Animal organ morphogenesis</text>
-<text x='310.65' y='211.61' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='195.80px' lengthAdjust='spacingAndGlyphs'>Nucleobase-containing compound biosynthetic process</text>
-<text x='310.65' y='210.21' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='178.42px' lengthAdjust='spacingAndGlyphs'>Regulation of macromolecule biosynthetic process</text>
-<text x='310.65' y='208.82' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='185.58px' lengthAdjust='spacingAndGlyphs'>Embryo development ending in birth or egg hatching</text>
-<text x='310.65' y='207.42' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='57.81px' lengthAdjust='spacingAndGlyphs'>Mitotic cell cycle</text>
-<text x='310.65' y='206.02' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='162.42px' lengthAdjust='spacingAndGlyphs'>Negative regulation of developmental process</text>
-<text x='310.65' y='204.63' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='114.81px' lengthAdjust='spacingAndGlyphs'>Peptidyl-amino acid modification</text>
-<text x='310.65' y='203.23' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='107.20px' lengthAdjust='spacingAndGlyphs'>Regulation of mitotic cell cycle</text>
-<text x='310.65' y='201.84' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='67.64px' lengthAdjust='spacingAndGlyphs'>Heart development</text>
-<text x='310.65' y='200.44' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='149.05px' lengthAdjust='spacingAndGlyphs'>Positive regulation of biosynthetic process</text>
-<text x='310.65' y='199.04' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='54.75px' lengthAdjust='spacingAndGlyphs'>Regionalization</text>
-<text x='310.65' y='197.65' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='100.14px' lengthAdjust='spacingAndGlyphs'>Sensory organ development</text>
-<text x='310.65' y='196.25' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='125.61px' lengthAdjust='spacingAndGlyphs'>Transcription by RNA polymerase II</text>
-<text x='310.65' y='194.85' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='209.12px' lengthAdjust='spacingAndGlyphs'>Negative regulation of macromolecule biosynthetic process</text>
-<text x='310.65' y='193.46' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='66.77px' lengthAdjust='spacingAndGlyphs'>Brain development</text>
-<text x='310.65' y='192.06' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='112.56px' lengthAdjust='spacingAndGlyphs'>Negative regulation of cell cycle</text>
-<text x='310.65' y='190.67' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='140.59px' lengthAdjust='spacingAndGlyphs'>Regulation of RNA biosynthetic process</text>
-<text x='310.65' y='189.27' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='120.16px' lengthAdjust='spacingAndGlyphs'>Chordate embryonic development</text>
-<text x='310.65' y='187.87' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='132.14px' lengthAdjust='spacingAndGlyphs'>Central nervous system development</text>
-<text x='310.65' y='186.48' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='109.05px' lengthAdjust='spacingAndGlyphs'>Sensory organ morphogenesis</text>
-<text x='310.65' y='185.08' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='149.95px' lengthAdjust='spacingAndGlyphs'>Regulation of DNA-templated transcription</text>
-<text x='310.65' y='183.69' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='132.59px' lengthAdjust='spacingAndGlyphs'>Regulation of RNA metabolic process</text>
-<text x='310.65' y='182.29' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='235.86px' lengthAdjust='spacingAndGlyphs'>Regulation of nucleobase-containing compound metabolic process</text>
-<text x='310.65' y='180.89' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='112.11px' lengthAdjust='spacingAndGlyphs'>Regulation of cell cycle process</text>
-<text x='310.65' y='179.50' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='102.33px' lengthAdjust='spacingAndGlyphs'>Pattern specification process</text>
-<text x='310.65' y='178.10' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='172.62px' lengthAdjust='spacingAndGlyphs'>Regulation of transcription by RNA polymerase II</text>
-<text x='310.65' y='176.71' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='203.33px' lengthAdjust='spacingAndGlyphs'>Negative regulation of transcription by RNA polymerase II</text>
-<text x='310.65' y='175.31' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='67.20px' lengthAdjust='spacingAndGlyphs'>Head development</text>
-<text x='310.65' y='173.91' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='109.89px' lengthAdjust='spacingAndGlyphs'>Nucleic acid metabolic process</text>
-<text x='310.65' y='172.52' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='135.28px' lengthAdjust='spacingAndGlyphs'>Positive regulation of gene expression</text>
-<text x='310.65' y='171.12' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='100.56px' lengthAdjust='spacingAndGlyphs'>DNA-templated transcription</text>
-<text x='310.65' y='169.73' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='91.20px' lengthAdjust='spacingAndGlyphs'>RNA biosynthetic process</text>
-<text x='310.65' y='168.33' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='266.56px' lengthAdjust='spacingAndGlyphs'>Negative regulation of nucleobase-containing compound metabolic process</text>
-<text x='310.65' y='166.93' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='205.56px' lengthAdjust='spacingAndGlyphs'>Positive regulation of macromolecule biosynthetic process</text>
-<text x='310.65' y='165.54' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='141.52px' lengthAdjust='spacingAndGlyphs'>Regulation of chromosome organization</text>
-<text x='310.65' y='164.14' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='180.66px' lengthAdjust='spacingAndGlyphs'>Negative regulation of DNA-templated transcription</text>
-<text x='310.65' y='162.75' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='171.30px' lengthAdjust='spacingAndGlyphs'>Negative regulation of RNA biosynthetic process</text>
-<text x='310.65' y='161.35' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='45.39px' lengthAdjust='spacingAndGlyphs'>RNA splicing</text>
-<text x='310.65' y='159.95' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='163.30px' lengthAdjust='spacingAndGlyphs'>Negative regulation of RNA metabolic process</text>
-<text x='310.65' y='158.56' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='142.25px' lengthAdjust='spacingAndGlyphs'>Negative regulation of cell differentiation</text>
-<text x='310.65' y='157.16' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='139.27px' lengthAdjust='spacingAndGlyphs'>Regulation of mRNA metabolic process</text>
-<text x='310.65' y='155.77' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='159.73px' lengthAdjust='spacingAndGlyphs'>Positive regulation of RNA metabolic process</text>
-<text x='310.65' y='154.37' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='140.17px' lengthAdjust='spacingAndGlyphs'>Negative regulation of cell development</text>
-<text x='310.65' y='152.97' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='142.81px' lengthAdjust='spacingAndGlyphs'>Negative regulation of cell cycle process</text>
-<text x='310.65' y='151.58' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='64.08px' lengthAdjust='spacingAndGlyphs'>MRNA processing</text>
-<text x='310.65' y='150.18' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='199.77px' lengthAdjust='spacingAndGlyphs'>Positive regulation of transcription by RNA polymerase II</text>
-<text x='310.65' y='148.79' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='76.55px' lengthAdjust='spacingAndGlyphs'>Heart morphogenesis</text>
-<text x='310.65' y='147.39' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='167.73px' lengthAdjust='spacingAndGlyphs'>Positive regulation of RNA biosynthetic process</text>
-<text x='310.65' y='145.99' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='159.72px' lengthAdjust='spacingAndGlyphs'>RNA splicing, via transesterification reactions</text>
-<text x='310.65' y='144.60' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='140.59px' lengthAdjust='spacingAndGlyphs'>Regulation of cell cycle phase transition</text>
-<text x='310.65' y='143.20' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='97.92px' lengthAdjust='spacingAndGlyphs'>Neuron projection guidance</text>
-<text x='310.65' y='141.81' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='177.09px' lengthAdjust='spacingAndGlyphs'>Positive regulation of DNA-templated transcription</text>
-<text x='310.65' y='140.41' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='87.67px' lengthAdjust='spacingAndGlyphs'>Cellular response to lipid</text>
-<text x='310.65' y='139.01' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='295.02px' lengthAdjust='spacingAndGlyphs'>RNA splicing, via transesterification reactions with bulged adenosine as nucleophile</text>
-<text x='310.65' y='137.62' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='113.45px' lengthAdjust='spacingAndGlyphs'>MRNA splicing, via spliceosome</text>
-<text x='310.65' y='136.22' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='82.78px' lengthAdjust='spacingAndGlyphs'>DNA damage response</text>
-<text x='310.65' y='134.83' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='128.17px' lengthAdjust='spacingAndGlyphs'>Negative regulation of neurogenesis</text>
-<text x='310.65' y='133.43' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='165.94px' lengthAdjust='spacingAndGlyphs'>Regulation of mitotic cell cycle phase transition</text>
-<text x='310.65' y='132.03' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='82.34px' lengthAdjust='spacingAndGlyphs'>Forebrain development</text>
-<text x='310.65' y='130.64' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='108.59px' lengthAdjust='spacingAndGlyphs'>Embryonic organ development</text>
-<text x='310.65' y='129.24' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='134.39px' lengthAdjust='spacingAndGlyphs'>Regulation of embryonic development</text>
-<text x='310.65' y='127.85' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='168.66px' lengthAdjust='spacingAndGlyphs'>Positive regulation of chromosome organization</text>
-<text x='310.65' y='126.45' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='126.33px' lengthAdjust='spacingAndGlyphs'>Determination of left/right symmetry</text>
-<text x='310.65' y='125.05' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='164.67px' lengthAdjust='spacingAndGlyphs'>Branching morphogenesis of an epithelial tube</text>
-<text x='310.65' y='123.66' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='141.06px' lengthAdjust='spacingAndGlyphs'>Morphogenesis of a branching structure</text>
-<text x='310.65' y='122.26' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='146.42px' lengthAdjust='spacingAndGlyphs'>Morphogenesis of a branching epithelium</text>
-<text x='310.65' y='120.87' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='75.17px' lengthAdjust='spacingAndGlyphs'>Cell fate commitment</text>
-<text x='310.65' y='119.47' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='120.16px' lengthAdjust='spacingAndGlyphs'>Stem cell population maintenance</text>
-<text x='310.65' y='118.07' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='39.17px' lengthAdjust='spacingAndGlyphs'>DNA repair</text>
-<text x='310.65' y='116.68' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='98.34px' lengthAdjust='spacingAndGlyphs'>Maintenance of cell number</text>
-<text x='310.65' y='115.28' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='55.19px' lengthAdjust='spacingAndGlyphs'>Cell recognition</text>
-<text x='310.65' y='113.89' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='117.50px' lengthAdjust='spacingAndGlyphs'>Embryonic organ morphogenesis</text>
-<text x='310.65' y='112.49' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='59.19px' lengthAdjust='spacingAndGlyphs'>Protein acylation</text>
-<text x='310.65' y='111.09' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='130.39px' lengthAdjust='spacingAndGlyphs'>Regulation of chromatin organization</text>
-<text x='310.65' y='109.70' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='95.67px' lengthAdjust='spacingAndGlyphs'>Mesenchyme development</text>
-<text x='310.65' y='108.30' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='142.84px' lengthAdjust='spacingAndGlyphs'>Peripheral nervous system development</text>
-<text x='310.65' y='106.90' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='157.53px' lengthAdjust='spacingAndGlyphs'>Positive regulation of chromatin organization</text>
-<text x='310.65' y='105.51' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='80.09px' lengthAdjust='spacingAndGlyphs'>Cell fate determination</text>
-<text x='310.65' y='104.11' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='60.53px' lengthAdjust='spacingAndGlyphs'>Ear development</text>
-<text x='310.65' y='102.72' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='96.56px' lengthAdjust='spacingAndGlyphs'>Peptidyl-lysine modification</text>
-<text x='310.65' y='101.32' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='113.91px' lengthAdjust='spacingAndGlyphs'>Formation of primary germ layer</text>
-<text x='310.65' y='99.92' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='134.83px' lengthAdjust='spacingAndGlyphs'>Internal protein amino acid acetylation</text>
-<text x='310.65' y='98.53' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='120.14px' lengthAdjust='spacingAndGlyphs'>Internal peptidyl-lysine acetylation</text>
-<text x='310.65' y='97.13' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='92.11px' lengthAdjust='spacingAndGlyphs'>Peptidyl-lysine acetylation</text>
-<text x='310.65' y='95.74' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='113.44px' lengthAdjust='spacingAndGlyphs'>Cell cycle G1/S phase transition</text>
-<text x='310.65' y='94.34' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='93.91px' lengthAdjust='spacingAndGlyphs'>Chromosome organization</text>
-<text x='310.65' y='92.94' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='101.44px' lengthAdjust='spacingAndGlyphs'>Regulation of mRNA stability</text>
-<text x='310.65' y='91.55' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='121.86px' lengthAdjust='spacingAndGlyphs'>G1/S transition of mitotic cell cycle</text>
-<text x='310.65' y='90.15' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='80.11px' lengthAdjust='spacingAndGlyphs'>Inner ear development</text>
-<text x='310.65' y='88.76' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='161.05px' lengthAdjust='spacingAndGlyphs'>Regulation of cell cycle G1/S phase transition</text>
-<text x='310.65' y='87.36' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='87.64px' lengthAdjust='spacingAndGlyphs'>Neuron fate commitment</text>
-<text x='310.65' y='85.96' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='65.86px' lengthAdjust='spacingAndGlyphs'>Protein acetylation</text>
-<text x='310.65' y='84.57' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='171.25px' lengthAdjust='spacingAndGlyphs'>Regulation of G1/S transition of mitotic cell cycle</text>
-<text x='310.65' y='83.17' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='117.94px' lengthAdjust='spacingAndGlyphs'>Cardiac chamber morphogenesis</text>
-<text x='310.65' y='81.78' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='104.12px' lengthAdjust='spacingAndGlyphs'>Cardiac septum development</text>
-<text x='310.65' y='80.38' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='90.78px' lengthAdjust='spacingAndGlyphs'>Regulation of gastrulation</text>
-<text x='310.65' y='78.98' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='83.06px' lengthAdjust='spacingAndGlyphs'>Stem cell differentiation</text>
-<text x='310.65' y='77.59' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='94.77px' lengthAdjust='spacingAndGlyphs'>Regulation of RNA stability</text>
-<text x='310.65' y='76.19' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='162.86px' lengthAdjust='spacingAndGlyphs'>Cellular response to steroid hormone stimulus</text>
-<text x='310.65' y='74.80' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='191.75px' lengthAdjust='spacingAndGlyphs'>Negative regulation of cell cycle G1/S phase transition</text>
-<text x='310.65' y='73.40' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='201.95px' lengthAdjust='spacingAndGlyphs'>Negative regulation of G1/S transition of mitotic cell cycle</text>
-<text x='310.65' y='72.00' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='166.00px' lengthAdjust='spacingAndGlyphs'>Regulation of neural precursor cell proliferation</text>
-<text x='310.65' y='70.61' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='82.78px' lengthAdjust='spacingAndGlyphs'>Chromatin organization</text>
-<text x='310.65' y='69.21' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='133.06px' lengthAdjust='spacingAndGlyphs'>Embryonic heart tube morphogenesis</text>
-<text x='310.65' y='67.82' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='107.69px' lengthAdjust='spacingAndGlyphs'>Cardiac ventricle development</text>
-<text x='310.65' y='66.42' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='81.45px' lengthAdjust='spacingAndGlyphs'>Kidney morphogenesis</text>
-<text x='310.65' y='65.02' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='83.20px' lengthAdjust='spacingAndGlyphs'>DNA metabolic process</text>
-<text x='310.65' y='63.63' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='161.09px' lengthAdjust='spacingAndGlyphs'>Negative regulation of chromatin organization</text>
-<text x='310.65' y='62.23' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='179.78px' lengthAdjust='spacingAndGlyphs'>Negative regulation of gene expression, epigenetic</text>
-<text x='310.65' y='60.84' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='66.31px' lengthAdjust='spacingAndGlyphs'>Eggshell formation</text>
-<text x='310.65' y='59.44' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='94.80px' lengthAdjust='spacingAndGlyphs'>Mesoderm morphogenesis</text>
-<text x='310.65' y='58.04' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='156.66px' lengthAdjust='spacingAndGlyphs'>Steroid hormone receptor signaling pathway</text>
-<text x='310.65' y='56.65' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='68.53px' lengthAdjust='spacingAndGlyphs'>Protein methylation</text>
-<text x='310.65' y='55.25' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='134.86px' lengthAdjust='spacingAndGlyphs'>Chorion-containing eggshell formation</text>
-<text x='310.65' y='53.86' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='60.97px' lengthAdjust='spacingAndGlyphs'>Protein alkylation</text>
-<text x='310.65' y='52.46' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='69.44px' lengthAdjust='spacingAndGlyphs'>Ear morphogenesis</text>
-<text x='310.65' y='51.06' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='73.42px' lengthAdjust='spacingAndGlyphs'>Mesoderm formation</text>
-<text x='310.65' y='49.67' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='149.95px' lengthAdjust='spacingAndGlyphs'>Somatic stem cell population maintenance</text>
-<text x='310.65' y='48.27' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='75.62px' lengthAdjust='spacingAndGlyphs'>Cell fate specification</text>
-<text x='310.65' y='46.88' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='95.25px' lengthAdjust='spacingAndGlyphs'>Double-strand break repair</text>
-<text x='310.65' y='45.48' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='89.02px' lengthAdjust='spacingAndGlyphs'>Inner ear morphogenesis</text>
-<text x='310.65' y='44.08' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='113.03px' lengthAdjust='spacingAndGlyphs'>Cardiac septum morphogenesis</text>
-<text x='310.65' y='42.69' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='68.98px' lengthAdjust='spacingAndGlyphs'>DNA recombination</text>
-<text x='310.65' y='41.29' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='112.58px' lengthAdjust='spacingAndGlyphs'>Protein-DNA complex assembly</text>
-<text x='310.65' y='39.90' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='123.23px' lengthAdjust='spacingAndGlyphs'>Regulation of cell fate specification</text>
-<text x='310.65' y='38.50' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='122.39px' lengthAdjust='spacingAndGlyphs'>Protein-DNA complex organization</text>
-<text x='310.65' y='37.10' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='122.78px' lengthAdjust='spacingAndGlyphs'>Regulation of cell fate commitment</text>
-<text x='310.65' y='35.71' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='114.36px' lengthAdjust='spacingAndGlyphs'>Regulation of protein acetylation</text>
-<text x='310.65' y='34.31' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='114.38px' lengthAdjust='spacingAndGlyphs'>Ventricular septum development</text>
-<text x='310.65' y='32.92' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='97.03px' lengthAdjust='spacingAndGlyphs'>Diencephalon development</text>
-<text x='310.65' y='31.52' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='139.75px' lengthAdjust='spacingAndGlyphs'>Cellular response to hydrogen peroxide</text>
-<text x='310.65' y='30.12' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='161.53px' lengthAdjust='spacingAndGlyphs'>Regulation of DNA-templated DNA replication</text>
-<text x='310.65' y='28.73' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='140.61px' lengthAdjust='spacingAndGlyphs'>Regulation of peptidyl-lysine acetylation</text>
-<text x='310.65' y='27.33' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='88.12px' lengthAdjust='spacingAndGlyphs'>Spinal cord development</text>
-<text x='310.65' y='25.94' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='72.98px' lengthAdjust='spacingAndGlyphs'>Somite development</text>
-<text x='310.65' y='24.54' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='52.52px' lengthAdjust='spacingAndGlyphs'>Somitogenesis</text>
-<text x='310.65' y='23.14' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='220.73px' lengthAdjust='spacingAndGlyphs'>Nuclear receptor-mediated steroid hormone signaling pathway</text>
-<text x='310.65' y='21.75' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='88.09px' lengthAdjust='spacingAndGlyphs'>Neuron fate specification</text>
-<text x='310.65' y='20.35' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='93.45px' lengthAdjust='spacingAndGlyphs'>DNA conformation change</text>
-<text x='310.65' y='18.95' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='78.78px' lengthAdjust='spacingAndGlyphs'>Chromatin remodeling</text>
-<text x='310.65' y='17.56' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='81.00px' lengthAdjust='spacingAndGlyphs'>Telomere maintenance</text>
-<text x='310.65' y='16.16' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='78.78px' lengthAdjust='spacingAndGlyphs'>Telomere organization</text>
-<text x='310.65' y='14.77' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='112.14px' lengthAdjust='spacingAndGlyphs'>DNA-templated DNA replication</text>
-<text x='310.65' y='13.37' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='82.33px' lengthAdjust='spacingAndGlyphs'>DNA geometric change</text>
-<text x='310.65' y='11.97' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='55.19px' lengthAdjust='spacingAndGlyphs'>DNA replication</text>
-<text x='310.65' y='10.58' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='90.34px' lengthAdjust='spacingAndGlyphs'>Nucleosome organization</text>
-<text x='310.65' y='9.18' text-anchor='end' style='font-size: 8.00px; font-family: "Arial";' textLength='80.53px' lengthAdjust='spacingAndGlyphs'>Nucleosome assembly</text>
-<polyline points='312.84,239.45 315.68,239.45 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,238.06 315.68,238.06 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,236.66 315.68,236.66 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,235.27 315.68,235.27 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,233.87 315.68,233.87 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,232.47 315.68,232.47 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,231.08 315.68,231.08 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,229.68 315.68,229.68 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,228.29 315.68,228.29 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,226.89 315.68,226.89 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,225.49 315.68,225.49 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,224.10 315.68,224.10 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,222.70 315.68,222.70 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,221.31 315.68,221.31 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,219.91 315.68,219.91 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,218.51 315.68,218.51 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,217.12 315.68,217.12 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,215.72 315.68,215.72 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,214.33 315.68,214.33 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,212.93 315.68,212.93 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,211.53 315.68,211.53 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,210.14 315.68,210.14 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,208.74 315.68,208.74 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,207.35 315.68,207.35 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,205.95 315.68,205.95 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,204.55 315.68,204.55 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,203.16 315.68,203.16 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,201.76 315.68,201.76 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,200.37 315.68,200.37 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,198.97 315.68,198.97 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,197.57 315.68,197.57 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,196.18 315.68,196.18 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,194.78 315.68,194.78 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,193.39 315.68,193.39 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,191.99 315.68,191.99 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,190.59 315.68,190.59 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,189.20 315.68,189.20 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,187.80 315.68,187.80 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,186.41 315.68,186.41 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,185.01 315.68,185.01 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,183.61 315.68,183.61 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,182.22 315.68,182.22 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,180.82 315.68,180.82 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,179.43 315.68,179.43 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,178.03 315.68,178.03 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,176.63 315.68,176.63 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,175.24 315.68,175.24 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,173.84 315.68,173.84 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,172.44 315.68,172.44 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,171.05 315.68,171.05 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,169.65 315.68,169.65 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,168.26 315.68,168.26 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,166.86 315.68,166.86 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,165.46 315.68,165.46 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,164.07 315.68,164.07 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,162.67 315.68,162.67 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,161.28 315.68,161.28 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,159.88 315.68,159.88 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,158.48 315.68,158.48 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,157.09 315.68,157.09 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,155.69 315.68,155.69 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,154.30 315.68,154.30 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,152.90 315.68,152.90 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,151.50 315.68,151.50 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,150.11 315.68,150.11 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,148.71 315.68,148.71 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,147.32 315.68,147.32 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,145.92 315.68,145.92 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,144.52 315.68,144.52 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,143.13 315.68,143.13 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,141.73 315.68,141.73 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,140.34 315.68,140.34 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,138.94 315.68,138.94 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,137.54 315.68,137.54 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,136.15 315.68,136.15 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,134.75 315.68,134.75 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,133.36 315.68,133.36 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,131.96 315.68,131.96 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,130.56 315.68,130.56 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,129.17 315.68,129.17 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,127.77 315.68,127.77 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,126.38 315.68,126.38 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,124.98 315.68,124.98 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,123.58 315.68,123.58 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,122.19 315.68,122.19 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,120.79 315.68,120.79 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,119.40 315.68,119.40 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,118.00 315.68,118.00 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,116.60 315.68,116.60 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,115.21 315.68,115.21 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,113.81 315.68,113.81 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,112.42 315.68,112.42 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,111.02 315.68,111.02 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,109.62 315.68,109.62 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,108.23 315.68,108.23 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,106.83 315.68,106.83 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,105.44 315.68,105.44 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,104.04 315.68,104.04 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,102.64 315.68,102.64 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,101.25 315.68,101.25 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,99.85 315.68,99.85 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,98.46 315.68,98.46 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,97.06 315.68,97.06 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,95.66 315.68,95.66 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,94.27 315.68,94.27 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,92.87 315.68,92.87 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,91.48 315.68,91.48 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,90.08 315.68,90.08 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,88.68 315.68,88.68 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,87.29 315.68,87.29 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,85.89 315.68,85.89 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,84.49 315.68,84.49 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,83.10 315.68,83.10 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,81.70 315.68,81.70 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,80.31 315.68,80.31 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,78.91 315.68,78.91 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,77.51 315.68,77.51 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,76.12 315.68,76.12 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,74.72 315.68,74.72 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,73.33 315.68,73.33 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,71.93 315.68,71.93 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,70.53 315.68,70.53 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,69.14 315.68,69.14 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,67.74 315.68,67.74 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,66.35 315.68,66.35 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,64.95 315.68,64.95 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,63.55 315.68,63.55 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,62.16 315.68,62.16 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,60.76 315.68,60.76 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,59.37 315.68,59.37 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,57.97 315.68,57.97 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,56.57 315.68,56.57 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,55.18 315.68,55.18 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,53.78 315.68,53.78 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,52.39 315.68,52.39 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,50.99 315.68,50.99 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,49.59 315.68,49.59 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,48.20 315.68,48.20 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,46.80 315.68,46.80 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,45.41 315.68,45.41 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,44.01 315.68,44.01 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,42.61 315.68,42.61 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,41.22 315.68,41.22 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,39.82 315.68,39.82 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,38.43 315.68,38.43 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,37.03 315.68,37.03 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,35.63 315.68,35.63 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,34.24 315.68,34.24 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,32.84 315.68,32.84 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,31.45 315.68,31.45 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,30.05 315.68,30.05 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,28.65 315.68,28.65 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,27.26 315.68,27.26 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,25.86 315.68,25.86 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,24.47 315.68,24.47 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,23.07 315.68,23.07 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,21.67 315.68,21.67 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,20.28 315.68,20.28 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,18.88 315.68,18.88 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,17.49 315.68,17.49 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,16.09 315.68,16.09 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,14.69 315.68,14.69 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,13.30 315.68,13.30 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,11.90 315.68,11.90 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,10.51 315.68,10.51 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,9.11 315.68,9.11 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,7.71 315.68,7.71 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='312.84,6.32 315.68,6.32 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='320.34,243.13 320.34,240.29 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='349.32,243.13 349.32,240.29 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='378.31,243.13 378.31,240.29 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<polyline points='407.30,243.13 407.30,240.29 ' style='stroke-width: 1.07; stroke-linecap: butt;' />
-<text x='320.34' y='251.05' text-anchor='middle' style='font-size: 8.00px; font-family: "Arial";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='349.32' y='251.05' text-anchor='middle' style='font-size: 8.00px; font-family: "Arial";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='378.31' y='251.05' text-anchor='middle' style='font-size: 8.00px; font-family: "Arial";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='407.30' y='251.05' text-anchor='middle' style='font-size: 8.00px; font-family: "Arial";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>6</text>
-<text x='366.91' y='266.44' text-anchor='middle' style='font-size: 8.00px; font-family: "Arial";' textLength='58.30px' lengthAdjust='spacingAndGlyphs'>Fold Enrichment</text>
-<text transform='translate(11.21,122.89) rotate(-90)' text-anchor='middle' style='font-size: 8.00px; font-family: "Arial";' textLength='40.05px' lengthAdjust='spacingAndGlyphs'>Description</text>
-<rect x='429.11' y='-13.30' width='69.41' height='153.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-<text x='434.59' y='-2.88' style='font-size: 6.00px; font-family: "Arial";' textLength='16.03px' lengthAdjust='spacingAndGlyphs'>Count</text>
-<rect x='434.59' y='3.23' width='42.94' height='20.71' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-<circle cx='456.06' cy='13.58' r='8.15' style='stroke-width: 0.71; fill: #000000;' />
-<rect x='434.59' y='23.94' width='42.94' height='30.19' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-<circle cx='456.06' cy='39.03' r='11.72' style='stroke-width: 0.71; fill: #000000;' />
-<rect x='434.59' y='54.13' width='42.94' height='37.16' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-<circle cx='456.06' cy='72.70' r='14.34' style='stroke-width: 0.71; fill: #000000;' />
-<rect x='434.59' y='91.28' width='42.94' height='42.94' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-<circle cx='456.06' cy='112.75' r='16.52' style='stroke-width: 0.71; fill: #000000;' />
-<text x='483.01' y='15.73' style='font-size: 6.00px; font-family: "Arial";' textLength='6.69px' lengthAdjust='spacingAndGlyphs'>25</text>
-<text x='483.01' y='41.18' style='font-size: 6.00px; font-family: "Arial";' textLength='6.69px' lengthAdjust='spacingAndGlyphs'>50</text>
-<text x='483.01' y='74.85' style='font-size: 6.00px; font-family: "Arial";' textLength='6.69px' lengthAdjust='spacingAndGlyphs'>75</text>
-<text x='483.01' y='114.90' style='font-size: 6.00px; font-family: "Arial";' textLength='10.03px' lengthAdjust='spacingAndGlyphs'>100</text>
-<rect x='429.11' y='150.66' width='49.09' height='108.40' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-<text x='434.59' y='161.07' style='font-size: 6.00px; font-family: "Arial";' textLength='20.94px' lengthAdjust='spacingAndGlyphs'>P.adjust</text>
-<image width='17.28' height='86.40' x='434.59' y='167.19' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEsCAYAAAACUNnVAAAAq0lEQVQ4ja2QwRXDMAhDPx6jL/sv1jUak4Nf7UDBSeveBBIgwfOxaUGEogINIVC0IVdCATHlmMWKGawrp+KOwNrgpviaPekIDOGidvb7Lc7Lj7rpNZ9yYfPKxIW/aOmNQ0GYMGB48m+9NKqmOdJeei2bCJ9tf5BuWZ5wTt0PvNPpjXQicuB+pZGDjE33aeBlha2tZyUyiHevZqxDVcxEdUg+e/tAAmXvvRfCAV0MraFiOyg3AAAAAElFTkSuQmCC'/>
-<polyline points='448.41,184.67 451.87,184.67 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='448.41,202.02 451.87,202.02 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='448.41,219.36 451.87,219.36 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='448.41,236.70 451.87,236.70 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='438.04,184.67 434.59,184.67 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='438.04,202.02 434.59,202.02 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='438.04,219.36 434.59,219.36 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<polyline points='438.04,236.70 434.59,236.70 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
-<text x='457.35' y='186.82' style='font-size: 6.00px; font-family: "Arial";' textLength='15.38px' lengthAdjust='spacingAndGlyphs'>1e-02</text>
-<text x='457.35' y='204.17' style='font-size: 6.00px; font-family: "Arial";' textLength='15.38px' lengthAdjust='spacingAndGlyphs'>2e-02</text>
-<text x='457.35' y='221.51' style='font-size: 6.00px; font-family: "Arial";' textLength='15.38px' lengthAdjust='spacingAndGlyphs'>3e-02</text>
-<text x='457.35' y='238.85' style='font-size: 6.00px; font-family: "Arial";' textLength='15.38px' lengthAdjust='spacingAndGlyphs'>4e-02</text>
+<g clip-path='url(#cpMC4wMHw1MTguNzR8MC4wMHwyODMuNDY=)'>
+<text x='131.07' y='188.43' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='99.23px' lengthAdjust='spacingAndGlyphs'>regulation of RNA metabolic</text>
+<text x='131.07' y='197.45' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='28.03px' lengthAdjust='spacingAndGlyphs'>process</text>
+<text x='131.07' y='161.02' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='55.19px' lengthAdjust='spacingAndGlyphs'>DNA replication</text>
+<text x='131.07' y='120.08' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='44.06px' lengthAdjust='spacingAndGlyphs'>regulation of</text>
+<text x='131.07' y='129.11' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='119.73px' lengthAdjust='spacingAndGlyphs'>nucleobase-containing compound</text>
+<text x='131.07' y='138.13' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='64.52px' lengthAdjust='spacingAndGlyphs'>metabolic process</text>
+<text x='131.07' y='97.19' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='81.00px' lengthAdjust='spacingAndGlyphs'>chromatin organization</text>
+<text x='131.07' y='65.27' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='83.20px' lengthAdjust='spacingAndGlyphs'>DNA metabolic process</text>
+<text x='131.07' y='33.36' text-anchor='end' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='92.12px' lengthAdjust='spacingAndGlyphs'>chromosome organization</text>
+<polyline points='135.56,209.22 504.57,209.22 ' style='stroke-width: 0.75; stroke: #7A8994; stroke-linecap: butt;' />
+<text x='158.83' y='219.44' text-anchor='middle' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='225.32' y='219.44' text-anchor='middle' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='291.80' y='219.44' text-anchor='middle' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='358.29' y='219.44' text-anchor='middle' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='424.78' y='219.44' text-anchor='middle' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='491.27' y='219.44' text-anchor='middle' style='font-size: 8.00px;fill: #273746; font-family: "Helvetica";' textLength='4.45px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='320.06' y='230.88' text-anchor='middle' style='font-size: 10.00px; font-family: "Helvetica";' textLength='71.70px' lengthAdjust='spacingAndGlyphs'>Fold enrichment</text>
+<text x='142.67' y='260.11' style='font-size: 9.00px; font-family: "Helvetica";' textLength='62.00px' lengthAdjust='spacingAndGlyphs'>Selected genes</text>
+<circle cx='218.29' cy='256.88' r='3.61' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #53747D;' />
+<circle cx='255.53' cy='256.88' r='4.99' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #53747D;' />
+<circle cx='292.98' cy='256.88' r='6.94' style='stroke-width: 0.57; stroke: #FFFFFF; fill: #53747D;' />
+<text x='231.91' y='260.11' style='font-size: 9.00px; font-family: "Helvetica";' textLength='10.00px' lengthAdjust='spacingAndGlyphs'>25</text>
+<text x='269.16' y='260.11' style='font-size: 9.00px; font-family: "Helvetica";' textLength='10.00px' lengthAdjust='spacingAndGlyphs'>50</text>
+<text x='306.80' y='260.11' style='font-size: 9.00px; font-family: "Helvetica";' textLength='15.00px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='348.77' y='262.24' style='font-size: 9.00px; font-family: "Helvetica";' textLength='70.00px' lengthAdjust='spacingAndGlyphs'>-log10 adjusted P</text>
+<image width='73.70' height='8.50' x='423.75' y='248.04' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAABCAYAAABkOJMpAAAApklEQVQ4jZVSSRKAIAyL/5/xPV58WzxY6ZKieIIWshW2/TxIAgQBW0cNgLx3pNa8G7/qjmeFV+8BCF5nGWb31vDvfsxRy60aip1lM+Khi9izNRajx3iUcRYtEnsvcfockm7BqZc1XPbQ4CRPn5HReJOj5q9z0/t5k87TnAth8l9CS7Y4u+Zhwl8TYw9X6T3/q9cuw/nQdrgOjUUz+1X9354aL87jvQvAqWC0aWpqWQAAAABJRU5ErkJggg=='/>
+<polyline points='424.82,253.09 424.82,256.55 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='452.57,253.09 452.57,256.55 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='480.32,253.09 480.32,256.55 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='424.82,251.50 424.82,248.04 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='452.57,251.50 452.57,248.04 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='480.32,251.50 480.32,248.04 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<text x='424.82' y='267.98' text-anchor='middle' style='font-size: 9.00px; font-family: "Helvetica";' textLength='5.00px' lengthAdjust='spacingAndGlyphs'>9</text>
+<text x='452.57' y='267.98' text-anchor='middle' style='font-size: 9.00px; font-family: "Helvetica";' textLength='9.34px' lengthAdjust='spacingAndGlyphs'>11</text>
+<text x='480.32' y='267.98' text-anchor='middle' style='font-size: 9.00px; font-family: "Helvetica";' textLength='10.00px' lengthAdjust='spacingAndGlyphs'>13</text>
 </g>
 </g>
 </svg>

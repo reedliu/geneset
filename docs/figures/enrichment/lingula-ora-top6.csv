@@ -1,0 +1,7 @@
+"GO","Description","FoldEnrich","Count","p.adjust"
+"GO:0051276","chromosome organization",3.05623678646934,60,5.94765152082533e-15
+"GO:0006259","DNA metabolic process",3.39418604651163,42,1.29846584120733e-11
+"GO:0006325","chromatin organization",3.33014480035103,42,1.94106162365465e-11
+"GO:0019219","regulation of nucleobase-containing compound metabolic process",1.85959743732028,102,4.196929171946e-11
+"GO:0006260","DNA replication",5.6031007751938,20,5.57209961144025e-10
+"GO:0051252","regulation of RNA metabolic process",1.85220985341122,93,1.17061765824703e-09
