@@ -366,7 +366,16 @@ head(sets$geneset, 3)
 
 > How can I use GO enrichment if my species or assembly is missing from the catalog?
 
-Start with a gene-to-GO table for your own reference. The steps below take that table into genekitr. *Lingula anatina* v3.0 is a worked example. The downloadable ZIP contains annotations for that specific reference and uses protein IDs such as `g12450.t1`. It is useful for practising the workflow or working with that same reference and ID type.
+Start with a gene-to-GO table for your own reference. For GO enrichment alone, the two columns are enough to prepare an RDS that goes straight into genekitr. *Lingula anatina* v3.0 is a worked example. The downloadable ZIP contains annotations for that specific reference and uses protein IDs such as `g12450.t1`. It is useful for practising the workflow or working with that same reference and ID type. [Compare with AnnotationForge](#custom-go-annotationforge)
+
+<figure class="analysis-figure">
+<a href="figures/enrichment/custom-go-workflow.svg"><img src="figures/enrichment/custom-go-workflow.svg" alt="Two routes from gene-to-GO assignments. Save an RDS for genekitr enrichment, or supply evidence codes and build an OrgDb for AnnotationDbi."></a>
+<figcaption>From the same kind of GO assignment to two different outputs. The direct route uses your existing feature IDs. The GO-aware OrgDb route adds evidence codes and package setup.</figcaption>
+</figure>
+
+::: {.figure-files}
+[PDF](figures/enrichment/custom-go-workflow.pdf) · [Editable SVG](figures/enrichment/custom-go-workflow.svg)
+:::
 
 ### Find your reference and check the IDs {#custom-go-reference}
 
@@ -446,6 +455,15 @@ Use the same code with `ontology <- "CC"` or `ontology <- "MF"` to make another 
 
 **Worked example.** Starting from the authors' eggNOG file with GO.db 3.23.1, the code produced 13,868 BP terms and 1,428,001 protein-to-term pairs for 14,947 proteins. For example, `GO:0000001` is *mitochondrion inheritance* and includes the three proteins shown in the TSV example.
 
+<figure class="analysis-figure">
+<a href="figures/enrichment/lingula-go-coverage.svg"><img src="figures/enrichment/lingula-go-coverage.svg" alt="Direct GO coverage of 29,458 Lingula proteins. BP 50.7%, CC 50.1%, MF 45.3%."></a>
+<figcaption>Coverage in the Lingula v3.0 reference. Each bar counts proteins with at least one direct GO term in that ontology. A protein can appear in several bars.</figcaption>
+</figure>
+
+::: {.figure-files}
+[PDF](figures/enrichment/lingula-go-coverage.pdf) · [SVG](figures/enrichment/lingula-go-coverage.svg) · [600 dpi TIFF](figures/enrichment/lingula-go-coverage.tiff) · [Source data](figures/enrichment/lingula-go-coverage.csv) · [R code](figures/enrichment/plot-lingula-coverage.R)
+:::
+
 ### Check the IDs and run enrichment {#custom-go-enrichment}
 
 Use a differential expression table with one row per tested feature and a `gene_id` column in the same ID system as your TSV. The example selects genes with adjusted P < 0.05 and negative log2 fold change. The background contains all tested features, before selecting downregulated genes. Use the test status from your differential expression tool. In this example, a non-missing raw P value marks a tested row.
@@ -495,13 +513,21 @@ The ZIP resolves some older GO aliases to current IDs. Its BP collection has 13,
 
 </details>
 
-### How this relates to AnnotationForge {#custom-go-annotationforge}
+### Which route is easier for your task? {#custom-go-annotationforge}
 
-Both workflows can start from the same GO assignments. Choose the result based on what your analysis expects.
+**For GO enrichment with your own protein or transcript IDs, the direct route is shorter.** Prepare a two-column table, select the GO ontology, then save and reuse the RDS with genekitr. AnnotationForge is useful when several analyses need to query a shared, installable organism database.
 
-| Output | Use it when | What you supply |
+| Decision | Direct route in this guide | AnnotationForge |
 | --- | --- | --- |
-| GO collection from this guide | You want gene-set members and term names for genekitr ORA or GSEA. | Feature IDs and GO IDs. The example uses direct assignments. |
-| AnnotationForge `OrgDb` package | You want an installable organism database for `AnnotationDbi::select()`, ID conversion or functions that take an `OrgDb`. | Tables with a common gene key (`GID`). For `goTable`, supply `GID`, `GO` and their evidence codes (`EVIDENCE`). AnnotationForge also builds ancestor-aware fields such as `GOALL`. |
+| What do I need? | Feature IDs and GO IDs. | A common key (`GID`) across tables and organism/package metadata. GO-aware processing also needs `EVIDENCE` alongside `GID` and `GO`. |
+| What do I receive? | An RDS with term-to-feature pairs and labels, ready for genekitr. | An installable `OrgDb` for `AnnotationDbi::select()` and functions that use an organism database. |
+| How do I use it again? | Read the saved RDS and pass it to ORA or GSEA. | Install the built package, query the desired IDs and fields, then pass the relevant assignments to enrichment. The GO-aware build also provides ancestor terms through `GOALL`. |
 
-If you already have an OrgDb, query its direct `GO` assignments with the key type used by your experiment and use those two columns for the gene-to-GO TSV. If your analysis calls for an OrgDb, use AnnotationForge's package-building workflow and retain the evidence codes from your source. [AnnotationForge official tutorial](https://bioconductor.org/packages/3.24/bioc/vignettes/AnnotationForge/inst/doc/MakingNewOrganismPackages.html)
+<details>
+<summary>See what happened when we tried both routes</summary>
+
+We tested 200 proteins and **21,188 direct BP assignments** from the same Lingula source. The standard AnnotationForge `goTable` build requested an `EVIDENCE` column, which the authors' eggNOG file does not supply. A general OrgDb table built without `goTable` returned all 21,188 pairs through `AnnotationDbi::select()`. On AnnotationForge's supplied zebra finch data, which include evidence codes, the GO-aware build exposed `GOALL` and `EVIDENCEALL`. [AnnotationForge official tutorial](https://bioconductor.org/packages/3.24/bioc/vignettes/AnnotationForge/inst/doc/MakingNewOrganismPackages.html)
+
+</details>
+
+If you already have an OrgDb, query its direct `GO` assignments with the key type used in your experiment and use those columns for the gene-to-GO TSV.

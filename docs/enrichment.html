@@ -390,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#open-custom-go-bundle" id="toc-open-custom-go-bundle" class="nav-link" data-scroll-target="#open-custom-go-bundle"><span class="header-section-number">3.7.3</span> Create a GO collection for enrichment</a></li>
   <li><a href="#custom-go-enrichment" id="toc-custom-go-enrichment" class="nav-link" data-scroll-target="#custom-go-enrichment"><span class="header-section-number">3.7.4</span> Check the IDs and run enrichment</a></li>
   <li><a href="#pin-custom-go-bundle" id="toc-pin-custom-go-bundle" class="nav-link" data-scroll-target="#pin-custom-go-bundle"><span class="header-section-number">3.7.5</span> Try the prebuilt Lingula example</a></li>
-  <li><a href="#custom-go-annotationforge" id="toc-custom-go-annotationforge" class="nav-link" data-scroll-target="#custom-go-annotationforge"><span class="header-section-number">3.7.6</span> How this relates to AnnotationForge</a></li>
+  <li><a href="#custom-go-annotationforge" id="toc-custom-go-annotationforge" class="nav-link" data-scroll-target="#custom-go-annotationforge"><span class="header-section-number">3.7.6</span> Which route is easier for your task?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -732,7 +732,16 @@ Further reading
 <blockquote class="blockquote">
 <p>How can I use GO enrichment if my species or assembly is missing from the catalog?</p>
 </blockquote>
-<p>Start with a gene-to-GO table for your own reference. The steps below take that table into genekitr. <em>Lingula anatina</em> v3.0 is a worked example. The downloadable ZIP contains annotations for that specific reference and uses protein IDs such as <code>g12450.t1</code>. It is useful for practising the workflow or working with that same reference and ID type.</p>
+<p>Start with a gene-to-GO table for your own reference. For GO enrichment alone, the two columns are enough to prepare an RDS that goes straight into genekitr. <em>Lingula anatina</em> v3.0 is a worked example. The downloadable ZIP contains annotations for that specific reference and uses protein IDs such as <code>g12450.t1</code>. It is useful for practising the workflow or working with that same reference and ID type. <a href="#custom-go-annotationforge">Compare with AnnotationForge</a></p>
+<figure class="analysis-figure figure">
+<a href="figures/enrichment/custom-go-workflow.svg"><img src="figures/enrichment/custom-go-workflow.svg" alt="Two routes from gene-to-GO assignments. Save an RDS for genekitr enrichment, or supply evidence codes and build an OrgDb for AnnotationDbi." class="figure-img"></a>
+<figcaption>
+From the same kind of GO assignment to two different outputs. The direct route uses your existing feature IDs. The GO-aware OrgDb route adds evidence codes and package setup.
+</figcaption>
+</figure>
+<div class="figure-files">
+<p><a href="figures/enrichment/custom-go-workflow.pdf">PDF</a> · <a href="figures/enrichment/custom-go-workflow.svg">Editable SVG</a></p>
+</div>
 <section id="custom-go-reference" class="level3" data-number="3.7.1">
 <h3 data-number="3.7.1" class="anchored" data-anchor-id="custom-go-reference"><span class="header-section-number">3.7.1</span> Find your reference and check the IDs</h3>
 <p>Find the species in NCBI Datasets or in the study that produced the reference. Record its scientific name and the assembly or annotation release used in your differential expression analysis. If you need to predict GO terms, download the matching predicted protein FASTA. If your analysis uses gene IDs and the FASTA uses protein or transcript IDs, obtain the mapping from the same release, for example from the GFF3 or GTF annotation. Use that mapping to put each GO assignment on the IDs used by your analysis. <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/">NCBI Datasets</a></p>
@@ -787,6 +796,15 @@ g24290.t1    GO:0000001</code></pre>
 <span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(go, <span class="fu">paste0</span>(<span class="st">"go-"</span>, go<span class="sc">$</span>type, <span class="st">".rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Use the same code with <code>ontology &lt;- "CC"</code> or <code>ontology &lt;- "MF"</code> to make another collection. Keep the input TSV, reference release, annotation tool version and the result of <code>packageVersion("GO.db")</code> with your analysis.</p>
 <p><strong>Worked example.</strong> Starting from the authors’ eggNOG file with GO.db 3.23.1, the code produced 13,868 BP terms and 1,428,001 protein-to-term pairs for 14,947 proteins. For example, <code>GO:0000001</code> is <em>mitochondrion inheritance</em> and includes the three proteins shown in the TSV example.</p>
+<figure class="analysis-figure figure">
+<a href="figures/enrichment/lingula-go-coverage.svg"><img src="figures/enrichment/lingula-go-coverage.svg" alt="Direct GO coverage of 29,458 Lingula proteins. BP 50.7%, CC 50.1%, MF 45.3%." class="figure-img"></a>
+<figcaption>
+Coverage in the Lingula v3.0 reference. Each bar counts proteins with at least one direct GO term in that ontology. A protein can appear in several bars.
+</figcaption>
+</figure>
+<div class="figure-files">
+<p><a href="figures/enrichment/lingula-go-coverage.pdf">PDF</a> · <a href="figures/enrichment/lingula-go-coverage.svg">SVG</a> · <a href="figures/enrichment/lingula-go-coverage.tiff">600 dpi TIFF</a> · <a href="figures/enrichment/lingula-go-coverage.csv">Source data</a> · <a href="figures/enrichment/plot-lingula-coverage.R">R code</a></p>
+</div>
 </section>
 <section id="custom-go-enrichment" class="level3" data-number="3.7.4">
 <h3 data-number="3.7.4" class="anchored" data-anchor-id="custom-go-enrichment"><span class="header-section-number">3.7.4</span> Check the IDs and run enrichment</h3>
@@ -826,8 +844,8 @@ Open the prebuilt Lingula v3.0 ZIP and check its release
 </details>
 </section>
 <section id="custom-go-annotationforge" class="level3" data-number="3.7.6">
-<h3 data-number="3.7.6" class="anchored" data-anchor-id="custom-go-annotationforge"><span class="header-section-number">3.7.6</span> How this relates to AnnotationForge</h3>
-<p>Both workflows can start from the same GO assignments. Choose the result based on what your analysis expects.</p>
+<h3 data-number="3.7.6" class="anchored" data-anchor-id="custom-go-annotationforge"><span class="header-section-number">3.7.6</span> Which route is easier for your task?</h3>
+<p><strong>For GO enrichment with your own protein or transcript IDs, the direct route is shorter.</strong> Prepare a two-column table, select the GO ontology, then save and reuse the RDS with genekitr. AnnotationForge is useful when several analyses need to query a shared, installable organism database.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -836,25 +854,36 @@ Open the prebuilt Lingula v3.0 ZIP and check its release
 </colgroup>
 <thead>
 <tr class="header">
-<th>Output</th>
-<th>Use it when</th>
-<th>What you supply</th>
+<th>Decision</th>
+<th>Direct route in this guide</th>
+<th>AnnotationForge</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>GO collection from this guide</td>
-<td>You want gene-set members and term names for genekitr ORA or GSEA.</td>
-<td>Feature IDs and GO IDs. The example uses direct assignments.</td>
+<td>What do I need?</td>
+<td>Feature IDs and GO IDs.</td>
+<td>A common key (<code>GID</code>) across tables and organism/package metadata. GO-aware processing also needs <code>EVIDENCE</code> alongside <code>GID</code> and <code>GO</code>.</td>
 </tr>
 <tr class="even">
-<td>AnnotationForge <code>OrgDb</code> package</td>
-<td>You want an installable organism database for <code>AnnotationDbi::select()</code>, ID conversion or functions that take an <code>OrgDb</code>.</td>
-<td>Tables with a common gene key (<code>GID</code>). For <code>goTable</code>, supply <code>GID</code>, <code>GO</code> and their evidence codes (<code>EVIDENCE</code>). AnnotationForge also builds ancestor-aware fields such as <code>GOALL</code>.</td>
+<td>What do I receive?</td>
+<td>An RDS with term-to-feature pairs and labels, ready for genekitr.</td>
+<td>An installable <code>OrgDb</code> for <code>AnnotationDbi::select()</code> and functions that use an organism database.</td>
+</tr>
+<tr class="odd">
+<td>How do I use it again?</td>
+<td>Read the saved RDS and pass it to ORA or GSEA.</td>
+<td>Install the built package, query the desired IDs and fields, then pass the relevant assignments to enrichment. The GO-aware build also provides ancestor terms through <code>GOALL</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>If you already have an OrgDb, query its direct <code>GO</code> assignments with the key type used by your experiment and use those two columns for the gene-to-GO TSV. If your analysis calls for an OrgDb, use AnnotationForge’s package-building workflow and retain the evidence codes from your source. <a href="https://bioconductor.org/packages/3.24/bioc/vignettes/AnnotationForge/inst/doc/MakingNewOrganismPackages.html">AnnotationForge official tutorial</a></p>
+<details>
+<summary>
+See what happened when we tried both routes
+</summary>
+<p>We tested 200 proteins and <strong>21,188 direct BP assignments</strong> from the same Lingula source. The standard AnnotationForge <code>goTable</code> build requested an <code>EVIDENCE</code> column, which the authors’ eggNOG file does not supply. A general OrgDb table built without <code>goTable</code> returned all 21,188 pairs through <code>AnnotationDbi::select()</code>. On AnnotationForge’s supplied zebra finch data, which include evidence codes, the GO-aware build exposed <code>GOALL</code> and <code>EVIDENCEALL</code>. <a href="https://bioconductor.org/packages/3.24/bioc/vignettes/AnnotationForge/inst/doc/MakingNewOrganismPackages.html">AnnotationForge official tutorial</a></p>
+</details>
+<p>If you already have an OrgDb, query its direct <code>GO</code> assignments with the key type used in your experiment and use those columns for the gene-to-GO TSV.</p>
 
 
 </section>

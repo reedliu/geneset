@@ -19,3 +19,12 @@ Rscript docs/figures/enrichment/figure-code.R docs/figures/enrichment output
 ```
 
 The figures are 183 mm wide and 105 mm tall. The PDF and SVG retain text and vector marks. PNG and TIFF exports are 600 dpi.
+
+
+## Custom GO figures
+
+The workflow schematic and the Lingula coverage plot were drafted with Claude Painter and checked against the guide and its source tables. The SVG of the schematic is editable. The coverage plot counts proteins with at least one exactly matched direct GO term per ontology in the Lingula v3.0 reference. Ontology memberships overlap. [Proteome and eggNOG assignments](https://doi.org/10.5281/zenodo.16916709)
+
+```sh
+Rscript docs/figures/enrichment/plot-lingula-coverage.R docs/figures/enrichment/lingula-go-coverage.csv output
+```

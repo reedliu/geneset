@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='518.74pt' height='181.42pt' viewBox='0 0 518.74 181.42'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1MTguNzR8MC4wMHwxODEuNDI='>
+    <rect x='0.00' y='0.00' width='518.74' height='181.42' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1MTguNzR8MC4wMHwxODEuNDI=)'>
+<rect x='0.00' y='0.000000000000028' width='518.74' height='181.42' style='stroke-width: 0.87; stroke: none; fill: #FFFFFF;' />
+<rect x='117.21' y='14.17' width='316.49' height='119.74' style='stroke-width: 0.87; stroke: none; fill: #FFFFFF;' />
+<rect x='117.21' y='21.66' width='316.49' height='29.94' style='stroke-width: 0.87; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E7EBEC;' />
+<rect x='117.21' y='59.08' width='316.49' height='29.94' style='stroke-width: 0.87; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E7EBEC;' />
+<rect x='117.21' y='96.50' width='316.49' height='29.94' style='stroke-width: 0.87; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E7EBEC;' />
+<rect x='117.21' y='21.66' width='160.59' height='29.94' style='stroke-width: 0.87; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F7A78;' />
+<rect x='117.21' y='59.08' width='158.71' height='29.94' style='stroke-width: 0.87; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F7A78;' />
+<rect x='117.21' y='96.50' width='143.23' height='29.94' style='stroke-width: 0.87; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F7A78;' />
+<text x='443.20' y='39.85' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='61.50px' lengthAdjust='spacingAndGlyphs'>14,947 (50.7%)</text>
+<text x='443.20' y='77.27' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='61.50px' lengthAdjust='spacingAndGlyphs'>14,772 (50.1%)</text>
+<text x='443.20' y='114.69' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='61.50px' lengthAdjust='spacingAndGlyphs'>13,331 (45.3%)</text>
+<text x='113.17' y='114.69' text-anchor='end' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='94.50px' lengthAdjust='spacingAndGlyphs'>Molecular function (MF)</text>
+<text x='113.17' y='77.27' text-anchor='end' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='99.00px' lengthAdjust='spacingAndGlyphs'>Cellular component (CC)</text>
+<text x='113.17' y='39.85' text-anchor='end' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='93.00px' lengthAdjust='spacingAndGlyphs'>Biological process (BP)</text>
+<polyline points='117.21,133.91 433.70,133.91 ' style='stroke-width: 0.75; stroke: #28373C; stroke-linecap: butt;' />
+<polyline points='117.21,138.17 117.21,133.91 ' style='stroke-width: 0.75; stroke: #28373C; stroke-linecap: butt;' />
+<polyline points='196.33,138.17 196.33,133.91 ' style='stroke-width: 0.75; stroke: #28373C; stroke-linecap: butt;' />
+<polyline points='275.45,138.17 275.45,133.91 ' style='stroke-width: 0.75; stroke: #28373C; stroke-linecap: butt;' />
+<polyline points='354.58,138.17 354.58,133.91 ' style='stroke-width: 0.75; stroke: #28373C; stroke-linecap: butt;' />
+<polyline points='433.70,138.17 433.70,133.91 ' style='stroke-width: 0.75; stroke: #28373C; stroke-linecap: butt;' />
+<text x='117.21' y='148.66' text-anchor='middle' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='13.00px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='196.33' y='148.66' text-anchor='middle' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='18.00px' lengthAdjust='spacingAndGlyphs'>25%</text>
+<text x='275.45' y='148.66' text-anchor='middle' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='18.00px' lengthAdjust='spacingAndGlyphs'>50%</text>
+<text x='354.58' y='148.66' text-anchor='middle' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='18.00px' lengthAdjust='spacingAndGlyphs'>75%</text>
+<text x='433.70' y='148.66' text-anchor='middle' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='23.00px' lengthAdjust='spacingAndGlyphs'>100%</text>
+<text x='136.09' y='163.26' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='51.50px' lengthAdjust='spacingAndGlyphs'>Share of the </text>
+<text x='187.59' y='163.26' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='27.50px' lengthAdjust='spacingAndGlyphs'>29,458</text>
+<text x='215.09' y='163.26' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='61.50px' lengthAdjust='spacingAndGlyphs'> proteins in the </text>
+<text x='276.59' y='163.26' style='font-size: 9.00px; font-style: italic;fill: #28373C; font-family: "Helvetica";' textLength='61.00px' lengthAdjust='spacingAndGlyphs'>Lingula anatina</text>
+<text x='338.32' y='163.26' style='font-size: 9.00px;fill: #28373C; font-family: "Helvetica";' textLength='76.50px' lengthAdjust='spacingAndGlyphs'> v3.0 reference (%)</text>
+</g>
+</g>
+</svg>

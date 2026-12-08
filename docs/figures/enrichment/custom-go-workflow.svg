@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183mm" height="97mm" viewBox="0 0 732 388" font-family="Helvetica, Arial, sans-serif">
+<title>Two routes from gene-to-GO assignments</title>
+<desc>Geneset prepares an RDS for genekitr enrichment. AnnotationForge builds an OrgDb for querying organism annotations.</desc>
+<rect width="732" height="388" fill="#FFFFFF"/>
+<rect x="241" y="24" width="250" height="36" rx="4" fill="#FFFFFF" stroke="#17252B" stroke-width="1.6"/>
+<text x="366" y="47" font-size="18" font-weight="700" text-anchor="middle" fill="#17252B">Gene-to-GO assignments</text>
+<g fill="none" stroke-width="1.6" stroke-linejoin="round">
+<path d="M300 60V78H175V90" stroke="#1F7A78"/>
+<path d="M432 60V78H557V90" stroke="#5B7287"/>
+<path d="M175 134V148" stroke="#1F7A78"/>
+<path d="M175 192V206" stroke="#1F7A78"/>
+<path d="M175 250V264" stroke="#1F7A78"/>
+<path d="M557 134V148" stroke="#5B7287"/>
+<path d="M557 192V206" stroke="#5B7287"/>
+<path d="M557 250V264" stroke="#5B7287"/>
+<path d="M557 318V332" stroke="#5B7287"/>
+</g>
+<g stroke="none">
+<path d="M170.500 88L175 96L179.500 88Z" fill="#1F7A78"/>
+<path d="M170.500 146L175 154L179.500 146Z" fill="#1F7A78"/>
+<path d="M170.500 204L175 212L179.500 204Z" fill="#1F7A78"/>
+<path d="M170.500 262L175 270L179.500 262Z" fill="#1F7A78"/>
+<path d="M552.500 88L557 96L561.500 88Z" fill="#5B7287"/>
+<path d="M552.500 146L557 154L561.500 146Z" fill="#5B7287"/>
+<path d="M552.500 204L557 212L561.500 204Z" fill="#5B7287"/>
+<path d="M552.500 262L557 270L561.500 262Z" fill="#5B7287"/>
+<path d="M552.500 330L557 338L561.500 330Z" fill="#5B7287"/>
+</g>
+<g stroke-width="1.5">
+<rect x="65" y="96" width="220" height="38" rx="5" fill="#B7DDD8" stroke="#1F7A78"/>
+<rect x="65" y="154" width="220" height="38" rx="5" fill="#E3F2F0" stroke="#1F7A78"/>
+<rect x="65" y="212" width="220" height="38" rx="5" fill="#E3F2F0" stroke="#1F7A78"/>
+<rect x="65" y="270" width="220" height="48" rx="5" fill="#E3F2F0" stroke="#1F7A78"/>
+<rect x="447" y="96" width="220" height="38" rx="5" fill="#C9D6E2" stroke="#5B7287"/>
+<rect x="447" y="154" width="220" height="38" rx="5" fill="#E8EEF4" stroke="#5B7287"/>
+<rect x="447" y="212" width="220" height="38" rx="5" fill="#E8EEF4" stroke="#5B7287"/>
+<rect x="447" y="270" width="220" height="48" rx="5" fill="#E8EEF4" stroke="#5B7287"/>
+<rect x="447" y="338" width="220" height="30" rx="5" fill="#FFFFFF" stroke="#5B7287"/>
+</g>
+<g font-size="17" text-anchor="middle" fill="#17252B">
+<text x="175" y="120" font-weight="700">GO enrichment</text>
+<text x="175" y="178">Feature IDs and GO IDs</text>
+<text x="175" y="236">Save RDS</text>
+<text x="175" y="290">Run ORA or GSEA</text>
+<text x="557" y="120" font-weight="700">Organism annotation</text>
+<text x="557" y="178">GID, GO and EVIDENCE</text>
+<text x="557" y="236">Build and install OrgDb</text>
+<text x="557" y="290">Query annotations</text>
+<text x="557" y="358" font-size="15">ID mapping and GOALL</text>
+</g>
+<g font-size="15" fill="#4A5A63" text-anchor="middle">
+<text x="175" y="308">genekitr</text>
+<text x="557" y="308">AnnotationDbi</text>
+</g>
+</svg>
