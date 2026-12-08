@@ -555,12 +555,12 @@ genekitr::plotEnrich(top, plot_type = "dot")
 The ORA uses the 267 downregulated features and all 2,486 tested features as the submitted background. Of the tested features, 1,807 occur in the BP annotation. The plot shows the six terms with the smallest adjusted P values. DNA replication has 20 selected members and 5.60-fold enrichment.
 
 <figure class="analysis-figure">
-<a href="figures/enrichment/lingula-ora.svg?v=top6"><img src="figures/enrichment/lingula-ora.svg?v=top6" alt="Six GO terms ranked by adjusted P. DNA replication has 5.60-fold enrichment and 20 selected members."></a>
-<figcaption>Point area shows the number of selected genes. Darker points mark smaller adjusted P values. The dashed line marks onefold enrichment.</figcaption>
+<a href="figures/enrichment/lingula-ora.svg?v=results"><img src="figures/enrichment/lingula-ora.svg?v=results" alt="Six GO terms ranked by adjusted P. DNA replication has 5.60-fold enrichment and 20 selected members."></a>
+<figcaption>Terms are ordered by Benjamini–Hochberg adjusted P. The right columns give the number of selected genes in each term and its adjusted P value. The diamond marks DNA replication, the term explored in the GSEA example.</figcaption>
 </figure>
 
 ::: {.figure-files}
-[PDF](figures/enrichment/lingula-ora.pdf) · [Source data](figures/enrichment/lingula-ora-top6.csv) · [Figure code](figures/enrichment/plot-lingula-ora.R)
+[PDF](figures/enrichment/lingula-ora.pdf) · [600 dpi TIFF](figures/enrichment/lingula-ora.tiff) · [Source data](figures/enrichment/lingula-ora-top6.csv) · [Figure code](figures/enrichment/plot-lingula-ora.R)
 :::
 
 <details>

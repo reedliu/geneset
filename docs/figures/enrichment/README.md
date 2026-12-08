@@ -30,9 +30,9 @@ Rscript docs/figures/enrichment/plot-lingula-coverage.R docs/figures/enrichment/
 ```
 
 
-## Lingula ORA dot plot
+## Lingula ORA results
 
-The source table contains the six smallest Benjamini–Hochberg adjusted P values from the BP ORA. Point position is fold enrichment, point area represents selected members, and colour represents the adjusted P value on a negative log scale. The dashed reference marks fold enrichment of 1. [Lingula workflow and inputs](https://reedliu.github.io/geneset/enrichment.html#custom-go)
+The source table contains the six smallest Benjamini–Hochberg adjusted P values from the BP ORA. Point position shows fold enrichment. The dashed reference marks fold enrichment of 1. The right columns report the hit count and adjusted P value. The diamond highlights DNA replication, the term explored in the GSEA example. Claude Painter drafted the layout, which was rendered in R from the published source table. [Lingula workflow and inputs](https://reedliu.github.io/geneset/enrichment.html#custom-go)
 
 ```sh
 Rscript docs/figures/enrichment/plot-lingula-ora.R docs/figures/enrichment/lingula-ora-top6.csv output
