@@ -1,5 +1,6 @@
 """Prepare shared guide chapters and local assets for Quarto."""
 
+from hashlib import sha256
 from pathlib import Path
 import re
 from shutil import copyfile, copytree
@@ -8,6 +9,7 @@ from shutil import copyfile, copytree
 project = Path(__file__).resolve().parent
 repo = project.parent
 book = repo / "book"
+figure_assets = repo / "docs" / "figures" / "enrichment"
 sources = {
     "look-up": "index.Rmd",
     "libraries": "03-libraries.Rmd",
@@ -82,7 +84,8 @@ def analysis_figures(body):
             "Fold enrichment for eight WikiPathways terms. The diamond marks DNA replication.",
             "The eight pathways with the smallest adjusted P values. Fold enrichment "
             "compares the fraction of selected genes in a pathway with the corresponding "
-            "background fraction. The Hits column shows the number of selected genes.",
+            "background fraction. The dashed line marks a ratio of 1. DNA replication "
+            "contains 23 of 262 annotated selected genes and 41 of 7,983 annotated background genes.",
             {"Source data": "ora-source.csv"},
         ),
         (
@@ -100,9 +103,11 @@ def analysis_figures(body):
         files.update(data_files)
         files["R script"] = "figure-code.R"
         links = " · ".join(f"[{label}]({path}{file})" for label, file in files.items())
+        svg = files["SVG"]
+        revision = sha256((figure_assets / svg).read_bytes()).hexdigest()[:8]
         figure = (
             f'<figure class="analysis-figure">\n'
-            f'<img src="{path}{name}.svg" alt="{alt}">\n'
+            f'<img src="{path}{svg}?v={revision}" alt="{alt}">\n'
             f"<figcaption>Figure {number}. {caption}</figcaption>\n</figure>\n\n"
             '::: {.figure-files}\n' + links + '\n:::\n\n'
         )
@@ -132,7 +137,6 @@ for page, body in chapters.items():
     (generated / f"{page}.md").write_text(body, encoding="utf-8")
 
 copyfile(book / "library-coverage.css", project / "quarto-coverage.css")
+copyfile(repo / "docs" / "geneset-hex.svg", project / "geneset-hex.svg")
 copytree(repo / "docs" / "downloads", project / "downloads", dirs_exist_ok=True)
-figures = project / "figures" / "enrichment"
-copytree(repo / "book-starlight" / "public" / "figures", figures, dirs_exist_ok=True)
-copyfile(repo / "book-starlight" / "figures.R", figures / "figure-code.R")
+copytree(figure_assets, project / "figures" / "enrichment", dirs_exist_ok=True)

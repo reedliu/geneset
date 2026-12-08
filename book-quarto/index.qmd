@@ -1,16 +1,17 @@
 # Preface {.unnumbered}
 
-Use geneset to find the genes in a pathway, choose a collection for your organism and keep the data release with your results.
+A gene set brings together genes that share a pathway, function or other annotation. The geneset R package gives you a consistent way to find these sets across databases and organisms and keep track of the release you used.
 
-## Read the guide {#find-a-function .unnumbered}
+## About this guide {.unnumbered}
 
-1. [Look up a pathway](look-up.qmd) · Install geneset, retrieve human DNA replication genes and reuse the same database release.
-2. [Browse the gene-set catalog](libraries.qmd) · Check organism coverage, gene IDs and the R function for each database.
-3. [Analyze a real dataset](enrichment.qmd) · Follow the same pathway through ORA and GSEA in a melanoma drug-response study.
+This guide is for researchers who want to choose gene sets for their data or use them with genekitr. The worked example follows DNA replication in a melanoma drug-response study through over-representation analysis and ranked enrichment. A separate walkthrough covers GO annotations for a species outside the catalog.
 
-## Work with your own species {.unnumbered}
+## Find your starting point {#find-a-function .unnumbered}
 
-If your species has its own functional annotation, follow the *Lingula anatina* example from reference files to a GO bundle that genekitr can use. [Open the custom GO walkthrough](enrichment.qmd#custom-go)
+- [Look up a pathway](look-up.qmd)
+- [Browse databases and organism coverage](libraries.qmd)
+- [Follow the enrichment case study](enrichment.qmd)
+- [Work with GO annotations for your own species](enrichment.qmd#custom-go)
 
 ```{=html}
 <script>

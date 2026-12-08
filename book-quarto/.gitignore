@@ -3,6 +3,7 @@
 /_chapters/
 /quarto-coverage.css
 /downloads/
+/geneset-hex.svg
 /figures/
 
 **/*.quarto_ipynb

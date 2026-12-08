@@ -2,18 +2,21 @@ project:
   type: book
   output-dir: _book
   resources:
+    - geneset-hex.svg
     - downloads/
     - figures/enrichment/
 
 book:
-  title: "geneset User Guide"
+  title: "Geneset User Guide"
   author: "Yunze Liu"
-  description: "Find gene sets, reuse an annotation release and run enrichment in R."
+  description: "An R guide to gene-set collections and reproducible enrichment analysis."
   site-url: https://reedliu.github.io/geneset/
   repo-url: https://github.com/reedliu/geneset
   search: true
   sidebar:
     style: floating
+    logo: geneset-hex.svg
+    logo-alt: Geneset hex logo
   chapters:
     - index.qmd
     - look-up.qmd

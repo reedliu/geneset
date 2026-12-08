@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Find gene sets, reuse an annotation release and run enrichment in R.">
+<meta name="description" content="An R guide to gene-set collections and reproducible enrichment analysis.">
 
-<title>3&nbsp; Analyze a real dataset – geneset User Guide</title>
+<title>3&nbsp; Analyze a real dataset – Geneset User Guide</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -304,9 +304,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./geneset-hex.svg" alt="Geneset hex logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./geneset-hex.svg" alt="Geneset hex logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">geneset User Guide</a>
+      <a href="./">Geneset User Guide</a>
         <div class="sidebar-tools-main">
     <a href="https://github.com/reedliu/geneset" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -558,9 +562,9 @@ Install packages for this example
 <section id="plot-the-ora-results" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="plot-the-ora-results"><span class="header-section-number">3.2.1</span> Read the ORA results</h3>
 <figure class="analysis-figure figure">
-<img src="figures/enrichment/ora-pathways.svg" alt="Fold enrichment for eight WikiPathways terms. The diamond marks DNA replication." class="figure-img">
+<img src="figures/enrichment/ora-pathways.svg?v=0e4504cc" alt="Fold enrichment for eight WikiPathways terms. The diamond marks DNA replication." class="figure-img">
 <figcaption>
-Figure 1. The eight pathways with the smallest adjusted P values. Fold enrichment compares the fraction of selected genes in a pathway with the corresponding background fraction. The Hits column shows the number of selected genes.
+Figure 1. The eight pathways with the smallest adjusted P values. Fold enrichment compares the fraction of selected genes in a pathway with the corresponding background fraction. The dashed line marks a ratio of 1. DNA replication contains 23 of 262 annotated selected genes and 41 of 7,983 annotated background genes.
 </figcaption>
 </figure>
 <div class="figure-files">
@@ -611,7 +615,7 @@ Figure 1. The eight pathways with the smallest adjusted P values. Fold enrichmen
 <section id="inspect-the-dna-replication-enrichment-curve" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="inspect-the-dna-replication-enrichment-curve"><span class="header-section-number">3.3.1</span> Read the GSEA curve</h3>
 <figure class="analysis-figure figure">
-<img src="figures/enrichment/gsea-dna-replication.svg" alt="Running enrichment score for DNA replication. The minimum and CDK2 are marked." class="figure-img">
+<img src="figures/enrichment/gsea-dna-replication.svg?v=a05a1228" alt="Running enrichment score for DNA replication. The minimum and CDK2 are marked." class="figure-img">
 <figcaption>
 Figure 2. Ticks mark the 41 DNA replication genes in the ranking. The dot marks the minimum running score and the triangle marks CDK2. The normalized enrichment score is −2.74.
 </figcaption>

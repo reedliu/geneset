@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Yunze Liu">
-<meta name="description" content="Find gene sets, reuse an annotation release and run enrichment in R.">
+<meta name="description" content="An R guide to gene-set collections and reproducible enrichment analysis.">
 
-<title>geneset User Guide</title>
+<title>Geneset User Guide</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -270,9 +270,13 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./geneset-hex.svg" alt="Geneset hex logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./geneset-hex.svg" alt="Geneset hex logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">geneset User Guide</a>
+      <a href="./">Geneset User Guide</a>
         <div class="sidebar-tools-main">
     <a href="https://github.com/reedliu/geneset" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -322,8 +326,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
   <ul class="collapse">
-  <li><a href="#find-a-function" id="toc-find-a-function" class="nav-link" data-scroll-target="#find-a-function">Read the guide</a></li>
-  <li><a href="#work-with-your-own-species" id="toc-work-with-your-own-species" class="nav-link" data-scroll-target="#work-with-your-own-species">Work with your own species</a></li>
+  <li><a href="#about-this-guide" id="toc-about-this-guide" class="nav-link" data-scroll-target="#about-this-guide">About this guide</a></li>
+  <li><a href="#find-a-function" id="toc-find-a-function" class="nav-link" data-scroll-target="#find-a-function">Find your starting point</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -334,12 +338,12 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">geneset User Guide</h1>
+<h1 class="title">Geneset User Guide</h1>
 </div>
 
 <div>
   <div class="description">
-    Find gene sets, reuse an annotation release and run enrichment in R.
+    An R guide to gene-set collections and reproducible enrichment analysis.
   </div>
 </div>
 
@@ -364,18 +368,19 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="preface" class="level1 unnumbered">
 <h1 class="unnumbered">Preface</h1>
-<p>Use geneset to find the genes in a pathway, choose a collection for your organism and keep the data release with your results.</p>
-<section id="find-a-function" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="find-a-function">Read the guide</h2>
-<ol type="1">
-<li><a href="./look-up.html">Look up a pathway</a> · Install geneset, retrieve human DNA replication genes and reuse the same database release.</li>
-<li><a href="./libraries.html">Browse the gene-set catalog</a> · Check organism coverage, gene IDs and the R function for each database.</li>
-<li><a href="./enrichment.html">Analyze a real dataset</a> · Follow the same pathway through ORA and GSEA in a melanoma drug-response study.</li>
-</ol>
+<p>A gene set brings together genes that share a pathway, function or other annotation. The geneset R package gives you a consistent way to find these sets across databases and organisms and keep track of the release you used.</p>
+<section id="about-this-guide" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="about-this-guide">About this guide</h2>
+<p>This guide is for researchers who want to choose gene sets for their data or use them with genekitr. The worked example follows DNA replication in a melanoma drug-response study through over-representation analysis and ranked enrichment. A separate walkthrough covers GO annotations for a species outside the catalog.</p>
 </section>
-<section id="work-with-your-own-species" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="work-with-your-own-species">Work with your own species</h2>
-<p>If your species has its own functional annotation, follow the <em>Lingula anatina</em> example from reference files to a GO bundle that genekitr can use. <a href="./enrichment.html#custom-go">Open the custom GO walkthrough</a></p>
+<section id="find-a-function" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="find-a-function">Find your starting point</h2>
+<ul>
+<li><a href="./look-up.html">Look up a pathway</a></li>
+<li><a href="./libraries.html">Browse databases and organism coverage</a></li>
+<li><a href="./enrichment.html">Follow the enrichment case study</a></li>
+<li><a href="./enrichment.html#custom-go">Work with GO annotations for your own species</a></li>
+</ul>
 <script>
 const firstChapterSections = new Set([
   "#welcome", "#get-started", "#retrieve-a-set", "#reuse-the-same-annotation"

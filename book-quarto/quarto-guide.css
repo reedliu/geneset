@@ -14,6 +14,13 @@ body.quarto-dark {
   border-right: 1px solid var(--guide-rule);
 }
 
+#quarto-sidebar .sidebar-logo {
+  width: 8.25rem;
+  max-width: 100%;
+  height: auto;
+  margin: .15rem 0 .7rem;
+}
+
 .sidebar-title {
   font-size: 1.13rem;
   font-weight: 650;
@@ -94,7 +101,7 @@ main summary {
 }
 
 .analysis-figure {
-  max-width: 36rem;
+  max-width: 42rem;
   margin: 1.35rem auto 0;
 }
 
@@ -112,7 +119,7 @@ main summary {
 
 .figure-files {
   margin: .4rem auto 1.5rem;
-  max-width: 36rem;
+  max-width: 42rem;
 }
 
 #library-coverage {

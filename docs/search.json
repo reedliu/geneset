@@ -2,35 +2,35 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "geneset User Guide",
+    "title": "Geneset User Guide",
     "section": "",
-    "text": "Preface\nUse geneset to find the genes in a pathway, choose a collection for your organism and keep the data release with your results.",
+    "text": "Preface\nA gene set brings together genes that share a pathway, function or other annotation. The geneset R package gives you a consistent way to find these sets across databases and organisms and keep track of the release you used.",
     "crumbs": [
       "Preface"
     ],
     "id": ""
   },
   {
+    "objectID": "index.html#about-this-guide",
+    "href": "index.html#about-this-guide",
+    "title": "Geneset User Guide",
+    "section": "About this guide",
+    "text": "About this guide\nThis guide is for researchers who want to choose gene sets for their data or use them with genekitr. The worked example follows DNA replication in a melanoma drug-response study through over-representation analysis and ranked enrichment. A separate walkthrough covers GO annotations for a species outside the catalog.",
+    "crumbs": [
+      "Preface"
+    ],
+    "id": "about-this-guide"
+  },
+  {
     "objectID": "index.html#find-a-function",
     "href": "index.html#find-a-function",
-    "title": "geneset User Guide",
-    "section": "Read the guide",
-    "text": "Read the guide\n\nLook up a pathway · Install geneset, retrieve human DNA replication genes and reuse the same database release.\nBrowse the gene-set catalog · Check organism coverage, gene IDs and the R function for each database.\nAnalyze a real dataset · Follow the same pathway through ORA and GSEA in a melanoma drug-response study.",
+    "title": "Geneset User Guide",
+    "section": "Find your starting point",
+    "text": "Find your starting point\n\nLook up a pathway\nBrowse databases and organism coverage\nFollow the enrichment case study\nWork with GO annotations for your own species",
     "crumbs": [
       "Preface"
     ],
     "id": "find-a-function"
-  },
-  {
-    "objectID": "index.html#work-with-your-own-species",
-    "href": "index.html#work-with-your-own-species",
-    "title": "geneset User Guide",
-    "section": "Work with your own species",
-    "text": "Work with your own species\nIf your species has its own functional annotation, follow the Lingula anatina example from reference files to a GO bundle that genekitr can use. Open the custom GO walkthrough",
-    "crumbs": [
-      "Preface"
-    ],
-    "id": "work-with-your-own-species"
   },
   {
     "objectID": "look-up.html",
@@ -169,7 +169,7 @@
     "href": "enrichment.html#run-ora-on-the-downregulated-genes",
     "title": "3  Analyze a real dataset",
     "section": "3.2 Run ORA",
-    "text": "3.2 Run ORA\n\nIs DNA replication over-represented among the selected downregulated genes?\n\nGive genORA() the selected genes, all tested genes and the WikiPathways sets.\nora &lt;- genekitr::genORA(\n  id = down,\n  geneset = pathways,\n  universe = tested,\n  p_cutoff = 0.05,\n  q_cutoff = 0.05\n)\n\nora &lt;- ora[order(ora$p.adjust), ]\nsubset(ora, ID == pathway_id, c(\"Description\", \"Count\", \"BgRatio\", \"p.adjust\"))\n\n\n\n\n\n\n\n\n\nPathway\nSelected members\nMembers in the annotated background\nAdjusted P\n\n\n\n\nDNA replication\n23\n41 / 7,983\n7.78 × 10⁻²²\n\n\n\nDNA replication accounts for 23 of 262 annotated genes in the selected list (8.8%) and 41 of 7,983 in the annotated background (0.51%). ORA tests that difference in representation.\n\n3.2.1 Read the ORA results\n\n\n\nFigure 1. The eight pathways with the smallest adjusted P values. Fold enrichment compares the fraction of selected genes in a pathway with the corresponding background fraction. The Hits column shows the number of selected genes.\n\n\n\nPDF · SVG · TIFF · Source data · R script",
+    "text": "3.2 Run ORA\n\nIs DNA replication over-represented among the selected downregulated genes?\n\nGive genORA() the selected genes, all tested genes and the WikiPathways sets.\nora &lt;- genekitr::genORA(\n  id = down,\n  geneset = pathways,\n  universe = tested,\n  p_cutoff = 0.05,\n  q_cutoff = 0.05\n)\n\nora &lt;- ora[order(ora$p.adjust), ]\nsubset(ora, ID == pathway_id, c(\"Description\", \"Count\", \"BgRatio\", \"p.adjust\"))\n\n\n\n\n\n\n\n\n\nPathway\nSelected members\nMembers in the annotated background\nAdjusted P\n\n\n\n\nDNA replication\n23\n41 / 7,983\n7.78 × 10⁻²²\n\n\n\nDNA replication accounts for 23 of 262 annotated genes in the selected list (8.8%) and 41 of 7,983 in the annotated background (0.51%). ORA tests that difference in representation.\n\n3.2.1 Read the ORA results\n\n\n\nFigure 1. The eight pathways with the smallest adjusted P values. Fold enrichment compares the fraction of selected genes in a pathway with the corresponding background fraction. The dashed line marks a ratio of 1. DNA replication contains 23 of 262 annotated selected genes and 41 of 7,983 annotated background genes.\n\n\n\nPDF · SVG · TIFF · Source data · R script",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Analyze a real dataset</span>"
     ],

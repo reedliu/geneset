@@ -4,10 +4,18 @@ Both figures use the processed differential expression results for study GSE4287
 
 ## Figure 1. Pathway over-representation
 
-The eight pathways with the smallest Benjamini–Hochberg-adjusted P values are shown. The one-sided hypergeometric test used the downregulated list (adjusted P ≤ 0.05 and log2 fold change ≤ −1) and tested-gene background. There were 262 annotated selected genes and 7,983 annotated genes in the background. The x axis shows the ratio of the pathway fractions in the two groups. The dashed line marks a ratio of one. The diamond denotes DNA replication (WP466), which contains 23 selected genes. The source table is `ora-source.csv`.
+The eight pathways with the smallest Benjamini–Hochberg-adjusted P values are shown. The one-sided hypergeometric test used the downregulated list (adjusted P ≤ 0.05 and log2 fold change ≤ −1) and tested-gene background. There were 262 annotated selected genes and 7,983 annotated genes in the background. The x axis shows the ratio of the pathway fractions in the two groups. The dashed line marks a ratio of one. The diamond denotes DNA replication (WP466), with 23 of 262 annotated selected genes and 41 of 7,983 annotated background genes (17.1-fold). The source table is `ora-source.csv`.
 
 ## Figure 2. DNA replication in the ranked expression profile
 
-Genes were ordered by the signed t statistic. The plotted GSEA input contains 18,037 ranked genes, including 41 WP466 members marked by ticks. The dot marks the minimum running score and the triangle marks CDK2. The normalized enrichment score was −2.74 and the Benjamini–Hochberg-adjusted P value was 1.12 × 10⁻⁸ (fgsea 1.38.0, weight exponent 1, seed 42). The plotting coordinates and ranked membership table are provided in `gsea-curve.csv` and `gsea-ranks.csv`.
+Genes were ordered by the signed t statistic. The plotted GSEA input contains 18,037 ranked genes, including 41 WP466 members marked by ticks. The circle marks the minimum running score (−0.853 at rank 16,389) and the triangle marks CDK2 (rank 17,919). The normalized enrichment score was −2.74 and the Benjamini–Hochberg-adjusted P value was 1.12 × 10⁻⁸ (fgsea 1.38.0, weight exponent 1, seed 42). The plotting coordinates and ranked membership table are provided in `gsea-curve.csv` and `gsea-ranks.csv`.
 
-Figures are 183 mm wide. The PDF and SVG retain text and vector marks. TIFF exports are 600 dpi.
+## Reproduce the figures
+
+The initial R plotting draft was generated with Claude Painter and revised against the frozen source tables. From the repository root, run
+
+```sh
+Rscript docs/figures/enrichment/figure-code.R docs/figures/enrichment output
+```
+
+The figures are 183 mm wide and 105 mm tall. The PDF and SVG retain text and vector marks. PNG and TIFF exports are 600 dpi.

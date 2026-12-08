@@ -20,8 +20,7 @@ for name in ("index.html", "look-up.html", "libraries.html", "enrichment.html"):
 
 for name in ("quarto-coverage.css", "quarto-guide.css", "robots.txt", "sitemap.xml"):
     copyfile(build / name, docs / name)
-for name in ("site_libs", "figures/enrichment"):
-    copytree(build / name, docs / name, dirs_exist_ok=True)
+copytree(build / "site_libs", docs / "site_libs", dirs_exist_ok=True)
 (docs / "search.json").write_text(
     json.dumps(search, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
