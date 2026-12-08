@@ -38,7 +38,7 @@ head(sets$geneset, 3)
 3 hsa00010   125
 ```
 
-Use `source = "rest"` to fetch the current annotations for one organism and category from KEGG.
+Use `source = "rest"` to fetch annotations for one organism and category. Repeat calls use the local copy for 24 hours. Use `refresh = TRUE` to download again immediately.
 
 ```r
 sets <- getKEGG("human", category = "pathway", source = "rest")

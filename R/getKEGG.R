@@ -7,12 +7,15 @@
 #' 'disease' (human only),'drug' (human only) or 'network' (human only)
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
-#' @param version A release ID or `"latest"`. The KEGG REST API serves the
-#'   current release.
+#' @param version A release ID or `"latest"`. For the KEGG REST API,
+#'   `"latest"` downloads the current data immediately.
 #' @param source Use `"oss"` for the published archive or `"rest"` to retrieve
 #'   one organism and category from the KEGG REST API.
 #' @param annotation_dir Directory containing a local KEGG snapshot and its
 #'   `manifest.json`. Supply it to read a snapshot from disk.
+#' @param refresh For `source = "rest"`, set `TRUE` to download immediately.
+#'   By default, a download is reused for 24 hours. After that, a failed
+#'   download returns the last cached data with a warning when available.
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
@@ -26,7 +29,7 @@ getKEGG <- function(org = 'hsa',
                     category = c('pathway','module','enzyme','disease','drug','network'),
                     download.method = NULL,
                     data_dir = NULL, source = "oss",
-                    version = NULL, annotation_dir = NULL) {
+                    version = NULL, annotation_dir = NULL, refresh = FALSE) {
 
   #--- args ---#
   category <- match.arg(category)
@@ -45,7 +48,10 @@ getKEGG <- function(org = 'hsa',
     if (!is.null(version) && !identical(version, "latest")) {
       stop("KEGG REST only serves the current release.", call. = FALSE)
     }
-    res <- read_kegg_rest(org, category)
+    if (!is.logical(refresh) || length(refresh) != 1L || is.na(refresh)) {
+      stop("'refresh' must be TRUE or FALSE.", call. = FALSE)
+    }
+    res <- read_kegg_rest(org, category, data_dir, refresh || identical(version, "latest"))
   } else {
     res <- read_gene_sets("kegg", stem, data_dir, download.method,
                           version = version, versioned = TRUE,

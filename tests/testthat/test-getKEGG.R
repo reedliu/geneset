@@ -5,11 +5,39 @@ test_that("KEGG REST preserves membership IDs, names, and the upstream date", {
     "info/kegg" = "module\t583  2026/11/09\n",
     stop("Unexpected KEGG request ", path)
   ))
-  result <- suppressMessages(getKEGG("human", "module", source = "rest"))
+  result <- suppressMessages(getKEGG("human", "module", source = "rest",
+                                     data_dir = withr::local_tempdir()))
   expect_equal(result$geneset, data.frame(id = c("M00001", "M99999"), gene = c("3098", "3099")))
   expect_equal(result$geneset_name$name, c("Glycolysis: first step", "M99999"))
   expect_identical(attr(result, "annotation")$official_date, "2026-11-09")
   expect_error(getKEGG(source = "rest", version = "2026-07-27-000000000000"), "current release")
+})
+
+test_that("KEGG REST reuses downloads until they expire or the user refreshes", {
+  directory <- withr::local_tempdir()
+  cache <- file.path(directory, "upstream", "kegg_rest", "hsa", "pathway.rds")
+  requests <- 0L
+  online <- TRUE
+  local_mocked_bindings(fetch_kegg_rest = function(org, category) {
+    requests <<- requests + 1L
+    if (!online) stop("Network unavailable.")
+    structure(list(geneset = data.frame(id = "hsa00010", gene = "10327")),
+              annotation = list(official_date = "2026-12-04"))
+  })
+  fetch <- function(...) suppressMessages(getKEGG(source = "rest", data_dir = directory, ...))
+
+  expect_false(attr(fetch(), "annotation")$cached)
+  expect_true(attr(fetch(), "annotation")$cached)
+  expect_equal(requests, 1L)
+  expect_false(attr(fetch(refresh = TRUE), "annotation")$cached)
+  expect_false(attr(fetch(version = "latest"), "annotation")$cached)
+  expect_equal(requests, 3L)
+
+  Sys.setFileTime(cache, Sys.time() - 25 * 3600)
+  online <- FALSE
+  expect_warning(cached <- fetch(), "Using the cached data")
+  expect_true(attr(cached, "annotation")$cached)
+  expect_error(fetch(refresh = TRUE), "Network unavailable")
 })
 
 test_that("local KEGG snapshots check the requested version and file checksums", {

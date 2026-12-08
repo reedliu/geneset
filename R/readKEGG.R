@@ -36,7 +36,7 @@ kegg_rest_table <- function(path, columns) {
   data
 }
 
-read_kegg_rest <- function(org, category) {
+fetch_kegg_rest <- function(org, category) {
   geneset <- kegg_rest_table(paste("link", org, category, sep = "/"), c("id", "gene"))
   geneset$gene <- sub(paste0("^", org, ":"), "", geneset$gene)
   if (category == "module") geneset$id <- sub(paste0("^", org, "_"), "", geneset$id)
@@ -52,9 +52,38 @@ read_kegg_rest <- function(org, category) {
   date <- if (length(date)) gsub("/", "-", date[[1L]], fixed = TRUE) else NA_character_
   annotation <- list(source = "kegg_rest", date = date, official_date = date,
                      downloaded_date = as.character(Sys.Date()))
+  structure(list(geneset = unique(geneset), geneset_name = names_table), annotation = annotation)
+}
+
+read_kegg_rest <- function(org, category, data_dir, refresh) {
+  if (is.null(data_dir)) data_dir <- tools::R_user_dir("geneset", which = "data")
+  directory <- file.path(data_dir, "upstream", "kegg_rest", org)
+  path <- file.path(directory, paste0(category, ".rds"))
+  cached <- if (file.exists(path)) tryCatch(readRDS(path), error = function(e) NULL)
+  age <- as.numeric(difftime(Sys.time(), file.mtime(path), units = "hours"))
+  use_cache <- !refresh && !is.null(cached) && isTRUE(age < 24)
+  result <- if (use_cache) cached else tryCatch(fetch_kegg_rest(org, category), error = identity)
+  if (inherits(result, "error")) {
+    if (refresh || is.null(cached)) stop(result)
+    warning("KEGG download failed. Using the cached data. ", conditionMessage(result), call. = FALSE)
+    result <- cached
+    use_cache <- TRUE
+  }
+
+  if (!use_cache) {
+    make_dir(directory)
+    staged <- tempfile(tmpdir = directory)
+    on.exit(unlink(staged))
+    saveRDS(result, staged)
+    file.rename(staged, path)
+  }
+  annotation <- attr(result, "annotation")
+  annotation$cached <- use_cache
+  attr(result, "annotation") <- annotation
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
     message("geneset KEGG REST ", category, " for ", org,
-            if (!is.na(date)) paste0(" (", date, ")"))
+            if (!is.na(annotation$official_date)) paste0(" (", annotation$official_date, ")"),
+            if (use_cache) " [cache]")
   }
-  structure(list(geneset = unique(geneset), geneset_name = names_table), annotation = annotation)
+  result
 }

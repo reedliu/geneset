@@ -13,7 +13,8 @@ getKEGG(
   data_dir = NULL,
   source = "oss",
   version = NULL,
-  annotation_dir = NULL
+  annotation_dir = NULL,
+  refresh = FALSE
 )
 }
 \arguments{
@@ -26,14 +27,18 @@ getKEGG(
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{version}{A release ID or \code{"latest"}. The KEGG REST API serves the
-current release.}
+\item{version}{A release ID or \code{"latest"}. For the KEGG REST API,
+\code{"latest"} downloads the current data immediately.}
 
 \item{source}{Use \code{"oss"} for the published archive or \code{"rest"} to retrieve
 one organism and category from the KEGG REST API.}
 
 \item{annotation_dir}{Directory containing a local KEGG snapshot and its
 \code{manifest.json}. Supply it to read a snapshot from disk.}
+
+\item{refresh}{For \code{source = "rest"}, set \code{TRUE} to download immediately.
+By default, a download is reused for 24 hours. After that, a failed
+download returns the last cached data with a warning when available.}
 }
 \value{
 A list including geneset and geneset name.
