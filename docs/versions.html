@@ -45,10 +45,10 @@
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
-<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">3</span> Get started</a></li>
 <li class="book-part">Published gene sets</li>
-<li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
-<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="" href="pathways.html"><span class="header-section-number">4</span> Pathways and ontologies</a></li>
 <li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
 <li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
 <li class="book-part">Analysis workflows</li>
@@ -71,7 +71,7 @@
 <span class="header-section-number">7.1</span> annotationVersions()<a class="anchor" aria-label="anchor" href="#annotationversions"><i class="fas fa-link"></i></a>
 </h2>
 <p>List available releases and the default selection. Pass an <code>id</code> to the matching getter’s <code>version</code> argument. Where available, the table gives the upstream, download and publication dates. For Enrichr, supply the organism and the library.</p>
-<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">versions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/annotationVersions.html">annotationVersions</a></span><span class="op">(</span><span class="st">"wikipathway"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">versions</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"date"</span>, <span class="st">"latest"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -84,7 +84,7 @@
 <span class="header-section-number">7.2</span> compareGeneSets()<a class="anchor" aria-label="anchor" href="#comparegenesets"><i class="fas fa-link"></i></a>
 </h2>
 <p>Compare two memberships with the same term and gene identifier system. The summary counts retained, added and removed members for each term. The member table records their individual status.</p>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">previous</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"IFN"</span>, gene <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ISG15"</span>, <span class="st">"OAS1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">current</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"IFN"</span>, gene <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ISG15"</span>, <span class="st">"MX1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">changes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/compareGeneSets.html">compareGeneSets</a></span><span class="op">(</span><span class="va">previous</span>, <span class="va">current</span>, genes <span class="op">=</span> <span class="st">"MX1"</span><span class="op">)</span></span>

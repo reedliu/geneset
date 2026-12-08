@@ -45,10 +45,10 @@
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
 <li><a class="active" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
-<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">3</span> Get started</a></li>
 <li class="book-part">Published gene sets</li>
-<li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
-<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="" href="pathways.html"><span class="header-section-number">4</span> Pathways and ontologies</a></li>
 <li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
 <li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
 <li class="book-part">Analysis workflows</li>
@@ -66,107 +66,31 @@
 <h1>
 <span class="header-section-number">1</span> Welcome<a class="anchor" aria-label="anchor" href="#welcome"><i class="fas fa-link"></i></a>
 </h1>
-<p>Use geneset to retrieve published gene sets, check their identifiers and reuse the same annotation release in R.</p>
-<div class="inline-table"><table class="table table-sm">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr class="header">
-<th>What you want to do</th>
-<th>Chapter</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Install the package and make your first query</td>
-<td><a href="get-started.html#get-started">Get started</a></td>
-</tr>
-<tr class="even">
-<td>Load pathways, GO terms or MeSH descriptors</td>
-<td><a href="pathways.html#pathways">Pathways and ontologies</a></td>
-</tr>
-<tr class="odd">
-<td>Find a library by name or retrieve its sets</td>
-<td><a href="libraries.html#libraries">Gene-set libraries</a></td>
-</tr>
-<tr class="even">
-<td>Find protein, expression or localization sets</td>
-<td><a href="references.html#references">Reference collections</a></td>
-</tr>
-<tr class="odd">
-<td>Retrieve disease, cancer or phenotype associations</td>
-<td><a href="disease.html#disease">Disease and phenotype</a></td>
-</tr>
-<tr class="even">
-<td>Pin a release or compare memberships</td>
-<td><a href="versions.html#versions">Annotation versions</a></td>
-</tr>
-<tr class="odd">
-<td>Follow a real dataset through ORA and GSEA</td>
-<td><a href="enrichment.html#enrichment">Enrichment walkthrough</a></td>
-</tr>
-<tr class="even">
-<td>Read a GO bundle for your own species</td>
-<td><a href="custom-go.html#custom-go">Custom GO annotation</a></td>
-</tr>
-</tbody>
-</table></div>
+<p>Use geneset to retrieve published gene sets in R and save the release used in your analysis.</p>
+<p><a href="libraries.html#libraries" class="btn btn-primary">Browse the gene-set catalog</a></p>
+<p>See organism counts, gene-set counts and data dates for each database. Click a database name to open its R example.</p>
 <div id="find-a-function" class="section level2" number="1.1">
 <h2>
-<span class="header-section-number">1.1</span> Find a function<a class="anchor" aria-label="anchor" href="#find-a-function"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.1</span> Common tasks<a class="anchor" aria-label="anchor" href="#find-a-function"><i class="fas fa-link"></i></a>
 </h2>
-<div class="inline-table"><table class="table table-sm">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr class="header">
-<th>Task</th>
-<th>Functions</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Pathways and ontologies</td>
-<td>
-<a href="pathways.html#getgo"><code>getGO()</code></a>, <a href="pathways.html#getkegg"><code>getKEGG()</code></a>, <a href="pathways.html#getreactome"><code>getReactome()</code></a>, <a href="pathways.html#getwiki"><code>getWiki()</code></a>, <a href="pathways.html#getmesh"><code>getMesh()</code></a>
-</td>
-</tr>
-<tr class="even">
-<td>Gene-set libraries</td>
-<td>
-<a href="libraries.html#getmsigdb"><code>getMsigdb()</code></a>, <a href="libraries.html#getenrichrdb"><code>getEnrichrdb()</code></a>, <a href="libraries.html#enrichrlibraries"><code>enrichrLibraries()</code></a>
-</td>
-</tr>
-<tr class="odd">
-<td>Reference collections</td>
-<td>
-<a href="references.html#getinterpro"><code>getInterPro()</code></a>, <a href="references.html#getstring"><code>getSTRING()</code></a>, <a href="references.html#getrhea"><code>getRhea()</code></a>, <a href="references.html#getbgee"><code>getBgee()</code></a>, <a href="references.html#gethpa"><code>getHPA()</code></a>, <a href="references.html#getreferenceset"><code>getReferenceSet()</code></a>
-</td>
-</tr>
-<tr class="even">
-<td>Disease and phenotype</td>
-<td>
-<a href="disease.html#getdo"><code>getDO()</code></a>, <a href="disease.html#getdisgenet"><code>getDisGeNET()</code></a>, <a href="disease.html#getncg"><code>getNCG()</code></a>, <a href="disease.html#getcovid19"><code>getCOVID19()</code></a>, <a href="disease.html#gethpo"><code>getHPO()</code></a>, <a href="disease.html#getorphadata"><code>getOrphadata()</code></a>, <a href="disease.html#gethgdisease"><code>getHgDisease()</code></a>
-</td>
-</tr>
-<tr class="odd">
-<td>Annotation versions</td>
-<td>
-<a href="versions.html#annotationversions"><code>annotationVersions()</code></a>, <a href="versions.html#comparegenesets"><code>compareGeneSets()</code></a>
-</td>
-</tr>
-</tbody>
-</table></div>
+<ul>
+<li><a href="get-started.html#get-started">Install geneset and load your first set</a></li>
+<li><a href="libraries.html#enrichrlibraries">Find an Enrichr library</a></li>
+<li><a href="versions.html#versions">Check or pin a data release</a></li>
+<li><a href="versions.html#comparegenesets">Compare two gene sets</a></li>
+<li><a href="enrichment.html#enrichment">Run ORA or GSEA</a></li>
+<li><a href="custom-go.html#custom-go">Build GO sets for your own species</a></li>
+</ul>
 </div>
 </div>
   <div class="chapter-nav">
 <div class="empty"></div>
-<div class="next"><a href="get-started.html"><span class="header-section-number">2</span> Get started</a></div>
+<div class="next"><a href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#welcome"><span class="header-section-number">1</span> Welcome</a></li>
-<li><a class="nav-link" href="#find-a-function"><span class="header-section-number">1.1</span> Find a function</a></li>
+<li><a class="nav-link" href="#find-a-function"><span class="header-section-number">1.1</span> Common tasks</a></li>
 </ul>
 
       <div class="book-extra">

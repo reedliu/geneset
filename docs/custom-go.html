@@ -45,10 +45,10 @@
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
-<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">3</span> Get started</a></li>
 <li class="book-part">Published gene sets</li>
-<li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
-<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="" href="pathways.html"><span class="header-section-number">4</span> Pathways and ontologies</a></li>
 <li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
 <li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
 <li class="book-part">Analysis workflows</li>
@@ -116,7 +116,7 @@
 <span class="header-section-number">9.3</span> Open the bundle in R<a class="anchor" aria-label="anchor" href="#open-custom-go-bundle"><i class="fas fa-link"></i></a>
 </h2>
 <p>From the folder containing the downloaded ZIP, extract it and open the biological process sets. The <code>annotation_dir</code> argument points to the directory that contains <code>manifest.json</code>. Use <code>ont = "cc"</code> for cellular component or <code>ont = "mf"</code> for molecular function.</p>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/unzip.html">unzip</a></span><span class="op">(</span><span class="st">"lingula-go-v3.zip"</span><span class="op">)</span></span>
 <span><span class="va">bp</span> <span class="op">&lt;-</span> <span class="fu">geneset</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getGO.html">getGO</a></span><span class="op">(</span>ont <span class="op">=</span> <span class="st">"bp"</span>, annotation_dir <span class="op">=</span> <span class="st">"lingula-go"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">bp</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span>
@@ -172,7 +172,7 @@
 <span class="header-section-number">9.4</span> Check the IDs before enrichment<a class="anchor" aria-label="anchor" href="#custom-go-enrichment"><i class="fas fa-link"></i></a>
 </h2>
 <p>For a real ORA analysis, start with a differential expression table containing one row per tested protein and columns named <code>protein_id</code>, <code>padj</code> and <code>log2FoldChange</code>. Use the same <code>g….t…</code> identifier format as the bundle.</p>
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">de</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"differential-expression.csv"</span><span class="op">)</span></span>
 <span><span class="va">tested</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">protein_id</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">padj</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="va">down</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">protein_id</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">de</span><span class="op">$</span><span class="va">padj</span><span class="op">)</span> <span class="op">&amp;</span></span>
@@ -190,7 +190,7 @@
 <h2>
 <span class="header-section-number">9.5</span> Save the release with your analysis<a class="anchor" aria-label="anchor" href="#pin-custom-go-bundle"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">bp</span>, <span class="st">"annotation"</span><span class="op">)</span></span>
 <span><span class="va">release</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">date</span>, <span class="va">info</span><span class="op">$</span><span class="va">version</span>, sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span></span>
 <span><span class="va">release</span></span>

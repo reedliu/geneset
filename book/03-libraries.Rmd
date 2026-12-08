@@ -1,6 +1,6 @@
-# Gene-set libraries {#libraries}
+# Gene-set catalog {#libraries}
 
-## Coverage at a glance {#library-coverage}
+## Database coverage {#library-coverage}
 
 ```{=html}
 <!-- coverage-releases: f323fed4a8e9153c7c062166328b65497faa1bf8a4cc25c5d477e79a141be243 -->
@@ -35,7 +35,7 @@
 <tr class="coverage-subset" id="coverage-mesh-rbbh" hidden><th scope="row">RBBH</th><td>52</td><td>842,585</td><td class="coverage-date"><time datetime="2022-07-09">2022-07-09</time><small>Archive</small></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" colspan="4">Gene-set libraries</th></tr>
+<tr><th scope="rowgroup" colspan="4">MSigDB and Enrichr</th></tr>
 <tr><th scope="row"><span class="coverage-database"><a href="#getmsigdb">MSigDB</a> <button type="button" class="coverage-toggle" aria-label="MSigDB subsets" aria-expanded="false" aria-controls="coverage-msigdb-hs coverage-msigdb-mm coverage-msigdb-msigdb_archive"></button></span></th><td>20</td><td>706,335</td><td class="coverage-date"><time datetime="2026-10">2026-10</time></td></tr>
 <tr class="coverage-subset" id="coverage-msigdb-hs" hidden><th scope="row">Human 2026.2</th><td>1</td><td>34,595</td><td class="coverage-date"><time datetime="2026-10">2026-10</time></td></tr>
 <tr class="coverage-subset" id="coverage-msigdb-mm" hidden><th scope="row">Mouse 2026.2</th><td>1</td><td>23,629</td><td class="coverage-date"><time datetime="2026-10">2026-10</time></td></tr>

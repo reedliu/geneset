@@ -4,16 +4,16 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>3 Pathways and ontologies | geneset User Guide</title>
+<title>4 Pathways and ontologies | geneset User Guide</title>
 <meta name="author" content="Yunze Liu">
-<meta name="description" content="3.1 getGO() Choose a species and a GO ontology. Use bp for biological process, cc for cellular component and mf for molecular function. Check the gene identifier format for the selected species....">
+<meta name="description" content="4.1 getGO() Choose a species and a GO ontology. Use bp for biological process, cc for cellular component and mf for molecular function. Check the gene identifier format for the selected species....">
 <meta name="generator" content="bookdown 0.48 with bs4_book()">
-<meta property="og:title" content="3 Pathways and ontologies | geneset User Guide">
+<meta property="og:title" content="4 Pathways and ontologies | geneset User Guide">
 <meta property="og:type" content="book">
-<meta property="og:description" content="3.1 getGO() Choose a species and a GO ontology. Use bp for biological process, cc for cellular component and mf for molecular function. Check the gene identifier format for the selected species....">
+<meta property="og:description" content="4.1 getGO() Choose a species and a GO ontology. Use bp for biological process, cc for cellular component and mf for molecular function. Check the gene identifier format for the selected species....">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="3 Pathways and ontologies | geneset User Guide">
-<meta name="twitter:description" content="3.1 getGO() Choose a species and a GO ontology. Use bp for biological process, cc for cellular component and mf for molecular function. Check the gene identifier format for the selected species....">
+<meta name="twitter:title" content="4 Pathways and ontologies | geneset User Guide">
+<meta name="twitter:description" content="4.1 getGO() Choose a species and a GO ontology. Use bp for biological process, cc for cellular component and mf for molecular function. Check the gene identifier format for the selected species....">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -45,10 +45,10 @@
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
-<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">3</span> Get started</a></li>
 <li class="book-part">Published gene sets</li>
-<li><a class="active" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
-<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="active" href="pathways.html"><span class="header-section-number">4</span> Pathways and ontologies</a></li>
 <li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
 <li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
 <li class="book-part">Analysis workflows</li>
@@ -62,16 +62,16 @@
         </div>
       </nav>
 </div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="pathways" class="section level1" number="3">
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="pathways" class="section level1" number="4">
 <h1>
-<span class="header-section-number">3</span> Pathways and ontologies<a class="anchor" aria-label="anchor" href="#pathways"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4</span> Pathways and ontologies<a class="anchor" aria-label="anchor" href="#pathways"><i class="fas fa-link"></i></a>
 </h1>
-<div id="getgo" class="section level2" number="3.1">
+<div id="getgo" class="section level2" number="4.1">
 <h2>
-<span class="header-section-number">3.1</span> getGO()<a class="anchor" aria-label="anchor" href="#getgo"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.1</span> getGO()<a class="anchor" aria-label="anchor" href="#getgo"><i class="fas fa-link"></i></a>
 </h2>
 <p>Choose a species and a GO ontology. Use <code>bp</code> for biological process, <code>cc</code> for cellular component and <code>mf</code> for molecular function. Check the gene identifier format for the selected species.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getGO.html">getGO</a></span><span class="op">(</span><span class="st">"human"</span>, ont <span class="op">=</span> <span class="st">"mf"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -80,12 +80,12 @@
 2 GO:0000009  ALG2
 3 GO:0000009  PIGV</code></pre>
 </div>
-<div id="getkegg" class="section level2" number="3.2">
+<div id="getkegg" class="section level2" number="4.2">
 <h2>
-<span class="header-section-number">3.2</span> getKEGG()<a class="anchor" aria-label="anchor" href="#getkegg"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.2</span> getKEGG()<a class="anchor" aria-label="anchor" href="#getkegg"><i class="fas fa-link"></i></a>
 </h2>
-<p>Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. KO groups genes by orthology ID. BRITE groups genes by functional hierarchy. See <a href="libraries.html">the library catalog</a> for published coverage.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. KO groups genes by orthology ID. BRITE groups genes by functional hierarchy. See the <a href="libraries.html#libraries">gene-set catalog</a> for published coverage.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getKEGG.html">getKEGG</a></span><span class="op">(</span><span class="st">"hsa"</span>, category <span class="op">=</span> <span class="st">"pathway"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -94,17 +94,17 @@
 2 hsa00010   124
 3 hsa00010   125</code></pre>
 <p>Use <code>source = "rest"</code> to fetch annotations for one organism and category. Repeat calls use the local copy for 24 hours. Use <code>refresh = TRUE</code> to download again immediately.</p>
-<div class="sourceCode" id="kegg-rest-example"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getKEGG.html">getKEGG</a></span><span class="op">(</span><span class="st">"human"</span>, category <span class="op">=</span> <span class="st">"pathway"</span>, source <span class="op">=</span> <span class="st">"rest"</span><span class="op">)</span></span></code></pre></div>
 <p>For KO, use <code>getKEGG("mmu", "ko")</code> once the monthly snapshot is available, or <code>getKEGG("mmu", "ko", source = "rest")</code> for an immediate query. For BRITE, use <code>getKEGG("mmu", "brite")</code> with a published BRITE snapshot.</p>
 <p>For a local KEGG snapshot, pass the directory containing <code>manifest.json</code> to <code>annotation_dir</code>.</p>
 </div>
-<div id="getreactome" class="section level2" number="3.3">
+<div id="getreactome" class="section level2" number="4.3">
 <h2>
-<span class="header-section-number">3.3</span> getReactome()<a class="anchor" aria-label="anchor" href="#getreactome"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.3</span> getReactome()<a class="anchor" aria-label="anchor" href="#getreactome"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve curated Reactome pathways by species. The returned gene column uses NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getReactome.html">getReactome</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -113,12 +113,12 @@
 2 R-HSA-1059683 3570
 3 R-HSA-1059683 3572</code></pre>
 </div>
-<div id="getwiki" class="section level2" number="3.4">
+<div id="getwiki" class="section level2" number="4.4">
 <h2>
-<span class="header-section-number">3.4</span> getWiki()<a class="anchor" aria-label="anchor" href="#getwiki"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.4</span> getWiki()<a class="anchor" aria-label="anchor" href="#getwiki"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve community-curated WikiPathways by species. The human collection uses NCBI Gene IDs, as in the enrichment walkthrough.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -127,12 +127,12 @@
 2 WP100   2539
 3 WP100   2678</code></pre>
 </div>
-<div id="getmesh" class="section level2" number="3.5">
+<div id="getmesh" class="section level2" number="4.5">
 <h2>
-<span class="header-section-number">3.5</span> getMesh()<a class="anchor" aria-label="anchor" href="#getmesh"><i class="fas fa-link"></i></a>
+<span class="header-section-number">4.5</span> getMesh()<a class="anchor" aria-label="anchor" href="#getmesh"><i class="fas fa-link"></i></a>
 </h2>
 <p>Select an organism, a mapping method and a MeSH category. Category A contains anatomy descriptors. For available combinations see <code><a href="https://rdrr.io/pkg/geneset/man/Datasets.html">geneset::mesh_metadata</a></code>. The gene column uses NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getMesh.html">getMesh</a></span><span class="op">(</span><span class="st">"human"</span>, method <span class="op">=</span> <span class="st">"gene2pubmed"</span>, category <span class="op">=</span> <span class="st">"A"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -144,17 +144,17 @@
 </div>
 </div>
   <div class="chapter-nav">
-<div class="prev"><a href="get-started.html"><span class="header-section-number">2</span> Get started</a></div>
-<div class="next"><a href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></div>
+<div class="prev"><a href="get-started.html"><span class="header-section-number">3</span> Get started</a></div>
+<div class="next"><a href="references.html"><span class="header-section-number">5</span> Reference collections</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#pathways"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
-<li><a class="nav-link" href="#getgo"><span class="header-section-number">3.1</span> getGO()</a></li>
-<li><a class="nav-link" href="#getkegg"><span class="header-section-number">3.2</span> getKEGG()</a></li>
-<li><a class="nav-link" href="#getreactome"><span class="header-section-number">3.3</span> getReactome()</a></li>
-<li><a class="nav-link" href="#getwiki"><span class="header-section-number">3.4</span> getWiki()</a></li>
-<li><a class="nav-link" href="#getmesh"><span class="header-section-number">3.5</span> getMesh()</a></li>
+<li><a class="nav-link" href="#pathways"><span class="header-section-number">4</span> Pathways and ontologies</a></li>
+<li><a class="nav-link" href="#getgo"><span class="header-section-number">4.1</span> getGO()</a></li>
+<li><a class="nav-link" href="#getkegg"><span class="header-section-number">4.2</span> getKEGG()</a></li>
+<li><a class="nav-link" href="#getreactome"><span class="header-section-number">4.3</span> getReactome()</a></li>
+<li><a class="nav-link" href="#getwiki"><span class="header-section-number">4.4</span> getWiki()</a></li>
+<li><a class="nav-link" href="#getmesh"><span class="header-section-number">4.5</span> getMesh()</a></li>
 </ul>
 
       <div class="book-extra">

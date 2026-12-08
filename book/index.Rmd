@@ -8,25 +8,17 @@ documentclass: book
 
 # Welcome {#welcome}
 
-Use geneset to retrieve published gene sets, check their identifiers and reuse the same annotation release in R.
+Use geneset to retrieve published gene sets in R and save the release used in your analysis.
 
-| What you want to do | Chapter |
-| --- | --- |
-| Install the package and make your first query | [Get started](#get-started) |
-| Load pathways, GO terms or MeSH descriptors | [Pathways and ontologies](#pathways) |
-| Find a library by name or retrieve its sets | [Gene-set libraries](#libraries) |
-| Find protein, expression or localization sets | [Reference collections](#references) |
-| Retrieve disease, cancer or phenotype associations | [Disease and phenotype](#disease) |
-| Pin a release or compare memberships | [Annotation versions](#versions) |
-| Follow a real dataset through ORA and GSEA | [Enrichment walkthrough](#enrichment) |
-| Read a GO bundle for your own species | [Custom GO annotation](#custom-go) |
+[Browse the gene-set catalog](#libraries){.btn .btn-primary}
 
-## Find a function {#find-a-function}
+See organism counts, gene-set counts and data dates for each database. Click a database name to open its R example.
 
-| Task | Functions |
-| --- | --- |
-| Pathways and ontologies | [`getGO()`](#getgo), [`getKEGG()`](#getkegg), [`getReactome()`](#getreactome), [`getWiki()`](#getwiki), [`getMesh()`](#getmesh) |
-| Gene-set libraries | [`getMsigdb()`](#getmsigdb), [`getEnrichrdb()`](#getenrichrdb), [`enrichrLibraries()`](#enrichrlibraries) |
-| Reference collections | [`getInterPro()`](#getinterpro), [`getSTRING()`](#getstring), [`getRhea()`](#getrhea), [`getBgee()`](#getbgee), [`getHPA()`](#gethpa), [`getReferenceSet()`](#getreferenceset) |
-| Disease and phenotype | [`getDO()`](#getdo), [`getDisGeNET()`](#getdisgenet), [`getNCG()`](#getncg), [`getCOVID19()`](#getcovid19), [`getHPO()`](#gethpo), [`getOrphadata()`](#getorphadata), [`getHgDisease()`](#gethgdisease) |
-| Annotation versions | [`annotationVersions()`](#annotationversions), [`compareGeneSets()`](#comparegenesets) |
+## Common tasks {#find-a-function}
+
+- [Install geneset and load your first set](#get-started)
+- [Find an Enrichr library](#enrichrlibraries)
+- [Check or pin a data release](#versions)
+- [Compare two gene sets](#comparegenesets)
+- [Run ORA or GSEA](#enrichment)
+- [Build GO sets for your own species](#custom-go)

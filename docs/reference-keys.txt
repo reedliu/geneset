@@ -1,5 +1,10 @@
 welcome
 find-a-function
+libraries
+library-coverage
+getmsigdb
+getenrichrdb
+enrichrlibraries
 get-started
 retrieve-a-set
 reuse-the-same-annotation
@@ -9,11 +14,6 @@ getkegg
 getreactome
 getwiki
 getmesh
-libraries
-library-coverage
-getmsigdb
-getenrichrdb
-enrichrlibraries
 references
 getinterpro
 getstring

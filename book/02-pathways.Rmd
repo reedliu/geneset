@@ -22,7 +22,7 @@ head(sets$geneset, 3)
 
 ## getKEGG() {#getkegg}
 
-Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. KO groups genes by orthology ID. BRITE groups genes by functional hierarchy. See the library catalog for published coverage.
+Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. KO groups genes by orthology ID. BRITE groups genes by functional hierarchy. See the [gene-set catalog](#libraries) for published coverage.
 
 ```r
 sets <- getKEGG("hsa", category = "pathway")

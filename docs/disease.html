@@ -45,10 +45,10 @@
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
-<li><a class="" href="get-started.html"><span class="header-section-number">2</span> Get started</a></li>
+<li><a class="" href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></li>
+<li><a class="" href="get-started.html"><span class="header-section-number">3</span> Get started</a></li>
 <li class="book-part">Published gene sets</li>
-<li><a class="" href="pathways.html"><span class="header-section-number">3</span> Pathways and ontologies</a></li>
-<li><a class="" href="libraries.html"><span class="header-section-number">4</span> Gene-set libraries</a></li>
+<li><a class="" href="pathways.html"><span class="header-section-number">4</span> Pathways and ontologies</a></li>
 <li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
 <li><a class="active" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
 <li class="book-part">Analysis workflows</li>
@@ -71,7 +71,7 @@
 <span class="header-section-number">6.1</span> getDO()<a class="anchor" aria-label="anchor" href="#getdo"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve human disease terms and their associated genes from Disease Ontology.</p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getDO.html">getDO</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -85,7 +85,7 @@
 <span class="header-section-number">6.2</span> getDisGeNET()<a class="anchor" aria-label="anchor" href="#getdisgenet"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve the published DisGeNET association archive. Read the release metadata before comparing with newer data.</p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getDisGeNET.html">getDisGeNET</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -99,7 +99,7 @@
 <span class="header-section-number">6.3</span> getNCG()<a class="anchor" aria-label="anchor" href="#getncg"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve cancer gene memberships from the Network of Cancer Genes. Choose edition <code>v6</code> or <code>v7</code>.</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getNCG.html">getNCG</a></span><span class="op">(</span>edition <span class="op">=</span> <span class="st">"v7"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -113,7 +113,7 @@
 <span class="header-section-number">6.4</span> getCOVID19()<a class="anchor" aria-label="anchor" href="#getcovid19"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve human clinical COVID-19 expression signatures. Check the direction and the contrast in the term names.</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getCOVID19.html">getCOVID19</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -127,7 +127,7 @@
 <span class="header-section-number">6.5</span> getHPO()<a class="anchor" aria-label="anchor" href="#gethpo"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve Human Phenotype Ontology terms and their associated NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getHPO.html">getHPO</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -141,7 +141,7 @@
 <span class="header-section-number">6.6</span> getOrphadata()<a class="anchor" aria-label="anchor" href="#getorphadata"><i class="fas fa-link"></i></a>
 </h2>
 <p>Retrieve rare-disorder gene associations from Orphadata. The gene column uses NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getOrphadata.html">getOrphadata</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -155,7 +155,7 @@
 <span class="header-section-number">6.7</span> getHgDisease()<a class="anchor" aria-label="anchor" href="#gethgdisease"><i class="fas fa-link"></i></a>
 </h2>
 <p>Use this shared getter when the disease database is a variable in a script. It accepts the same release and cache arguments as the individual disease getters.</p>
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getHgDisease.html">getHgDisease</a></span><span class="op">(</span><span class="st">"do"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
