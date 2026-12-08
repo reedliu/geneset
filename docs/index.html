@@ -58,9 +58,9 @@
 <h1>
 <span class="header-section-number">1</span> Welcome<a class="anchor" aria-label="anchor" href="#welcome"><i class="fas fa-link"></i></a>
 </h1>
-<p>Use geneset to retrieve published gene sets in R and save the release used in your analysis.</p>
+<p>Use geneset to download gene sets in R. Start with one pathway, then use the same collection in an enrichment analysis.</p>
 <p><a href="libraries.html#libraries" class="btn btn-primary">Browse the gene-set catalog</a></p>
-<p>See organism counts, gene-set counts and data dates for each database. Click a database name to open its R example.</p>
+<p>The catalog shows which databases and organisms you can query.</p>
 <div id="find-a-function" class="section level2" number="1.1">
 <h2>
 <span class="header-section-number">1.1</span> Common tasks<a class="anchor" aria-label="anchor" href="#find-a-function"><i class="fas fa-link"></i></a>
@@ -84,13 +84,37 @@
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/reedliu/geneset">geneset</a></span><span class="op">)</span></span></code></pre></div>
 <div id="retrieve-a-set" class="section level3" number="1.2.1">
 <h3>
-<span class="header-section-number">1.2.1</span> Retrieve a set<a class="anchor" aria-label="anchor" href="#retrieve-a-set"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.2.1</span> Look up one pathway<a class="anchor" aria-label="anchor" href="#retrieve-a-set"><i class="fas fa-link"></i></a>
 </h3>
+<p>Download human WikiPathways. The guide uses a fixed release so you can repeat the example.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset_name</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<p>Each row of <code>geneset</code> pairs a term with a member gene. The <code>geneset_name</code> table gives term descriptions when the source supplies them. Here, match your input and experimental background to NCBI Gene IDs.</p>
+<code class="sourceCode R"><span><span class="va">release</span> <span class="op">&lt;-</span> <span class="st">"2026-12-01-806461a1b52c"</span></span>
+<span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span>, version <span class="op">=</span> <span class="va">release</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset_name</span>, <span class="va">id</span> <span class="op">==</span> <span class="st">"WP466"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="va">id</span> <span class="op">==</span> <span class="st">"WP466"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Output</th>
+<th>What it shows</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>geneset_name</code></td>
+<td>
+<code>WP466</code> is <strong>DNA replication</strong>.</td>
+</tr>
+<tr class="even">
+<td><code>geneset</code></td>
+<td>Its first three members have NCBI Gene IDs <code>1017</code>, <code>10714</code> and <code>10926</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both tables use the pathway ID <code>WP466</code>. Use the gene IDs to match the set to your experiment. <a href="enrichment.html#enrichment">Use this pathway in the analysis</a></p>
 </div>
 <div id="reuse-the-same-annotation" class="section level3" number="1.2.2">
 <h3>
@@ -100,7 +124,7 @@
 <code class="sourceCode R"><span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">sets</span>, <span class="st">"annotation"</span><span class="op">)</span></span>
 <span><span class="va">release</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">date</span>, <span class="va">info</span><span class="op">$</span><span class="va">version</span>, sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span></span>
 <span><span class="va">same_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span>, version <span class="op">=</span> <span class="va">release</span><span class="op">)</span></span></code></pre></div>
-<p>Save the release ID with your script and results. The first query downloads the files. Later queries can reuse a verified copy from the package cache. Pass <code>data_dir</code> to choose where a getter stores its cache.</p>
+<p>Keep the release ID with your results. geneset can reuse the files it downloaded on the first call.</p>
 <p>If your species needs its own GO annotation, follow the reference-to-analysis walkthrough. <a href="enrichment.html#custom-go">Custom GO annotation</a></p>
 
 </div>
@@ -116,7 +140,7 @@
 <li><a class="nav-link" href="#find-a-function"><span class="header-section-number">1.1</span> Common tasks</a></li>
 <li>
 <a class="nav-link" href="#get-started"><span class="header-section-number">1.2</span> Get started</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#retrieve-a-set"><span class="header-section-number">1.2.1</span> Retrieve a set</a></li>
+<li><a class="nav-link" href="#retrieve-a-set"><span class="header-section-number">1.2.1</span> Look up one pathway</a></li>
 <li><a class="nav-link" href="#reuse-the-same-annotation"><span class="header-section-number">1.2.2</span> Reuse the same annotation</a></li>
 </ul>
 </li>

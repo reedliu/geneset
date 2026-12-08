@@ -4,33 +4,23 @@
 knitr::opts_chunk$set(eval = FALSE, collapse = TRUE, comment = "#>")
 ```
 
-After differential expression analysis, you have a table of genes and
-statistics. This walkthrough uses `geneset` to retrieve a pathway collection
-and `genekitr` to ask two questions. Which pathways contain more
-downregulated genes than expected from the genes tested? Where do pathway
-members fall in the full expression ranking?
+Did DNA replication genes tend to go down after treatment? Follow one pathway, `WP466`, from [Chapter 1](#retrieve-a-set) through ORA and GSEA.
 
-The example uses a processed differential expression table bundled with
-`genekitr` as `deg`. The original study compared vehicle and 24-hour
-vemurafenib treatment in human A375 melanoma cells carrying **BRAF V600E**.
-The original experiment used three paired replicates. The walkthrough starts
-from the supplied statistics. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://doi.org/10.1158/2159-8290.CD-13-0440)
+This example uses `deg` from genekitr. It compares human A375 melanoma cells treated with vemurafenib for 24 hours with vehicle-treated cells. The study used three paired replicates. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://doi.org/10.1158/2159-8290.CD-13-0440)
 
-Run the code blocks in order in the same R session. The tables and figures
-were generated with genekitr 1.3.0.9046 and fgsea 1.38.0 using the pinned WikiPathways release. The tutorial can
-be read offline. The first run needs access to the data and package servers.
+Run the blocks in order in one R session. The example uses genekitr 1.3.0.9047, fgsea 1.38.0 and a fixed WikiPathways release.
 
-| Analysis | What you give it | What you read |
+| Analysis | Input | Question |
 | --- | --- | --- |
-| Over-representation analysis (ORA) | A selected list of genes and the genes tested | Pathways with more selected genes than expected |
-| Gene set enrichment analysis (GSEA) | A ranked statistic for each tested gene | Pathways enriched at either end of the ranking |
+| ORA | Selected genes and tested genes | Is the pathway over-represented in the selected genes? |
+| GSEA | All tested genes ranked by statistic | Do pathway genes cluster toward either end of the ranking? |
 
 ## Load the differential expression table
 
-Install geneset as shown in Chapter 1. Install `genekitr` for the example data and analysis functions. The plotting sections list the packages they use. [Install geneset](#get-started)
+Install the genekitr version used below. It includes the example data and analysis functions. [Install geneset and remotes](#get-started)
 
 ```{r install, purl=FALSE}
-install.packages("genekitr")
+remotes::install_github("reedliu/genekitr@3946eb8")
 ```
 
 ```{r input}
@@ -39,8 +29,7 @@ data("deg", package = "genekitr")
 head(deg[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")], 4)
 ```
 
-The example table has **18,039 rows and 10 columns**. The first four rows
-are shown here with selected statistics rounded.
+The table has one row per tested gene. Here are the first four rows, rounded for display.
 
 | Entrez ID | Symbol | log2 fold change | Adjusted P | t statistic |
 | --- | --- | ---: | ---: | ---: |
@@ -49,43 +38,25 @@ are shown here with selected statistics rounded.
 | 1000 | CDH2 | 0.277 | 0.0215 | 3.958 |
 | 10000 | AKT3 | −0.132 | 0.198 | −1.915 |
 
-Use `entrezid` as the gene key. `symbol` provides readable labels, `logFC`
-gives the direction and magnitude of the difference, `adj.P.Val` supports
-selection for ORA, and the signed `t` statistic supports ranking for GSEA.
-
-The example table already has one row per gene. Use one row per gene in your own data. If multiple probes or transcripts
-map to the same gene, resolve them using a rule appropriate for your analysis
-before ranking.
+Match genes by `entrezid`. Use `logFC` and `adj.P.Val` to select genes for ORA. Use `t` to rank genes for GSEA.
 
 ## Retrieve human WikiPathways
 
-WikiPathways groups genes into curated pathways. Its human collection uses
-NCBI Gene IDs (Entrez IDs), so it can be matched directly to the
-`entrezid` column. `getWiki()` downloads the chosen release on demand and
-caches it on your machine. [WikiPathways](https://www.wikipathways.org/)
+Human WikiPathways uses the same NCBI Gene IDs as `deg$entrezid`. Download the release from Chapter 1 and look up the pathway by ID.
 
 ```{r gene-sets}
 snapshot <- "2026-12-01-806461a1b52c"
-pathways <- geneset::getWiki(org = "human", version = snapshot)
-head(pathways$geneset)
-head(pathways$geneset_name)
+pathways <- geneset::getWiki("human", version = snapshot)
+pathway_id <- "WP466"
+subset(pathways$geneset_name, id == pathway_id)
 annotation <- attr(pathways, "annotation")
-annotation
 ```
 
-The first column of `geneset` identifies each pathway. The second holds one
-gene per row. `geneset_name` supplies the names shown in the enrichment
-results. The annotation metadata records the source, snapshot date and
-content version. The version message for this run is
-`geneset wikipathway annotation 2026-12-01-806461a1b52c`.
-For a new project, use `version = "latest"` and record the version that
-the getter returns.
+`WP466` is **DNA replication**. The getter prints the release ID when it loads the collection.
 
 ## Define the foreground and check the background
 
-Use the 18,039 genes with valid statistics and identifiers as the background.
-Select genes with an adjusted P value of at most 0.05 and a log2 fold change
-of at most −1 as the downregulated foreground.
+Use all 18,039 tested genes as the background. Select genes with adjusted P ≤ 0.05 and log2 fold change ≤ −1 for ORA.
 
 ```{r coverage}
 tested <- deg$entrezid
@@ -101,18 +72,12 @@ coverage$percent <- round(100 * coverage$in_pathways / coverage$total, 1)
 coverage
 ```
 
-Using WikiPathways snapshot `2026-12-01-806461a1b52c`, the example gives the
-following counts.
-
 | Group | Total | In WikiPathways | Coverage |
 | --- | ---: | ---: | ---: |
 | All tested genes | 18,039 | 7,983 | 44.3% |
 | Selected downregulated genes | 451 | 262 | 58.1% |
 
-The overlap shows how many submitted genes can contribute to pathway tests.
-If the overlap is unexpectedly small, inspect the IDs in both tables and
-confirm their organism and identifier type. For your own ORA, set the
-background to the genes eligible for selection in your experiment.
+Of the 451 selected genes, 262 match a WikiPathways set. If the overlap is unexpectedly small, check the organism and gene ID type in both tables.
 
 ## Run ORA on the downregulated genes
 
@@ -129,20 +94,14 @@ ora <- genekitr::genORA(
 )
 
 ora <- ora[order(ora$p.adjust), ]
-head(ora[c("Description", "Count", "p.adjust")], 5)
+subset(ora, ID == pathway_id, c("Description", "Count", "BgRatio", "p.adjust"))
 ```
 
-| Pathway | Selected genes | Adjusted P |
-| --- | ---: | ---: |
-| Retinoblastoma gene in cancer | 32 | 1.90 × 10⁻²³ |
-| DNA replication | 23 | 7.78 × 10⁻²² |
-| G1 to S cell cycle control | 26 | 8.57 × 10⁻²¹ |
-| Cell cycle | 29 | 2.57 × 10⁻¹⁶ |
-| DNA IR damage and cellular response via ATR | 22 | 1.29 × 10⁻¹³ |
+| Pathway | Selected members | Members in the annotated background | Adjusted P |
+| --- | ---: | ---: | ---: |
+| DNA replication | 23 | 41 / 7,983 | 7.78 × 10⁻²² |
 
-`Count` is the number of selected genes in a pathway. `p.adjust` is the
-Benjamini–Hochberg-adjusted pathway P value. **DNA replication** is one of
-the pathways over-represented among the downregulated genes.
+DNA replication contains 23 of the 262 selected genes with pathway annotations. It contains 41 of the 7,983 background genes with annotations. The adjusted P value accounts for testing many pathways.
 
 ### Plot the ORA results
 
@@ -183,15 +142,11 @@ ora_plot
 
 </details>
 
-Points farther right have smaller adjusted P values. Larger points contain
-more of the selected genes. The plot shows the eight pathways with the
-smallest adjusted P values from this run.
+The plot shows the eight pathways with the smallest adjusted P values. Larger dots have more selected genes.
 
 ## Run GSEA on the full ranking
 
-Build a named vector of signed `t` statistics for every tested gene. Its
-names are Entrez IDs. Sort it from the highest positive statistic to the
-most negative.
+Rank all tested genes by their signed `t` statistic. Name each value with its Entrez ID.
 
 ```{r gsea}
 ranked <- sort(stats::setNames(deg$t, deg$entrezid), decreasing = TRUE)
@@ -204,19 +159,14 @@ gsea <- genekitr::genGSEA(
   q_cutoff = 0.05
 )
 
-head(gsea$gsea_df[c("Description", "NES", "p.adjust")], 5)
+subset(gsea$gsea_df, ID == pathway_id, c("Description", "NES", "p.adjust"))
 ```
 
 | Pathway | Normalized enrichment score (NES) | Adjusted P |
 | --- | ---: | ---: |
-| Retinoblastoma gene in cancer | −3.02 | 1.12 × 10⁻⁸ |
-| Cell cycle | −2.74 | 1.12 × 10⁻⁸ |
 | DNA replication | −2.74 | 1.12 × 10⁻⁸ |
-| G1 to S cell cycle control | −2.67 | 1.12 × 10⁻⁸ |
-| DNA IR damage and cellular response via ATR | −2.54 | 1.12 × 10⁻⁸ |
 
-A negative NES means the pathway genes cluster near the negative end of the
-ranking. Explore the contributing genes in `gsea$gsea_df$geneID`.
+The negative NES puts DNA replication toward the downregulated end of the ranking. See `core_enriched_geneID` for the genes that contribute most to this result.
 
 ### Inspect the DNA replication enrichment curve
 
@@ -228,7 +178,6 @@ ranking. Explore the contributing genes in `gsea$gsea_df$geneID`.
 Run the ORA plotting block first to set the theme. The GSEA plot uses `plotEnrichmentData()` from [fgsea](https://bioconductor.org/packages/fgsea/).
 
 ```{r gsea-plot}
-pathway_id <- "WP466"
 members <- unique(as.character(pathways$geneset[[2L]][
   pathways$geneset[[1L]] == pathway_id
 ]))
@@ -258,16 +207,11 @@ gsea_plot
 
 </details>
 
-Each tick marks a ranked gene in the DNA replication pathway. Their
-concentration toward the right corresponds to the negative enrichment
-score. The running score in the figure has its own scale. Use the NES in
-the table to report normalized enrichment.
+Each tick marks a DNA replication gene. Many ticks fall on the right, where the most negative statistics are. ORA and GSEA both point to lower expression of DNA replication genes after treatment.
 
 ## Save and reuse the analysis
 
-Use the version from the object you analyzed. `annotationVersions()` lists
-published releases for the collection. Passing a release ID to `getWiki()`
-reuses that annotation in a later analysis.
+Save the gene sets, release ID and results together. Use the release ID to download the same sets in a later session.
 
 ```{r save}
 release_id <- paste(annotation$date, annotation$version, sep = "-")
@@ -290,10 +234,7 @@ saveRDS(
 )
 ```
 
-To revisit the exact objects offline, open the saved file with
-`readRDS("gse42872-wikipathways.rds")`. For a new experiment, replace `deg`
-with your own gene-level results, adjust the foreground criteria to match
-your analysis and retain the annotation release that you used.
+Open the file with `readRDS("gse42872-wikipathways.rds")`. For your own experiment, replace `deg` with your results and choose a collection that matches your organism and gene IDs.
 
 
 ## Further reading
@@ -306,7 +247,7 @@ analysis, see the fgsea tutorial and enrichplot documentation. [DESeq2 vignette]
 
 ### annotationVersions() {#annotationversions}
 
-List available releases and the default selection. Pass an `id` to the matching getter's `version` argument. Where available, the table gives the upstream, download and publication dates. For Enrichr, supply the organism and the library.
+Use `latest` to see the default release. Copy an `id` into the getter's `version` argument to reuse it. For Enrichr, also give the organism and library.
 
 ```r
 versions <- annotationVersions("wikipathway")
@@ -383,7 +324,7 @@ head(sets$geneset, 3)
 
 ## Custom GO annotation {#custom-go}
 
-Use a GO annotation bundle when your study species or reference assembly is missing from the published GO collections. This walkthrough follows the marine brachiopod *Lingula anatina* from a species name to a GO bundle you can open in R. The downloadable example is ready to inspect.
+Use a GO bundle when your species or assembly is missing from the catalog. This example uses the marine brachiopod *Lingula anatina*.
 
 ### Find the reference for your species {#custom-go-reference}
 
@@ -440,7 +381,7 @@ In total, 15,663 of 29,458 reference proteins have at least one term in the bund
 
 ### Check the IDs before enrichment {#custom-go-enrichment}
 
-For a real ORA analysis, start with a differential expression table containing one row per tested protein and columns named `protein_id`, `padj` and `log2FoldChange`. Use the same `g….t…` identifier format as the bundle.
+Use your own differential expression table for this step. Give it one row per tested protein and the same protein IDs as the GO bundle.
 
 ```r
 de <- read.csv("differential-expression.csv")

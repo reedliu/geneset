@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>2 Gene-set catalog | geneset User Guide</title>
 <meta name="author" content="Yunze Liu">
-<meta name="description" content="2.1 Database coverage Choose a database to jump to its example. Open the arrow beside a database to see its subsets.  Databases 18  Organisms 6,347  Gene sets 10.81M10,810,025  Updated 2026-12-08....">
+<meta name="description" content="2.1 Database coverage Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.  Databases 18  Organisms 6,347 ...">
 <meta name="generator" content="bookdown 0.48 with bs4_book()">
 <meta property="og:title" content="2 Gene-set catalog | geneset User Guide">
 <meta property="og:type" content="book">
-<meta property="og:description" content="2.1 Database coverage Choose a database to jump to its example. Open the arrow beside a database to see its subsets.  Databases 18  Organisms 6,347  Gene sets 10.81M10,810,025  Updated 2026-12-08....">
+<meta property="og:description" content="2.1 Database coverage Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.  Databases 18  Organisms 6,347 ...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="2 Gene-set catalog | geneset User Guide">
-<meta name="twitter:description" content="2.1 Database coverage Choose a database to jump to its example. Open the arrow beside a database to see its subsets.  Databases 18  Organisms 6,347  Gene sets 10.81M10,810,025  Updated 2026-12-08....">
+<meta name="twitter:description" content="2.1 Database coverage Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.  Databases 18  Organisms 6,347 ...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -62,7 +62,7 @@
 <h2>
 <span class="header-section-number">2.1</span> Database coverage<a class="anchor" aria-label="anchor" href="#library-coverage"><i class="fas fa-link"></i></a>
 </h2>
-<p>Choose a database to jump to its example. Open the arrow beside a database to see its subsets.</p>
+<p>Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.</p>
 <!-- coverage-releases: f323fed4a8e9153c7c062166328b65497faa1bf8a4cc25c5d477e79a141be243 -->
 <dl class="coverage-totals">
 <div><dt>Databases</dt><dd><strong>18</strong></dd></div>
@@ -129,7 +129,7 @@ document.querySelectorAll(".coverage-toggle").forEach(button => {
 <h2>
 <span class="header-section-number">2.2</span> getGO()<a class="anchor" aria-label="anchor" href="#getgo"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve Gene Ontology (GO) sets for your species. The example uses molecular function. Check the gene identifier format for your organism.</p>
+<p>Load GO sets for a species. This example uses human molecular function and returns gene symbols.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getGO.html">getGO</a></span><span class="op">(</span><span class="st">"human"</span>, ont <span class="op">=</span> <span class="st">"mf"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -138,6 +138,7 @@ document.querySelectorAll(".coverage-toggle").forEach(button => {
 1 GO:0000009 ALG12
 2 GO:0000009  ALG2
 3 GO:0000009  PIGV</code></pre>
+<p><code>GO:0000009</code> is alpha-1,6-mannosyltransferase activity. The three rows show genes annotated to that term.</p>
 <details><summary>
 GO ontologies
 </summary><table class="table table-sm">
@@ -167,7 +168,7 @@ GO ontologies
 <h2>
 <span class="header-section-number">2.3</span> getKEGG()<a class="anchor" aria-label="anchor" href="#getkegg"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve KEGG pathways and related gene sets using a KEGG organism code such as <code>hsa</code> or <code>mmu</code>.</p>
+<p>Load KEGG sets by organism code. Here, <code>hsa</code> selects human, and the members are NCBI Gene IDs.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getKEGG.html">getKEGG</a></span><span class="op">(</span><span class="st">"hsa"</span>, category <span class="op">=</span> <span class="st">"pathway"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -176,6 +177,7 @@ GO ontologies
 1 hsa00010 10327
 2 hsa00010   124
 3 hsa00010   125</code></pre>
+<p><code>hsa00010</code> is glycolysis / gluconeogenesis.</p>
 <details><summary>
 KEGG categories and data access
 </summary><table class="table table-sm">
@@ -216,7 +218,7 @@ KEGG categories and data access
 </tr>
 </tbody>
 </table>
-<p>The KEGG row in the <a href="libraries.html#library-coverage">coverage table</a> lists the published subsets and their dates. Use <code>getKEGG("mmu", "ko", source = "rest")</code> for an immediate KO query. Use a published snapshot for BRITE. KEGG REST queries are cached for 24 hours. Set <code>refresh = TRUE</code> to download again.</p>
+<p>Use <code>getKEGG("mmu", "ko", source = "rest")</code> for an immediate KO query. Use a published snapshot for BRITE. The coverage table lists the published subsets and their dates. KEGG REST queries are cached for 24 hours. Set <code>refresh = TRUE</code> to download again. <a href="libraries.html#library-coverage">Check coverage</a></p>
 <p>Pass the folder containing <code>manifest.json</code> to <code>annotation_dir</code> to open a local snapshot.</p>
 </details>
 </div>
@@ -224,7 +226,7 @@ KEGG categories and data access
 <h2>
 <span class="header-section-number">2.4</span> getReactome()<a class="anchor" aria-label="anchor" href="#getreactome"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve curated Reactome pathways by species. The returned gene column uses NCBI Gene IDs.</p>
+<p>Load curated Reactome pathways. The human example returns NCBI Gene IDs.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getReactome.html">getReactome</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -233,26 +235,28 @@ KEGG categories and data access
 1 R-HSA-1059683 3569
 2 R-HSA-1059683 3570
 3 R-HSA-1059683 3572</code></pre>
+<p><code>R-HSA-1059683</code> is interleukin-6 signaling.</p>
 </div>
 <div id="getwiki" class="section level2" number="2.5">
 <h2>
 <span class="header-section-number">2.5</span> getWiki()<a class="anchor" aria-label="anchor" href="#getwiki"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve community-curated WikiPathways by species. The human collection uses NCBI Gene IDs, as in the enrichment walkthrough.</p>
+<p>Load human WikiPathways and view the DNA replication set from Chapter 1.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span>, version <span class="op">=</span> <span class="st">"2026-12-01-806461a1b52c"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="va">id</span> <span class="op">==</span> <span class="st">"WP466"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
-<pre class="text"><code>     id   gene
-1 WP100 221357
-2 WP100   2539
-3 WP100   2678</code></pre>
+<pre class="text"><code>    id  gene
+ WP466  1017
+ WP466 10714
+ WP466 10926</code></pre>
+<p><code>WP466</code> is DNA replication. <a href="enrichment.html#enrichment">Use these sets in ORA and GSEA</a></p>
 </div>
 <div id="getmesh" class="section level2" number="2.6">
 <h2>
 <span class="header-section-number">2.6</span> getMesh()<a class="anchor" aria-label="anchor" href="#getmesh"><i class="fas fa-link"></i></a>
 </h2>
-<p>Select an organism, a mapping method and a MeSH category. Category A contains anatomy descriptors. For available combinations see <code><a href="https://rdrr.io/pkg/geneset/man/Datasets.html">geneset::mesh_metadata</a></code>. The gene column uses NCBI Gene IDs.</p>
+<p>Load gene sets linked to MeSH terms. Here, <code>category = "A"</code> selects anatomy.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getMesh.html">getMesh</a></span><span class="op">(</span><span class="st">"human"</span>, method <span class="op">=</span> <span class="st">"gene2pubmed"</span>, category <span class="op">=</span> <span class="st">"A"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -261,6 +265,7 @@ KEGG categories and data access
 1 D000005 10406
 2 D000005  1045
 3 D000005 10481</code></pre>
+<p><code>D000005</code> is the MeSH term for abdomen.</p>
 <details><summary>
 MeSH categories and mapping methods
 </summary><table class="table table-sm">
@@ -291,7 +296,7 @@ MeSH categories and mapping methods
 <h2>
 <span class="header-section-number">2.7</span> getMsigdb()<a class="anchor" aria-label="anchor" href="#getmsigdb"><i class="fas fa-link"></i></a>
 </h2>
-<p>Use H for human Hallmark and MH for native mouse Hallmark. The two columns contain the MSigDB set name and NCBI Gene ID. For archived ortholog collections, supply the target organism and select a release from <code>annotationVersions("msigdb_archive")</code>.</p>
+<p>Load MSigDB sets by collection. <code>category = "H"</code> selects human Hallmark sets in this example.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getMsigdb.html">getMsigdb</a></span><span class="op">(</span><span class="st">"human"</span>, category <span class="op">=</span> <span class="st">"H"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -300,6 +305,7 @@ MeSH categories and mapping methods
 1 HALLMARK_ADIPOGENESIS       10010
 2 HALLMARK_ADIPOGENESIS       10113
 3 HALLMARK_ADIPOGENESIS       10124</code></pre>
+<p>Each row pairs a Hallmark set name with one NCBI Gene ID.</p>
 <details><summary>
 Human, mouse and archived collections
 </summary><table class="table table-sm">
@@ -341,7 +347,7 @@ Human, mouse and archived collections
 <h2>
 <span class="header-section-number">2.8</span> getEnrichrdb()<a class="anchor" aria-label="anchor" href="#getenrichrdb"><i class="fas fa-link"></i></a>
 </h2>
-<p>Pass one library name and its organism. Choose the ID type from the library itself. ChEA_2016 uses gene symbols. The term names are in the first column of the returned membership table.</p>
+<p>Give the organism and an Enrichr library name. <code>ChEA_2016</code> uses gene symbols.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getEnrichrdb.html">getEnrichrdb</a></span><span class="op">(</span><span class="st">"human"</span>, library <span class="op">=</span> <span class="st">"ChEA_2016"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -353,22 +359,19 @@ Human, mouse and archived collections
 <p><span id="enrichrlibraries"></span></p>
 <details><summary>
 Find a library with enrichrLibraries()
-</summary><p>Search the available library names with a case-insensitive regular expression. Pass a selected <code>library</code> value directly to <code><a href="https://rdrr.io/pkg/geneset/man/getEnrichrdb.html">getEnrichrdb()</a></code>. Use <code>refresh = FALSE</code> for offline discovery.</p>
+</summary><p>Search for ChEA libraries. Copy a name into the <code>library</code> argument of <code><a href="https://rdrr.io/pkg/geneset/man/getEnrichrdb.html">getEnrichrdb()</a></code>.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">libraries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/enrichrLibraries.html">enrichrLibraries</a></span><span class="op">(</span><span class="st">"human"</span>, search <span class="op">=</span> <span class="st">"ChEA"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">libraries</span><span class="op">[</span><span class="st">"library"</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Example output</strong></p>
-<pre class="text"><code>                                     library
-44                                 ChEA_2016
-67 ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X</code></pre>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">libraries</span><span class="op">$</span><span class="va">library</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<p>The first two matches in this run were <code>ChEA_2016</code> and <code>ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X</code>.</p>
 </details>
 </div>
 <div id="getinterpro" class="section level2" number="2.9">
 <h2>
 <span class="header-section-number">2.9</span> getInterPro()<a class="anchor" aria-label="anchor" href="#getinterpro"><i class="fas fa-link"></i></a>
 </h2>
-<p>Look up memberships in protein families and domains. Match input proteins by UniProt accession.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<p>Load protein families and domains. Match the members by UniProt accession.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getInterPro.html">getInterPro</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -381,8 +384,8 @@ Find a library with enrichrLibraries()
 <h2>
 <span class="header-section-number">2.10</span> getSTRING()<a class="anchor" aria-label="anchor" href="#getstring"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve STRING network clusters. The mouse gene column contains Ensembl protein IDs.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<p>Load protein clusters from the STRING network. The mouse example uses Ensembl protein IDs.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getSTRING.html">getSTRING</a></span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -390,13 +393,14 @@ Find a library with enrichrLibraries()
 1 CL:10026 ENSMUSP00000006991
 2 CL:10026 ENSMUSP00000029422
 3 CL:10026 ENSMUSP00000029686</code></pre>
+<p><code>CL:10026</code> is the HCN channel cluster.</p>
 </div>
 <div id="getrhea" class="section level2" number="2.11">
 <h2>
 <span class="header-section-number">2.11</span> getRhea()<a class="anchor" aria-label="anchor" href="#getrhea"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve reference sets for biochemical reactions. The gene column contains UniProt accessions.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<p>Load proteins grouped by biochemical reaction. Match the members by UniProt accession.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getRhea.html">getRhea</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -409,8 +413,8 @@ Find a library with enrichrLibraries()
 <h2>
 <span class="header-section-number">2.12</span> getBgee()<a class="anchor" aria-label="anchor" href="#getbgee"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve sets grouped by anatomy from gold-quality present expression calls. The gene column uses Ensembl gene IDs.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<p>Load genes detected in each tissue or organ. This mouse example uses Ensembl gene IDs.</p>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getBgee.html">getBgee</a></span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -418,13 +422,14 @@ Find a library with enrichrLibraries()
 1 UBERON:0000002 ENSMUSG00000000001
 2 UBERON:0000002 ENSMUSG00000000031
 3 UBERON:0000002 ENSMUSG00000000056</code></pre>
+<p><code>UBERON:0000002</code> is uterine cervix.</p>
 </div>
 <div id="gethpa" class="section level2" number="2.13">
 <h2>
 <span class="header-section-number">2.13</span> getHPA()<a class="anchor" aria-label="anchor" href="#gethpa"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve human protein localization sets from the Human Protein Atlas. Memberships are indexed by Ensembl gene ID.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<p>Load human protein localization sets. The members use Ensembl gene IDs.</p>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getHPA.html">getHPA</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -437,8 +442,8 @@ Find a library with enrichrLibraries()
 <h2>
 <span class="header-section-number">2.14</span> getDO()<a class="anchor" aria-label="anchor" href="#getdo"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve human disease terms and their associated genes from Disease Ontology.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<p>Load human genes linked to Disease Ontology terms.</p>
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getDO.html">getDO</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -446,13 +451,14 @@ Find a library with enrichrLibraries()
 1 DOID:0001816 2064
 2 DOID:0001816 2078
 3 DOID:0001816 2099</code></pre>
+<p><code>DOID:0001816</code> is angiosarcoma.</p>
 </div>
 <div id="getdisgenet" class="section level2" number="2.15">
 <h2>
 <span class="header-section-number">2.15</span> getDisGeNET()<a class="anchor" aria-label="anchor" href="#getdisgenet"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve the published DisGeNET association archive. Read the release metadata before comparing with newer data.</p>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<p>Load the DisGeNET archive of human gene–disease associations.</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getDisGeNET.html">getDisGeNET</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -465,8 +471,8 @@ Find a library with enrichrLibraries()
 <h2>
 <span class="header-section-number">2.16</span> getNCG()<a class="anchor" aria-label="anchor" href="#getncg"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve cancer gene memberships from the Network of Cancer Genes. Choose edition <code>v6</code> or <code>v7</code>.</p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<p>Load cancer gene sets from the Network of Cancer Genes. This example uses edition 7.</p>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getNCG.html">getNCG</a></span><span class="op">(</span>edition <span class="op">=</span> <span class="st">"v7"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -497,8 +503,8 @@ NCG editions
 <h2>
 <span class="header-section-number">2.17</span> getCOVID19()<a class="anchor" aria-label="anchor" href="#getcovid19"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve human clinical COVID-19 expression signatures. Check the direction and the contrast in the term names.</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<p>Load published human COVID-19 expression signatures. The set name describes the sample or contrast.</p>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getCOVID19.html">getCOVID19</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -511,8 +517,8 @@ NCG editions
 <h2>
 <span class="header-section-number">2.18</span> getHPO()<a class="anchor" aria-label="anchor" href="#gethpo"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve Human Phenotype Ontology terms and their associated NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<p>Load human genes grouped by phenotype. The members use NCBI Gene IDs.</p>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getHPO.html">getHPO</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -520,13 +526,14 @@ NCG editions
 1 HP:0000007   10
 2 HP:0001939   10
 3 HP:0002460   16</code></pre>
+<p><code>HP:0002460</code> means distal muscle weakness.</p>
 </div>
 <div id="getorphadata" class="section level2" number="2.19">
 <h2>
 <span class="header-section-number">2.19</span> getOrphadata()<a class="anchor" aria-label="anchor" href="#getorphadata"><i class="fas fa-link"></i></a>
 </h2>
-<p>Retrieve rare-disorder gene associations from Orphadata. The gene column uses NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<p>Load rare-disorder gene sets. The members use NCBI Gene IDs.</p>
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getOrphadata.html">getOrphadata</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -534,6 +541,7 @@ NCG editions
 1    ORPHA:100  472
 2   ORPHA:1000 8943
 3 ORPHA:100006  351</code></pre>
+<p><code>ORPHA:100</code> is ataxia-telangiectasia.</p>
 
 </div>
 </div>
