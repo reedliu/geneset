@@ -1,0 +1,8 @@
+/.quarto/
+/_book/
+/_chapters/
+/quarto-coverage.css
+/downloads/
+/figures/
+
+**/*.quarto_ipynb

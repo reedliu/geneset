@@ -1,0 +1,228 @@
+#library-coverage {
+  --coverage-ink: #183d33;
+  --coverage-muted: #486157;
+  --coverage-rule: #dce7e0;
+}
+
+#library-coverage > h2 {
+  margin-top: 1.25rem;
+}
+
+.coverage-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1rem 0 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--coverage-rule);
+  border-radius: .45rem;
+  background: #f2f7f3;
+}
+
+.coverage-totals > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: .85rem 1rem .75rem;
+}
+
+.coverage-totals > div + div {
+  border-left: 1px solid var(--coverage-rule);
+}
+
+.coverage-totals dt {
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.coverage-totals dd {
+  display: contents;
+}
+
+.coverage-totals strong {
+  order: -1;
+  margin-bottom: .28rem;
+  color: var(--coverage-ink);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.coverage-table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: .93rem;
+  line-height: 1.4;
+}
+
+.coverage-table :is(th, td) {
+  padding: .48rem .75rem;
+  border-bottom: 1px solid var(--coverage-rule);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.coverage-table thead th {
+  color: var(--coverage-ink);
+  font-weight: 650;
+}
+
+.coverage-table th[scope="rowgroup"] {
+  background: #f2f7f3;
+  color: var(--coverage-muted);
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.coverage-table th[scope="row"] {
+  width: 100%;
+  font-weight: 500;
+}
+
+.coverage-table thead th:nth-child(n+2),
+.coverage-table td {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage-date {
+  font-size: .85em;
+}
+
+.coverage-date small {
+  display: block;
+  color: var(--coverage-muted);
+  font-size: .9em;
+}
+
+.coverage-database {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.coverage-toggle {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: .2rem;
+  background: transparent;
+  color: var(--coverage-ink);
+  cursor: pointer;
+}
+
+.coverage-toggle:hover,
+.coverage-toggle:focus-visible {
+  background: #e4eee8;
+}
+
+.coverage-toggle::before {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateX(-1px) rotate(-45deg);
+}
+
+.coverage-toggle[aria-expanded="true"]::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.coverage-subset {
+  background: #f8faf8;
+}
+
+.coverage-subset th[scope="row"] {
+  padding-left: 1.45rem;
+}
+
+.coverage-table .coverage-subset-note {
+  padding-left: 1.45rem;
+  color: var(--coverage-muted);
+  font-size: .83em;
+  text-align: left;
+  white-space: normal;
+}
+
+.coverage-table caption {
+  caption-side: bottom;
+  padding: .5rem .75rem 0;
+  color: var(--coverage-muted);
+  font-size: .8rem;
+  text-align: left;
+}
+
+@media (max-width: 575.98px) {
+  .coverage-totals > div {
+    padding: .65rem .48rem;
+  }
+
+  .coverage-totals dt {
+    overflow-wrap: anywhere;
+  }
+
+  .coverage-table :is(th, td, caption) {
+    padding-left: .45rem;
+    padding-right: .45rem;
+  }
+
+  #library-coverage .coverage-table {
+    table-layout: fixed;
+    font-size: .85rem;
+  }
+
+  .coverage-table thead th:nth-child(2),
+  .coverage-table thead th:nth-child(3) {
+    width: 22%;
+  }
+
+  .coverage-table thead th:last-child {
+    width: 24%;
+  }
+
+  .coverage-table .coverage-date {
+    white-space: normal;
+  }
+
+  .coverage-date time {
+    white-space: nowrap;
+  }
+
+  .coverage-subset th[scope="row"],
+  .coverage-table .coverage-subset-note {
+    padding-left: .85rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .coverage-totals strong {
+    font-size: 1.4rem;
+  }
+
+  #library-coverage .coverage-table {
+    font-size: .77rem;
+  }
+
+  .coverage-table :is(th, td, caption) {
+    padding-left: .3rem;
+    padding-right: .3rem;
+  }
+
+  .coverage-table thead th {
+    font-size: .92em;
+  }
+
+  .coverage-date {
+    font-size: .81em;
+  }
+}

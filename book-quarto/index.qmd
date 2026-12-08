@@ -1,0 +1,24 @@
+# Preface {.unnumbered}
+
+Use geneset to find the genes in a pathway, choose a collection for your organism and keep the data release with your results.
+
+## Read the guide {#find-a-function .unnumbered}
+
+1. [Look up a pathway](look-up.qmd) · Install geneset, retrieve human DNA replication genes and reuse the same database release.
+2. [Browse the gene-set catalog](libraries.qmd) · Check organism coverage, gene IDs and the R function for each database.
+3. [Analyze a real dataset](enrichment.qmd) · Follow the same pathway through ORA and GSEA in a melanoma drug-response study.
+
+## Work with your own species {.unnumbered}
+
+If your species has its own functional annotation, follow the *Lingula anatina* example from reference files to a GO bundle that genekitr can use. [Open the custom GO walkthrough](enrichment.qmd#custom-go)
+
+```{=html}
+<script>
+const firstChapterSections = new Set([
+  "#welcome", "#get-started", "#retrieve-a-set", "#reuse-the-same-annotation"
+]);
+if (firstChapterSections.has(location.hash)) {
+  location.replace("look-up.html" + location.hash);
+}
+</script>
+```

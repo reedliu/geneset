@@ -1,0 +1,9 @@
+"ID","Description","Count","BgRatio","FoldEnrich","p.adjust"
+"WP2446","Retinoblastoma gene in cancer",32,"86/7983",11.3374755902716,1.90442275776916e-23
+"WP466","DNA replication",23,"41/7983",17.0926270713089,7.77978511027509e-22
+"WP45","G1 to S cell cycle control",26,"62/7983",12.7775178527456,8.56764186159732e-21
+"WP179","Cell cycle",29,"115/7983",7.6836043810156,2.56647548768821e-16
+"WP4016","DNA IR damage and cellular response via ATR",22,"76/7983",8.82010847730012,1.2899121391724e-13
+"WP5465","Fanconi anemia",16,"45/7983",10.8335877862595,2.42415572735606e-11
+"WP4946","Genes and complexes involved in the DNA repair pathways",21,"108/7983",5.92461832061069,1.94548717566428e-09
+"WP2361","Gastric cancer network 1",11,"25/7983",13.4065648854962,6.57540655941928e-09

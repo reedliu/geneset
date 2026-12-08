@@ -1,0 +1,217 @@
+:root {
+  --guide-accent: #296981;
+  --guide-accent-bg: #eef6f8;
+  --guide-rule: #dbe5ea;
+}
+
+body.quarto-dark {
+  --guide-accent: #9ad4e4;
+  --guide-accent-bg: #28393f;
+  --guide-rule: #45545d;
+}
+
+#quarto-sidebar {
+  border-right: 1px solid var(--guide-rule);
+}
+
+.sidebar-title {
+  font-size: 1.13rem;
+  font-weight: 650;
+  letter-spacing: -.018em;
+}
+
+#quarto-sidebar .sidebar-item {
+  margin-bottom: .35rem;
+}
+
+#quarto-sidebar .sidebar-link.active {
+  color: var(--guide-accent);
+  font-weight: 650;
+}
+
+main.content {
+  max-width: 100%;
+  min-width: 0;
+  line-height: 1.62;
+}
+
+.quarto-title h1.title {
+  font-size: clamp(1.95rem, 4vw, 2.8rem);
+  font-weight: 680;
+  letter-spacing: -.04em;
+}
+
+#quarto-document-content a:not(.btn),
+#TOC a.nav-link.active {
+  color: var(--guide-accent);
+}
+
+main .header-section-number {
+  margin-inline-end: .12em;
+}
+
+#quarto-document-content h2 {
+  letter-spacing: -.025em;
+}
+
+main blockquote {
+  padding: .75rem 1rem;
+  border-inline-start: .2rem solid var(--guide-accent);
+  background: var(--guide-accent-bg);
+  color: inherit;
+}
+
+main blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+main details {
+  margin-bottom: 1.15rem;
+}
+
+main summary {
+  color: var(--guide-accent);
+  cursor: pointer;
+  font-weight: 550;
+}
+
+.panel-tabset .nav-tabs .nav-link.active {
+  color: var(--guide-accent);
+  font-weight: 650;
+}
+
+.panel-tabset .tab-content {
+  padding: .95rem;
+}
+
+.analysis-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.2rem;
+  padding: .65rem .9rem;
+  border: 1px solid var(--guide-rule);
+  list-style: none;
+}
+
+.analysis-figure {
+  max-width: 36rem;
+  margin: 1.35rem auto 0;
+}
+
+.analysis-figure img {
+  display: block;
+  width: 100%;
+  background: white;
+}
+
+.analysis-figure figcaption,
+.figure-files {
+  color: var(--bs-secondary-color);
+  font-size: .88rem;
+}
+
+.figure-files {
+  margin: .4rem auto 1.5rem;
+  max-width: 36rem;
+}
+
+#library-coverage {
+  --coverage-ink: var(--guide-accent);
+  --coverage-muted: var(--bs-secondary-color);
+  --coverage-rule: var(--guide-rule);
+}
+
+.coverage-totals,
+.coverage-table th[scope="rowgroup"],
+.coverage-subset {
+  background: var(--guide-accent-bg);
+}
+
+.coverage-toggle:is(:hover, :focus-visible) {
+  background: var(--bs-tertiary-bg);
+}
+
+/* The monthly catalog update also uses this class. */
+#library-coverage .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#library-coverage [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 991.98px) {
+  #quarto-sidebar {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  main :is(p, li, td, th):not(.coverage-table *) {
+    overflow-wrap: anywhere;
+  }
+
+  main :not(pre) > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  main table:not(.coverage-table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  main .code-copy-outer-scaffold,
+  main pre {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main pre {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 374px) {
+  .coverage-totals > div {
+    padding-inline: .36rem;
+  }
+
+  .coverage-totals dt {
+    font-size: .71rem;
+  }
+
+  .coverage-totals strong {
+    font-size: 1.24rem;
+  }
+
+  .coverage-table thead th:nth-child(2) {
+    width: 21%;
+  }
+
+  .coverage-table thead th:nth-child(3),
+  .coverage-table thead th:last-child {
+    width: 26%;
+  }
+
+  .coverage-table thead th:nth-child(n+2) {
+    padding-inline: .1rem;
+    font-size: .79em;
+  }
+
+  .coverage-table td:not(:last-child) {
+    padding-inline: .14rem .35rem;
+    font-size: .93em;
+  }
+
+  .coverage-table .coverage-date {
+    padding-inline: .12rem;
+  }
+}

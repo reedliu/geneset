@@ -1,0 +1,40 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - downloads/
+    - figures/enrichment/
+
+book:
+  title: "geneset User Guide"
+  author: "Yunze Liu"
+  description: "Find gene sets, reuse an annotation release and run enrichment in R."
+  site-url: https://reedliu.github.io/geneset/
+  repo-url: https://github.com/reedliu/geneset
+  search: true
+  sidebar:
+    style: floating
+  chapters:
+    - index.qmd
+    - look-up.qmd
+    - libraries.qmd
+    - enrichment.qmd
+
+format:
+  html:
+    theme:
+      light: [flatly, fonts.scss]
+      dark: [darkly, fonts.scss]
+    css: [quarto-coverage.css, quarto-guide.css]
+    toc: true
+    toc-title: On this page
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    code-copy: true
+    code-overflow: scroll
+    grid:
+      sidebar-width: 244px
+      body-width: 780px
+      margin-width: 230px
+      gutter-width: 1.55rem
