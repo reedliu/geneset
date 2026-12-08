@@ -1,8 +1,10 @@
 # Gene-set catalog {#libraries}
 
+> Which collection fits my biological question, organism and gene IDs?
+
 ## Database coverage {#library-coverage}
 
-Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.
+Check whether the database covers your species. Click its name for the R example, or open the arrow to see its subsets.
 
 ```{=html}
 <!-- coverage-releases: f323fed4a8e9153c7c062166328b65497faa1bf8a4cc25c5d477e79a141be243 -->
@@ -68,6 +70,25 @@ document.querySelectorAll(".coverage-toggle").forEach(button => {
 });
 </script>
 ```
+
+## Choose a collection for your data {#choose-a-collection}
+
+For DNA replication in human melanoma cells, you can start with a curated pathway or a GO biological process. Check the member IDs before choosing.
+
+```r
+wiki <- geneset::getWiki("human", version = "2026-12-01-806461a1b52c")
+go <- geneset::getGO("human", ont = "bp", version = "2026-12-01-020e672d9b2c")
+
+subset(wiki$geneset, id == "WP466" & gene == "1017")
+subset(go$geneset, id == "GO:0006260" & gene == "CDK2")
+```
+
+| Collection | DNA replication term | CDK2 member ID |
+| --- | --- | --- |
+| WikiPathways | `WP466` | `1017`, an NCBI Gene ID |
+| GO biological process | `GO:0006260` | `CDK2`, a gene symbol |
+
+Both sets contain CDK2. The example in Chapter 3 uses the NCBI Gene ID column of the experiment, so the WikiPathways members can be matched directly. To use the GO set, match its symbols to the symbol column first. [See the experimental input](#load-the-differential-expression-table)
 
 ## getGO() {#getgo}
 

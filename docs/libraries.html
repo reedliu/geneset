@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>2 Gene-set catalog | geneset User Guide</title>
 <meta name="author" content="Yunze Liu">
-<meta name="description" content="2.1 Database coverage Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.  Databases 18  Organisms 6,347 ...">
+<meta name="description" content="Which collection fits my biological question, organism and gene IDs?  2.1 Database coverage Check whether the database covers your species. Click its name for the R example, or open the arrow to...">
 <meta name="generator" content="bookdown 0.48 with bs4_book()">
 <meta property="og:title" content="2 Gene-set catalog | geneset User Guide">
 <meta property="og:type" content="book">
-<meta property="og:description" content="2.1 Database coverage Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.  Databases 18  Organisms 6,347 ...">
+<meta property="og:description" content="Which collection fits my biological question, organism and gene IDs?  2.1 Database coverage Check whether the database covers your species. Click its name for the R example, or open the arrow to...">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="2 Gene-set catalog | geneset User Guide">
-<meta name="twitter:description" content="2.1 Database coverage Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.  Databases 18  Organisms 6,347 ...">
+<meta name="twitter:description" content="Which collection fits my biological question, organism and gene IDs?  2.1 Database coverage Check whether the database covers your species. Click its name for the R example, or open the arrow to...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
@@ -44,7 +44,7 @@
 
       <nav aria-label="Table of contents"><h2>Table of contents</h2>
         <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Look up a pathway</a></li>
 <li><a class="active" href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></li>
 <li><a class="" href="enrichment.html"><span class="header-section-number">3</span> Analyze a real dataset</a></li>
 </ul>
@@ -58,11 +58,14 @@
 <h1>
 <span class="header-section-number">2</span> Gene-set catalog<a class="anchor" aria-label="anchor" href="#libraries"><i class="fas fa-link"></i></a>
 </h1>
+<blockquote>
+<p>Which collection fits my biological question, organism and gene IDs?</p>
+</blockquote>
 <div id="library-coverage" class="section level2" number="2.1">
 <h2>
 <span class="header-section-number">2.1</span> Database coverage<a class="anchor" aria-label="anchor" href="#library-coverage"><i class="fas fa-link"></i></a>
 </h2>
-<p>Click a database to see how to load its sets. Open the arrow to see its subsets. Check the gene ID type before using a set in your analysis.</p>
+<p>Check whether the database covers your species. Click its name for the R example, or open the arrow to see its subsets.</p>
 <!-- coverage-releases: f323fed4a8e9153c7c062166328b65497faa1bf8a4cc25c5d477e79a141be243 -->
 <dl class="coverage-totals">
 <div><dt>Databases</dt><dd><strong>18</strong></dd></div>
@@ -125,12 +128,46 @@ document.querySelectorAll(".coverage-toggle").forEach(button => {
 });
 </script>
 </div>
-<div id="getgo" class="section level2" number="2.2">
+<div id="choose-a-collection" class="section level2" number="2.2">
 <h2>
-<span class="header-section-number">2.2</span> getGO()<a class="anchor" aria-label="anchor" href="#getgo"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.2</span> Choose a collection for your data<a class="anchor" aria-label="anchor" href="#choose-a-collection"><i class="fas fa-link"></i></a>
+</h2>
+<p>For DNA replication in human melanoma cells, you can start with a curated pathway or a GO biological process. Check the member IDs before choosing.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wiki</span> <span class="op">&lt;-</span> <span class="fu">geneset</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span>, version <span class="op">=</span> <span class="st">"2026-12-01-806461a1b52c"</span><span class="op">)</span></span>
+<span><span class="va">go</span> <span class="op">&lt;-</span> <span class="fu">geneset</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getGO.html">getGO</a></span><span class="op">(</span><span class="st">"human"</span>, ont <span class="op">=</span> <span class="st">"bp"</span>, version <span class="op">=</span> <span class="st">"2026-12-01-020e672d9b2c"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">wiki</span><span class="op">$</span><span class="va">geneset</span>, <span class="va">id</span> <span class="op">==</span> <span class="st">"WP466"</span> <span class="op">&amp;</span> <span class="va">gene</span> <span class="op">==</span> <span class="st">"1017"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">go</span><span class="op">$</span><span class="va">geneset</span>, <span class="va">id</span> <span class="op">==</span> <span class="st">"GO:0006260"</span> <span class="op">&amp;</span> <span class="va">gene</span> <span class="op">==</span> <span class="st">"CDK2"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Collection</th>
+<th>DNA replication term</th>
+<th>CDK2 member ID</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>WikiPathways</td>
+<td><code>WP466</code></td>
+<td>
+<code>1017</code>, an NCBI Gene ID</td>
+</tr>
+<tr class="even">
+<td>GO biological process</td>
+<td><code>GO:0006260</code></td>
+<td>
+<code>CDK2</code>, a gene symbol</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both sets contain CDK2. The example in Chapter 3 uses the NCBI Gene ID column of the experiment, so the WikiPathways members can be matched directly. To use the GO set, match its symbols to the symbol column first. <a href="enrichment.html#load-the-differential-expression-table">See the experimental input</a></p>
+</div>
+<div id="getgo" class="section level2" number="2.3">
+<h2>
+<span class="header-section-number">2.3</span> getGO()<a class="anchor" aria-label="anchor" href="#getgo"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load GO sets for a species. This example uses human molecular function and returns gene symbols.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getGO.html">getGO</a></span><span class="op">(</span><span class="st">"human"</span>, ont <span class="op">=</span> <span class="st">"mf"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -164,12 +201,12 @@ GO ontologies
 <p>For a local bundle use <code>annotation_dir</code>. <a href="enrichment.html#custom-go">Open a GO bundle for your species</a></p>
 </details>
 </div>
-<div id="getkegg" class="section level2" number="2.3">
+<div id="getkegg" class="section level2" number="2.4">
 <h2>
-<span class="header-section-number">2.3</span> getKEGG()<a class="anchor" aria-label="anchor" href="#getkegg"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.4</span> getKEGG()<a class="anchor" aria-label="anchor" href="#getkegg"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load KEGG sets by organism code. Here, <code>hsa</code> selects human, and the members are NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getKEGG.html">getKEGG</a></span><span class="op">(</span><span class="st">"hsa"</span>, category <span class="op">=</span> <span class="st">"pathway"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -222,12 +259,12 @@ KEGG categories and data access
 <p>Pass the folder containing <code>manifest.json</code> to <code>annotation_dir</code> to open a local snapshot.</p>
 </details>
 </div>
-<div id="getreactome" class="section level2" number="2.4">
+<div id="getreactome" class="section level2" number="2.5">
 <h2>
-<span class="header-section-number">2.4</span> getReactome()<a class="anchor" aria-label="anchor" href="#getreactome"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.5</span> getReactome()<a class="anchor" aria-label="anchor" href="#getreactome"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load curated Reactome pathways. The human example returns NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getReactome.html">getReactome</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -237,12 +274,12 @@ KEGG categories and data access
 3 R-HSA-1059683 3572</code></pre>
 <p><code>R-HSA-1059683</code> is interleukin-6 signaling.</p>
 </div>
-<div id="getwiki" class="section level2" number="2.5">
+<div id="getwiki" class="section level2" number="2.6">
 <h2>
-<span class="header-section-number">2.5</span> getWiki()<a class="anchor" aria-label="anchor" href="#getwiki"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.6</span> getWiki()<a class="anchor" aria-label="anchor" href="#getwiki"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load human WikiPathways and view the DNA replication set from Chapter 1.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span>, version <span class="op">=</span> <span class="st">"2026-12-01-806461a1b52c"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="va">id</span> <span class="op">==</span> <span class="st">"WP466"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -252,12 +289,12 @@ KEGG categories and data access
  WP466 10926</code></pre>
 <p><code>WP466</code> is DNA replication. <a href="enrichment.html#enrichment">Use these sets in ORA and GSEA</a></p>
 </div>
-<div id="getmesh" class="section level2" number="2.6">
+<div id="getmesh" class="section level2" number="2.7">
 <h2>
-<span class="header-section-number">2.6</span> getMesh()<a class="anchor" aria-label="anchor" href="#getmesh"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.7</span> getMesh()<a class="anchor" aria-label="anchor" href="#getmesh"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load gene sets linked to MeSH terms. Here, <code>category = "A"</code> selects anatomy.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getMesh.html">getMesh</a></span><span class="op">(</span><span class="st">"human"</span>, method <span class="op">=</span> <span class="st">"gene2pubmed"</span>, category <span class="op">=</span> <span class="st">"A"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -292,12 +329,12 @@ MeSH categories and mapping methods
 <p>Use <code>subset(geneset::mesh_metadata, mesh_org == "human")</code> to find the available method and category combinations for human.</p>
 </details>
 </div>
-<div id="getmsigdb" class="section level2" number="2.7">
+<div id="getmsigdb" class="section level2" number="2.8">
 <h2>
-<span class="header-section-number">2.7</span> getMsigdb()<a class="anchor" aria-label="anchor" href="#getmsigdb"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.8</span> getMsigdb()<a class="anchor" aria-label="anchor" href="#getmsigdb"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load MSigDB sets by collection. <code>category = "H"</code> selects human Hallmark sets in this example.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getMsigdb.html">getMsigdb</a></span><span class="op">(</span><span class="st">"human"</span>, category <span class="op">=</span> <span class="st">"H"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -343,12 +380,12 @@ Human, mouse and archived collections
 <p>Use <code>annotationVersions("msigdb")</code> to list current editions. Use <code>annotationVersions("msigdb_archive")</code> to find release IDs for archived collections.</p>
 </details>
 </div>
-<div id="getenrichrdb" class="section level2" number="2.8">
+<div id="getenrichrdb" class="section level2" number="2.9">
 <h2>
-<span class="header-section-number">2.8</span> getEnrichrdb()<a class="anchor" aria-label="anchor" href="#getenrichrdb"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.9</span> getEnrichrdb()<a class="anchor" aria-label="anchor" href="#getenrichrdb"><i class="fas fa-link"></i></a>
 </h2>
 <p>Give the organism and an Enrichr library name. <code>ChEA_2016</code> uses gene symbols.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getEnrichrdb.html">getEnrichrdb</a></span><span class="op">(</span><span class="st">"human"</span>, library <span class="op">=</span> <span class="st">"ChEA_2016"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -360,18 +397,18 @@ Human, mouse and archived collections
 <details><summary>
 Find a library with enrichrLibraries()
 </summary><p>Search for ChEA libraries. Copy a name into the <code>library</code> argument of <code><a href="https://rdrr.io/pkg/geneset/man/getEnrichrdb.html">getEnrichrdb()</a></code>.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">libraries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/enrichrLibraries.html">enrichrLibraries</a></span><span class="op">(</span><span class="st">"human"</span>, search <span class="op">=</span> <span class="st">"ChEA"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">libraries</span><span class="op">$</span><span class="va">library</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <p>The first two matches in this run were <code>ChEA_2016</code> and <code>ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X</code>.</p>
 </details>
 </div>
-<div id="getinterpro" class="section level2" number="2.9">
+<div id="getinterpro" class="section level2" number="2.10">
 <h2>
-<span class="header-section-number">2.9</span> getInterPro()<a class="anchor" aria-label="anchor" href="#getinterpro"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.10</span> getInterPro()<a class="anchor" aria-label="anchor" href="#getinterpro"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load protein families and domains. Match the members by UniProt accession.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getInterPro.html">getInterPro</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -380,12 +417,12 @@ Find a library with enrichrLibraries()
 2 IPR000001 P00747
 3 IPR000001 P00748</code></pre>
 </div>
-<div id="getstring" class="section level2" number="2.10">
+<div id="getstring" class="section level2" number="2.11">
 <h2>
-<span class="header-section-number">2.10</span> getSTRING()<a class="anchor" aria-label="anchor" href="#getstring"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.11</span> getSTRING()<a class="anchor" aria-label="anchor" href="#getstring"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load protein clusters from the STRING network. The mouse example uses Ensembl protein IDs.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getSTRING.html">getSTRING</a></span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -395,12 +432,12 @@ Find a library with enrichrLibraries()
 3 CL:10026 ENSMUSP00000029686</code></pre>
 <p><code>CL:10026</code> is the HCN channel cluster.</p>
 </div>
-<div id="getrhea" class="section level2" number="2.11">
+<div id="getrhea" class="section level2" number="2.12">
 <h2>
-<span class="header-section-number">2.11</span> getRhea()<a class="anchor" aria-label="anchor" href="#getrhea"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.12</span> getRhea()<a class="anchor" aria-label="anchor" href="#getrhea"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load proteins grouped by biochemical reaction. Match the members by UniProt accession.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getRhea.html">getRhea</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -409,12 +446,12 @@ Find a library with enrichrLibraries()
 2 RHEA:10024 Q9Y5N5
 3 RHEA:10028 Q99489</code></pre>
 </div>
-<div id="getbgee" class="section level2" number="2.12">
+<div id="getbgee" class="section level2" number="2.13">
 <h2>
-<span class="header-section-number">2.12</span> getBgee()<a class="anchor" aria-label="anchor" href="#getbgee"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.13</span> getBgee()<a class="anchor" aria-label="anchor" href="#getbgee"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load genes detected in each tissue or organ. This mouse example uses Ensembl gene IDs.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getBgee.html">getBgee</a></span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -424,12 +461,12 @@ Find a library with enrichrLibraries()
 3 UBERON:0000002 ENSMUSG00000000056</code></pre>
 <p><code>UBERON:0000002</code> is uterine cervix.</p>
 </div>
-<div id="gethpa" class="section level2" number="2.13">
+<div id="gethpa" class="section level2" number="2.14">
 <h2>
-<span class="header-section-number">2.13</span> getHPA()<a class="anchor" aria-label="anchor" href="#gethpa"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.14</span> getHPA()<a class="anchor" aria-label="anchor" href="#gethpa"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load human protein localization sets. The members use Ensembl gene IDs.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getHPA.html">getHPA</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -438,12 +475,12 @@ Find a library with enrichrLibraries()
 2 Acrosome ENSG00000006283
 3 Acrosome ENSG00000042781</code></pre>
 </div>
-<div id="getdo" class="section level2" number="2.14">
+<div id="getdo" class="section level2" number="2.15">
 <h2>
-<span class="header-section-number">2.14</span> getDO()<a class="anchor" aria-label="anchor" href="#getdo"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.15</span> getDO()<a class="anchor" aria-label="anchor" href="#getdo"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load human genes linked to Disease Ontology terms.</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getDO.html">getDO</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -453,12 +490,12 @@ Find a library with enrichrLibraries()
 3 DOID:0001816 2099</code></pre>
 <p><code>DOID:0001816</code> is angiosarcoma.</p>
 </div>
-<div id="getdisgenet" class="section level2" number="2.15">
+<div id="getdisgenet" class="section level2" number="2.16">
 <h2>
-<span class="header-section-number">2.15</span> getDisGeNET()<a class="anchor" aria-label="anchor" href="#getdisgenet"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.16</span> getDisGeNET()<a class="anchor" aria-label="anchor" href="#getdisgenet"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load the DisGeNET archive of human gene–disease associations.</p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getDisGeNET.html">getDisGeNET</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -467,12 +504,12 @@ Find a library with enrichrLibraries()
 2 C0000727  4210
 3 C0000729 54808</code></pre>
 </div>
-<div id="getncg" class="section level2" number="2.16">
+<div id="getncg" class="section level2" number="2.17">
 <h2>
-<span class="header-section-number">2.16</span> getNCG()<a class="anchor" aria-label="anchor" href="#getncg"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.17</span> getNCG()<a class="anchor" aria-label="anchor" href="#getncg"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load cancer gene sets from the Network of Cancer Genes. This example uses edition 7.</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getNCG.html">getNCG</a></span><span class="op">(</span>edition <span class="op">=</span> <span class="st">"v7"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -499,12 +536,12 @@ NCG editions
 </tbody>
 </table></details>
 </div>
-<div id="getcovid19" class="section level2" number="2.17">
+<div id="getcovid19" class="section level2" number="2.18">
 <h2>
-<span class="header-section-number">2.17</span> getCOVID19()<a class="anchor" aria-label="anchor" href="#getcovid19"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.18</span> getCOVID19()<a class="anchor" aria-label="anchor" href="#getcovid19"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load published human COVID-19 expression signatures. The set name describes the sample or contrast.</p>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getCOVID19.html">getCOVID19</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -513,12 +550,12 @@ NCG editions
 2 COVID-19 patients BALF down ABHD2
 3 COVID-19 patients BALF down ACAA1</code></pre>
 </div>
-<div id="gethpo" class="section level2" number="2.18">
+<div id="gethpo" class="section level2" number="2.19">
 <h2>
-<span class="header-section-number">2.18</span> getHPO()<a class="anchor" aria-label="anchor" href="#gethpo"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.19</span> getHPO()<a class="anchor" aria-label="anchor" href="#gethpo"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load human genes grouped by phenotype. The members use NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getHPO.html">getHPO</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -528,12 +565,12 @@ NCG editions
 3 HP:0002460   16</code></pre>
 <p><code>HP:0002460</code> means distal muscle weakness.</p>
 </div>
-<div id="getorphadata" class="section level2" number="2.19">
+<div id="getorphadata" class="section level2" number="2.20">
 <h2>
-<span class="header-section-number">2.19</span> getOrphadata()<a class="anchor" aria-label="anchor" href="#getorphadata"><i class="fas fa-link"></i></a>
+<span class="header-section-number">2.20</span> getOrphadata()<a class="anchor" aria-label="anchor" href="#getorphadata"><i class="fas fa-link"></i></a>
 </h2>
 <p>Load rare-disorder gene sets. The members use NCBI Gene IDs.</p>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getOrphadata.html">getOrphadata</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Example output</strong></p>
@@ -546,31 +583,32 @@ NCG editions
 </div>
 </div>
   <div class="chapter-nav">
-<div class="prev"><a href="index.html"><span class="header-section-number">1</span> Welcome</a></div>
+<div class="prev"><a href="index.html"><span class="header-section-number">1</span> Look up a pathway</a></div>
 <div class="next"><a href="enrichment.html"><span class="header-section-number">3</span> Analyze a real dataset</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#libraries"><span class="header-section-number">2</span> Gene-set catalog</a></li>
 <li><a class="nav-link" href="#library-coverage"><span class="header-section-number">2.1</span> Database coverage</a></li>
-<li><a class="nav-link" href="#getgo"><span class="header-section-number">2.2</span> getGO()</a></li>
-<li><a class="nav-link" href="#getkegg"><span class="header-section-number">2.3</span> getKEGG()</a></li>
-<li><a class="nav-link" href="#getreactome"><span class="header-section-number">2.4</span> getReactome()</a></li>
-<li><a class="nav-link" href="#getwiki"><span class="header-section-number">2.5</span> getWiki()</a></li>
-<li><a class="nav-link" href="#getmesh"><span class="header-section-number">2.6</span> getMesh()</a></li>
-<li><a class="nav-link" href="#getmsigdb"><span class="header-section-number">2.7</span> getMsigdb()</a></li>
-<li><a class="nav-link" href="#getenrichrdb"><span class="header-section-number">2.8</span> getEnrichrdb()</a></li>
-<li><a class="nav-link" href="#getinterpro"><span class="header-section-number">2.9</span> getInterPro()</a></li>
-<li><a class="nav-link" href="#getstring"><span class="header-section-number">2.10</span> getSTRING()</a></li>
-<li><a class="nav-link" href="#getrhea"><span class="header-section-number">2.11</span> getRhea()</a></li>
-<li><a class="nav-link" href="#getbgee"><span class="header-section-number">2.12</span> getBgee()</a></li>
-<li><a class="nav-link" href="#gethpa"><span class="header-section-number">2.13</span> getHPA()</a></li>
-<li><a class="nav-link" href="#getdo"><span class="header-section-number">2.14</span> getDO()</a></li>
-<li><a class="nav-link" href="#getdisgenet"><span class="header-section-number">2.15</span> getDisGeNET()</a></li>
-<li><a class="nav-link" href="#getncg"><span class="header-section-number">2.16</span> getNCG()</a></li>
-<li><a class="nav-link" href="#getcovid19"><span class="header-section-number">2.17</span> getCOVID19()</a></li>
-<li><a class="nav-link" href="#gethpo"><span class="header-section-number">2.18</span> getHPO()</a></li>
-<li><a class="nav-link" href="#getorphadata"><span class="header-section-number">2.19</span> getOrphadata()</a></li>
+<li><a class="nav-link" href="#choose-a-collection"><span class="header-section-number">2.2</span> Choose a collection for your data</a></li>
+<li><a class="nav-link" href="#getgo"><span class="header-section-number">2.3</span> getGO()</a></li>
+<li><a class="nav-link" href="#getkegg"><span class="header-section-number">2.4</span> getKEGG()</a></li>
+<li><a class="nav-link" href="#getreactome"><span class="header-section-number">2.5</span> getReactome()</a></li>
+<li><a class="nav-link" href="#getwiki"><span class="header-section-number">2.6</span> getWiki()</a></li>
+<li><a class="nav-link" href="#getmesh"><span class="header-section-number">2.7</span> getMesh()</a></li>
+<li><a class="nav-link" href="#getmsigdb"><span class="header-section-number">2.8</span> getMsigdb()</a></li>
+<li><a class="nav-link" href="#getenrichrdb"><span class="header-section-number">2.9</span> getEnrichrdb()</a></li>
+<li><a class="nav-link" href="#getinterpro"><span class="header-section-number">2.10</span> getInterPro()</a></li>
+<li><a class="nav-link" href="#getstring"><span class="header-section-number">2.11</span> getSTRING()</a></li>
+<li><a class="nav-link" href="#getrhea"><span class="header-section-number">2.12</span> getRhea()</a></li>
+<li><a class="nav-link" href="#getbgee"><span class="header-section-number">2.13</span> getBgee()</a></li>
+<li><a class="nav-link" href="#gethpa"><span class="header-section-number">2.14</span> getHPA()</a></li>
+<li><a class="nav-link" href="#getdo"><span class="header-section-number">2.15</span> getDO()</a></li>
+<li><a class="nav-link" href="#getdisgenet"><span class="header-section-number">2.16</span> getDisGeNET()</a></li>
+<li><a class="nav-link" href="#getncg"><span class="header-section-number">2.17</span> getNCG()</a></li>
+<li><a class="nav-link" href="#getcovid19"><span class="header-section-number">2.18</span> getCOVID19()</a></li>
+<li><a class="nav-link" href="#gethpo"><span class="header-section-number">2.19</span> getHPO()</a></li>
+<li><a class="nav-link" href="#getorphadata"><span class="header-section-number">2.20</span> getOrphadata()</a></li>
 </ul>
 
       <div class="book-extra">

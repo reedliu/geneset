@@ -6,25 +6,17 @@ site: bookdown::bookdown_site
 documentclass: book
 ---
 
-# Welcome {#welcome}
+# Look up a pathway {#welcome}
 
-Use geneset to download gene sets in R. Start with one pathway, then use the same collection in an enrichment analysis.
+> Which genes belong to the human DNA replication pathway, and how can I retrieve the same set later?
+
+You need the pathway's name, its member genes and the data release. This example uses WikiPathways.
 
 [Browse the gene-set catalog](#libraries){.btn .btn-primary}
 
-The catalog shows which databases and organisms you can query.
-
-## Common tasks {#find-a-function}
-
-- [Install geneset and load your first set](#get-started)
-- [Find a gene set by database or function](#library-coverage)
-- [Run ORA and GSEA on a real dataset](#enrichment)
-- [Check or pin a data release](#versions)
-- [Build GO sets for your own species](#custom-go)
-
 ## Get started {#get-started}
 
-The examples use geneset 1.0.0 from GitHub. Install it in R and load the package.
+The examples use geneset 1.0.0 from GitHub. Install and load it in R.
 
 ```r
 install.packages("remotes")
@@ -34,7 +26,7 @@ library(geneset)
 
 ### Look up one pathway {#retrieve-a-set}
 
-Download human WikiPathways. The guide uses a fixed release so you can repeat the example.
+Download the human collection. Look up DNA replication by its pathway ID, `WP466`.
 
 ```r
 release <- "2026-12-01-806461a1b52c"
@@ -49,9 +41,11 @@ head(subset(sets$geneset, id == "WP466"), 3)
 | `geneset_name` | `WP466` is **DNA replication**. |
 | `geneset` | Its first three members have NCBI Gene IDs `1017`, `10714` and `10926`. |
 
-Both tables use the pathway ID `WP466`. Use the gene IDs to match the set to your experiment. [Use this pathway in the analysis](#enrichment)
+The pathway ID joins the two tables. The member IDs are what you match to your experiment.
 
 ### Reuse the same annotation
+
+Read the release from the returned object. Save that ID with your results and pass it back to `getWiki()` when you need the same sets.
 
 ```r
 info <- attr(sets, "annotation")
@@ -59,6 +53,12 @@ release <- paste(info$date, info$version, sep = "-")
 same_sets <- getWiki("human", version = release)
 ```
 
-Keep the release ID with your results. geneset can reuse the files it downloaded on the first call.
+For this example, `release` is `2026-12-01-806461a1b52c`.
 
-If your species needs its own GO annotation, follow the reference-to-analysis walkthrough. [Custom GO annotation](#custom-go)
+## Common tasks {#find-a-function}
+
+Now you have the pathway and a way to retrieve it again. Use Chapter 2 to check whether a collection matches your species and gene IDs, or follow `WP466` through a real analysis in Chapter 3.
+
+- [Check which collection fits your gene IDs](#choose-a-collection)
+- [Follow the analysis](#enrichment)
+- [Open a GO bundle for your own species](#custom-go)

@@ -8,7 +8,7 @@ Human melanoma cells were treated with vemurafenib or vehicle for 24 hours. The 
 
 > Did DNA replication genes tend to be expressed at lower levels after treatment?
 
-Follow the DNA replication set (`WP466`) from the first chapter. Run the R blocks in order in one session. [Look up WP466](#retrieve-a-set)
+We use the human WikiPathways set `WP466` because its members use the same NCBI Gene IDs as the experiment. Run the R blocks in order in one session. [How we chose the collection](#choose-a-collection)
 
 ::: {.analysis-nav role="navigation" aria-label="Analysis steps"}
 - [Prepare inputs](#prepare-inputs)
@@ -39,23 +39,18 @@ The genekitr package includes the processed differential expression table `deg`.
 ```{r input}
 data("deg", package = "genekitr")
 
-head(deg[c("entrezid", "symbol", "logFC", "adj.P.Val", "t")], 4)
+subset(deg, entrezid == "1017", c("symbol", "logFC", "adj.P.Val", "t"))
 ```
 
-Each row is one tested gene.
+| Gene | log2 fold change | Adjusted P | t statistic |
+| --- | ---: | ---: | ---: |
+| CDK2 | −1.22 | 2.95 × 10⁻⁵ | −17.60 |
 
-| Entrez ID | Symbol | log2 fold change | Adjusted P | t statistic |
-| --- | --- | ---: | ---: | ---: |
-| 10 | NAT2 | 0.567 | 0.00227 | 6.591 |
-| 100 | ADA | 0.653 | 0.00105 | 6.554 |
-| 1000 | CDH2 | 0.277 | 0.0215 | 3.958 |
-| 10000 | AKT3 | −0.132 | 0.198 | −1.915 |
-
-Match genes by `entrezid`. Use `logFC` and `adj.P.Val` to select genes for ORA. Use `t` to rank genes for GSEA.
+CDK2 is one of the DNA replication genes. Its negative fold change indicates lower expression in the treated cells. We will use fold change and adjusted P to select genes for ORA, and the signed `t` statistic to rank genes for GSEA.
 
 ### Load human WikiPathways {#retrieve-human-wikipathways}
 
-Human WikiPathways uses the same NCBI Gene IDs as `deg$entrezid`. Download the release from Chapter 1 and look up the pathway by ID.
+Load the pinned human collection. Check that `WP466` is DNA replication before running enrichment.
 
 ```{r gene-sets}
 snapshot <- "2026-12-01-806461a1b52c"
@@ -115,7 +110,7 @@ subset(ora, ID == pathway_id, c("Description", "Count", "BgRatio", "p.adjust"))
 | --- | ---: | ---: | ---: |
 | DNA replication | 23 | 41 / 7,983 | 7.78 × 10⁻²² |
 
-DNA replication contains 23 of the 262 selected genes with pathway annotations. It contains 41 of the 7,983 background genes with annotations. The adjusted P value accounts for testing many pathways.
+DNA replication accounts for 23 of 262 annotated genes in the selected list (8.8%) and 41 of 7,983 in the annotated background (0.51%). ORA tests that difference in representation.
 
 ### Read the ORA dot plot {#plot-the-ora-results}
 
@@ -233,7 +228,25 @@ gsea_plot
 
 ## Interpret and save the results {#save-and-reuse-the-analysis}
 
-ORA found DNA replication genes over-represented in the selected list. GSEA showed that they tended to have negative statistics across the full ranking. Together, the results support lower expression of DNA replication genes after treatment.
+Yes. DNA replication genes were over-represented among the selected downregulated genes. They also clustered toward the negative end of the full ranking (NES −2.74). Both analyses point to lower expression of DNA replication genes in these cells after 24 hours of treatment.
+
+<details>
+<summary>Trace CDK2 in both results</summary>
+
+```{r trace-cdk2}
+ora_genes <- strsplit(ora$geneID[ora$ID == pathway_id], "/", fixed = TRUE)[[1]]
+gsea_result <- gsea$gsea_df
+leading_edge <- strsplit(
+  gsea_result$core_enriched_geneID[gsea_result$ID == pathway_id],
+  "/", fixed = TRUE
+)[[1]]
+
+c(in_ora = "1017" %in% ora_genes, in_leading_edge = "1017" %in% leading_edge)
+```
+
+Both values are `TRUE`. CDK2 passed the ORA selection and was among the genes that contributed to the negative GSEA score for this pathway.
+
+</details>
 
 Save the gene sets, release ID and results together. Use the release ID to download the same sets in a later session.
 

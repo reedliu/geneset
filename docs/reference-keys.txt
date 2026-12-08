@@ -1,10 +1,11 @@
 welcome
-find-a-function
 get-started
 retrieve-a-set
 reuse-the-same-annotation
+find-a-function
 libraries
 library-coverage
+choose-a-collection
 getgo
 getkegg
 getreactome
