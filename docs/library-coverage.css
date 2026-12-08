@@ -205,6 +205,10 @@
 }
 
 @media (max-width: 374px) {
+  .coverage-totals strong {
+    font-size: 1.4rem;
+  }
+
   #library-coverage .coverage-table {
     font-size: .77rem;
   }
