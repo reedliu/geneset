@@ -93,6 +93,10 @@
 1 hsa00010 10327
 2 hsa00010   124
 3 hsa00010   125</code></pre>
+<p>Use <code>source = "rest"</code> to fetch the current annotations for one organism and category from KEGG.</p>
+<div class="sourceCode" id="kegg-rest-example"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getKEGG.html">getKEGG</a></span><span class="op">(</span><span class="st">"human"</span>, category <span class="op">=</span> <span class="st">"pathway"</span>, source <span class="op">=</span> <span class="st">"rest"</span><span class="op">)</span></span></code></pre></div>
+<p>For a local KEGG snapshot, pass the directory containing <code>manifest.json</code> to <code>annotation_dir</code>.</p>
 </div>
 <div id="getreactome" class="section level2" number="3.3">
 <h2>

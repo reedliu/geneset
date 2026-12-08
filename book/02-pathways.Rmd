@@ -38,6 +38,14 @@ head(sets$geneset, 3)
 3 hsa00010   125
 ```
 
+Use `source = "rest"` to fetch the current annotations for one organism and category from KEGG.
+
+```r
+sets <- getKEGG("human", category = "pathway", source = "rest")
+```
+
+For a local KEGG snapshot, pass the directory containing `manifest.json` to `annotation_dir`.
+
 ## getReactome() {#getreactome}
 
 Retrieve curated Reactome pathways by species. The returned gene column uses NCBI Gene IDs.

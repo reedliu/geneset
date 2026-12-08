@@ -50,13 +50,13 @@ fetch_annotation_index <- function(url, source) {
 }
 
 read_annotation_release <- function(index, paths, base_url, cache_dir, method,
-                                    download = TRUE) {
+                                    download = TRUE, release_dir = NULL) {
   if (is.null(index) || !all(paths %in% names(index$files))) {
     return(NULL)
   }
 
   release <- annotation_release_id(index)
-  root <- file.path(cache_dir, "releases", release)
+  root <- if (is.null(release_dir)) file.path(cache_dir, "releases", release) else release_dir
   tables <- lapply(paths, function(path) {
     sha256 <- index$files[[path]]
     if (!is.character(sha256) || length(sha256) != 1L || is.na(sha256) ||

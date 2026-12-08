@@ -12,7 +12,8 @@ getKEGG(
   download.method = NULL,
   data_dir = NULL,
   source = "oss",
-  version = NULL
+  version = NULL,
+  annotation_dir = NULL
 )
 }
 \arguments{
@@ -25,9 +26,14 @@ getKEGG(
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{version}{A published OSS release ID or "latest".}
+\item{version}{A release ID or \code{"latest"}. The KEGG REST API serves the
+current release.}
 
-\item{source}{Read the published KEGG archive using \code{"oss"}.}
+\item{source}{Use \code{"oss"} for the published archive or \code{"rest"} to retrieve
+one organism and category from the KEGG REST API.}
+
+\item{annotation_dir}{Directory containing a local KEGG snapshot and its
+\code{manifest.json}. Supply it to read a snapshot from disk.}
 }
 \value{
 A list including geneset and geneset name.
@@ -40,5 +46,6 @@ Geneset_name is a data.frame of 2 columns with term id and term description
 \examples{
 \dontrun{
 x = getKEGG(org = "hsa",category = "pathway", data_dir = tempdir())
+current <- getKEGG("human", source = "rest")
 }
 }
