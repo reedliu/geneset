@@ -1,135 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>3 Get started | geneset User Guide</title>
-<meta name="author" content="Yunze Liu">
-<meta name="description" content='The examples use geneset 1.0.0 from GitHub. Install it in R and load the package. install.packages("remotes") remotes::install_github("reedliu/geneset") library(geneset)  3.1 Retrieve a set sets...'>
-<meta name="generator" content="bookdown 0.48 with bs4_book()">
-<meta property="og:title" content="3 Get started | geneset User Guide">
-<meta property="og:type" content="book">
-<meta property="og:description" content='The examples use geneset 1.0.0 from GitHub. Install it in R and load the package. install.packages("remotes") remotes::install_github("reedliu/geneset") library(geneset)  3.1 Retrieve a set sets...'>
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="3 Get started | geneset User Guide">
-<meta name="twitter:description" content='The examples use geneset 1.0.0 from GitHub. Install it in R and load the package. install.packages("remotes") remotes::install_github("reedliu/geneset") library(geneset)  3.1 Retrieve a set sets...'>
-<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
-
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-  </style>
-<link rel="stylesheet" href="guide.css">
-<link rel="stylesheet" href="library-coverage.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geneset User Guide</title>
+<meta http-equiv="refresh" content="0; url=index.html#get-started">
+<script>
+  const hash = location.hash;
+  const section = hash && hash !== "#get-started" ? hash : "#get-started";
+  location.replace("index.html" + section);
+</script>
 </head>
-<body data-spy="scroll" data-target="#toc">
-
-<div class="container-fluid">
-<div class="row">
-  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
-
-    <div class="d-flex align-items-start justify-content-between">
-      <h1>
-        <a href="index.html" title="">geneset User Guide</a>
-      </h1>
-      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
-    </div>
-
-    <div id="main-nav" class="collapse-lg">
-      <form role="search">
-        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
-</form>
-
-      <nav aria-label="Table of contents"><h2>Table of contents</h2>
-        <ul class="book-toc list-unstyled">
-<li><a class="" href="index.html"><span class="header-section-number">1</span> Welcome</a></li>
-<li><a class="" href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></li>
-<li><a class="active" href="get-started.html"><span class="header-section-number">3</span> Get started</a></li>
-<li class="book-part">Published gene sets</li>
-<li><a class="" href="pathways.html"><span class="header-section-number">4</span> Pathways and ontologies</a></li>
-<li><a class="" href="references.html"><span class="header-section-number">5</span> Reference collections</a></li>
-<li><a class="" href="disease.html"><span class="header-section-number">6</span> Disease and phenotype</a></li>
-<li class="book-part">Analysis workflows</li>
-<li><a class="" href="versions.html"><span class="header-section-number">7</span> Annotation versions</a></li>
-<li><a class="" href="enrichment.html"><span class="header-section-number">8</span> Enrichment walkthrough</a></li>
-<li><a class="" href="custom-go.html"><span class="header-section-number">9</span> Custom GO annotation</a></li>
-</ul>
-
-        <div class="book-extra">
-
-        </div>
-      </nav>
-</div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="get-started" class="section level1" number="3">
-<h1>
-<span class="header-section-number">3</span> Get started<a class="anchor" aria-label="anchor" href="#get-started"><i class="fas fa-link"></i></a>
-</h1>
-<p>The examples use geneset 1.0.0 from GitHub. Install it in R and load the package.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/remotes/man/install_github.html">install_github</a></span><span class="op">(</span><span class="st">"reedliu/geneset"</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/reedliu/geneset">geneset</a></span><span class="op">)</span></span></code></pre></div>
-<div id="retrieve-a-set" class="section level2" number="3.1">
-<h2>
-<span class="header-section-number">3.1</span> Retrieve a set<a class="anchor" aria-label="anchor" href="#retrieve-a-set"><i class="fas fa-link"></i></a>
-</h2>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset_name</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<p>Each row of <code>geneset</code> pairs a term with a member gene. The <code>geneset_name</code> table gives term descriptions when the source supplies them. Here, match your input and experimental background to NCBI Gene IDs.</p>
-</div>
-<div id="reuse-the-same-annotation" class="section level2" number="3.2">
-<h2>
-<span class="header-section-number">3.2</span> Reuse the same annotation<a class="anchor" aria-label="anchor" href="#reuse-the-same-annotation"><i class="fas fa-link"></i></a>
-</h2>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">sets</span>, <span class="st">"annotation"</span><span class="op">)</span></span>
-<span><span class="va">release</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">date</span>, <span class="va">info</span><span class="op">$</span><span class="va">version</span>, sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span></span>
-<span><span class="va">same_sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getWiki.html">getWiki</a></span><span class="op">(</span><span class="st">"human"</span>, version <span class="op">=</span> <span class="va">release</span><span class="op">)</span></span></code></pre></div>
-<p>Save the release ID with your script and results. The first query downloads the files. Later queries can reuse a verified copy from the package cache. Pass <code>data_dir</code> to choose where a getter stores its cache.</p>
-<p>If your species needs its own GO annotation, follow the reference-to-analysis walkthrough. <a href="custom-go.html#custom-go">Custom GO annotation</a></p>
-
-</div>
-</div>
-
-
-
-  <div class="chapter-nav">
-<div class="prev"><a href="libraries.html"><span class="header-section-number">2</span> Gene-set catalog</a></div>
-<div class="next"><a href="pathways.html"><span class="header-section-number">4</span> Pathways and ontologies</a></div>
-</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
-    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
-      <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#get-started"><span class="header-section-number">3</span> Get started</a></li>
-<li><a class="nav-link" href="#retrieve-a-set"><span class="header-section-number">3.1</span> Retrieve a set</a></li>
-<li><a class="nav-link" href="#reuse-the-same-annotation"><span class="header-section-number">3.2</span> Reuse the same annotation</a></li>
-</ul>
-
-      <div class="book-extra">
-        <ul class="list-unstyled">
-
-        </ul>
-</div>
-    </nav>
-</div>
-
-</div>
-</div> <!-- .container -->
-
-<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
-
-  <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>geneset User Guide</strong>" was written by Yunze Liu. </p>
-  </div>
-
-  <div class="col-12 col-md-6 mt-3">
-    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
-  </div>
-
-</div></div>
-</footer>
+<body>
+<p><a href="index.html#get-started">Open the geneset User Guide</a></p>
 </body>
 </html>
