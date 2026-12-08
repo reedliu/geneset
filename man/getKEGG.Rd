@@ -50,6 +50,9 @@ Get KEGG gene sets
 \details{
 KO groups genes by KEGG Orthology ID. BRITE groups genes by
   category in the KEGG hierarchies with KO members.
+  Pass a published version back to \code{version} to select that release.
+  For a direct API query, the version identifies the returned tables.
+  Save the result with \code{saveRDS()} to reuse those tables later.
 }
 \examples{
 \dontrun{

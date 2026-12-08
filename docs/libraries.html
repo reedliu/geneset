@@ -533,7 +533,7 @@ GO ontologies
 <section id="getkegg" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="getkegg"><span class="header-section-number">2.3.2</span> <code>getKEGG()</code></h3>
 <p>Load KEGG sets by organism code. Here, <code>hsa</code> selects human, and the members are NCBI Gene IDs.</p>
-<p>The default reads a published release. The message shows the official data date and the release ID.</p>
+<p>Both methods report the category, organism, official date and version. Pass the published version to <code>version</code> to reuse that release.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">Published release</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Official API</a></li></ul>
 <div class="tab-content">
@@ -541,7 +541,8 @@ GO ontologies
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getKEGG</span>(<span class="st">"hsa"</span>, <span class="at">category =</span> <span class="st">"pathway"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sets<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Example output</strong></p>
-<pre class="text"><code>        id  gene
+<pre class="text"><code>geneset KEGG pathway for hsa (2026-12-04) | Version 2026-12-08-5874a23ed098
+        id  gene
 1 hsa00010 10327
 2 hsa00010   124
 3 hsa00010   125</code></pre>
@@ -549,7 +550,7 @@ GO ontologies
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getKEGG</span>(<span class="st">"hsa"</span>, <span class="st">"pathway"</span>, <span class="at">source =</span> <span class="st">"rest"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sets<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The API reports the official data date. Results are cached for 24 hours. Add <code>refresh = TRUE</code> to request the current data immediately. Use a published release for BRITE.</p>
+<p>Results are cached for 24 hours. Add <code>refresh = TRUE</code> to request the current data immediately. The version identifies the returned tables. Save <code>sets</code> with <code>saveRDS()</code> to use the same tables later. Use a published release for BRITE.</p>
 </div>
 </div>
 </div>

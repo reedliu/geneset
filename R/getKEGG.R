@@ -19,6 +19,9 @@
 #'
 #' @details KO groups genes by KEGG Orthology ID. BRITE groups genes by
 #'   category in the KEGG hierarchies with KO members.
+#'   Pass a published version back to `version` to select that release.
+#'   For a direct API query, the version identifies the returned tables.
+#'   Save the result with `saveRDS()` to reuse those tables later.
 #' @return A list with `geneset` (term and gene IDs) and `geneset_name`
 #'   (term IDs and names). The `annotation` attribute records the release.
 #' @export
@@ -87,14 +90,21 @@ getKEGG <- function(org = 'hsa',
 
   res$type <- 'kegg'
 
+  annotation <- attr(res, "annotation")
+  if (is.na(annotation_date(annotation, "version"))) {
+    content <- digest::digest(res[c("geneset", "geneset_name")], algo = "sha256",
+                              serializeVersion = 2)
+    release <- paste0("sha256-", substr(content, 1L, 12L))
+    annotation$content_id <- release
+    attr(res, "annotation") <- annotation
+  } else {
+    release <- annotation_release_id(annotation)
+  }
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
-    annotation <- attr(res, "annotation")
     official_date <- annotation_date(annotation, "official_date")
-    release <- if (!is.na(annotation_date(annotation, "version"))) {
-      paste0(" | Version ", annotation_release_id(annotation))
-    }
-    message("KEGG official data ", if (is.na(official_date)) "date unknown" else official_date,
-            release)
+    message("geneset KEGG ", category, " for ", org,
+            " (", if (is.na(official_date)) "date unknown" else official_date, ")",
+            " | Version ", release)
   }
 
   invisible(res)

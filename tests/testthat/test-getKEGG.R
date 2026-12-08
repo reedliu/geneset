@@ -7,7 +7,7 @@ test_that("KEGG REST preserves membership IDs, names, and the upstream date", {
   ))
   expect_message(
     result <- getKEGG("human", "module", source = "rest", data_dir = withr::local_tempdir()),
-    "^KEGG official data 2026-11-09\n$"
+    "^geneset KEGG module for hsa [(]2026-11-09[)] [|] Version sha256-[0-9a-f]{12}\n$"
   )
   expect_equal(result$geneset, data.frame(id = c("M00001", "M99999"), gene = c("3098", "3099")))
   expect_equal(result$geneset_name$name, c("Glycolysis: first step", "M99999"))
@@ -28,8 +28,12 @@ test_that("KEGG REST reuses downloads until they expire or the user refreshes", 
   })
   fetch <- function(...) suppressMessages(getKEGG(source = "rest", data_dir = directory, ...))
 
-  expect_false(attr(fetch(), "annotation")$cached)
-  expect_true(attr(fetch(), "annotation")$cached)
+  first <- attr(fetch(), "annotation")
+  cached <- attr(fetch(), "annotation")
+  expect_false(first$cached)
+  expect_true(cached$cached)
+  expect_match(first$content_id, "^sha256-[0-9a-f]{12}$")
+  expect_identical(cached$content_id, first$content_id)
   expect_equal(requests, 1L)
   expect_false(attr(fetch(refresh = TRUE), "annotation")$cached)
   expect_false(attr(fetch(version = "latest"), "annotation")$cached)
@@ -77,7 +81,7 @@ test_that("the KEGG snapshot uses archived names where available", {
     }
   )
   expect_message(sets <- getKEGG(),
-                 "^KEGG official data 2026-12-04 [|] Version 2026-12-08-5874a23ed098\n$")
+                 "^geneset KEGG pathway for hsa [(]2026-12-04[)] [|] Version 2026-12-08-5874a23ed098\n$")
   expect_identical(sets$geneset_name$name, c("Glycolysis", "hsa99999"))
   expect_identical(attr(sets, "annotation")$version, "5874a23ed098")
 })

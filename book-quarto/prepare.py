@@ -60,9 +60,10 @@ def kegg_tabs(body):
         "#### Official API {.unnumbered .unlisted}\n\n"
         '```r\nsets <- getKEGG("hsa", "pathway", source = "rest")\n'
         "head(sets$geneset, 3)\n```\n\n"
-        "The API reports the official data date. Results are cached for 24 hours. "
+        "Results are cached for 24 hours. "
         "Add `refresh = TRUE` to request the current data immediately. "
-        "Use a published release for BRITE.\n\n"
+        "The version identifies the returned tables. Save `sets` with `saveRDS()` "
+        "to use the same tables later. Use a published release for BRITE.\n\n"
     )
     tabs = (
         "::: {.panel-tabset}\n\n"

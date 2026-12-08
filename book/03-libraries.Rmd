@@ -127,7 +127,7 @@ For a local bundle use `annotation_dir`. [Open a GO bundle for your species](#cu
 
 Load KEGG sets by organism code. Here, `hsa` selects human, and the members are NCBI Gene IDs.
 
-The default reads a published release. The message shows the official data date and the release ID.
+Both methods report the category, organism, official date and version. Pass the published version to `version` to reuse that release.
 
 ```r
 sets <- getKEGG("hsa", category = "pathway")
@@ -137,6 +137,7 @@ head(sets$geneset, 3)
 **Example output**
 
 ```text
+geneset KEGG pathway for hsa (2026-12-04) | Version 2026-12-08-5874a23ed098
         id  gene
 1 hsa00010 10327
 2 hsa00010   124
@@ -157,7 +158,7 @@ head(sets$geneset, 3)
 | `"ko"` | KEGG Orthology groups |
 | `"brite"` | BRITE functional hierarchy groups |
 
-To query the official API directly, use `getKEGG("hsa", "pathway", source = "rest")`. Results are cached for 24 hours. Set `refresh = TRUE` to fetch them again. Use a published release for BRITE. [Check coverage](#library-coverage)
+To query the official API directly, use `getKEGG("hsa", "pathway", source = "rest")`. Results are cached for 24 hours. Set `refresh = TRUE` to fetch them again. The version identifies the returned tables. Save `sets` with `saveRDS()` to use the same tables later. Use a published release for BRITE. [Check coverage](#library-coverage)
 
 Pass the folder containing `manifest.json` to `annotation_dir` to open a local snapshot.
 
