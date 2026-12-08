@@ -27,8 +27,8 @@ network are available for human.}
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{source}{Use `"oss"` for published snapshots or `"rest"` to retrieve
-one organism and category from the KEGG REST API. Use snapshots for BRITE.}
+\item{source}{Use the default `"oss"` for published snapshots. Set
+`"rest"` to query the official KEGG API manually. Use snapshots for BRITE.}
 
 \item{version}{A release ID or `"latest"`. For the KEGG REST API,
 `"latest"` downloads the current data immediately.}

@@ -127,7 +127,7 @@ For a local bundle use `annotation_dir`. [Open a GO bundle for your species](#cu
 
 Load KEGG sets by organism code. Here, `hsa` selects human, and the members are NCBI Gene IDs.
 
-The default reads a published snapshot. The message shows the snapshot version and any available dates.
+The default reads a published release. The message shows the official data date and the release ID.
 
 ```r
 sets <- getKEGG("hsa", category = "pathway")
@@ -157,7 +157,7 @@ head(sets$geneset, 3)
 | `"ko"` | KEGG Orthology groups |
 | `"brite"` | BRITE functional hierarchy groups |
 
-Use `getKEGG("mmu", "ko", source = "rest")` for an immediate KO query. Use a published snapshot for BRITE. The coverage table lists the published subsets and their dates. KEGG REST queries are cached for 24 hours. Set `refresh = TRUE` to download again. [Check coverage](#library-coverage)
+To query the official API directly, use `getKEGG("hsa", "pathway", source = "rest")`. Results are cached for 24 hours. Set `refresh = TRUE` to fetch them again. Use a published release for BRITE. [Check coverage](#library-coverage)
 
 Pass the folder containing `manifest.json` to `annotation_dir` to open a local snapshot.
 

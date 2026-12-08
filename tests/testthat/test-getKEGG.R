@@ -5,8 +5,10 @@ test_that("KEGG REST preserves membership IDs, names, and the upstream date", {
     "info/kegg" = "module\t583  2026/11/09\n",
     stop("Unexpected KEGG request ", path)
   ))
-  result <- suppressMessages(getKEGG("human", "module", source = "rest",
-                                     data_dir = withr::local_tempdir()))
+  expect_message(
+    result <- getKEGG("human", "module", source = "rest", data_dir = withr::local_tempdir()),
+    "^KEGG official data 2026-11-09\n$"
+  )
   expect_equal(result$geneset, data.frame(id = c("M00001", "M99999"), gene = c("3098", "3099")))
   expect_equal(result$geneset_name$name, c("Glycolysis: first step", "M99999"))
   expect_identical(attr(result, "annotation")$official_date, "2026-11-09")
@@ -66,15 +68,16 @@ test_that("the KEGG snapshot uses archived names where available", {
       expect_identical(base_url, kegg_oss_base())
       expect_identical(unname(paths), "pathway/hsa_geneset.fst")
       structure(list(geneset = data.frame(id = c("hsa00010", "hsa99999"), gene = c("1", "2"))),
-                annotation = list(source = "kegg", date = "2026-12-08", version = "5874a23ed098"))
+                annotation = list(source = "kegg", date = "2026-12-08",
+                                  version = "5874a23ed098", official_date = "2026-12-04"))
     },
     versioned_gene_sets = function(source, paths, ...) {
       expect_named(paths, "geneset_name")
       list(geneset_name = data.frame(id = "hsa00010", name = "Glycolysis"))
     }
   )
-  expect_message(sets <- getKEGG(), "KEGG snapshot pathway/hsa [|] 2026-12-08-5874a23ed098",
-                 all = FALSE)
+  expect_message(sets <- getKEGG(),
+                 "^KEGG official data 2026-12-04 [|] Version 2026-12-08-5874a23ed098\n$")
   expect_identical(sets$geneset_name$name, c("Glycolysis", "hsa99999"))
   expect_identical(attr(sets, "annotation")$version, "5874a23ed098")
 })

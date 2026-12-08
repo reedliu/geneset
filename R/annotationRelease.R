@@ -96,6 +96,8 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
     if (identical(index$source, "hpo")) {
       utils::read.delim(file, colClasses = "character", na.strings = NULL,
                         quote = "", check.names = FALSE)
+    } else if (identical(index$source, "kegg")) {
+      suppressPackageStartupMessages(fst::read.fst(file))
     } else {
       fst::read.fst(file)
     }
@@ -343,7 +345,7 @@ read_gene_sets <- function(source, stem, data_dir, method,
   result <- if (versioned) versioned_gene_sets(source, published_paths, data_dir, method, version)
   if (!is.null(result)) {
     annotation <- attr(result, "annotation")
-    if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
+    if (source != "kegg" && isTRUE(getOption("geneset.annotation_message", TRUE))) {
       message("geneset ", source, " annotation ", annotation_release_id(annotation))
       annotation_dates_message(annotation)
       if (source == "hpo") {
@@ -376,7 +378,11 @@ read_gene_sets <- function(source, stem, data_dir, method,
       stop("Annotation file is unavailable: ", if (source == "kegg") paths[[part]] else remote,
            call. = FALSE)
     }
-    suppressWarnings(fst::read.fst(file))
+    if (source == "kegg") {
+      suppressPackageStartupMessages(suppressWarnings(fst::read.fst(file)))
+    } else {
+      suppressWarnings(fst::read.fst(file))
+    }
   })
   names(result) <- parts
   if (!"geneset_name" %in% parts) result$geneset_name <- NA
@@ -384,7 +390,7 @@ read_gene_sets <- function(source, stem, data_dir, method,
   if (source %in% c("wikipathway", "reactome")) {
     attr(result, "annotation")$id_type <- "NCBI Gene"
   }
-  if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
+  if (source != "kegg" && isTRUE(getOption("geneset.annotation_message", TRUE))) {
     message("geneset ", source, " annotation from legacy OSS (date and version unavailable)")
   }
   result

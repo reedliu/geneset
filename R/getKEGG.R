@@ -8,8 +8,8 @@
 #' @param data_dir data saving location, default is the package data directory
 #' @param version A release ID or `"latest"`. For the KEGG REST API,
 #'   `"latest"` downloads the current data immediately.
-#' @param source Use `"oss"` for published snapshots or `"rest"` to retrieve
-#'   one organism and category from the KEGG REST API. Use snapshots for BRITE.
+#' @param source Use the default `"oss"` for published snapshots. Set
+#'   `"rest"` to query the official KEGG API manually. Use snapshots for BRITE.
 #' @param annotation_dir Directory containing a local KEGG snapshot and its
 #'   `manifest.json`. Supply it to read a snapshot from disk.
 #' @param refresh For `source = "rest"`, set `TRUE` to download immediately.
@@ -86,6 +86,16 @@ getKEGG <- function(org = 'hsa',
   res$organism <- add_org
 
   res$type <- 'kegg'
+
+  if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
+    annotation <- attr(res, "annotation")
+    official_date <- annotation_date(annotation, "official_date")
+    release <- if (!is.na(annotation_date(annotation, "version"))) {
+      paste0(" | Version ", annotation_release_id(annotation))
+    }
+    message("KEGG official data ", if (is.na(official_date)) "date unknown" else official_date,
+            release)
+  }
 
   invisible(res)
 }

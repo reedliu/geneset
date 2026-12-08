@@ -25,11 +25,6 @@ read_kegg_oss <- function(stem, category, data_dir, method, version) {
     missing <- setdiff(ids, legacy$geneset_name$id)
     result$geneset_name <- rbind(legacy$geneset_name, data.frame(id = missing, name = missing))
   }
-  if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
-    annotation <- attr(result, "annotation")
-    message("geneset KEGG snapshot ", stem, " | ", annotation_release_id(annotation))
-    annotation_dates_message(annotation)
-  }
   result
 }
 
@@ -50,9 +45,6 @@ read_kegg_snapshot <- function(annotation_dir, stem, version) {
                                     method = NULL, download = FALSE,
                                     release_dir = dirname(manifest))
   if (is.null(result)) stop("No KEGG annotation for ", stem, " in this snapshot.", call. = FALSE)
-  if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
-    message("geneset local KEGG annotation ", release)
-  }
   result
 }
 
@@ -117,10 +109,5 @@ read_kegg_rest <- function(org, category, data_dir, refresh) {
   annotation <- attr(result, "annotation")
   annotation$cached <- use_cache
   attr(result, "annotation") <- annotation
-  if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
-    message("geneset KEGG REST ", category, " for ", org,
-            if (!is.na(annotation$official_date)) paste0(" (", annotation$official_date, ")"),
-            if (use_cache) " [cache]")
-  }
   result
 }
