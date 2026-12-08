@@ -58,3 +58,22 @@ test_that("local KEGG snapshots check the requested version and file checksums",
   fst::write_fst(data.frame(id = "hsa00010", gene = "2"), paths[1])
   expect_error(getKEGG(annotation_dir = dir), "Verified annotation file is unavailable")
 })
+
+test_that("the licensed KEGG mapping uses archived names where available", {
+  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = FALSE)
+  local_mocked_bindings(
+    read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url, ...) {
+      expect_identical(base_url, kegg_licensed_base())
+      expect_identical(unname(paths), "pathway/hsa_geneset.fst")
+      structure(list(geneset = data.frame(id = c("hsa00010", "hsa99999"), gene = c("1", "2"))),
+                annotation = list(source = "kegg", date = "2026-12-08", version = "5874a23ed098"))
+    },
+    versioned_gene_sets = function(source, paths, ...) {
+      expect_named(paths, "geneset_name")
+      list(geneset_name = data.frame(id = "hsa00010", name = "Glycolysis"))
+    }
+  )
+  sets <- getKEGG()
+  expect_identical(sets$geneset_name$name, c("Glycolysis", "hsa99999"))
+  expect_identical(attr(sets, "annotation")$version, "5874a23ed098")
+})

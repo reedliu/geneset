@@ -9,7 +9,7 @@
 #' @param data_dir data saving location, default is the package data directory
 #' @param version A release ID or `"latest"`. For the KEGG REST API,
 #'   `"latest"` downloads the current data immediately.
-#' @param source Use `"oss"` for the published archive or `"rest"` to retrieve
+#' @param source Use `"oss"` for published snapshots or `"rest"` to retrieve
 #'   one organism and category from the KEGG REST API.
 #' @param annotation_dir Directory containing a local KEGG snapshot and its
 #'   `manifest.json`. Supply it to read a snapshot from disk.
@@ -53,9 +53,12 @@ getKEGG <- function(org = 'hsa',
     }
     res <- read_kegg_rest(org, category, data_dir, refresh || identical(version, "latest"))
   } else {
-    res <- read_gene_sets("kegg", stem, data_dir, download.method,
-                          version = version, versioned = TRUE,
-                          allow_legacy = is.null(version) || identical(version, "latest"))
+    res <- read_kegg_licensed(stem, category, data_dir, download.method, version)
+    if (is.null(res)) {
+      res <- read_gene_sets("kegg", stem, data_dir, download.method,
+                            version = version, versioned = TRUE,
+                            allow_legacy = is.null(version) || identical(version, "latest"))
+    }
   }
 
   #--- add org for other use ---#

@@ -30,7 +30,7 @@ getKEGG(
 \item{version}{A release ID or \code{"latest"}. For the KEGG REST API,
 \code{"latest"} downloads the current data immediately.}
 
-\item{source}{Use \code{"oss"} for the published archive or \code{"rest"} to retrieve
+\item{source}{Use \code{"oss"} for published snapshots or \code{"rest"} to retrieve
 one organism and category from the KEGG REST API.}
 
 \item{annotation_dir}{Directory containing a local KEGG snapshot and its

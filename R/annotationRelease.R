@@ -103,6 +103,11 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
     annotation$id_type <- "NCBI Gene"
   }
   if (index$source == "progeny") annotation$id_type <- "SYMBOL"
+  if (identical(index$source, "kegg") && "geneset" %in% names(paths)) {
+    category <- sub("/.*", "", paths[["geneset"]])
+    date <- index$upstream$category_dates[[category]]
+    if (!is.null(date)) annotation$official_date <- date
+  }
   fields <- c("version", "name", "date", "human_version", "human_date", "mouse_version", "mouse_date", "gene2pubmed", "pubmed", "attribution", "status", "archive_modified_date", "protein_reference_version")
   attribution_fields <- intersect(fields, names(index$upstream))
   annotation$upstream <- index$upstream[attribution_fields]
@@ -154,6 +159,9 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
   if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
   bases <- annotation_base_urls(source)
+  if (source == "kegg" && is.null(getOption("geneset.annotation_url"))) {
+    bases <- c(kegg_licensed_base(), bases)
+  }
   indexes <- if (!offline) Filter(Negate(is.null), lapply(
     paste0(bases, "/latest.json"), fetch_annotation_index, source = source
   ))
