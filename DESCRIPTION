@@ -13,7 +13,7 @@ URL: https://github.com/reedliu/geneset
 BugReports: https://github.com/reedliu/geneset/issues
 Description: Gene sets are fundamental for gene enrichment analysis. The package 'geneset' enables querying 
     gene sets from public databases including 'GO' (Gene Ontology Consortium. (2004) <doi:10.1093/nar/gkh036>), 
-    'KEGG',
+    'KEGG' (Kanehisa and Goto (2000) <doi:10.1093/nar/28.1.27>),
     'WikiPathway' (Marvin et al. (2020) <doi:10.1093/nar/gkaa1024>), 
     'MsigDb' (Arthur et al. (2015) <doi:10.1016/j.cels.2015.12.004>), 
     'Reactome' (David et al. (2011) <doi:10.1093/nar/gkq1018>),
@@ -25,18 +25,6 @@ Description: Gene sets are fundamental for gene enrichment analysis. The package
     Gene sets are stored in the list object which provides data frame of 'geneset' and 'geneset_name'. 
     The 'geneset' has two columns of term ID and gene ID. The 'geneset_name' has two columns of 
     terms ID and term description.
-    KEGG gene set snapshots are derived from the Kyoto Encyclopedia of Genes
-    and Genomes (© Kanehisa Laboratories) and are redistributed in .fst format
-    solely for non-commercial academic research with written permission from
-    Pathway Solutions Inc.
-    Commercial use of KEGG data or derived snapshots is strictly prohibited
-    without obtaining a separate commercial license from Pathway Solutions
-    Inc. (https://www.pathway.jp/).
-    Kanehisa, M. and Goto, S. KEGG: Kyoto Encyclopedia of Genes and Genomes.
-    Nucleic Acids Res. 28, 27–30 (2000) <doi:10.1093/nar/28.1.27>.
-    Kanehisa, M., Furumichi, M., Sato, Y., Kawashima, M. and Ishiguro-Watanabe,
-    M. KEGG for taxonomy-based analysis of pathways and genomes. Nucleic Acids
-    Res. 51, D587–D592 (2023) <doi:10.1093/nar/gkac963>.
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
