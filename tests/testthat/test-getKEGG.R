@@ -59,11 +59,11 @@ test_that("local KEGG snapshots check the requested version and file checksums",
   expect_error(getKEGG(annotation_dir = dir), "Verified annotation file is unavailable")
 })
 
-test_that("the licensed KEGG mapping uses archived names where available", {
+test_that("the KEGG snapshot uses archived names where available", {
   withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = FALSE)
   local_mocked_bindings(
     read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url, ...) {
-      expect_identical(base_url, kegg_licensed_base())
+      expect_identical(base_url, kegg_oss_base())
       expect_identical(unname(paths), "pathway/hsa_geneset.fst")
       structure(list(geneset = data.frame(id = c("hsa00010", "hsa99999"), gene = c("1", "2"))),
                 annotation = list(source = "kegg", date = "2026-12-08", version = "5874a23ed098"))
@@ -84,7 +84,7 @@ test_that("KEGG KO and BRITE use the names from their versioned snapshot", {
   local_mocked_bindings(
     read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url, ...) {
       expect_identical(pin, release)
-      expect_identical(base_url, kegg_licensed_base())
+      expect_identical(base_url, kegg_oss_base())
       category <- dirname(paths[["geneset"]])
       expect_identical(paths[["geneset"]], paste0(category, "/ssyn_geneset.fst"))
       expect_identical(paths[["geneset_name"]], paste0(category, "/terms_geneset_name.fst"))

@@ -58,7 +58,7 @@ getKEGG <- function(org = 'hsa',
     }
     res <- read_kegg_rest(org, category, data_dir, refresh || identical(version, "latest"))
   } else {
-    res <- read_kegg_licensed(stem, category, data_dir, download.method, version)
+    res <- read_kegg_oss(stem, category, data_dir, download.method, version)
     if (is.null(res)) {
       name_stem <- if (category %in% c("brite", "ko")) file.path(category, "terms") else stem
       res <- read_gene_sets("kegg", stem, data_dir, download.method, name_stem = name_stem,

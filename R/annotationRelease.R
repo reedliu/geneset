@@ -168,7 +168,7 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
   bases <- annotation_base_urls(source)
   if (source == "kegg" && is.null(getOption("geneset.annotation_url"))) {
-    bases <- c(kegg_licensed_base(), bases)
+    bases <- c(kegg_oss_base(), bases)
   }
   indexes <- if (!offline) Filter(Negate(is.null), lapply(
     paste0(bases, "/latest.json"), fetch_annotation_index, source = source

@@ -1,8 +1,8 @@
-kegg_licensed_base <- function() {
+kegg_oss_base <- function() {
   "https://genekitr-geneset.oss-cn-shenzhen.aliyuncs.com/anno/geneset/v2/kegg"
 }
 
-read_kegg_licensed <- function(stem, category, data_dir, method, version) {
+read_kegg_oss <- function(stem, category, data_dir, method, version) {
   if (!is.null(getOption("geneset.annotation_url")) ||
       !category %in% c("pathway", "module", "disease", "drug", "brite", "ko")) return(NULL)
 
@@ -14,7 +14,7 @@ read_kegg_licensed <- function(stem, category, data_dir, method, version) {
   paths <- c(geneset = paste0(stem, "_geneset.fst"))
   orthology <- category %in% c("brite", "ko")
   if (orthology) paths["geneset_name"] <- paste0(category, "/terms_geneset_name.fst")
-  result <- read_published_gene_sets("kegg", paths, data_dir, method, version, kegg_licensed_base(),
+  result <- read_published_gene_sets("kegg", paths, data_dir, method, version, kegg_oss_base(),
                                      download_attempts = 3L)
   if (is.null(result)) return(NULL)
 
