@@ -4,7 +4,7 @@ kegg_licensed_base <- function() {
 
 read_kegg_licensed <- function(stem, category, data_dir, method, version) {
   if (!is.null(getOption("geneset.annotation_url")) ||
-      !category %in% c("pathway", "module", "disease", "drug")) return(NULL)
+      !category %in% c("pathway", "module", "disease", "drug", "brite", "ko")) return(NULL)
 
   if (is.null(version)) version <- getOption("geneset.annotation_versions")[["kegg"]]
   if (identical(version, "latest")) version <- NULL
@@ -12,15 +12,19 @@ read_kegg_licensed <- function(stem, category, data_dir, method, version) {
       !grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", version))) return(NULL)
 
   paths <- c(geneset = paste0(stem, "_geneset.fst"))
+  orthology <- category %in% c("brite", "ko")
+  if (orthology) paths["geneset_name"] <- paste0(category, "/terms_geneset_name.fst")
   result <- read_published_gene_sets("kegg", paths, data_dir, method, version, kegg_licensed_base(),
                                      download_attempts = 3L)
   if (is.null(result)) return(NULL)
 
-  legacy <- versioned_gene_sets("kegg", c(geneset_name = paste0(stem, "_geneset_name.fst")),
-                                data_dir, method, "latest")
   ids <- unique(result$geneset$id)
-  missing <- setdiff(ids, legacy$geneset_name$id)
-  result$geneset_name <- rbind(legacy$geneset_name, data.frame(id = missing, name = missing))
+  if (!orthology) {
+    legacy <- versioned_gene_sets("kegg", c(geneset_name = paste0(stem, "_geneset_name.fst")),
+                                  data_dir, method, "latest")
+    missing <- setdiff(ids, legacy$geneset_name$id)
+    result$geneset_name <- rbind(legacy$geneset_name, data.frame(id = missing, name = missing))
+  }
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
     annotation <- attr(result, "annotation")
     message("geneset KEGG annotation ", annotation_release_id(annotation))
@@ -40,6 +44,8 @@ read_kegg_snapshot <- function(annotation_dir, stem, version) {
 
   parts <- c("geneset", "geneset_name")
   paths <- stats::setNames(paste0(stem, "_", parts, ".fst"), parts)
+  shared <- paste0(dirname(stem), "/terms_geneset_name.fst")
+  if (shared %in% names(index$files)) paths["geneset_name"] <- shared
   result <- read_annotation_release(index, paths, base_url = NULL, cache_dir = NULL,
                                     method = NULL, download = FALSE,
                                     release_dir = dirname(manifest))

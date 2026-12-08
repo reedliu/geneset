@@ -2,13 +2,12 @@
 % Please edit documentation in R/getKEGG.R
 \name{getKEGG}
 \alias{getKEGG}
-\title{Get KEGG geneset and geneset_name
-Geneset is a data.frame of 2 columns with term id and gene id;
-Geneset_name is a data.frame of 2 columns with term id and term description}
+\title{Get KEGG gene sets}
 \usage{
 getKEGG(
   org = "hsa",
-  category = c("pathway", "module", "enzyme", "disease", "drug", "network"),
+  category = c("pathway", "module", "enzyme", "disease", "drug", "network", "brite",
+    "ko"),
   download.method = NULL,
   data_dir = NULL,
   source = "oss",
@@ -18,39 +17,45 @@ getKEGG(
 )
 }
 \arguments{
-\item{org}{Organism name from `kegg_org`.}
+\item{org}{A KEGG organism code such as `"hsa"` or a name in `kegg_org`.}
 
-\item{category}{Choose one category from "pathway","module", "enzyme",
-'disease' (human only),'drug' (human only) or 'network' (human only)}
+\item{category}{One of `"pathway"`, `"module"`, `"brite"`, `"ko"`,
+`"enzyme"`, `"disease"`, `"drug"` or `"network"`. Disease, drug and
+network are available for human.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{version}{A release ID or \code{"latest"}. For the KEGG REST API,
-\code{"latest"} downloads the current data immediately.}
+\item{source}{Use `"oss"` for published snapshots or `"rest"` to retrieve
+one organism and category from the KEGG REST API. Use snapshots for BRITE.}
 
-\item{source}{Use \code{"oss"} for published snapshots or \code{"rest"} to retrieve
-one organism and category from the KEGG REST API.}
+\item{version}{A release ID or `"latest"`. For the KEGG REST API,
+`"latest"` downloads the current data immediately.}
 
 \item{annotation_dir}{Directory containing a local KEGG snapshot and its
-\code{manifest.json}. Supply it to read a snapshot from disk.}
+`manifest.json`. Supply it to read a snapshot from disk.}
 
-\item{refresh}{For \code{source = "rest"}, set \code{TRUE} to download immediately.
+\item{refresh}{For `source = "rest"`, set `TRUE` to download immediately.
 By default, a download is reused for 24 hours. After that, a failed
 download returns the last cached data with a warning when available.}
 }
 \value{
-A list including geneset and geneset name.
+A list with `geneset` (term and gene IDs) and `geneset_name`
+  (term IDs and names). The `annotation` attribute records the release.
 }
 \description{
-Get KEGG geneset and geneset_name
-Geneset is a data.frame of 2 columns with term id and gene id;
-Geneset_name is a data.frame of 2 columns with term id and term description
+Get KEGG gene sets
+}
+\details{
+KO groups genes by KEGG Orthology ID. BRITE groups genes by
+  category in the KEGG hierarchies with KO members.
 }
 \examples{
 \dontrun{
 x = getKEGG(org = "hsa",category = "pathway", data_dir = tempdir())
+ko <- getKEGG("mmu", category = "ko")
+brite <- getKEGG("mmu", category = "brite")
 current <- getKEGG("human", source = "rest")
 }
 }

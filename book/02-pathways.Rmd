@@ -22,7 +22,7 @@ head(sets$geneset, 3)
 
 ## getKEGG() {#getkegg}
 
-Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. The example uses human KEGG gene identifiers.
+Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. KO groups genes by orthology ID. BRITE groups genes by functional hierarchy. See the library catalog for published coverage.
 
 ```r
 sets <- getKEGG("hsa", category = "pathway")
@@ -43,6 +43,8 @@ Use `source = "rest"` to fetch annotations for one organism and category. Repeat
 ```r
 sets <- getKEGG("human", category = "pathway", source = "rest")
 ```
+
+For KO, use `getKEGG("mmu", "ko")` once the monthly snapshot is available, or `getKEGG("mmu", "ko", source = "rest")` for an immediate query. For BRITE, use `getKEGG("mmu", "brite")` with a published BRITE snapshot.
 
 For a local KEGG snapshot, pass the directory containing `manifest.json` to `annotation_dir`.
 

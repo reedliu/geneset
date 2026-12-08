@@ -84,7 +84,7 @@
 <h2>
 <span class="header-section-number">3.2</span> getKEGG()<a class="anchor" aria-label="anchor" href="#getkegg"><i class="fas fa-link"></i></a>
 </h2>
-<p>Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. The example uses human KEGG gene identifiers.</p>
+<p>Choose a KEGG organism and a category. Pathways, modules and enzymes support multiple organisms. Disease, drug and network collections are human. KO groups genes by orthology ID. BRITE groups genes by functional hierarchy. See <a href="libraries.html">the library catalog</a> for published coverage.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getKEGG.html">getKEGG</a></span><span class="op">(</span><span class="st">"hsa"</span>, category <span class="op">=</span> <span class="st">"pathway"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">sets</span><span class="op">$</span><span class="va">geneset</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -96,6 +96,7 @@
 <p>Use <code>source = "rest"</code> to fetch annotations for one organism and category. Repeat calls use the local copy for 24 hours. Use <code>refresh = TRUE</code> to download again immediately.</p>
 <div class="sourceCode" id="kegg-rest-example"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/geneset/man/getKEGG.html">getKEGG</a></span><span class="op">(</span><span class="st">"human"</span>, category <span class="op">=</span> <span class="st">"pathway"</span>, source <span class="op">=</span> <span class="st">"rest"</span><span class="op">)</span></span></code></pre></div>
+<p>For KO, use <code>getKEGG("mmu", "ko")</code> once the monthly snapshot is available, or <code>getKEGG("mmu", "ko", source = "rest")</code> for an immediate query. For BRITE, use <code>getKEGG("mmu", "brite")</code> with a published BRITE snapshot.</p>
 <p>For a local KEGG snapshot, pass the directory containing <code>manifest.json</code> to <code>annotation_dir</code>.</p>
 </div>
 <div id="getreactome" class="section level2" number="3.3">

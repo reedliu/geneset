@@ -77,3 +77,23 @@ test_that("the licensed KEGG mapping uses archived names where available", {
   expect_identical(sets$geneset_name$name, c("Glycolysis", "hsa99999"))
   expect_identical(attr(sets, "annotation")$version, "5874a23ed098")
 })
+
+test_that("KEGG KO and BRITE use the names from their versioned snapshot", {
+  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = FALSE)
+  release <- "2026-12-08-0123456789ab"
+  local_mocked_bindings(
+    read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url, ...) {
+      expect_identical(pin, release)
+      expect_identical(base_url, kegg_licensed_base())
+      category <- dirname(paths[["geneset"]])
+      expect_identical(paths[["geneset"]], paste0(category, "/ssyn_geneset.fst"))
+      expect_identical(paths[["geneset_name"]], paste0(category, "/terms_geneset_name.fst"))
+      list(geneset = data.frame(id = "present", gene = "1"),
+           geneset_name = data.frame(id = c("absent", "present"), name = c("Other", "Match")))
+    }
+  )
+  for (category in c("ko", "brite")) {
+    sets <- getKEGG("ssyn", category, version = release)
+    expect_identical(sets$geneset_name, data.frame(id = "present", name = "Match"))
+  }
+})

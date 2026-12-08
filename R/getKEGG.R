@@ -1,16 +1,15 @@
-#' Get KEGG geneset and geneset_name
-#' Geneset is a data.frame of 2 columns with term id and gene id;
-#' Geneset_name is a data.frame of 2 columns with term id and term description
+#' Get KEGG gene sets
 #'
-#' @param org Organism name from `kegg_org`.
-#' @param category Choose one category from "pathway","module", "enzyme",
-#' 'disease' (human only),'drug' (human only) or 'network' (human only)
+#' @param org A KEGG organism code such as `"hsa"` or a name in `kegg_org`.
+#' @param category One of `"pathway"`, `"module"`, `"brite"`, `"ko"`,
+#'   `"enzyme"`, `"disease"`, `"drug"` or `"network"`. Disease, drug and
+#'   network are available for human.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
 #' @param version A release ID or `"latest"`. For the KEGG REST API,
 #'   `"latest"` downloads the current data immediately.
 #' @param source Use `"oss"` for published snapshots or `"rest"` to retrieve
-#'   one organism and category from the KEGG REST API.
+#'   one organism and category from the KEGG REST API. Use snapshots for BRITE.
 #' @param annotation_dir Directory containing a local KEGG snapshot and its
 #'   `manifest.json`. Supply it to read a snapshot from disk.
 #' @param refresh For `source = "rest"`, set `TRUE` to download immediately.
@@ -18,15 +17,20 @@
 #'   download returns the last cached data with a warning when available.
 #' @importFrom dplyr %>% filter pull
 #'
-#' @return A list including geneset and geneset name.
+#' @details KO groups genes by KEGG Orthology ID. BRITE groups genes by
+#'   category in the KEGG hierarchies with KO members.
+#' @return A list with `geneset` (term and gene IDs) and `geneset_name`
+#'   (term IDs and names). The `annotation` attribute records the release.
 #' @export
 #' @examples
 #' \dontrun{
 #' x = getKEGG(org = "hsa",category = "pathway", data_dir = tempdir())
+#' ko <- getKEGG("mmu", category = "ko")
+#' brite <- getKEGG("mmu", category = "brite")
 #' current <- getKEGG("human", source = "rest")
 #' }
 getKEGG <- function(org = 'hsa',
-                    category = c('pathway','module','enzyme','disease','drug','network'),
+                    category = c('pathway','module','enzyme','disease','drug','network','brite','ko'),
                     download.method = NULL,
                     data_dir = NULL, source = "oss",
                     version = NULL, annotation_dir = NULL, refresh = FALSE) {
@@ -45,6 +49,7 @@ getKEGG <- function(org = 'hsa',
     if (source == "rest") stop("Use source = 'oss' with annotation_dir.", call. = FALSE)
     res <- read_kegg_snapshot(annotation_dir, stem, version)
   } else if (source == "rest") {
+    if (category == "brite") stop("Use source = 'oss' for KEGG BRITE.", call. = FALSE)
     if (!is.null(version) && !identical(version, "latest")) {
       stop("KEGG REST only serves the current release.", call. = FALSE)
     }
@@ -55,10 +60,17 @@ getKEGG <- function(org = 'hsa',
   } else {
     res <- read_kegg_licensed(stem, category, data_dir, download.method, version)
     if (is.null(res)) {
-      res <- read_gene_sets("kegg", stem, data_dir, download.method,
+      name_stem <- if (category %in% c("brite", "ko")) file.path(category, "terms") else stem
+      res <- read_gene_sets("kegg", stem, data_dir, download.method, name_stem = name_stem,
                             version = version, versioned = TRUE,
-                            allow_legacy = is.null(version) || identical(version, "latest"))
+                            allow_legacy = !category %in% c("brite", "ko") &&
+                              (is.null(version) || identical(version, "latest")))
     }
+  }
+
+  if (category %in% c("brite", "ko")) {
+    res$geneset_name <- res$geneset_name[res$geneset_name$id %in% res$geneset$id, , drop = FALSE]
+    rownames(res$geneset_name) <- NULL
   }
 
   #--- add org for other use ---#

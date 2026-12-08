@@ -47,6 +47,8 @@ map_kegg_org <- function(org) {
     org <- orgs %>%
       dplyr::filter(common_name %in% org) %>%
       dplyr::pull(kegg_name)
+  } else if (grepl("^[a-z][a-z0-9]{2,5}$", org)) {
+    return(org)
   } else {
     stop(
       "Check organism name in `kegg_org`! \n USE kegg_name: e.g. ",
