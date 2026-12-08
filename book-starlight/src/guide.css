@@ -1,0 +1,174 @@
+:root {
+  --sl-font: 'Inter Variable', Inter, system-ui, sans-serif;
+  --sl-content-width: 49rem;
+  --sl-text-base: 1rem;
+  --sl-color-accent-low: #153c42;
+  --sl-color-accent: #459a9a;
+  --sl-color-accent-high: #b8e4e0;
+  --sl-color-black: #101c28;
+  --sl-color-bg-nav: #132431;
+  --sl-color-bg-sidebar: #132431;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e4f2f1;
+  --sl-color-accent: #00696e;
+  --sl-color-accent-high: #064b56;
+  --sl-color-white: #142637;
+  --sl-color-gray-1: #23384a;
+  --sl-color-gray-2: #485e70;
+  --sl-color-gray-5: #d8e2e8;
+  --sl-color-gray-6: #eef4f6;
+  --sl-color-gray-7: #f5f8fa;
+  --sl-color-black: #fff;
+  --sl-color-bg-nav: #f5f8fa;
+  --sl-color-bg-sidebar: #f5f8fa;
+}
+
+header.header { border-top: 3px solid var(--sl-color-accent); }
+.site-title { color: var(--sl-color-accent-high); letter-spacing: -.035em; }
+
+.sl-markdown-content {
+  line-height: 1.72;
+}
+
+.content-panel h1 {
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+
+.sl-markdown-content h2, .sl-markdown-content h3 {
+  letter-spacing: -.025em;
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 3px solid var(--sl-color-accent);
+  padding: .85rem 1rem;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+}
+
+.sl-markdown-content .home-methods {
+  display: grid;
+  margin: 1.85rem 0;
+  border-top: 1px solid var(--sl-color-gray-5);
+}
+
+.sl-markdown-content .home-methods a {
+  display: grid;
+  grid-template-columns: 2.15rem 1fr;
+  gap: 1rem;
+  padding: .85rem .35rem;
+  color: var(--sl-color-white);
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  text-decoration: none;
+  margin: 0;
+}
+
+.home-methods a:hover { background: var(--sl-color-bg-sidebar); }
+
+.sl-markdown-content .home-methods a > span {
+  font-size: .78rem;
+  font-weight: 650;
+  padding: .12rem 0;
+  color: var(--sl-color-accent-high);
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-markdown-content .home-methods p {
+  margin: .15rem 0 0;
+  color: var(--sl-color-gray-2);
+  font-size: .9rem;
+}
+
+.home-coverage {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-bg-sidebar);
+}
+
+.coverage-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+}
+
+.sl-markdown-content .coverage-totals > div {
+  margin-top: 0;
+}
+
+.coverage-totals dt {
+  font-size: .78rem;
+  color: var(--sl-color-gray-2);
+}
+
+.sl-markdown-content .coverage-totals dd {
+  margin: 0;
+  font-size: clamp(1.05rem, 3.8vw, 1.4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage-totals .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.sl-markdown-content table.coverage-table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.coverage-table th[scope='row'] { text-align: left; }
+.coverage-table td { text-align: right; white-space: nowrap; }
+.coverage-table caption {
+  caption-side: bottom;
+  text-align: left;
+  color: var(--sl-color-gray-2);
+  font-size: .77rem;
+  padding: .65rem 0;
+}
+.coverage-table tr[hidden] { display: none; }
+.coverage-table small { display: block; color: var(--sl-color-gray-2); }
+
+.coverage-toggle {
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  border-radius: 4px;
+  min-width: 1.55rem;
+  min-height: 1.55rem;
+  cursor: pointer;
+}
+
+.coverage-toggle::before { content: '+'; }
+.coverage-toggle[aria-expanded='true']::before { content: '−'; }
+
+.sl-markdown-content .analysis-figure {
+  margin: 1.5rem 0 .9rem;
+}
+
+.analysis-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.analysis-figure figcaption {
+  margin-top: .65rem;
+  color: var(--sl-color-gray-2);
+  font-size: .86rem;
+}
+
+@media (max-width: 480px) {
+  .coverage-totals { gap: .5rem; }
+  .sl-markdown-content .coverage-table :is(td, th) { padding: .4rem .5rem; }
+}
