@@ -53,4 +53,6 @@ for (const [route, source] of sources) {
   await writeFile(join(pages, `${route}.md`), markdown, 'utf8')
 }
 
-await copyFile(join(preview, 'home.md'), join(pages, 'index.md'))
+const home = await readFile(join(preview, 'home.md'), 'utf8')
+const totals = coverage.match(/<dl class="coverage-totals">[\s\S]+?<\/dl>/)[0]
+await writeFile(join(pages, 'index.md'), home.replace('<!-- coverage-totals -->', totals), 'utf8')
