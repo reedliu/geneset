@@ -50,7 +50,7 @@ fetch_annotation_index <- function(url, source) {
 }
 
 read_annotation_release <- function(index, paths, base_url, cache_dir, method,
-                                    download = TRUE, release_dir = NULL) {
+                                    download = TRUE, release_dir = NULL, download_attempts = 1L) {
   if (is.null(index) || !all(paths %in% names(index$files))) {
     return(NULL)
   }
@@ -74,9 +74,17 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
       staged <- tempfile(tmpdir = dirname(file))
       on.exit(unlink(staged), add = TRUE)
       url <- paste(base_url, "releases", release, path, sep = "/")
-      if (!geneset_download(url, staged, dirname(file), method = method) || !valid(staged)) {
-        stop("Annotation download failed verification: ", url, call. = FALSE)
+      for (attempt in seq_len(download_attempts)) {
+        if (attempt > 1L) Sys.sleep(0.25 * (attempt - 1L))
+        downloaded <- if (attempt < download_attempts) {
+          suppressMessages(geneset_download(url, staged, dirname(file), method = method))
+        } else {
+          geneset_download(url, staged, dirname(file), method = method)
+        }
+        if (downloaded && valid(staged)) break
+        unlink(staged)
       }
+      if (!valid(staged)) stop("Annotation download failed verification: ", url, call. = FALSE)
       if (!file.rename(staged, file) && !valid(file)) {
         stop("Could not cache the verified annotation: ", file, call. = FALSE)
       }
@@ -278,7 +286,8 @@ cached_annotation_indexes <- function(directory, source, pin = NULL, recursive =
 }
 
 read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_url,
-                                     accepts = function(index) TRUE, offline = FALSE) {
+                                     accepts = function(index) TRUE, offline = FALSE,
+                                     download_attempts = 1L) {
   cache_dir <- annotation_cache_dir(data_dir, base_url)
   set_id <- digest::digest(paths, algo = "sha256")
   indexes <- file.path(cache_dir, "indexes", set_id)
@@ -286,7 +295,8 @@ read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_
   index <- if (!offline) fetch_annotation_index(paste(base_url, index_path, sep = "/"), source)
   if (!is.null(index) && !is.null(pin) && annotation_release_id(index) != pin) index <- NULL
   if (!is.null(index) && !accepts(index)) index <- NULL
-  result <- tryCatch(read_annotation_release(index, paths, base_url, cache_dir, method),
+  result <- tryCatch(read_annotation_release(index, paths, base_url, cache_dir, method,
+                                             download_attempts = download_attempts),
                      error = function(e) NULL)
   if (!is.null(result)) {
     make_dir(indexes)

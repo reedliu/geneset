@@ -12,7 +12,8 @@ read_kegg_licensed <- function(stem, category, data_dir, method, version) {
       !grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", version))) return(NULL)
 
   paths <- c(geneset = paste0(stem, "_geneset.fst"))
-  result <- read_published_gene_sets("kegg", paths, data_dir, method, version, kegg_licensed_base())
+  result <- read_published_gene_sets("kegg", paths, data_dir, method, version, kegg_licensed_base(),
+                                     download_attempts = 3L)
   if (is.null(result)) return(NULL)
 
   legacy <- versioned_gene_sets("kegg", c(geneset_name = paste0(stem, "_geneset_name.fst")),
