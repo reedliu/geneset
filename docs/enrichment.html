@@ -385,11 +385,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#custom-go" id="toc-custom-go" class="nav-link" data-scroll-target="#custom-go"><span class="header-section-number">3.7</span> Custom GO annotation</a>
   <ul class="collapse">
-  <li><a href="#custom-go-reference" id="toc-custom-go-reference" class="nav-link" data-scroll-target="#custom-go-reference"><span class="header-section-number">3.7.1</span> Find the reference for your species</a></li>
-  <li><a href="#prepare-custom-go-bundle" id="toc-prepare-custom-go-bundle" class="nav-link" data-scroll-target="#prepare-custom-go-bundle"><span class="header-section-number">3.7.2</span> Prepare the annotation and get a bundle</a></li>
-  <li><a href="#open-custom-go-bundle" id="toc-open-custom-go-bundle" class="nav-link" data-scroll-target="#open-custom-go-bundle"><span class="header-section-number">3.7.3</span> Open the bundle in R</a></li>
-  <li><a href="#custom-go-enrichment" id="toc-custom-go-enrichment" class="nav-link" data-scroll-target="#custom-go-enrichment"><span class="header-section-number">3.7.4</span> Check the IDs before enrichment</a></li>
-  <li><a href="#pin-custom-go-bundle" id="toc-pin-custom-go-bundle" class="nav-link" data-scroll-target="#pin-custom-go-bundle"><span class="header-section-number">3.7.5</span> Save the release with your analysis</a></li>
+  <li><a href="#custom-go-reference" id="toc-custom-go-reference" class="nav-link" data-scroll-target="#custom-go-reference"><span class="header-section-number">3.7.1</span> Find your reference and check the IDs</a></li>
+  <li><a href="#prepare-custom-go-bundle" id="toc-prepare-custom-go-bundle" class="nav-link" data-scroll-target="#prepare-custom-go-bundle"><span class="header-section-number">3.7.2</span> Make a gene-to-GO TSV</a></li>
+  <li><a href="#open-custom-go-bundle" id="toc-open-custom-go-bundle" class="nav-link" data-scroll-target="#open-custom-go-bundle"><span class="header-section-number">3.7.3</span> Create a GO collection for enrichment</a></li>
+  <li><a href="#custom-go-enrichment" id="toc-custom-go-enrichment" class="nav-link" data-scroll-target="#custom-go-enrichment"><span class="header-section-number">3.7.4</span> Check the IDs and run enrichment</a></li>
+  <li><a href="#pin-custom-go-bundle" id="toc-pin-custom-go-bundle" class="nav-link" data-scroll-target="#pin-custom-go-bundle"><span class="header-section-number">3.7.5</span> Try the prebuilt Lingula example</a></li>
+  <li><a href="#custom-go-annotationforge" id="toc-custom-go-annotationforge" class="nav-link" data-scroll-target="#custom-go-annotationforge"><span class="header-section-number">3.7.6</span> How this relates to AnnotationForge</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -728,128 +729,132 @@ Further reading
 </section>
 <section id="custom-go" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="custom-go"><span class="header-section-number">3.7</span> Custom GO annotation</h2>
-<p>Use a GO bundle when your species or assembly is missing from the catalog. This example uses the marine brachiopod <em>Lingula anatina</em>.</p>
+<blockquote class="blockquote">
+<p>How can I use GO enrichment if my species or assembly is missing from the catalog?</p>
+</blockquote>
+<p>Start with a gene-to-GO table for your own reference. The steps below take that table into genekitr. <em>Lingula anatina</em> v3.0 is a worked example. The downloadable ZIP contains annotations for that specific reference and uses protein IDs such as <code>g12450.t1</code>. It is useful for practising the workflow or working with that same reference and ID type.</p>
 <section id="custom-go-reference" class="level3" data-number="3.7.1">
-<h3 data-number="3.7.1" class="anchored" data-anchor-id="custom-go-reference"><span class="header-section-number">3.7.1</span> Find the reference for your species</h3>
-<ol type="1">
-<li>Search for the scientific name in NCBI Datasets or in the study that published the reference. Record the assembly accession or release used in your analysis. <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/">NCBI Datasets</a></li>
-<li>Find the protein FASTA for that release and the matching functional annotation, when available. For <em>Lingula anatina</em> v3.0, the authors provide <code>lan_v3.0_pep.fasta</code> and <code>lan_v3.0.eggnog.emapper.annotations</code>. The FASTA contains 29,458 proteins, with identifiers such as <code>g1.t1</code>. <a href="https://doi.org/10.5281/zenodo.16916709">Reference proteome and annotation</a></li>
-<li>Check what the IDs in your analysis represent. The example uses protein or transcript IDs. If your expression results use gene IDs such as <code>g1</code>, retrieve the gene-to-protein mapping from the same assembly and agree on the ID type for the bundle.</li>
-</ol>
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="custom-go-reference"><span class="header-section-number">3.7.1</span> Find your reference and check the IDs</h3>
+<p>Find the species in NCBI Datasets or in the study that produced the reference. Record its scientific name and the assembly or annotation release used in your differential expression analysis. If you need to predict GO terms, download the matching predicted protein FASTA. If your analysis uses gene IDs and the FASTA uses protein or transcript IDs, obtain the mapping from the same release, for example from the GFF3 or GTF annotation. Use that mapping to put each GO assignment on the IDs used by your analysis. <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/">NCBI Datasets</a></p>
+<p><strong>Worked example.</strong> For <em>Lingula anatina</em> v3.0, download <code>lan_v3.0_pep.fasta</code> and <code>lan_v3.0.eggnog.emapper.annotations</code> from the study record. The authors supplied eggNOG-mapper results for this 29,458-protein reference. The example keeps the protein IDs as written in the FASTA. <a href="https://doi.org/10.5281/zenodo.16916709">Lingula v3.0 reference and annotation files</a></p>
 </section>
 <section id="prepare-custom-go-bundle" class="level3" data-number="3.7.2">
-<h3 data-number="3.7.2" class="anchored" data-anchor-id="prepare-custom-go-bundle"><span class="header-section-number">3.7.2</span> Prepare the annotation and get a bundle</h3>
-<p>Use a functional annotation file from the same release as your reference. If the release has only a proteome, the person preparing your bundle can use an annotation tool such as eggNOG-mapper or InterProScan.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>What you have</th>
-<th>What to provide</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>eggNOG-mapper results</td>
-<td>The <code>.emapper.annotations</code> file with the query IDs and <code>GOs</code> column</td>
-</tr>
-<tr class="even">
-<td>InterProScan results</td>
-<td>A TSV that includes GO terms and the query IDs</td>
-</tr>
-<tr class="odd">
-<td>Existing gene-to-GO assignments</td>
-<td>A TSV with <code>gene_id</code> and <code>go_id</code>. Use one row per assignment.</td>
-</tr>
-</tbody>
-</table>
-<p>Give the bundle maintainer the species name, assembly or proteome release, annotation file and your analysis ID type. Include the mapping file if the IDs in the annotation and analysis differ. Record the selected GO vocabulary version and whether the bundle includes ancestor terms.</p>
-<p>For this walkthrough, download the prebuilt bundle. It contains the manifest, per-ontology membership and label tables, and source attribution. Keep the extracted subdirectories together. <a href="downloads/lingula-go-v3.zip">Download the Lingula v3.0 GO bundle (6.9 MB)</a></p>
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="prepare-custom-go-bundle"><span class="header-section-number">3.7.2</span> Make a gene-to-GO TSV</h3>
+<p>Save one assignment per row in <code>gene-to-go.tsv</code>. Use the header <code>gene_id</code> even when the values are protein or transcript IDs. A feature with several GO terms occupies several rows.</p>
+<pre class="text"><code>gene_id      go_id
+g12450.t1    GO:0000001
+g12961.t1    GO:0000001
+g24290.t1    GO:0000001</code></pre>
+<p>If you already have GO assignments from the reference provider, put them in these two columns. If you have only a protein FASTA, run eggNOG-mapper or InterProScan with GO output enabled. Both start from protein sequences and produce predicted assignments. <a href="https://github.com/eggnogdb/eggnog-mapper">eggNOG-mapper</a> · <a href="https://interproscan-docs.readthedocs.io/en/v5/">InterProScan</a></p>
+<p>After installing eggNOG-mapper 2 and its databases, run this command with your FASTA. It produces <code>my_species.emapper.annotations</code>. The Lingula example uses the authors’ corresponding file, so you can start from the R block below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">emapper.py</span> <span class="at">-i</span> proteins.faa <span class="at">--itype</span> proteins <span class="at">-m</span> diamond <span class="at">--cpu</span> 8 <span class="at">-o</span> my_species</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For an eggNOG-mapper file, read the <code>query</code> and <code>GOs</code> columns and split comma-separated GO IDs into rows. Replace the filename with your own result.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>lines <span class="ot">&lt;-</span> <span class="fu">readLines</span>(<span class="st">"lan_v3.0.eggnog.emapper.annotations"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>header <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">"^#"</span>, <span class="st">""</span>, lines[<span class="fu">startsWith</span>(lines, <span class="st">"#query</span><span class="sc">\t</span><span class="st">"</span>)][<span class="dv">1</span>])</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>eggnog <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="at">text =</span> <span class="fu">c</span>(header, lines[<span class="sc">!</span><span class="fu">startsWith</span>(lines, <span class="st">"#"</span>)]),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">quote =</span> <span class="st">""</span>, <span class="at">colClasses =</span> <span class="st">"character"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>terms <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(eggnog<span class="sc">$</span>GOs, <span class="st">","</span>, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">gene_id =</span> <span class="fu">rep</span>(eggnog<span class="sc">$</span>query, <span class="fu">lengths</span>(terms)),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>                    <span class="at">go_id =</span> <span class="fu">unlist</span>(terms, <span class="at">use.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">unique</span>(pairs[<span class="fu">grepl</span>(<span class="st">"^GO:[0-9]{7}$"</span>, pairs<span class="sc">$</span>go_id), ])</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="fu">write.table</span>(pairs, <span class="st">"gene-to-go.tsv"</span>, <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>, <span class="at">quote =</span> <span class="cn">FALSE</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For InterProScan 5, request TSV output and enable <code>--goterms</code>. Take the protein accession from the first column and the GO annotations from column 14 where present. Split the <code>|</code>-separated annotations and retain the <code>GO:nnnnnnn</code> IDs, one per row. <a href="https://interproscan-docs.readthedocs.io/en/v5/OutputFormats.html#tab-separated-values-format-tsv">InterProScan 5 TSV fields</a></p>
 </section>
 <section id="open-custom-go-bundle" class="level3" data-number="3.7.3">
-<h3 data-number="3.7.3" class="anchored" data-anchor-id="open-custom-go-bundle"><span class="header-section-number">3.7.3</span> Open the bundle in R</h3>
-<p>From the folder containing the downloaded ZIP, extract it and open the biological process sets. The <code>annotation_dir</code> argument points to the directory that contains <code>manifest.json</code>. Use <code>ont = "cc"</code> for cellular component or <code>ont = "mf"</code> for molecular function.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span>(<span class="st">"lingula-go-v3.zip"</span>)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">"bp"</span>, <span class="at">annotation_dir =</span> <span class="st">"lingula-go"</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(bp<span class="sc">$</span>geneset, <span class="dv">3</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(bp<span class="sc">$</span>geneset_name, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 data-number="3.7.3" class="anchored" data-anchor-id="open-custom-go-bundle"><span class="header-section-number">3.7.3</span> Create a GO collection for enrichment</h3>
+<p>Install the GO term dictionary and its R interface once.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">"GO.db"</span>, <span class="st">"AnnotationDbi"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Set your species name and choose <code>BP</code> (biological process), <code>CC</code> (cellular component), or <code>MF</code> (molecular function). The example keeps assignments whose GO IDs are recognised in the installed <code>GO.db</code> and uses the dictionary for names and ontology. This gives you <code>go-bp.rds</code>, which genekitr can use directly.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> <span class="st">"Lingula anatina"</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>ontology <span class="ot">&lt;-</span> <span class="st">"BP"</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">"gene-to-go.tsv"</span>, <span class="at">colClasses =</span> <span class="st">"character"</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>known_ids <span class="ot">&lt;-</span> <span class="fu">intersect</span>(<span class="fu">unique</span>(pairs<span class="sc">$</span>go_id),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>                       AnnotationDbi<span class="sc">::</span><span class="fu">keys</span>(GO.db<span class="sc">::</span>GO.db, <span class="at">keytype =</span> <span class="st">"GOID"</span>))</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>terms <span class="ot">&lt;-</span> AnnotationDbi<span class="sc">::</span><span class="fu">select</span>(GO.db<span class="sc">::</span>GO.db, <span class="at">keys =</span> known_ids,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>                               <span class="at">keytype =</span> <span class="st">"GOID"</span>, <span class="at">columns =</span> <span class="fu">c</span>(<span class="st">"TERM"</span>, <span class="st">"ONTOLOGY"</span>))</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>terms <span class="ot">&lt;-</span> <span class="fu">subset</span>(terms, ONTOLOGY <span class="sc">==</span> ontology <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(TERM))</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">subset</span>(pairs, go_id <span class="sc">%in%</span> terms<span class="sc">$</span>GOID)</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>go <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneset =</span> <span class="fu">unique</span>(<span class="fu">data.frame</span>(<span class="at">id =</span> members<span class="sc">$</span>go_id, <span class="at">gene =</span> members<span class="sc">$</span>gene_id)),</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneset_name =</span> <span class="fu">data.frame</span>(<span class="at">id =</span> terms<span class="sc">$</span>GOID, <span class="at">name =</span> terms<span class="sc">$</span>TERM),</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">organism =</span> <span class="fu">paste0</span>(species, <span class="st">" (custom GO)"</span>),</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">tolower</span>(ontology)</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(go, <span class="fu">paste0</span>(<span class="st">"go-"</span>, go<span class="sc">$</span>type, <span class="st">".rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use the same code with <code>ontology &lt;- "CC"</code> or <code>ontology &lt;- "MF"</code> to make another collection. Keep the input TSV, reference release, annotation tool version and the result of <code>packageVersion("GO.db")</code> with your analysis.</p>
+<p><strong>Worked example.</strong> Starting from the authors’ eggNOG file with GO.db 3.23.1, the code produced 13,868 BP terms and 1,428,001 protein-to-term pairs for 14,947 proteins. For example, <code>GO:0000001</code> is <em>mitochondrion inheritance</em> and includes the three proteins shown in the TSV example.</p>
+</section>
+<section id="custom-go-enrichment" class="level3" data-number="3.7.4">
+<h3 data-number="3.7.4" class="anchored" data-anchor-id="custom-go-enrichment"><span class="header-section-number">3.7.4</span> Check the IDs and run enrichment</h3>
+<p>Use a differential expression table with one row per tested feature and a <code>gene_id</code> column in the same ID system as your TSV. The example selects genes with adjusted P &lt; 0.05 and negative log2 fold change. The background contains all tested features, before selecting downregulated genes. Use the test status from your differential expression tool. In this example, a non-missing raw P value marks a tested row.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>go <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"go-bp.rds"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>de <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"differential-expression.csv"</span>, <span class="at">colClasses =</span> <span class="fu">c</span>(<span class="at">gene_id =</span> <span class="st">"character"</span>))</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>is_tested <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(de<span class="sc">$</span>pvalue)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>is_down <span class="ot">&lt;-</span> de<span class="sc">$</span>padj <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> de<span class="sc">$</span>log2FoldChange <span class="sc">&lt;</span> <span class="dv">0</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>tested <span class="ot">&lt;-</span> <span class="fu">unique</span>(de<span class="sc">$</span>gene_id[is_tested])</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>down <span class="ot">&lt;-</span> <span class="fu">unique</span>(de<span class="sc">$</span>gene_id[<span class="fu">which</span>(is_tested <span class="sc">&amp;</span> is_down)])</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>annotated <span class="ot">&lt;-</span> <span class="fu">unique</span>(go<span class="sc">$</span>geneset<span class="sc">$</span>gene)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">tested =</span> <span class="fu">length</span>(tested), <span class="at">tested_in_go =</span> <span class="fu">sum</span>(tested <span class="sc">%in%</span> annotated),</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">selected =</span> <span class="fu">length</span>(down), <span class="at">selected_in_go =</span> <span class="fu">sum</span>(down <span class="sc">%in%</span> annotated))</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> down, <span class="at">geneset =</span> go, <span class="at">universe =</span> tested)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ora[<span class="fu">c</span>(<span class="st">"Description"</span>, <span class="st">"Count"</span>, <span class="st">"p.adjust"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If few IDs match, check the species, reference release and gene-to-protein mapping before interpreting the output. For a worked analysis with a measured contrast, follow the ORA and GSEA case in this chapter. <a href="#enrichment">Worked enrichment case</a></p>
+</section>
+<section id="pin-custom-go-bundle" class="level3" data-number="3.7.5">
+<h3 data-number="3.7.5" class="anchored" data-anchor-id="pin-custom-go-bundle"><span class="header-section-number">3.7.5</span> Try the prebuilt Lingula example</h3>
+<details>
+<summary>
+Open the prebuilt Lingula v3.0 ZIP and check its release
+</summary>
+<p><a href="downloads/lingula-go-v3.zip">Download the Lingula v3.0 GO bundle (6.9 MB)</a></p>
+<p>Put the ZIP in your working directory. Unzip it and pass the folder containing <code>manifest.json</code> to <code>getGO()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span>(<span class="st">"lingula-go-v3.zip"</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>go <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">"bp"</span>, <span class="at">annotation_dir =</span> <span class="st">"lingula-go"</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">version =</span> <span class="st">"2026-12-07-12772f9af2c5"</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(go<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>          id      gene
 1 GO:0000001 g12450.t1
 2 GO:0000001 g12961.t1
-3 GO:0000001 g24290.t1
-
-          id                       name
-1 GO:0000001  mitochondrion inheritance
-2 GO:0000011        vacuole inheritance
-3 GO:0000012 single strand break repair</code></pre>
-<p>We verified all three ontologies by reading the bundle back with geneset 1.0.0. The bundle keeps the direct annotations resolved with GO.db 3.23.1.</p>
+3 GO:0000001 g24290.t1</code></pre>
+<p>The ZIP resolves some older GO aliases to current IDs. Its BP collection has 13,881 terms and 1,431,484 pairs, with the same 14,947 proteins as the exact-ID walkthrough. The folder also includes CC and MF. Keep the folder structure for checksum verification and retain the release ID with your analysis. <a href="https://doi.org/10.5281/zenodo.16916709">Source dataset, CC BY 4.0</a></p>
+</details>
+</section>
+<section id="custom-go-annotationforge" class="level3" data-number="3.7.6">
+<h3 data-number="3.7.6" class="anchored" data-anchor-id="custom-go-annotationforge"><span class="header-section-number">3.7.6</span> How this relates to AnnotationForge</h3>
+<p>Both workflows can start from the same GO assignments. Choose the result based on what your analysis expects.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 26%">
-<col style="width: 26%">
-<col style="width: 26%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>GO ontology</th>
-<th style="text-align: right;">Terms</th>
-<th style="text-align: right;">GO-to-protein pairs</th>
-<th style="text-align: right;">Proteins in the reference</th>
+<th>Output</th>
+<th>Use it when</th>
+<th>What you supply</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Biological process</td>
-<td style="text-align: right;">13,881</td>
-<td style="text-align: right;">1,431,484</td>
-<td style="text-align: right;">14,947</td>
+<td>GO collection from this guide</td>
+<td>You want gene-set members and term names for genekitr ORA or GSEA.</td>
+<td>Feature IDs and GO IDs. The example uses direct assignments.</td>
 </tr>
 <tr class="even">
-<td>Cellular component</td>
-<td style="text-align: right;">1,803</td>
-<td style="text-align: right;">305,444</td>
-<td style="text-align: right;">14,772</td>
-</tr>
-<tr class="odd">
-<td>Molecular function</td>
-<td style="text-align: right;">3,743</td>
-<td style="text-align: right;">201,153</td>
-<td style="text-align: right;">13,331</td>
+<td>AnnotationForge <code>OrgDb</code> package</td>
+<td>You want an installable organism database for <code>AnnotationDbi::select()</code>, ID conversion or functions that take an <code>OrgDb</code>.</td>
+<td>Tables with a common gene key (<code>GID</code>). For <code>goTable</code>, supply <code>GID</code>, <code>GO</code> and their evidence codes (<code>EVIDENCE</code>). AnnotationForge also builds ancestor-aware fields such as <code>GOALL</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>In total, 15,663 of 29,458 reference proteins have at least one term in the bundle. The ontology-specific counts overlap.</p>
-</section>
-<section id="custom-go-enrichment" class="level3" data-number="3.7.4">
-<h3 data-number="3.7.4" class="anchored" data-anchor-id="custom-go-enrichment"><span class="header-section-number">3.7.4</span> Check the IDs before enrichment</h3>
-<p>Use your own differential expression table for this step. Give it one row per tested protein and the same protein IDs as the GO bundle.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>de <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"differential-expression.csv"</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>tested <span class="ot">&lt;-</span> <span class="fu">unique</span>(de<span class="sc">$</span>protein_id[<span class="sc">!</span><span class="fu">is.na</span>(de<span class="sc">$</span>padj)])</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>down <span class="ot">&lt;-</span> <span class="fu">unique</span>(de<span class="sc">$</span>protein_id[<span class="sc">!</span><span class="fu">is.na</span>(de<span class="sc">$</span>padj) <span class="sc">&amp;</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                              de<span class="sc">$</span>padj <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> de<span class="sc">$</span>log2FoldChange <span class="sc">&lt;</span> <span class="dv">0</span>])</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">selected =</span> <span class="fu">length</span>(down),</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">selected_in_bp =</span> <span class="fu">sum</span>(down <span class="sc">%in%</span> bp<span class="sc">$</span>geneset<span class="sc">$</span>gene),</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">tested_in_bp =</span> <span class="fu">sum</span>(tested <span class="sc">%in%</span> bp<span class="sc">$</span>geneset<span class="sc">$</span>gene))</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>ora <span class="ot">&lt;-</span> genekitr<span class="sc">::</span><span class="fu">genORA</span>(<span class="at">id =</span> down, <span class="at">geneset =</span> bp, <span class="at">universe =</span> tested)</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ora[<span class="fu">c</span>(<span class="st">"Description"</span>, <span class="st">"Count"</span>, <span class="st">"p.adjust"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The downloadable example supplies annotation. Use your own contrast to define the foreground and tested background. If overlap is unexpectedly low, check the ID type and assembly before interpreting enrichment. <a href="#enrichment">Worked ORA and GSEA case</a></p>
-</section>
-<section id="pin-custom-go-bundle" class="level3" data-number="3.7.5">
-<h3 data-number="3.7.5" class="anchored" data-anchor-id="pin-custom-go-bundle"><span class="header-section-number">3.7.5</span> Save the release with your analysis</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">attr</span>(bp, <span class="st">"annotation"</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>release <span class="ot">&lt;-</span> <span class="fu">paste</span>(info<span class="sc">$</span>date, info<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">"-"</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>release</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2026-12-07-12772f9af2c5"</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>same_bp <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="at">ont =</span> <span class="st">"bp"</span>, <span class="at">annotation_dir =</span> <span class="st">"lingula-go"</span>,</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>                          <span class="at">version =</span> release)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Keep the ZIP or extracted bundle with your analysis files. The release identifies the tables, and geneset verifies their checksums as it reads them. The example derives from the data of Lewin et al.&nbsp;and carries the source attribution in its README. <a href="https://doi.org/10.5281/zenodo.16916709">Source dataset, CC BY 4.0</a></p>
+<p>If you already have an OrgDb, query its direct <code>GO</code> assignments with the key type used by your experiment and use those two columns for the gene-to-GO TSV. If your analysis calls for an OrgDb, use AnnotationForge’s package-building workflow and retain the evidence codes from your source. <a href="https://bioconductor.org/packages/3.24/bioc/vignettes/AnnotationForge/inst/doc/MakingNewOrganismPackages.html">AnnotationForge official tutorial</a></p>
 
 
 </section>
