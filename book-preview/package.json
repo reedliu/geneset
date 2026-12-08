@@ -1,0 +1,14 @@
+{
+  "name": "geneset-guide-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node prepare.mjs && vitepress dev",
+    "build": "node prepare.mjs && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@fontsource/instrument-serif": "5.2.8",
+    "vitepress": "1.6.4"
+  }
+}
