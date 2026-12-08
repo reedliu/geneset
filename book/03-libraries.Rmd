@@ -3,14 +3,14 @@
 ## Coverage at a glance {#library-coverage}
 
 ```{=html}
-<!-- coverage-releases: 15deda3ccab1fc6579c7cb68ae0bbf6185fb325ed1ede9bee64244689991bfb0 -->
+<!-- coverage-releases: 3d5435a5cf6fed3dad270c9e3bb96f021c9637d7fbe8c4c323ad3ce8c0b7f612 -->
 <dl class="coverage-totals">
 <div><dt>Databases</dt><dd><strong>18</strong></dd></div>
-<div><dt>Organisms</dt><dd><strong>178</strong></dd></div>
-<div><dt>Gene sets</dt><dd><strong title="3,419,489" aria-hidden="true">3.42M</strong><span class="sr-only">3,419,489</span></dd></div>
+<div><dt>Organisms</dt><dd><strong>6,347</strong></dd></div>
+<div><dt>Gene sets</dt><dd><strong title="10,795,873" aria-hidden="true">10.80M</strong><span class="sr-only">10,795,873</span></dd></div>
 </dl>
 <table class="coverage-table">
-<caption>Updated <time datetime="2026-12-07">2026-12-07</time>. Totals cover versioned snapshots. Organisms are deduplicated across databases. Gene sets are counted per database and organism.</caption>
+<caption>Updated <time datetime="2026-12-08">2026-12-08</time>. Totals cover versioned snapshots. Organisms are deduplicated across databases. Gene sets are counted per database and organism.</caption>
 <thead><tr><th scope="col">Database</th><th scope="col">Organisms</th><th scope="col">Gene sets</th><th scope="col">Data date</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" colspan="4">Pathways and ontologies</th></tr>
@@ -19,14 +19,13 @@
 <tr class="coverage-subset" id="coverage-go-cc" hidden><th scope="row">Cellular component</th><td>143</td><td>113,013</td><td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td></tr>
 <tr class="coverage-subset" id="coverage-go-mf" hidden><th scope="row">Molecular function</th><td>143</td><td>337,852</td><td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td></tr>
 <tr class="coverage-subset" id="coverage-go-note" hidden><td class="coverage-subset-note" colspan="4">Across species, the snapshot contains 29,917 distinct GO terms. Human has 20,823 terms with gene annotations.</td></tr>
-<tr><th scope="row"><span class="coverage-database"><a href="pathways.html#getkegg">KEGG</a> <button type="button" class="coverage-toggle" aria-label="KEGG subsets" aria-expanded="false" aria-controls="coverage-kegg-pathway coverage-kegg-module coverage-kegg-enzyme coverage-kegg-disease coverage-kegg-drug coverage-kegg-network coverage-kegg-note"></button></span></th><td>95</td><td>140,284</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
-<tr class="coverage-subset" id="coverage-kegg-pathway" hidden><th scope="row">Pathway</th><td>95</td><td>17,144</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
-<tr class="coverage-subset" id="coverage-kegg-module" hidden><th scope="row">Module</th><td>95</td><td>9,149</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
-<tr class="coverage-subset" id="coverage-kegg-enzyme" hidden><th scope="row">Enzyme</th><td>95</td><td>103,793</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
+<tr><th scope="row"><span class="coverage-database"><a href="pathways.html#getkegg">KEGG</a> <button type="button" class="coverage-toggle" aria-label="KEGG subsets" aria-expanded="false" aria-controls="coverage-kegg-pathway coverage-kegg-module coverage-kegg-enzyme coverage-kegg-disease coverage-kegg-drug coverage-kegg-network"></button></span></th><td>8,213</td><td>7,516,668</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
+<tr class="coverage-subset" id="coverage-kegg-pathway" hidden><th scope="row">Pathway</th><td>8,207</td><td>1,030,665</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
+<tr class="coverage-subset" id="coverage-kegg-module" hidden><th scope="row">Module</th><td>8,213</td><td>486,362</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
+<tr class="coverage-subset" id="coverage-kegg-enzyme" hidden><th scope="row">Enzyme</th><td>8,213</td><td>5,989,443</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
 <tr class="coverage-subset" id="coverage-kegg-disease" hidden><th scope="row">Disease (human)</th><td>1</td><td>2,549</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
 <tr class="coverage-subset" id="coverage-kegg-drug" hidden><th scope="row">Drug (human)</th><td>1</td><td>6,032</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
 <tr class="coverage-subset" id="coverage-kegg-network" hidden><th scope="row">Network (human)</th><td>1</td><td>1,617</td><td class="coverage-date"><time datetime="2026-07-27">2026-07-27</time><small>Archive</small></td></tr>
-<tr class="coverage-subset" id="coverage-kegg-note" hidden><td class="coverage-subset-note" colspan="4">The legacy OSS archive has paired files for 8,213 organism codes.</td></tr>
 <tr><th scope="row"><a href="pathways.html#getreactome">Reactome</a></th><td>16</td><td>23,262</td><td class="coverage-date"><time datetime="2026-10-18">2026-10-18</time></td></tr>
 <tr><th scope="row"><a href="pathways.html#getwiki">WikiPathways</a></th><td>18</td><td>1,956</td><td class="coverage-date"><time datetime="2026-11-10">2026-11-10</time></td></tr>
 <tr><th scope="row"><span class="coverage-database"><a href="pathways.html#getmesh">MeSH</a> <button type="button" class="coverage-toggle" aria-label="MeSH subsets" aria-expanded="false" aria-controls="coverage-mesh-mesh_gene2pubmed coverage-mesh-gene2pubmed coverage-mesh-gendoo coverage-mesh-rbbh"></button></span></th><td>71</td><td>971,433</td><td class="coverage-date"><time datetime="2026-12-01">2026-12-01</time></td></tr>
