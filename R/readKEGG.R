@@ -27,7 +27,7 @@ read_kegg_oss <- function(stem, category, data_dir, method, version) {
   }
   if (isTRUE(getOption("geneset.annotation_message", TRUE))) {
     annotation <- attr(result, "annotation")
-    message("geneset KEGG annotation ", annotation_release_id(annotation))
+    message("geneset KEGG snapshot ", stem, " | ", annotation_release_id(annotation))
     annotation_dates_message(annotation)
   }
   result

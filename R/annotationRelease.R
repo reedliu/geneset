@@ -74,17 +74,21 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
       staged <- tempfile(tmpdir = dirname(file))
       on.exit(unlink(staged), add = TRUE)
       url <- paste(base_url, "releases", release, path, sep = "/")
+      quiet <- identical(index$source, "kegg")
+      fetch <- function() geneset_download(url, staged, dirname(file), method = method)
       for (attempt in seq_len(download_attempts)) {
         if (attempt > 1L) Sys.sleep(0.25 * (attempt - 1L))
-        downloaded <- if (attempt < download_attempts) {
-          suppressMessages(geneset_download(url, staged, dirname(file), method = method))
+        downloaded <- if (quiet || attempt < download_attempts) {
+          suppressMessages(fetch())
         } else {
-          geneset_download(url, staged, dirname(file), method = method)
+          fetch()
         }
         if (downloaded && valid(staged)) break
         unlink(staged)
       }
-      if (!valid(staged)) stop("Annotation download failed verification: ", url, call. = FALSE)
+      if (!valid(staged)) {
+        stop("Annotation download failed verification: ", if (quiet) path else url, call. = FALSE)
+      }
       if (!file.rename(staged, file) && !valid(file)) {
         stop("Could not cache the verified annotation: ", file, call. = FALSE)
       }
@@ -363,10 +367,14 @@ read_gene_sets <- function(source, stem, data_dir, method,
       old_file <- file.path(legacy_root, paste0(stringr::str_to_title(stem), "_", part, ".fst"))
       if (file.exists(old_file)) file <- old_file
     }
-    geneset_download(remote, file, dirname(file), method = method,
-                     web_f_size = check_web_size(remote), local_f_size = file.size(file))
+    fetch <- function() {
+      geneset_download(remote, file, dirname(file), method = method,
+                       web_f_size = check_web_size(remote), local_f_size = file.size(file))
+    }
+    if (source == "kegg") suppressMessages(fetch()) else fetch()
     if (!file.exists(file)) {
-      stop("Annotation file is unavailable: ", remote, call. = FALSE)
+      stop("Annotation file is unavailable: ", if (source == "kegg") paths[[part]] else remote,
+           call. = FALSE)
     }
     suppressWarnings(fst::read.fst(file))
   })

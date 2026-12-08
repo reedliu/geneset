@@ -44,7 +44,7 @@ await mkdir(docs, { recursive: true })
 await writeFile(join(docs, 'index.md'), home.replace('<!-- coverage-totals -->', totals))
 await copyFile(join(site, 'figures.R'), join(site, 'public/figures/figure-code.R'))
 
-for (const [route, , title] of chapters) {
+for (const [chapter, [route, , title]] of chapters.entries()) {
   const source = sources.get(route)
   let markdown = source
     .replace(/^# [^\n]+\n+/, '')
@@ -76,5 +76,5 @@ for (const [route, , title] of chapters) {
       ) + '\n')
   }
 
-  await writeFile(join(docs, `${route}.md`), `---\ntitle: "${title}"\n---\n\n${markdown}`)
+  await writeFile(join(docs, `${route}.md`), `---\ntitle: "${chapter + 1} · ${title}"\n---\n\n${markdown}`)
 }

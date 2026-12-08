@@ -127,6 +127,8 @@ For a local bundle use `annotation_dir`. [Open a GO bundle for your species](#cu
 
 Load KEGG sets by organism code. Here, `hsa` selects human, and the members are NCBI Gene IDs.
 
+The default reads a published snapshot. The message shows the snapshot version and any available dates.
+
 ```r
 sets <- getKEGG("hsa", category = "pathway")
 head(sets$geneset, 3)

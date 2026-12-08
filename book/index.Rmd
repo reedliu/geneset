@@ -43,7 +43,7 @@ head(subset(sets$geneset, id == "WP466"), 3)
 
 The pathway ID joins the two tables. The member IDs are what you match to your experiment.
 
-### Reuse the same annotation
+### Reuse the same annotation {#reuse-the-same-annotation}
 
 Read the release from the returned object. Save that ID with your results and pass it back to `getWiki()` when you need the same sets.
 

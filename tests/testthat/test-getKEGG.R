@@ -60,7 +60,7 @@ test_that("local KEGG snapshots check the requested version and file checksums",
 })
 
 test_that("the KEGG snapshot uses archived names where available", {
-  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = FALSE)
+  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = TRUE)
   local_mocked_bindings(
     read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url, ...) {
       expect_identical(base_url, kegg_oss_base())
@@ -73,9 +73,27 @@ test_that("the KEGG snapshot uses archived names where available", {
       list(geneset_name = data.frame(id = "hsa00010", name = "Glycolysis"))
     }
   )
-  sets <- getKEGG()
+  expect_message(sets <- getKEGG(), "KEGG snapshot pathway/hsa [|] 2026-12-08-5874a23ed098",
+                 all = FALSE)
   expect_identical(sets$geneset_name$name, c("Glycolysis", "hsa99999"))
   expect_identical(attr(sets, "annotation")$version, "5874a23ed098")
+})
+
+test_that("KEGG snapshot failures report the resource without the download URL", {
+  paths <- c(geneset = "pathway/hsa_geneset.fst")
+  index <- list(source = "kegg", date = "2026-12-08", version = "5874a23ed098",
+                files = as.list(setNames(strrep("0", 64L), paths)))
+  local_mocked_bindings(geneset_download = function(url, ...) {
+    message("Download failed: ", url)
+    FALSE
+  })
+  expect_no_message(
+    expect_error(
+      read_annotation_release(index, paths, "https://snapshot.example.org",
+                              withr::local_tempdir(), method = NULL),
+      "^Annotation download failed verification: pathway/hsa_geneset[.]fst$"
+    )
+  )
 })
 
 test_that("KEGG KO and BRITE use the names from their versioned snapshot", {
