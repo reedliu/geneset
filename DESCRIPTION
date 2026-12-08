@@ -37,6 +37,8 @@ Imports:
     jsonlite,
     stringr
 Suggests: 
+    AnnotationDbi,
+    GO.db,
     knitr,
     rmarkdown,
     testthat (>= 3.2.0),

@@ -66,7 +66,7 @@ print(members, row.names = FALSE)
 | --- | --- |
 | Run ORA and GSEA with genekitr | Follow the same DNA replication pathway through a real drug-response dataset. [Worked analysis](https://reedliu.github.io/geneset/enrichment.html) |
 | Compare two releases | Use `compareGeneSets()` to see which members were retained, added, or removed. [Compare gene sets](https://reedliu.github.io/geneset/enrichment.html#comparegenesets) |
-| Use GO for your own species | Choose a reference proteome, prepare gene-to-GO annotations, and open a local bundle. [Custom GO walkthrough](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
+| Use GO for your own species | Turn your annotation file into GO sets with `makeGO()`, then run ORA or GSEA and plot the results. [Custom GO walkthrough](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
 
 ## Support and citation
 

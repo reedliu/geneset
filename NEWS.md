@@ -1,5 +1,8 @@
 # geneset 1.0.0
 
+- Add `makeGO()` to read a local GO annotation file and optionally save an
+  RDS for enrichment with genekitr.
+
 - Read published snapshots and select reproducible releases with
   `annotationVersions()`. Results retain annotation dates and versions when
   available. Verified local copies can be reused.
