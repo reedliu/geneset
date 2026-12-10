@@ -18,8 +18,8 @@
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.
 #' @param version An official MSigDB release, such as "2026.2.Hs", or "latest".
-#'   Find these releases with \code{annotationVersions("msigdb")}. Use an ID
-#'   from \code{annotationVersions("msigdb_archive")} to pin an archived collection.
+#'   Find these releases with \code{annotationCatalog(source = "msigdb", show = "versions")}. Use an ID
+#'   from \code{annotationCatalog(source = "msigdb_archive", show = "versions")} to pin an archived collection.
 #'   For a precomputed ortholog collection, use an archive release ID or latest.
 #' @importFrom dplyr %>% filter pull
 #'

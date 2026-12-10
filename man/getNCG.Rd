@@ -14,7 +14,7 @@ getNCG(
 \arguments{
 \item{edition}{NCG edition. Choose \code{"v7"} or \code{"v6"}.}
 
-\item{version}{An annotation release ID from \code{annotationVersions()},
+\item{version}{An annotation release ID from \code{annotationCatalog(show = "versions")},
 or \code{"latest"}. A missing value uses the configured version, if
 set, or the latest release.}
 

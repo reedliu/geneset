@@ -164,6 +164,7 @@ annotation_base_urls <- function(source) {
 #'   \code{version} argument. For versioned OSS snapshots, \code{official_date},
 #'   \code{downloaded_date} and \code{published_date} record the known upstream,
 #'   local download and OSS publication dates. Unknown dates are \code{NA}.
+#' @keywords internal
 #' @export
 annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo",
                                            "orphadata", "msigdb", "enrichrdb", "mesh_gene2pubmed",

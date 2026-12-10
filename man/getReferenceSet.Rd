@@ -17,7 +17,7 @@ getReferenceSet(
 
 \item{org}{Human or mouse. HPA is available for human.}
 
-\item{version}{Release ID from \code{\link[=annotationVersions]{annotationVersions()}} or \code{"latest"}.}
+\item{version}{Release ID from \code{\link{annotationCatalog}} or \code{"latest"}.}
 
 \item{data_dir}{Data cache location.}
 
@@ -42,3 +42,4 @@ enrichment input and background.
 Direct database functions are \code{getInterPro()}, \code{getBgee()}, \code{getHPA()},
 \code{getRhea()} and \code{getSTRING()}.
 }
+\keyword{internal}

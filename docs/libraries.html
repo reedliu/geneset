@@ -733,7 +733,7 @@ Human, mouse and archived collections
 </tr>
 </tbody>
 </table>
-<p>Use <code>annotationVersions("msigdb")</code> to list current editions. Use <code>annotationVersions("msigdb_archive")</code> to find release IDs for archived collections.</p>
+<p>Use <code>annotationCatalog(source = "msigdb", show = "versions")</code> to list current editions. Use <code>annotationCatalog(source = "msigdb_archive", show = "versions")</code> to find release IDs for archived collections.</p>
 </details>
 </section>
 <section id="getenrichrdb" class="level3" data-number="2.4.3">
@@ -749,10 +749,10 @@ Human, mouse and archived collections
 <p><span id="enrichrlibraries"></span></p>
 <details>
 <summary>
-Find a library with enrichrLibraries()
+Find an Enrichr library
 </summary>
 <p>Search for ChEA libraries. Copy a name into the <code>library</code> argument of <code>getEnrichrdb()</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>libraries <span class="ot">&lt;-</span> <span class="fu">enrichrLibraries</span>(<span class="st">"human"</span>, <span class="at">search =</span> <span class="st">"ChEA"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>libraries <span class="ot">&lt;-</span> <span class="fu">annotationCatalog</span>(<span class="st">"human"</span>, <span class="at">show =</span> <span class="st">"libraries"</span>, <span class="at">search =</span> <span class="st">"ChEA"</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(libraries<span class="sc">$</span>library, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The first two matches in this run were <code>ChEA_2016</code> and <code>ENCODE_and_ChEA_Consensus_TFs_from_ChIP-X</code>.</p>
 </details>

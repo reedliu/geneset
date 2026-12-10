@@ -261,7 +261,7 @@ Save the gene sets, release ID and results together. Use the release ID to downl
 
 ```{r save}
 release_id <- paste(annotation$date, annotation$version, sep = "-")
-geneset::annotationVersions("wikipathway")
+geneset::annotationCatalog(source = "wikipathway", show = "versions")
 same_pathways <- geneset::getWiki("human", version = release_id)
 
 saveRDS(
@@ -294,12 +294,12 @@ Open the file with `readRDS("gse42872-wikipathways.rds")`. For your own experime
 
 ## Annotation versions {#versions}
 
-### annotationVersions() {#annotationversions}
+### Find a release {#annotationversions}
 
 Use `latest` to see the default release. Copy an `id` into the getter's `version` argument to reuse it. For Enrichr, also give the organism and library.
 
 ```r
-versions <- annotationVersions("wikipathway")
+versions <- annotationCatalog(source = "wikipathway", show = "versions")
 head(versions[c("id", "date", "latest")], 3)
 ```
 
@@ -315,7 +315,7 @@ For KEGG, give the organism and category to find releases that contain both
 the membership and the names for your collection.
 
 ```r
-versions <- annotationVersions("kegg", org = "hsa", category = "enzyme")
+versions <- annotationCatalog("hsa", source = "kegg", show = "versions", category = "enzyme")
 getKEGG("hsa", category = "enzyme", version = versions$id[1])
 ```
 
@@ -362,44 +362,6 @@ genekitr::plotEnrich(hits, plot_type = "dot", n_term = 8)
 To reproduce the example, put [replication.gmt](downloads/replication.gmt) and [pathways.xlsx](downloads/pathways.xlsx) in `my-gene-sets`. The files contain 25 sets drawn from the fixed WikiPathways release used above. The analysis finds 23 selected genes in DNA replication.
 
 The example reuses the selected genes and all tested genes from [the melanoma analysis](#prepare-inputs). For GSEA, supply the full ranking to `genekitr::genGSEA()` with the same `custom` collection.
-
-## Choose a database in a script {#getters-in-scripts}
-
-### getReferenceSet() {#getreferenceset}
-
-Use this shared getter when the database is a variable in a script. Accepted sources are InterPro, Bgee, HPA, Rhea and STRING. The `annotation` attribute records the returned identifier type.
-
-```r
-sets <- getReferenceSet("interpro", org = "human")
-head(sets$geneset, 3)
-```
-
-**Example output**
-
-```text
-         id   gene
-1 IPR000001 P00734
-2 IPR000001 P00747
-3 IPR000001 P00748
-```
-
-### getHgDisease() {#gethgdisease}
-
-Use this shared getter when the disease database is a variable in a script. It accepts the same release and cache arguments as the individual disease getters.
-
-```r
-sets <- getHgDisease("do")
-head(sets$geneset, 3)
-```
-
-**Example output**
-
-```text
-            id gene
-1 DOID:0001816 2064
-2 DOID:0001816 2078
-3 DOID:0001816 2099
-```
 
 ## Custom GO annotation {#custom-go}
 

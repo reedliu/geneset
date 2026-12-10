@@ -46,6 +46,8 @@ test_that("MSigDB keeps official release pins when files come from OSS", {
   expect_identical(result$geneset$entrez_gene, "123")
   expect_identical(attr(result, "annotation")$version, "2026.2.Mm")
   expect_identical(annotationVersions("msigdb", data_dir = cache)$id, "2026.2.Mm")
+  expect_identical(annotationCatalog(source = "msigdb", data_dir = cache, show = "versions")$id,
+                   "2026.2.Mm")
   pinned <- suppressMessages(getMsigdb("mouse", "MH", version = "2026.2.Mm", data_dir = cache))
   expect_identical(pinned, result)
   expect_error(getMsigdb("mouse", "MH", version = "2026.2.Hs", data_dir = cache),
@@ -98,6 +100,8 @@ test_that("Enrichr loads and lists private monthly GMT snapshots without upstrea
   result <- suppressMessages(getEnrichrdb(library = library, version = release, data_dir = cache))
   expect_identical(result$geneset$gene, c("TP53", "BRCA1"))
   expect_identical(enrichrLibraries(data_dir = cache, refresh = FALSE)$library, library)
+  expect_identical(annotationCatalog(source = "Enrichr", data_dir = cache, offline = TRUE,
+                                     show = "libraries", search = library)$library, library)
   expect_identical(annotationVersions("enrichrdb", library = library, data_dir = cache,
                                       offline = TRUE)$id, release)
 })

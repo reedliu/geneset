@@ -7,7 +7,7 @@
 getHPO(version = NULL, data_dir = NULL, download.method = NULL)
 }
 \arguments{
-\item{version}{An annotation release ID from \code{annotationVersions()},
+\item{version}{An annotation release ID from \code{annotationCatalog(show = "versions")},
 or \code{"latest"}. A missing value uses the configured version, if
 set, or the latest release.}
 

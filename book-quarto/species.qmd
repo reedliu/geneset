@@ -43,23 +43,25 @@ Search by scientific name, common name or organism code. Try `human`,
 
 ## Search in R {.unnumbered}
 
+Use `annotationCatalog()` to look up species, releases and Enrichr libraries.
+
 ```r
 geneset::annotationCatalog("human", source = c("go", "kegg"))
-
-geneset::annotationCatalog("Arboribacterium acericorticis", source = "kegg")
-geneset::getKEGG("Arboribacterium acericorticis", category = "ko")
+head(geneset::annotationCatalog(source = "go", compact = TRUE))
 ```
 
-Use `supportedSpecies()` to see the organisms and codes for a specific getter.
+Filter by category, or use `show` to look up versions and library names.
 
 ```r
-head(geneset::supportedSpecies("getKEGG", category = "ko"))
-head(geneset::supportedSpecies("getGO", compact = TRUE))
+geneset::annotationCatalog("human", source = "kegg", show = "versions", category = "ko")
+geneset::annotationCatalog("human", show = "libraries", search = "ChEA")
 ```
 
-Check the gene ID type before running enrichment. Human GO uses gene
-symbols. The Anolis GO release includes several kinds of identifiers,
-including UniProt accessions.
+Use the release `id` as `version` in a getter. For Enrichr, pass a library name
+to `getEnrichrdb()`.
+
+Check the gene ID type before enrichment. Human GO uses gene symbols.
+The Anolis GO release includes several kinds of identifiers.
 
 ```r
 sets <- geneset::getGO("Anolis carolinensis")
@@ -67,10 +69,5 @@ attr(sets, "annotation")$id_type
 #> [1] "Mixed"
 ```
 
-A typo such as `category = "bpp"` in `supportedSpecies("getGO")` suggests
-`"bp"`. A search for `getGO("humn")` suggests `human`.
-
-`getGO("hsapiens")` accepts the human alias directly. A genus alone, such as
-`getGO("anolis")`, suggests the available species `Anolis carolinensis`
-and its GO code `lizard`. Both `getGO("anolis carolinensis")` and
-`getGO("lizard")` load that species.
+The catalog accepts `hsapiens` as an alias for human. A misspelled category
+such as `bpp` suggests `bp`.

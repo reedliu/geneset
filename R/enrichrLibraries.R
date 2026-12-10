@@ -10,6 +10,7 @@
 #'   was read from cache.
 #' @param search Optional case-insensitive regular expression for library names.
 #' @md
+#' @keywords internal
 #' @export
 #' @examples
 #' libraries <- enrichrLibraries("human", refresh = FALSE)

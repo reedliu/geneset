@@ -8,6 +8,7 @@
 #' @return A data frame of species, organism codes, categories, published versions
 #'   and gene ID types. The compact view lists the categories and ID types for
 #'   each species. Use the detailed view to see each category's version and ID type.
+#' @keywords internal
 #' @export
 #' @examples
 #' \dontrun{
@@ -16,15 +17,7 @@
 #' }
 supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline = FALSE,
                              compact = FALSE) {
-  sources <- list(
-    getGO = "go", getKEGG = "kegg", getWiki = "wikipathway", getReactome = "reactome",
-    getMesh = "mesh", getMsigdb = "msigdb", getEnrichrdb = "enrichrdb",
-    getInterPro = "interpro", getBgee = "bgee", getHPA = "hpa", getRhea = "rhea",
-    getSTRING = "string", getDO = "do", getDisGeNET = "disgenet", getNCG = "ncg",
-    getCOVID19 = "covid19_clinical", getHPO = "hpo", getOrphadata = "orphadata",
-    getReferenceSet = c("interpro", "bgee", "hpa", "rhea", "string"),
-    getHgDisease = c("do", "disgenet", "ncg", "covid19_clinical", "hpo", "orphadata")
-  )
+  sources <- species_getter_sources
   if (is.function(getter)) {
     matches <- vapply(names(sources), function(name) {
       identical(getter, get(name, envir = asNamespace("geneset"), inherits = FALSE))
@@ -35,6 +28,10 @@ supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline =
     stop("Choose a geneset getter, such as getKEGG or 'getWiki'.", call. = FALSE)
   }
   result <- annotationCatalog(source = sources[[getter]], data_dir = data_dir, offline = offline)
+  catalog_species_view(result, category, compact, paste0(getter, "()"))
+}
+
+catalog_species_view <- function(result, category, compact, label) {
   if (!is.null(category)) {
     selected <- tolower(custom_go_label(category, "category"))
     choices <- sort(unique(result$category[nzchar(result$category)]))
@@ -45,7 +42,7 @@ supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline =
         paste0(" Did you mean ", paste(sQuote(suggestions, q = FALSE), collapse = ", "), "?")
       }
       available <- if (length(choices)) paste0(" Available categories: ", paste(choices, collapse = ", "), ".")
-      stop(getter, "() has no catalog category '", category, "'.", hint, available, call. = FALSE)
+      stop(label, " has no catalog category '", category, "'.", hint, available, call. = FALSE)
     }
     result <- result[keep, , drop = FALSE]
   }
@@ -127,6 +124,7 @@ kegg_species_error <- function(error, org, category, data_dir) {
 }
 
 species_error <- function(org, getter, choices) {
+  source <- species_getter_sources[[getter]]
   suggestions <- species_suggestions(org, choices)
   hint <- if (length(suggestions)) {
     labels <- sprintf("'%s'", suggestions)
@@ -138,5 +136,15 @@ species_error <- function(org, getter, choices) {
     ""
   }
   stop(getter, "() could not find '", org, "'.", hint,
-       "\nRun geneset::supportedSpecies(\"", getter, "\")", call. = FALSE)
+       "\nRun geneset::annotationCatalog(source = \"", source, "\")", call. = FALSE)
 }
+
+species_getter_sources <- list(
+  getGO = "go", getKEGG = "kegg", getWiki = "wikipathway", getReactome = "reactome",
+  getMesh = "mesh", getMsigdb = "msigdb", getEnrichrdb = "enrichrdb",
+  getInterPro = "interpro", getBgee = "bgee", getHPA = "hpa", getRhea = "rhea",
+  getSTRING = "string", getDO = "do", getDisGeNET = "disgenet", getNCG = "ncg",
+  getCOVID19 = "covid19_clinical", getHPO = "hpo", getOrphadata = "orphadata",
+  getReferenceSet = c("interpro", "bgee", "hpa", "rhea", "string"),
+  getHgDisease = c("do", "disgenet", "ncg", "covid19_clinical", "hpo", "orphadata")
+)

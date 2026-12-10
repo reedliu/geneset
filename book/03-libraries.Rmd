@@ -281,7 +281,7 @@ Each row pairs a Hallmark set name with one NCBI Gene ID.
 | Native mouse Hallmark | `getMsigdb("mouse", category = "MH")` |
 | Human Hallmark projected onto mouse orthologs | `getMsigdb("mouse", category = "H")` |
 
-Use `annotationVersions("msigdb")` to list current editions. Use `annotationVersions("msigdb_archive")` to find release IDs for archived collections.
+Use `annotationCatalog(source = "msigdb", show = "versions")` to list current editions. Use `annotationCatalog(source = "msigdb_archive", show = "versions")` to find release IDs for archived collections.
 
 </details>
 
@@ -306,12 +306,12 @@ head(sets$geneset, 3)
 <span id="enrichrlibraries"></span>
 
 <details>
-<summary>Find a library with enrichrLibraries()</summary>
+<summary>Find an Enrichr library</summary>
 
 Search for ChEA libraries. Copy a name into the `library` argument of `getEnrichrdb()`.
 
 ```r
-libraries <- enrichrLibraries("human", search = "ChEA")
+libraries <- annotationCatalog("human", show = "libraries", search = "ChEA")
 head(libraries$library, 2)
 ```
 

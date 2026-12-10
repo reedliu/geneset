@@ -1,21 +1,53 @@
-#' Find gene-set collections by organism
+#' Find gene-set collections, versions and Enrichr libraries
 #'
-#' @param org Optional scientific name, common name or organism code.
-#'   Matching ignores case and accepts part of a name.
-#' @param source Optional database name or vector of names.
+#' @param org Scientific name, common name or organism code. Omit for all
+#'   species in the collection view. Enrichr and KEGG version queries default
+#'   to human when an organism is needed.
+#' @param source Database name. The collection view accepts a vector of names.
+#'   Version queries use one source (GO by default). The library view uses
+#'   Enrichr.
 #' @param data_dir Directory for the local catalog cache.
-#' @param offline Use the locally cached catalog.
-#' @return A data frame with the database, organism, code, category, version and
-#'   gene ID type. Older catalogs may display `"Unknown"`.
-#'   The `catalog_date` attribute records the catalog date.
+#' @param offline Use locally available metadata.
+#' @param show Choose \code{"collections"}, \code{"versions"} or \code{"libraries"}.
+#' @param category Filter collections by category. For version queries, use
+#'   this argument with KEGG.
+#' @param compact In the collection view, combine categories and ID types
+#'   into one row per organism and code.
+#' @param library Library name for an Enrichr version query.
+#' @param search Case-insensitive regular expression for filtering Enrichr
+#'   library names when \code{show = "libraries"}.
+#' @return A data frame. The collection view includes the database, organism,
+#'   code, category, version and gene ID type. In the version view, pass an
+#'   \code{id} to the getter's \code{version} argument. In the library view,
+#'   pass a \code{library} name to \code{getEnrichrdb()}.
 #' @export
 #' @examples
 #' \dontrun{
 #' annotationCatalog("human", source = c("go", "kegg"))
-#' annotationCatalog("Arboribacterium acericorticis", source = "kegg")
+#' annotationCatalog(source = "go", compact = TRUE)
+#' annotationCatalog("human", source = "kegg", show = "versions", category = "ko")
+#' annotationCatalog("human", show = "libraries", search = "ChEA")
 #' }
 annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL,
-                              offline = FALSE) {
+                              offline = FALSE,
+                              show = c("collections", "versions", "libraries"),
+                              category = NULL, compact = FALSE, library = NULL,
+                              search = NULL) {
+  show <- match.arg(show)
+  if (show != "collections") {
+    if (is.null(org)) org <- "human"
+    if (show == "versions") {
+      if (is.null(source)) source <- "go"
+      source <- tolower(trimws(custom_go_label(source, "source")))
+      return(annotationVersions(source, org = org, library = library, data_dir = data_dir,
+                                offline = offline, category = category))
+    }
+    if (!is.null(source) &&
+        !tolower(trimws(custom_go_label(source, "source"))) %in% c("enrichr", "enrichrdb")) {
+      stop("Use source = 'enrichrdb' to search Enrichr libraries.", call. = FALSE)
+    }
+    return(enrichrLibraries(org, data_dir = data_dir, refresh = !offline, search = search))
+  }
   catalog <- read_species_catalog(data_dir, offline)
   databases <- catalog$databases
   if (!is.null(source)) {
@@ -54,6 +86,9 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL,
                          category = character(), version = character(), id_type = character())
   }
   attr(result, "catalog_date") <- catalog$date
+  if (!is.null(category) || compact) {
+    result <- catalog_species_view(result, category, compact, "annotationCatalog()")
+  }
   result
 }
 

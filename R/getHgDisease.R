@@ -9,7 +9,7 @@
 #'   the versioned human clinical expression collection.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
-#' @param version An annotation release ID from \code{annotationVersions()},
+#' @param version An annotation release ID from \code{annotationCatalog(show = "versions")},
 #'   or \code{"latest"}. A missing value uses the configured version, if
 #'   set, or the latest release.
 #' @details Use `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`,
@@ -17,6 +17,7 @@
 #' @importFrom dplyr %>% filter pull
 #'
 #' @return A list.
+#' @keywords internal
 #' @export
 #' @examples
 #' \dontrun{

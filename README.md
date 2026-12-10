@@ -52,23 +52,19 @@ print(members, row.names = FALSE)
 
 `geneset_name` holds the pathway label. `geneset` holds its member IDs, here NCBI Gene IDs. [Quick start](https://reedliu.github.io/geneset/look-up.html)
 
-## Basic
+## Functions
 
-| Task | What you get |
+| Task | Functions |
 | --- | --- |
-| Find gene sets by database and organism | GO, KEGG, Reactome, WikiPathways, MSigDB, Enrichr, and protein, expression, and disease collections. [Gene-set catalog](https://reedliu.github.io/geneset/libraries.html) |
-| Search for a species | Use `annotationCatalog("human")` to check databases and gene ID types, or `supportedSpecies("getGO", compact = TRUE)` to list one row per species. [Species search](https://reedliu.github.io/geneset/species.html) |
-| Check gene IDs before analysis | See how many selected genes match the collection and how many tested genes contribute to the ORA background. [ID and background example](https://reedliu.github.io/geneset/enrichment.html#run-ora-on-the-downregulated-genes) |
-| Save an annotation release | Find a release ID with `annotationVersions()`. For KEGG, filter by category and organism. [Annotation versions](https://reedliu.github.io/geneset/enrichment.html#annotationversions) |
+| Find species, library names and versions | `annotationCatalog()` · [Search guide](https://reedliu.github.io/geneset/species.html#search-in-r) |
+| Get pathways and biological functions | `getGO()`, `getKEGG()`, `getReactome()`, `getWiki()` · [Pathways and functions](https://reedliu.github.io/geneset/libraries.html#getgo) |
+| Get curated gene sets | `getMsigdb()`, `getEnrichrdb()`, `getMesh()` · [Curated collections](https://reedliu.github.io/geneset/libraries.html#getmesh) |
+| Get protein and expression sets | `getInterPro()`, `getRhea()`, `getSTRING()`, `getBgee()`, `getHPA()` · [Proteins and expression](https://reedliu.github.io/geneset/libraries.html#getinterpro) |
+| Get disease and phenotype sets | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` · [Disease and phenotype](https://reedliu.github.io/geneset/libraries.html#getdo) |
+| Make your own collections | `makeGeneSet()` imports GMT, Excel and text files. `makeGO()` builds GO sets from your annotations. [Build your own GO sets](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
+| Compare gene-set members | `compareGeneSets()` shows retained, added and removed genes. [Compare two releases](https://reedliu.github.io/geneset/enrichment.html#comparegenesets) |
 
-## Workflows
-
-| Task | What you get |
-| --- | --- |
-| Run ORA and GSEA with genekitr | Follow the same DNA replication pathway through a real drug-response dataset. [Worked analysis](https://reedliu.github.io/geneset/enrichment.html) |
-| Compare two releases | Use `compareGeneSets()` to see which members were retained, added, or removed. [Compare gene sets](https://reedliu.github.io/geneset/enrichment.html#comparegenesets) |
-| Use GO for your own species | Turn your annotation file into GO sets with `makeGO()`, then run ORA or GSEA and plot the results. [Custom GO walkthrough](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
-| Import your own gene sets | Read GMT, Excel or text files with `makeGeneSet()`. [Custom gene-set example](https://reedliu.github.io/geneset/enrichment.html#makegeneset) |
+Use [the enrichment walkthrough](https://reedliu.github.io/geneset/enrichment.html) to check gene IDs and run ORA or GSEA with genekitr.
 
 ## Support and citation
 

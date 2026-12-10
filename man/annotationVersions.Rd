@@ -41,3 +41,5 @@ A data frame with \code{id}, \code{date}, \code{version}, and
 \description{
 List published gene set annotation versions
 }
+\seealso{\code{\link{annotationCatalog}}}
+\keyword{internal}

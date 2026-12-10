@@ -2,7 +2,7 @@
 #'
 #' @param source Database to use. Choose InterPro, Bgee, HPA, Rhea, or STRING.
 #' @param org Human or mouse. HPA is available for human.
-#' @param version Release ID from [annotationVersions()] or `"latest"`.
+#' @param version Release ID from [annotationCatalog()] or `"latest"`.
 #' @param data_dir Data cache location.
 #' @param offline Read the verified local copy without network access.
 #' @return A list with `geneset`, `geneset_name`, `organism`, and `type`.
@@ -18,6 +18,7 @@
 #'   Direct database functions are `getInterPro()`, `getBgee()`, `getHPA()`,
 #'   `getRhea()` and `getSTRING()`.
 #' @md
+#' @keywords internal
 #' @export
 getReferenceSet <- function(source = c("interpro", "bgee", "hpa", "rhea", "string"),
                             org = "human", version = NULL, data_dir = NULL,
@@ -57,7 +58,7 @@ read_reference_sets <- function(source, org, version, data_dir, offline) {
 #' Get protein families and domains from InterPro
 #'
 #' @param org Human or mouse.
-#' @param version Release ID from `annotationVersions()` or `"latest"`.
+#' @param version Release ID from `annotationCatalog(show = "versions")` or `"latest"`.
 #' @param data_dir Data cache location.
 #' @param offline Read the verified local copy without accessing the network.
 #' @return A gene-set object with UniProt accessions from reviewed UniProtKB proteins.

@@ -9,8 +9,8 @@
 #' See also `mesh_metadata`.
 #' @param category MeSH descriptor categories from `mesh_metadata` (refer to: https://wikipedia.org/wiki/List_of_MeSH_codes).
 #' @param data_dir data saving location, default is the package data directory
-#' @param version An ID from `annotationVersions("mesh_gene2pubmed")` for the
-#'   current gene2pubmed series, or from `annotationVersions("mesh")` for archived
+#' @param version An ID from `annotationCatalog(source = "mesh_gene2pubmed", show = "versions")` for the
+#'   current gene2pubmed series, or from `annotationCatalog(source = "mesh", show = "versions")` for archived
 #'   mappings. Use `"latest"` to follow the default release.
 #' @importFrom dplyr %>% filter pull
 #'

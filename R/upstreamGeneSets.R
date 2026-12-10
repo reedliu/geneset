@@ -151,7 +151,7 @@ read_msigdb_native <- function(category, org, version, data_dir, method, show_me
   pattern <- paste0("^[0-9]{4}\\.[0-9]+\\.", edition, "$")
   if (!latest && !archive_pin && (!is.character(version) || length(version) != 1L || is.na(version) ||
       !grepl(pattern, version))) {
-    stop("Select an MSigDB ", edition, " release from annotationVersions('msigdb').", call. = FALSE)
+    stop("Select an MSigDB ", edition, " release from annotationCatalog(source = 'msigdb', show = 'versions').", call. = FALSE)
   }
   stem <- if (edition == "Mm") file.path("MM", category, org) else file.path(category, org)
   if (archive_pin) {
@@ -376,7 +376,7 @@ read_enrichr_mirror <- function(org, library, version, data_dir, method) {
   if (identical(version, "latest")) version <- NULL
   if (!is.null(version) && (!is.character(version) || length(version) != 1L || is.na(version) ||
       !grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", version))) {
-    stop("Select an Enrichr snapshot from annotationVersions('enrichrdb').", call. = FALSE)
+    stop("Select an Enrichr snapshot from annotationCatalog(source = 'enrichrdb', show = 'versions', library = ...).", call. = FALSE)
   }
   path <- enrichr_mirror_path(org, library)
   result <- NULL
