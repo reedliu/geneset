@@ -121,6 +121,11 @@ def analysis_figures(body):
 
 generated = project / "_chapters"
 generated.mkdir(exist_ok=True)
+readme = (repo / "README.md").read_text(encoding="utf-8")
+functions = readme.split("\n## Functions\n\n", 1)[1].split("\n\n", 1)[0]
+functions = re.sub(r"https://reedliu\.github\.io/geneset/([\w-]+)\.html", r"\1.qmd", functions)
+(generated / "functions.md").write_text(functions + "\n", encoding="utf-8")
+
 for page, body in chapters.items():
     body = headings.sub(
         lambda match: f'<span id="{match[3]}"></span>' if match[1] == "#" else match[0],

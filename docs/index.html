@@ -333,7 +333,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
   <ul class="collapse">
   <li><a href="#about-this-guide" id="toc-about-this-guide" class="nav-link" data-scroll-target="#about-this-guide">About this guide</a></li>
-  <li><a href="#find-a-function" id="toc-find-a-function" class="nav-link" data-scroll-target="#find-a-function">Find your starting point</a></li>
+  <li><a href="#find-a-function" id="toc-find-a-function" class="nav-link" data-scroll-target="#find-a-function">Functions</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -380,14 +380,49 @@ ul.task-list li input[type="checkbox"] {
 <p>This guide is for researchers who want to choose gene sets for their data or use them with genekitr. The worked example follows DNA replication in a melanoma drug-response study through over-representation analysis and ranked enrichment. A separate walkthrough covers GO annotations for a species outside the catalog.</p>
 </section>
 <section id="find-a-function" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="find-a-function">Find your starting point</h2>
-<ul>
-<li><a href="./look-up.html">Look up a pathway</a></li>
-<li><a href="./libraries.html">Browse databases and organism coverage</a></li>
-<li><a href="./species.html">Search by species or organism code</a></li>
-<li><a href="./enrichment.html">Follow the enrichment case study</a></li>
-<li><a href="./enrichment.html#custom-go">Work with GO annotations for your own species</a></li>
-</ul>
+<h2 class="unnumbered anchored" data-anchor-id="find-a-function">Functions</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Find species, Enrichr libraries and releases</td>
+<td><code>findSets()</code> · <a href="./species.html#search-in-r">Search guide</a></td>
+</tr>
+<tr class="even">
+<td>Get pathways and biological functions</td>
+<td><code>getGO()</code>, <code>getKEGG()</code>, <code>getReactome()</code>, <code>getWiki()</code> · <a href="./libraries.html#getgo">Pathways and functions</a></td>
+</tr>
+<tr class="odd">
+<td>Get gene sets from MSigDB, Enrichr and MeSH</td>
+<td><code>getMsigdb()</code>, <code>getEnrichrdb()</code>, <code>getMesh()</code> · <a href="./libraries.html#getmesh">Curated collections</a></td>
+</tr>
+<tr class="even">
+<td>Get protein, network and expression sets</td>
+<td><code>getInterPro()</code>, <code>getRhea()</code>, <code>getSTRING()</code>, <code>getBgee()</code>, <code>getHPA()</code> · <a href="./libraries.html#getinterpro">Proteins and expression</a></td>
+</tr>
+<tr class="odd">
+<td>Get disease and phenotype sets</td>
+<td><code>getDO()</code>, <code>getDisGeNET()</code>, <code>getNCG()</code>, <code>getCOVID19()</code>, <code>getHPO()</code>, <code>getOrphadata()</code> · <a href="./libraries.html#getdo">Disease and phenotype</a></td>
+</tr>
+<tr class="even">
+<td>Import existing gene sets</td>
+<td><code>readSets()</code> imports GMT, Excel, text files or R tables of set members. <a href="./enrichment.html#makegeneset">Import example</a></td>
+</tr>
+<tr class="odd">
+<td>Build GO sets for your species</td>
+<td><code>buildGOSets()</code> groups genes by GO term from a gene-to-GO table, eggNOG-mapper or InterProScan. <a href="./enrichment.html#custom-go">Custom GO walkthrough</a></td>
+</tr>
+<tr class="even">
+<td>Compare gene-set members</td>
+<td><code>compareGeneSets()</code> shows retained, added and removed genes. <a href="./enrichment.html#comparegenesets">Compare two releases</a></td>
+</tr>
+</tbody>
+</table>
 <script>
 const firstChapterSections = new Set([
   "#welcome", "#get-started", "#retrieve-a-set", "#reuse-the-same-annotation"

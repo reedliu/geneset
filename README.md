@@ -56,12 +56,12 @@ print(members, row.names = FALSE)
 
 | Task | Functions |
 | --- | --- |
-| Find species, library names and versions | `findSets()` · [Search guide](https://reedliu.github.io/geneset/species.html#search-in-r) |
+| Find species, Enrichr libraries and releases | `findSets()` · [Search guide](https://reedliu.github.io/geneset/species.html#search-in-r) |
 | Get pathways and biological functions | `getGO()`, `getKEGG()`, `getReactome()`, `getWiki()` · [Pathways and functions](https://reedliu.github.io/geneset/libraries.html#getgo) |
-| Get curated gene sets | `getMsigdb()`, `getEnrichrdb()`, `getMesh()` · [Curated collections](https://reedliu.github.io/geneset/libraries.html#getmesh) |
-| Get protein and expression sets | `getInterPro()`, `getRhea()`, `getSTRING()`, `getBgee()`, `getHPA()` · [Proteins and expression](https://reedliu.github.io/geneset/libraries.html#getinterpro) |
+| Get gene sets from MSigDB, Enrichr and MeSH | `getMsigdb()`, `getEnrichrdb()`, `getMesh()` · [Curated collections](https://reedliu.github.io/geneset/libraries.html#getmesh) |
+| Get protein, network and expression sets | `getInterPro()`, `getRhea()`, `getSTRING()`, `getBgee()`, `getHPA()` · [Proteins and expression](https://reedliu.github.io/geneset/libraries.html#getinterpro) |
 | Get disease and phenotype sets | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` · [Disease and phenotype](https://reedliu.github.io/geneset/libraries.html#getdo) |
-| Import existing gene sets | `readSets()` reads GMT, Excel, text files or an R table of set members. [Import example](https://reedliu.github.io/geneset/enrichment.html#makegeneset) |
+| Import existing gene sets | `readSets()` imports GMT, Excel, text files or R tables of set members. [Import example](https://reedliu.github.io/geneset/enrichment.html#makegeneset) |
 | Build GO sets for your species | `buildGOSets()` groups genes by GO term from a gene-to-GO table, eggNOG-mapper or InterProScan. [Custom GO walkthrough](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
 | Compare gene-set members | `compareGeneSets()` shows retained, added and removed genes. [Compare two releases](https://reedliu.github.io/geneset/enrichment.html#comparegenesets) |
 

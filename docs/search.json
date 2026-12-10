@@ -25,8 +25,8 @@
     "objectID": "index.html#find-a-function",
     "href": "index.html#find-a-function",
     "title": "Geneset User Guide",
-    "section": "Find your starting point",
-    "text": "Find your starting point\n\nLook up a pathway\nBrowse databases and organism coverage\nSearch by species or organism code\nFollow the enrichment case study\nWork with GO annotations for your own species",
+    "section": "Functions",
+    "text": "Functions\n\n\n\nTask\nFunctions\n\n\n\n\nFind species, Enrichr libraries and releases\nfindSets() · Search guide\n\n\nGet pathways and biological functions\ngetGO(), getKEGG(), getReactome(), getWiki() · Pathways and functions\n\n\nGet gene sets from MSigDB, Enrichr and MeSH\ngetMsigdb(), getEnrichrdb(), getMesh() · Curated collections\n\n\nGet protein, network and expression sets\ngetInterPro(), getRhea(), getSTRING(), getBgee(), getHPA() · Proteins and expression\n\n\nGet disease and phenotype sets\ngetDO(), getDisGeNET(), getNCG(), getCOVID19(), getHPO(), getOrphadata() · Disease and phenotype\n\n\nImport existing gene sets\nreadSets() imports GMT, Excel, text files or R tables of set members. Import example\n\n\nBuild GO sets for your species\nbuildGOSets() groups genes by GO term from a gene-to-GO table, eggNOG-mapper or InterProScan. Custom GO walkthrough\n\n\nCompare gene-set members\ncompareGeneSets() shows retained, added and removed genes. Compare two releases",
     "crumbs": [
       "Preface"
     ],

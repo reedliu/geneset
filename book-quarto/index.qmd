@@ -6,13 +6,9 @@ A gene set brings together genes that share a pathway, function or other annotat
 
 This guide is for researchers who want to choose gene sets for their data or use them with genekitr. The worked example follows DNA replication in a melanoma drug-response study through over-representation analysis and ranked enrichment. A separate walkthrough covers GO annotations for a species outside the catalog.
 
-## Find your starting point {#find-a-function .unnumbered}
+## Functions {#find-a-function .unnumbered}
 
-- [Look up a pathway](look-up.qmd)
-- [Browse databases and organism coverage](libraries.qmd)
-- [Search by species or organism code](species.qmd)
-- [Follow the enrichment case study](enrichment.qmd)
-- [Work with GO annotations for your own species](enrichment.qmd#custom-go)
+{{< include _chapters/functions.md >}}
 
 ```{=html}
 <script>
