@@ -1,13 +1,12 @@
 #!/usr/bin/env Rscript
-# Layout drafted with Claude Painter and reviewed against the six source rows.
-# Usage: Rscript plot-lingula-ora.R INPUT_CSV OUTPUT_DIR
-suppressPackageStartupMessages(library(ggplot2))
+library(ggplot2)
 
 args <- commandArgs(trailingOnly = TRUE)
 input <- args[1]
 outdir <- args[2]
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
+#--- ORA ---#
 terms <- read.csv(input, check.names = FALSE, stringsAsFactors = FALSE)
 terms <- terms[order(terms$p.adjust), ]
 n <- nrow(terms)
@@ -100,6 +99,7 @@ plot <- ggplot() +
   theme(plot.background = element_rect(fill = "white", colour = NA),
         plot.margin = margin(0, 0, 0, 0))
 
+#--- Save figure ---#
 stem <- file.path(outdir, "lingula-ora")
 ggsave(paste0(stem, ".svg"), plot, device = svglite::svglite,
        width = width_mm, height = height_mm, units = "mm", bg = "white")

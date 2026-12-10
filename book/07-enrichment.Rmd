@@ -69,15 +69,10 @@ Use all 18,039 tested genes as the background. Select genes with adjusted P ≤ 
 ```{r coverage}
 tested <- deg$entrezid
 down <- deg$entrezid[deg$adj.P.Val <= 0.05 & deg$logFC <= -1]
-annotated <- unique(as.character(pathways$geneset[[2L]]))
+annotated <- unique(pathways$geneset$gene)
 
-coverage <- data.frame(
-  group = c("All tested genes", "Selected downregulated genes"),
-  total = c(length(tested), length(down)),
-  in_pathways = c(sum(tested %in% annotated), sum(down %in% annotated))
-)
-coverage$percent <- round(100 * coverage$in_pathways / coverage$total, 1)
-coverage
+length(intersect(tested, annotated))
+length(intersect(down, annotated))
 ```
 
 | Group | Total | In WikiPathways | Coverage |

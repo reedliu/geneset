@@ -12,7 +12,7 @@ Genes were ordered by the signed t statistic. The plotted GSEA input contains 18
 
 ## Reproduce the figures
 
-The initial R plotting draft was generated with Claude Painter and revised against the frozen source tables. From the repository root, run
+Run from the repository root.
 
 ```sh
 Rscript docs/figures/enrichment/figure-code.R docs/figures/enrichment output
@@ -23,7 +23,7 @@ The figures are 183 mm wide and 105 mm tall. The PDF and SVG retain text and vec
 
 ## Custom GO figures
 
-The workflow schematic and the Lingula coverage plot were drafted with Claude Painter and checked against the guide and its source tables. The SVG of the schematic is editable. The coverage plot counts proteins with at least one exactly matched direct GO term per ontology in the Lingula v3.0 reference. Ontology memberships overlap. [Proteome and eggNOG assignments](https://doi.org/10.5281/zenodo.16916709)
+The coverage plot counts proteins with at least one exactly matched direct GO term per ontology in the Lingula v3.0 reference. Ontology memberships overlap. [Proteome and eggNOG assignments](https://doi.org/10.5281/zenodo.16916709)
 
 ```sh
 Rscript docs/figures/enrichment/plot-lingula-coverage.R docs/figures/enrichment/lingula-go-coverage.csv output
@@ -32,7 +32,7 @@ Rscript docs/figures/enrichment/plot-lingula-coverage.R docs/figures/enrichment/
 
 ## Lingula ORA results
 
-The source table contains the six smallest Benjamini–Hochberg adjusted P values from the BP ORA. Point position shows fold enrichment. The dashed reference marks fold enrichment of 1. The right columns report the hit count and adjusted P value. The diamond highlights DNA replication, the term explored in the GSEA example. Claude Painter drafted the layout, which was rendered in R from the published source table. [Lingula workflow and inputs](https://reedliu.github.io/geneset/enrichment.html#custom-go)
+The source table contains the six smallest Benjamini–Hochberg adjusted P values from the BP ORA. Point position shows fold enrichment. The dashed reference marks fold enrichment of 1. The right columns report the hit count and adjusted P value. The diamond highlights DNA replication, the term explored in the GSEA example. [Lingula workflow and inputs](https://reedliu.github.io/geneset/enrichment.html#custom-go)
 
 ```sh
 Rscript docs/figures/enrichment/plot-lingula-ora.R docs/figures/enrichment/lingula-ora-top6.csv output
