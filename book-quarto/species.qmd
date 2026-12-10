@@ -58,3 +58,8 @@ geneset::supportedSpecies("getWiki")
 
 For example, `geneset::getGO("humn")` suggests `human`. Choose the intended
 name or code and run the call again.
+
+`getGO("hsapiens")` accepts the human alias directly. A genus alone, such as
+`getGO("anolis")`, suggests the available species `Anolis carolinensis`
+and its GO code `lizard`. Both `getGO("anolis carolinensis")` and
+`getGO("lizard")` load that species.

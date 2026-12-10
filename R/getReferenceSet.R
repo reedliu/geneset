@@ -26,7 +26,7 @@ getReferenceSet <- function(source = c("interpro", "bgee", "hpa", "rhea", "strin
 }
 
 read_reference_sets <- function(source, org, version, data_dir, offline) {
-  key <- tolower(gsub("[ _]+", " ", trimws(custom_go_label(org, "org"))))
+  key <- species_name_key(gsub("[ _]+", " ", custom_go_label(org, "org")))
   aliases <- c(human = "human", "homo sapiens" = "human", hsa = "human", "9606" = "human",
                mouse = "mouse", "mus musculus" = "mouse", mmu = "mouse", "10090" = "mouse")
   if (!key %in% names(aliases)) {

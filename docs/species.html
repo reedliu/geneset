@@ -445,6 +445,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(geneset<span class="sc">::</span><span class="fu">supportedSpecies</span>(<span class="st">"getKEGG"</span>, <span class="at">category =</span> <span class="st">"ko"</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>geneset<span class="sc">::</span><span class="fu">supportedSpecies</span>(<span class="st">"getWiki"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For example, <code>geneset::getGO("humn")</code> suggests <code>human</code>. Choose the intended name or code and run the call again.</p>
+<p><code>getGO("hsapiens")</code> accepts the human alias directly. A genus alone, such as <code>getGO("anolis")</code>, suggests the available species <code>Anolis carolinensis</code> and its GO code <code>lizard</code>. Both <code>getGO("anolis carolinensis")</code> and <code>getGO("lizard")</code> load that species.</p>
 
 
 </section>

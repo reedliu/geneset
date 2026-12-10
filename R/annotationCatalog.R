@@ -55,7 +55,7 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL,
 }
 
 species_search_terms <- function(org, catalog) {
-  key <- tolower(trimws(org))
+  key <- species_name_key(org)
   words <- gsub("[_ ]+", " ", key)
   alias <- catalog$aliases[[words]]
   if (!is.null(alias)) return(alias)
@@ -100,5 +100,6 @@ published_kegg_codes <- function(org) {
   scientific <- tolower(organisms)
   exact <- scientific %in% key
   if (any(exact)) return(names(organisms)[exact])
+  if (!grepl(" ", key[1L], fixed = TRUE)) return(character())
   names(organisms)[startsWith(scientific, paste0(key[1L], " "))]
 }

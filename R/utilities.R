@@ -1,6 +1,6 @@
 #---  get go org ---#
 map_go_org <- function(org) {
-  org <- tolower(org)
+  org <- species_name_key(org)
   if (org == "hg" | org == "human" | org == "hsa" | org == "hs" | org == "homo sapiens") org <- "human"
   if (org == "mm" | org == "mouse" | org == "mus musculus") org <- "mouse"
   if (org == "rat" | org == "rn" | org == 'rattus norvegicus') org <- "rat"
@@ -15,7 +15,9 @@ map_go_org <- function(org) {
       dplyr::filter(latin_full_name == org) %>%
       dplyr::pull(common_name)
   } else {
-    species_error(org, "getGO", c(orgs$common_name, orgs$latin_full_name))
+    species <- geneset::go_org
+    choices <- c(species$common_name, stats::setNames(species$latin_full_name, species$common_name))
+    species_error(org, "getGO", choices)
   }
 
   return(org)
@@ -23,7 +25,7 @@ map_go_org <- function(org) {
 
 #---  get kegg org ---#
 map_kegg_org <- function(org) {
-  org <- tolower(org)
+  org <- species_name_key(org)
   if (org == "hg" | org == "human" | org == "hsa" | org == "hs"| org == "homo sapiens") org <- "hsa"
   if (org == "mm" | org == "mouse" | org == "house mouse" | org == "mus musculus") org <- "mmu"
   if (org == "rat" | org == "rn"| org == 'rattus norvegicus') org <- "rno"
@@ -71,7 +73,7 @@ pathway_organism <- function(source, organism) {
 
 #---  get wiki org ---#
 map_wiki_org <- function(org) {
-  org <- tolower(org)
+  org <- species_name_key(org)
   if (org == "hg" | org == "human" | org == "hsa" | org == "hs") org <- "homo_sapiens"
   if (org == "mm" | org == "mouse" | org == "house mouse") org <- "mus_musculus"
   if (org == "rat" | org == "rn") org <- "rattus_norvegicus"
@@ -110,7 +112,7 @@ map_msigdb_org <- function(org) {
   # from the exact latin_full_name stored in package metadata so that it is
   # guaranteed to match filenames produced by 04-msigdb_data.R, e.g.
   # Homo_sapiens and Mus_musculus.
-  org_key <- tolower(trimws(as.character(org)))
+  org_key <- species_name_key(as.character(org))
   org_key <- gsub("_", " ", org_key, fixed = TRUE)
   org_key <- gsub("\\s+", " ", org_key)
 
@@ -155,7 +157,7 @@ map_msigdb_org <- function(org) {
 
 #---  get reactome org ---#
 map_reactome_org <- function(org) {
-  org <- tolower(org)
+  org <- species_name_key(org)
   if (org == "hg" | org == "human" | org == "hsa" | org == "hs") org <- "homo_sapiens"
   if (org == "mm" | org == "mouse" | org == "house mouse") org <- "mus_musculus"
   if (org == "rat" | org == "rn") org <- "rattus_norvegicus"
@@ -186,7 +188,7 @@ map_reactome_org <- function(org) {
 
 #---  get mesh org ---#
 map_mesh_org <- function(org) {
-  org <- tolower(org)
+  org <- species_name_key(org)
   if (org == "hg" | org == "human" | org == "hsa" | org == "hs" | org == "homo sapiens") org <- "hsa"
   if (org == "mm" | org == "mouse" | org == "house mouse"| org == "mus musculus") org <- "mmu"
   if (org == "rat" | org == "rn" | org == 'rattus norvegicus') org <- "rno"
@@ -214,7 +216,7 @@ map_mesh_org <- function(org) {
 
 #---  get enrichrdb org ---#
 map_enrichrdb_org <- function(org) {
-  org <- tolower(org)
+  org <- species_name_key(org)
   if (org == "hg" | org == "human" | org == "hsa" | org == "hs" | org == "homo sapiens") org <- "human"
   if (org == "fly" | org == "fruit fly" | org == "dm" | org == 'drosophila melanogaster') org <- "fly"
   if (org == "worm" | org == "ce" | org == 'caenorhabditis elegans') org <- "worm"

@@ -12,6 +12,7 @@ test_that("species searches use scientific names, codes and common names", {
   query <- function(...) annotationCatalog(..., data_dir = cache, offline = TRUE)
 
   expect_identical(query("human", "KEGG")$code, "hsa")
+  expect_identical(query("hsapiens", "KEGG"), query("human", "KEGG"))
   expect_identical(query("aacr")$code, query("Arboribacterium acericorticis")$code)
   expect_identical(attr(query("aacr"), "catalog_date"), "2026-12-10")
   expect_equal(nrow(query("absent organism")), 0)
@@ -20,6 +21,10 @@ test_that("species searches use scientific names, codes and common names", {
   expect_identical(supported, supportedSpecies("getKEGG", "KO", cache, offline = TRUE))
   local_mocked_bindings(read_species_catalog = function(...) index)
   expect_identical(map_kegg_org("Arboribacterium acericorticis"), "aacr")
+  expect_identical(map_go_org("HSapiens"), "human")
+  expect_identical(map_go_org("anolis carolinensis"), "lizard")
+  expect_error(getGO("anolis"), "Did you mean 'Anolis carolinensis' \\(lizard\\)")
+  expect_error(getGO("home sapiens"), "Did you mean 'Homo sapiens' \\(human\\)")
   expect_error(getGO("humn"), "Did you mean 'human'")
   expect_error(getKEGG("Arboribacterium acericortics", "ko"), "Arboribacterium acericorticis")
   expect_error(getEnrichrdb("zebrafsh"), "Did you mean 'zebrafish'")

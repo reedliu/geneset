@@ -40,6 +40,15 @@ supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline =
   result
 }
 
+species_name_key <- function(org) {
+  key <- tolower(trimws(org))
+  aliases <- c(hsapiens = "homo sapiens", mmusculus = "mus musculus",
+               rnorvegicus = "rattus norvegicus")
+  hit <- key %in% names(aliases)
+  key[hit] <- aliases[key[hit]]
+  key
+}
+
 species_suggestions <- function(org, choices) {
   if (length(org) != 1L || is.na(org) || !nzchar(trimws(org))) return(character())
   key <- tolower(gsub("[_ ]+", " ", trimws(org)))
@@ -47,6 +56,9 @@ species_suggestions <- function(org, choices) {
   if (!length(choices)) return(character())
   candidates <- tolower(gsub("[_ ]+", " ", trimws(choices)))
   keep <- !duplicated(candidates)
+  prefix <- keep & startsWith(candidates, paste0(key, " "))
+  if (any(prefix)) return(utils::head(choices[prefix], 3L))
+
   distance <- as.vector(utils::adist(key, candidates[keep], costs = c(1, 1, 1)))
   limit <- max(1L, min(3L, ceiling(nchar(key) / 6L)))
   matches <- order(distance)
@@ -78,7 +90,11 @@ kegg_species_error <- function(error, org, category, data_dir) {
 species_error <- function(org, getter, choices) {
   suggestions <- species_suggestions(org, choices)
   hint <- if (length(suggestions)) {
-    paste0(" Did you mean ", paste(sprintf("'%s'", suggestions), collapse = ", "), "?")
+    labels <- sprintf("'%s'", suggestions)
+    codes <- names(suggestions)
+    has_code <- !is.na(codes) & nzchar(codes)
+    labels[has_code] <- paste0(labels[has_code], " (", codes[has_code], ")")
+    paste0(" Did you mean ", paste(labels, collapse = ", "), "?")
   } else {
     ""
   }
