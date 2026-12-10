@@ -261,7 +261,7 @@ Save the gene sets, release ID and results together. Use the release ID to downl
 
 ```{r save}
 release_id <- paste(annotation$date, annotation$version, sep = "-")
-geneset::annotationCatalog(source = "wikipathway", show = "versions")
+geneset::findSets(source = "wikipathway", show = "versions")
 same_pathways <- geneset::getWiki("human", version = release_id)
 
 saveRDS(
@@ -299,7 +299,7 @@ Open the file with `readRDS("gse42872-wikipathways.rds")`. For your own experime
 Use `latest` to see the default release. Copy an `id` into the getter's `version` argument to reuse it. For Enrichr, also give the organism and library.
 
 ```r
-versions <- annotationCatalog(source = "wikipathway", show = "versions")
+versions <- findSets(source = "wikipathway", show = "versions")
 head(versions[c("id", "date", "latest")], 3)
 ```
 
@@ -315,7 +315,7 @@ For KEGG, give the organism and category to find releases that contain both
 the membership and the names for your collection.
 
 ```r
-versions <- annotationCatalog("hsa", source = "kegg", show = "versions", category = "enzyme")
+versions <- findSets("hsa", source = "kegg", show = "versions", category = "enzyme")
 getKEGG("hsa", category = "enzyme", version = versions$id[1])
 ```
 

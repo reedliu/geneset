@@ -17,7 +17,7 @@ getReferenceSet(
 
 \item{org}{Human or mouse. HPA is available for human.}
 
-\item{version}{Release ID from \code{\link{annotationCatalog}} or \code{"latest"}.}
+\item{version}{Release ID from \code{\link{findSets}} or \code{"latest"}.}
 
 \item{data_dir}{Data cache location.}
 

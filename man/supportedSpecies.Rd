@@ -26,5 +26,5 @@ supportedSpecies(getKEGG, category = "ko")
 supportedSpecies("getGO", compact = TRUE)
 }
 }
-\seealso{\code{\link{annotationCatalog}}}
+\seealso{\code{\link{findSets}}}
 \keyword{internal}

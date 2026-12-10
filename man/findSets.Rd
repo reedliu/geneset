@@ -1,8 +1,9 @@
-\name{annotationCatalog}
+\name{findSets}
+\alias{findSets}
 \alias{annotationCatalog}
 \title{Find gene-set collections, versions and Enrichr libraries}
 \usage{
-annotationCatalog(
+findSets(
   org = NULL,
   source = NULL,
   data_dir = NULL,
@@ -45,9 +46,9 @@ and search Enrichr library names.
 }
 \examples{
 \dontrun{
-annotationCatalog("human", source = c("go", "kegg"))
-annotationCatalog(source = "go", compact = TRUE)
-annotationCatalog("human", source = "kegg", show = "versions", category = "ko")
-annotationCatalog("human", show = "libraries", search = "ChEA")
+findSets("human", source = c("go", "kegg"))
+findSets(source = "go", compact = TRUE)
+findSets("human", source = "kegg", show = "versions", category = "ko")
+findSets("human", show = "libraries", search = "ChEA")
 }
 }

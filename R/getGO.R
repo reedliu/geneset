@@ -6,7 +6,7 @@
 #' @param ont One of "bp","cc" or "mf" ontology.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir data saving location, default is the package data directory
-#' @param version An annotation release ID from \code{annotationCatalog(show = "versions")},
+#' @param version An annotation release ID from \code{findSets(show = "versions")},
 #'   or \code{"latest"}. A missing value uses the configured version, if
 #'   set, or the latest release.
 #' @param annotation_dir Optional directory containing a local

@@ -16,7 +16,7 @@ getEnrichrdb(
 \arguments{
 \item{org}{Organism from 'human' (default), 'fly', 'yeast', 'worm', or 'zebrafish'.}
 
-\item{library}{Library name. Use \code{annotationCatalog(show = "libraries")} to list the
+\item{library}{Library name. Use \code{findSets(show = "libraries")} to list the
 available libraries for the selected organism.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}

@@ -27,7 +27,7 @@ supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline =
   if (!is.character(getter) || length(getter) != 1L || !getter %in% names(sources)) {
     stop("Choose a geneset getter, such as getKEGG or 'getWiki'.", call. = FALSE)
   }
-  result <- annotationCatalog(source = sources[[getter]], data_dir = data_dir, offline = offline)
+  result <- findSets(source = sources[[getter]], data_dir = data_dir, offline = offline)
   catalog_species_view(result, category, compact, paste0(getter, "()"))
 }
 
@@ -136,7 +136,7 @@ species_error <- function(org, getter, choices) {
     ""
   }
   stop(getter, "() could not find '", org, "'.", hint,
-       "\nRun geneset::annotationCatalog(source = \"", source, "\")", call. = FALSE)
+       "\nRun geneset::findSets(source = \"", source, "\")", call. = FALSE)
 }
 
 species_getter_sources <- list(

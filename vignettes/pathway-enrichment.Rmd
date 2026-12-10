@@ -278,13 +278,13 @@ the table to report normalized enrichment.
 
 ## 6. Save and reuse the analysis
 
-Use the version from the object you analyzed. `annotationCatalog(show = "versions")` lists
+Use the version from the object you analyzed. `findSets(show = "versions")` lists
 published releases for the collection. Passing a release ID to `getWiki()`
 reuses that annotation in a later analysis.
 
 ```{r save}
 release_id <- paste(annotation$date, annotation$version, sep = "-")
-geneset::annotationCatalog(source = "wikipathway", show = "versions")
+geneset::findSets(source = "wikipathway", show = "versions")
 same_pathways <- geneset::getWiki("human", version = release_id)
 
 saveRDS(

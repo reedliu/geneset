@@ -2,7 +2,7 @@
 #' Geneset is a data.frame of 2 columns with term id and gene id
 #'
 #' @param org Organism from 'human' (default), 'fly', 'yeast', 'worm', or 'zebrafish'.
-#' @param library Library name. Use \code{annotationCatalog(show = "libraries")} to list the
+#' @param library Library name. Use \code{findSets(show = "libraries")} to list the
 #'   available libraries for the selected organism.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.

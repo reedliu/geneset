@@ -7,10 +7,10 @@
   Check known organism and identifier conflicts before comparing collections.
 
 - Read published snapshots and select reproducible releases with
-  `annotationCatalog(show = "versions")`. Results retain annotation dates and versions when
+  `findSets(show = "versions")`. Results retain annotation dates and versions when
   available. Verified local copies can be reused.
 - List applicable KEGG releases by category and organism.
-- Use `annotationCatalog()` to search by species, browse Enrichr libraries and
+- Use `findSets()` to search by species, browse Enrichr libraries and
   find releases. The collection view combines categories with `compact = TRUE`.
   R and the online species search use the same aliases.
 - Add direct getters for published reference and disease collections, and

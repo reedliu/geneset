@@ -56,7 +56,7 @@ print(members, row.names = FALSE)
 
 | Task | Functions |
 | --- | --- |
-| Find species, library names and versions | `annotationCatalog()` · [Search guide](https://reedliu.github.io/geneset/species.html#search-in-r) |
+| Find species, library names and versions | `findSets()` · [Search guide](https://reedliu.github.io/geneset/species.html#search-in-r) |
 | Get pathways and biological functions | `getGO()`, `getKEGG()`, `getReactome()`, `getWiki()` · [Pathways and functions](https://reedliu.github.io/geneset/libraries.html#getgo) |
 | Get curated gene sets | `getMsigdb()`, `getEnrichrdb()`, `getMesh()` · [Curated collections](https://reedliu.github.io/geneset/libraries.html#getmesh) |
 | Get protein and expression sets | `getInterPro()`, `getRhea()`, `getSTRING()`, `getBgee()`, `getHPA()` · [Proteins and expression](https://reedliu.github.io/geneset/libraries.html#getinterpro) |

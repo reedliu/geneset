@@ -9,7 +9,7 @@ getSTRING(org = "human", version = NULL, data_dir = NULL, offline = FALSE)
 \arguments{
 \item{org}{Human or mouse.}
 
-\item{version}{Release ID from \code{annotationCatalog(show = "versions")} or \code{"latest"}.}
+\item{version}{Release ID from \code{findSets(show = "versions")} or \code{"latest"}.}
 
 \item{data_dir}{Data cache location.}
 

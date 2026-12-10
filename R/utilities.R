@@ -50,7 +50,7 @@ map_kegg_org <- function(org) {
     codes <- published_kegg_codes(org)
     if (length(codes) == 1L) return(codes)
     if (length(codes) > 1L) {
-      stop("Several KEGG organisms match '", org, "'. Choose a code from geneset::annotationCatalog().",
+      stop("Several KEGG organisms match '", org, "'. Choose a code from geneset::findSets().",
            call. = FALSE)
     }
     species_error(org, "getKEGG", kegg_species_choices())

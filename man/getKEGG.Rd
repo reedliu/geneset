@@ -51,7 +51,7 @@ Get KEGG gene sets
 KO groups genes by KEGG Orthology ID. BRITE groups genes by
   category in the KEGG hierarchies with KO members.
   Pass a published version back to \code{version} to select that release.
-  Use \code{annotationCatalog(org, "kegg", show = "versions", category = category)}
+  Use \code{findSets(org, "kegg", show = "versions", category = category)}
   to find releases for the requested collection.
   Releases without term names use a separate fixed archive.
   Their \code{annotation$name_version} records that archive. A term ID is

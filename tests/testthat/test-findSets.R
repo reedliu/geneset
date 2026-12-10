@@ -9,9 +9,11 @@ test_that("species searches use scientific names, codes and common names", {
   )
   index <- list(date = "2026-12-10", aliases = list(human = "homo sapiens"), databases = list(kegg = kegg))
   jsonlite::write_json(index, file.path(cache, "catalog", "species.json"), auto_unbox = TRUE)
-  query <- function(...) annotationCatalog(..., data_dir = cache, offline = TRUE)
+  query <- function(...) findSets(..., data_dir = cache, offline = TRUE)
 
   expect_identical(query("human", "KEGG")$code, "hsa")
+  expect_identical(annotationCatalog("human", "KEGG", cache, offline = TRUE),
+                   query("human", "KEGG"))
   expect_identical(query("hsapiens", "KEGG"), query("human", "KEGG"))
   expect_identical(query("aacr")$code, query("Arboribacterium acericorticis")$code)
   expect_identical(attr(query("aacr"), "catalog_date"), "2026-12-10")
@@ -25,7 +27,7 @@ test_that("species searches use scientific names, codes and common names", {
   expect_identical(map_go_org("HSapiens"), "human")
   expect_identical(map_go_org("anolis carolinensis"), "lizard")
   expect_error(getGO("anolis"), "Did you mean 'Anolis carolinensis' \\(lizard\\)")
-  expect_error(getGO("anolis"), 'Run geneset::annotationCatalog(source = "go")', fixed = TRUE)
+  expect_error(getGO("anolis"), 'Run geneset::findSets(source = "go")', fixed = TRUE)
   expect_error(getGO("home sapiens"), "Did you mean 'Homo sapiens' \\(human\\)")
   expect_error(getGO("humn"), "Did you mean 'human'")
   expect_error(getKEGG("Arboribacterium acericortics", "ko"), "Arboribacterium acericorticis")
@@ -48,13 +50,13 @@ test_that("supportedSpecies combines categories and reports misspellings", {
   )
   local_mocked_bindings(read_species_catalog = function(...) index)
 
-  expect_identical(annotationCatalog("HSapiens")$id_type, c("SYMBOL", "SYMBOL"))
+  expect_identical(findSets("HSapiens")$id_type, c("SYMBOL", "SYMBOL"))
   expect_identical(supportedSpecies("getGO")$version, c("one", "one", "two"))
   compact <- supportedSpecies("getGO", compact = TRUE)
-  expect_identical(annotationCatalog(source = "go", compact = TRUE), compact)
-  expect_identical(annotationCatalog(source = "go", category = "BP", compact = TRUE),
+  expect_identical(findSets(source = "go", compact = TRUE), compact)
+  expect_identical(findSets(source = "go", category = "BP", compact = TRUE),
                    supportedSpecies("getGO", "bp", compact = TRUE))
-  expect_error(annotationCatalog(source = "go", category = "bpp"), "Did you mean 'bp'?", fixed = TRUE)
+  expect_error(findSets(source = "go", category = "bpp"), "Did you mean 'bp'?", fixed = TRUE)
   expect_identical(compact$code, c("lizard", "human"))
   expect_identical(compact$category, c("bp", "bp, mf"))
   expect_identical(compact$id_type, c("Mixed", "SYMBOL"))

@@ -43,18 +43,18 @@ Search by scientific name, common name or organism code. Try `human`,
 
 ## Search in R {.unnumbered}
 
-Use `annotationCatalog()` to look up species, releases and Enrichr libraries.
+Use `findSets()` to look up species, releases and Enrichr libraries.
 
 ```r
-geneset::annotationCatalog("human", source = c("go", "kegg"))
-head(geneset::annotationCatalog(source = "go", compact = TRUE))
+geneset::findSets("human", source = c("go", "kegg"))
+head(geneset::findSets(source = "go", compact = TRUE))
 ```
 
 Filter by category, or use `show` to look up versions and library names.
 
 ```r
-geneset::annotationCatalog("human", source = "kegg", show = "versions", category = "ko")
-geneset::annotationCatalog("human", show = "libraries", search = "ChEA")
+geneset::findSets("human", source = "kegg", show = "versions", category = "ko")
+geneset::findSets("human", show = "libraries", search = "ChEA")
 ```
 
 Use the release `id` as `version` in a getter. For Enrichr, pass a library name

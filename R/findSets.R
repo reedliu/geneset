@@ -23,16 +23,16 @@
 #' @export
 #' @examples
 #' \dontrun{
-#' annotationCatalog("human", source = c("go", "kegg"))
-#' annotationCatalog(source = "go", compact = TRUE)
-#' annotationCatalog("human", source = "kegg", show = "versions", category = "ko")
-#' annotationCatalog("human", show = "libraries", search = "ChEA")
+#' findSets("human", source = c("go", "kegg"))
+#' findSets(source = "go", compact = TRUE)
+#' findSets("human", source = "kegg", show = "versions", category = "ko")
+#' findSets("human", show = "libraries", search = "ChEA")
 #' }
-annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL,
-                              offline = FALSE,
-                              show = c("collections", "versions", "libraries"),
-                              category = NULL, compact = FALSE, library = NULL,
-                              search = NULL) {
+findSets <- function(org = NULL, source = NULL, data_dir = NULL,
+                     offline = FALSE,
+                     show = c("collections", "versions", "libraries"),
+                     category = NULL, compact = FALSE, library = NULL,
+                     search = NULL) {
   show <- match.arg(show)
   if (show != "collections") {
     if (is.null(org)) org <- "human"
@@ -87,10 +87,14 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL,
   }
   attr(result, "catalog_date") <- catalog$date
   if (!is.null(category) || compact) {
-    result <- catalog_species_view(result, category, compact, "annotationCatalog()")
+    result <- catalog_species_view(result, category, compact, "findSets()")
   }
   result
 }
+
+#' @rdname findSets
+#' @export
+annotationCatalog <- findSets
 
 species_search_terms <- function(org) {
   key <- species_name_key(org)

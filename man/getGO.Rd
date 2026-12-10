@@ -24,7 +24,7 @@ getGO(
 
 \item{data_dir}{data saving location, default is the package data directory}
 
-\item{version}{An annotation release ID from \code{annotationCatalog(show = "versions")},
+\item{version}{An annotation release ID from \code{findSets(show = "versions")},
 or \code{"latest"}. A missing value uses the configured version, if
 set, or the latest release.}
 

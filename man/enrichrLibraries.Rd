@@ -30,5 +30,5 @@ libraries <- enrichrLibraries("human", refresh = FALSE)
 head(libraries)
 enrichrLibraries("human", refresh = FALSE, search = "CellMarker|LINCS|ChEA")
 }
-\seealso{\code{\link{annotationCatalog}}}
+\seealso{\code{\link{findSets}}}
 \keyword{internal}
