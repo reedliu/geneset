@@ -11,6 +11,8 @@
   available. Verified local copies can be reused.
 - List applicable KEGG releases by category and organism.
 - Search published collections by species with `annotationCatalog()`.
+- List species by getter with `supportedSpecies()` and suggest close names when
+  an organism query fails.
 - Add direct getters for published reference and disease collections, and
   add Enrichr library discovery and a gene-set comparison helper.
 - Read prebuilt GO bundles with `getGO(annotation_dir = ...)`. KEGG and

@@ -257,7 +257,7 @@
     "href": "species.html#search-in-r",
     "title": "Find gene sets by species",
     "section": "Search in R",
-    "text": "Search in R\ngeneset::annotationCatalog(\"human\", source = c(\"go\", \"kegg\"))\n\ngeneset::annotationCatalog(\"Arboribacterium acericorticis\", source = \"kegg\")\ngeneset::getKEGG(\"Arboribacterium acericorticis\", category = \"ko\")",
+    "text": "Search in R\ngeneset::annotationCatalog(\"human\", source = c(\"go\", \"kegg\"))\n\ngeneset::annotationCatalog(\"Arboribacterium acericorticis\", source = \"kegg\")\ngeneset::getKEGG(\"Arboribacterium acericorticis\", category = \"ko\")\nUse supportedSpecies() to see the organisms and codes for a specific getter.\nhead(geneset::supportedSpecies(\"getKEGG\", category = \"ko\"))\ngeneset::supportedSpecies(\"getWiki\")\nFor example, geneset::getGO(\"humn\") suggests human. Choose the intended name or code and run the call again.",
     "crumbs": [
       "Find gene sets by species"
     ],

@@ -349,11 +349,16 @@ enrichr_published_indexes <- function(source, path, data_dir, offline) {
 }
 
 normalize_enrichr_org <- function(org) {
-  if (!is.character(org) || length(org) != 1L || is.na(org) ||
-      !map_enrichrdb_org(org) %in% names(enrichr_sites)) {
+  if (!is.character(org) || length(org) != 1L || is.na(org)) {
     stop("Choose an Enrichr organism from human, fly, yeast, worm, or zebrafish.", call. = FALSE)
   }
-  map_enrichrdb_org(org)
+  mapped <- map_enrichrdb_org(org)
+  if (!mapped %in% names(enrichr_sites)) {
+    choices <- c(names(enrichr_sites), "Homo sapiens", "Drosophila melanogaster",
+                 "Caenorhabditis elegans", "Saccharomyces cerevisiae", "Danio rerio")
+    species_error(org, "getEnrichrdb", choices)
+  }
+  mapped
 }
 
 read_legacy_collection <- function(source, stem, data_dir, method) {

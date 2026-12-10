@@ -48,3 +48,13 @@ geneset::annotationCatalog("human", source = c("go", "kegg"))
 geneset::annotationCatalog("Arboribacterium acericorticis", source = "kegg")
 geneset::getKEGG("Arboribacterium acericorticis", category = "ko")
 ```
+
+Use `supportedSpecies()` to see the organisms and codes for a specific getter.
+
+```r
+head(geneset::supportedSpecies("getKEGG", category = "ko"))
+geneset::supportedSpecies("getWiki")
+```
+
+For example, `geneset::getGO("humn")` suggests `human`. Choose the intended
+name or code and run the call again.

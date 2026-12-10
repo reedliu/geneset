@@ -15,12 +15,7 @@ map_go_org <- function(org) {
       dplyr::filter(latin_full_name == org) %>%
       dplyr::pull(common_name)
   } else {
-    stop(
-      "Check organism name in `go_org`! \n USE latin_full_name: e.g. ",
-      paste0(geneset::go_org %>% dplyr::slice_head(n=5)  %>% dplyr::pull(latin_full_name), collapse = " | "),
-      "\n OR USE common_name: e.g. ",
-      paste0(geneset::go_org %>% dplyr::slice_head(n=5)  %>% dplyr::pull(common_name), collapse = " | ")
-    )
+    species_error(org, "getGO", c(orgs$common_name, orgs$latin_full_name))
   }
 
   return(org)
@@ -56,14 +51,7 @@ map_kegg_org <- function(org) {
       stop("Several KEGG organisms match '", org, "'. Choose a code from annotationCatalog().",
            call. = FALSE)
     }
-    stop(
-      "Check organism name in `kegg_org`! \n USE kegg_name: e.g. ",
-      paste0(geneset::kegg_org %>% dplyr::slice_head(n=5) %>% dplyr::pull(kegg_name), collapse = " | "),
-      "\n OR USE latin_full_name: e.g. ",
-      paste0(geneset::kegg_org %>% dplyr::slice_head(n=5) %>% dplyr::pull(latin_full_name), collapse = " | "),
-      "\n OR USE common_name: e.g. ",
-      paste0(geneset::kegg_org %>% dplyr::slice_head(n=5) %>% dplyr::pull(common_name), collapse = " | ")
-    )
+    species_error(org, "getKEGG", kegg_species_choices())
   }
 
   return(org)
@@ -103,12 +91,7 @@ map_wiki_org <- function(org) {
   } else {
     available <- pathway_organism("wikipathway", org)
     if (!is.na(available)) return(available)
-    stop(
-      "Check organism name in `wiki_org`! \n USE latin_full_name: e.g. ",
-      paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(latin_full_name), collapse = " | "),
-      "\n OR USE common_name: e.g. ",
-      paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(common_name), collapse = " | ")
-    )
+    species_error(org, "getWiki", c(orgs$common_name, orgs$latin_full_name))
   }
 
   latin <- gsub(" ", "_", orgs$latin_full_name, fixed = TRUE)
@@ -164,14 +147,7 @@ map_msigdb_org <- function(org) {
   }
 
   if (is.na(idx)) {
-    stop(
-      "Check organism name in `msigdb_org`!\n",
-      "USE latin_full_name, e.g. ",
-      paste(utils::head(latin, 5L), collapse = " | "),
-      "\nOR USE common_name, e.g. ",
-      paste(utils::head(common, 5L), collapse = " | "),
-      call. = FALSE
-    )
+    species_error(org_key, "getMsigdb", c(common, latin))
   }
 
   gsub(" ", "_", latin[idx], fixed = TRUE)
@@ -199,12 +175,7 @@ map_reactome_org <- function(org) {
   } else {
     available <- pathway_organism("reactome", org)
     if (!is.na(available)) return(available)
-    stop(
-      "Check organism name in `reactome_org`! \n USE latin_full_name: e.g. ",
-      paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(latin_full_name), collapse = " | "),
-      "\n OR USE common_name: e.g. ",
-      paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(common_name), collapse = " | ")
-    )
+    species_error(org, "getReactome", c(orgs$common_name, orgs$latin_full_name))
   }
 
   latin <- gsub(" ", "_", orgs$latin_full_name, fixed = TRUE)
@@ -235,12 +206,7 @@ map_mesh_org <- function(org) {
       dplyr::filter(tolower(latin_full_name) %in% org) %>%
       dplyr::pull(mesh_org)
   } else {
-    stop(
-      "Check organism name in `mesh_org`! \n USE mesh_org: e.g. ",
-      paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(mesh_org), collapse = " | "),
-      "\n OR USE latin_full_name: e.g. ",
-      paste0(orgs %>% dplyr::slice_head(n=5) %>% dplyr::pull(latin_full_name), collapse = " | ")
-    )
+    species_error(org, "getMesh", c(orgs$mesh_org, orgs$latin_full_name))
   }
 
   return(org)

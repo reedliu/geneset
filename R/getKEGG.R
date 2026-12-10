@@ -75,7 +75,7 @@ getKEGG <- function(org = 'hsa',
                        version = version, versioned = TRUE,
                        allow_legacy = !category %in% c("brite", "ko") &&
                          (is.null(version) || identical(version, "latest"))),
-        error = function(e) kegg_version_error(e, org, category, data_dir)
+        error = function(e) kegg_species_error(e, org, category, data_dir)
       )
     }
   }

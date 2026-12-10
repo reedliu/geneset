@@ -29,7 +29,12 @@ read_reference_sets <- function(source, org, version, data_dir, offline) {
   key <- tolower(gsub("[ _]+", " ", trimws(custom_go_label(org, "org"))))
   aliases <- c(human = "human", "homo sapiens" = "human", hsa = "human", "9606" = "human",
                mouse = "mouse", "mus musculus" = "mouse", mmu = "mouse", "10090" = "mouse")
-  if (!key %in% names(aliases)) stop("Choose human or mouse.", call. = FALSE)
+  if (!key %in% names(aliases)) {
+    getter <- c(interpro = "getInterPro", bgee = "getBgee", hpa = "getHPA",
+                rhea = "getRhea", string = "getSTRING")[[source]]
+    choices <- if (source == "hpa") names(aliases)[aliases == "human"] else names(aliases)
+    species_error(org, getter, choices)
+  }
   org <- aliases[[key]]
   if (source == "hpa" && org != "human") {
     stop("HPA supports human.", call. = FALSE)
