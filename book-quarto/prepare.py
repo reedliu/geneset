@@ -133,6 +133,12 @@ for page, body in chapters.items():
         body = kegg_tabs(headings.sub(catalog_heading, body))
     if page == "enrichment":
         body = analysis_figures(body)
+        body = re.sub(
+            r"\]\(figures/enrichment/([^/?#]+\.R)\)",
+            lambda match: f"](figures/enrichment/{match[1]}"
+            f"?v={sha256((figure_assets / match[1]).read_bytes()).hexdigest()[:8]})",
+            body,
+        )
     body = details.sub(lambda match: re.sub(r"(</?details[^>]*>|<summary>.+?</summary>)", r"\n\1\n", match[0]), body)
     (generated / f"{page}.md").write_text(body, encoding="utf-8")
 
