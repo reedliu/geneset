@@ -220,10 +220,10 @@ print(head(subset(sets$geneset, id == "WP466"), 3), row.names = FALSE)
 
 ## getMesh() {#getmesh}
 
-Load gene sets linked to MeSH terms. Here, `category = "A"` selects anatomy.
+Load gene sets linked to MeSH terms. Human, mouse and rat use the updated gene2pubmed series by default. Here, `category = "A"` selects anatomy.
 
 ```r
-sets <- getMesh("human", method = "gene2pubmed", category = "A")
+sets <- getMesh("human", category = "A")
 head(sets$geneset, 3)
 ```
 
@@ -246,7 +246,7 @@ head(sets$geneset, 3)
 | `category` | A descriptor category such as `"A"` for anatomy or `"C"` for diseases |
 | `method` | `"gene2pubmed"`, `"gendoo"` or `"RBBH"`, depending on the species |
 
-Use `subset(geneset::mesh_metadata, mesh_org == "human")` to find the available method and category combinations for human.
+Use `subset(geneset::mesh_metadata, mesh_org == "hsa")` to find the available method and category combinations for human.
 
 </details>
 

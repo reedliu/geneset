@@ -6,7 +6,8 @@
 #' @param org Organism mesh_name from `mesh_org`.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param method Method of mapping MeSH ID to gene ID. Choose one from "gendoo", "gene2pubmed" or "RBBH" (mainly for some minor species).
-#' See also `mesh_metadata`.
+#'   For human, mouse and rat, omitting `method` selects the updated
+#'   `"gene2pubmed"` series. See also `mesh_metadata`.
 #' @param category MeSH descriptor categories from `mesh_metadata` (refer to: https://wikipedia.org/wiki/List_of_MeSH_codes).
 #' @param data_dir data saving location, default is the package data directory
 #' @param version An ID from `findSets(source = "mesh_gene2pubmed", show = "versions")` for the
@@ -26,16 +27,17 @@ getMesh <- function(org = 'human',
                     download.method = NULL,
                     data_dir = NULL, version = NULL) {
 
-  #--- args ---#
-  method <-  match.arg(method); met <- method
-  category <-  match.arg(category)
-
   org <- map_mesh_org(org)
+  current_species <- org %in% c("hsa", "mmu", "rno")
+  if (missing(method) && current_species) method <- "gene2pubmed"
+  method <- match.arg(method)
+  met <- method
+  category <- match.arg(category)
 
-  org_methods <- mesh_metadata %>% dplyr::filter(mesh_org %in% org) %>% dplyr::pull(method)
+  org_methods <- geneset::mesh_metadata %>% dplyr::filter(mesh_org %in% org) %>% dplyr::pull(method)
   if(!method %in% org_methods) stop(paste0('The organism "', org, '" only supports methods: ', paste(org_methods,collapse = ' | ')))
 
-  org_cates <- mesh_metadata %>% dplyr::filter(mesh_org %in% org) %>%
+  org_cates <- geneset::mesh_metadata %>% dplyr::filter(mesh_org %in% org) %>%
     dplyr::filter(method %in% met) %>%
     dplyr::pull(category) %>%
     strsplit('\\|') %>% unlist()
@@ -45,7 +47,7 @@ getMesh <- function(org = 'human',
   stem <- paste(org, method, category, sep = "_")
   versioned_source <- "mesh_gene2pubmed"
   res <- NULL
-  if (method == "gene2pubmed" && org %in% c("hsa", "mmu", "rno")) {
+  if (method == "gene2pubmed" && current_species) {
     parts <- c("geneset", "geneset_name")
     paths <- stats::setNames(paste0(org, "/", category, "_", parts, ".fst"), parts)
     pin <- if (!identical(version, "latest")) version
@@ -88,4 +90,4 @@ getMesh <- function(org = 'human',
   invisible(res)
 }
 
-utils::globalVariables(c("mesh_org",'mesh_metadata',"latin_short_name"))
+utils::globalVariables(c("mesh_org", "latin_short_name"))

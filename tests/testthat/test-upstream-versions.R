@@ -153,6 +153,8 @@ test_that("updated MeSH results use the published gene2pubmed files", {
                 annotation = list(date = "2026-12-01", version = "abcdef123456"))
     }
   )
-  x <- getMesh("human", method = "gene2pubmed", category = "A", data_dir = tempdir())
+  x <- geneset::getMesh("human", category = "A", data_dir = tempdir())
   expect_identical(x$geneset$gene, "1")
+  expect_identical(x, geneset::getMesh("human", method = "gene2pubmed", category = "A",
+                                       data_dir = tempdir()))
 })

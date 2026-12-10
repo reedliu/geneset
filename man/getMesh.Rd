@@ -20,7 +20,8 @@ getMesh(
 \item{org}{Organism mesh_name from `mesh_org`.}
 
 \item{method}{Method of mapping MeSH ID to gene ID. Choose one from "gendoo", "gene2pubmed" or "RBBH" (mainly for some minor species).
-See also `mesh_metadata`.}
+For human, mouse and rat, omitting \code{method} selects the updated
+\code{"gene2pubmed"} series. See also \code{mesh_metadata}.}
 
 \item{category}{MeSH descriptor categories from `mesh_metadata` (refer to: https://wikipedia.org/wiki/List_of_MeSH_codes).}
 

@@ -646,8 +646,8 @@ KEGG categories and data access
 <h2 data-number="2.4" class="anchored" data-anchor-id="literature-and-curated-collections"><span class="header-section-number">2.4</span> Literature and curated collections</h2>
 <section id="getmesh" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="getmesh"><span class="header-section-number">2.4.1</span> <code>getMesh()</code></h3>
-<p>Load gene sets linked to MeSH terms. Here, <code>category = "A"</code> selects anatomy.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getMesh</span>(<span class="st">"human"</span>, <span class="at">method =</span> <span class="st">"gene2pubmed"</span>, <span class="at">category =</span> <span class="st">"A"</span>)</span>
+<p>Load gene sets linked to MeSH terms. Human, mouse and rat use the updated gene2pubmed series by default. Here, <code>category = "A"</code> selects anatomy.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getMesh</span>(<span class="st">"human"</span>, <span class="at">category =</span> <span class="st">"A"</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sets<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Example output</strong></p>
 <pre class="text"><code>       id  gene
@@ -681,7 +681,7 @@ MeSH categories and mapping methods
 </tr>
 </tbody>
 </table>
-<p>Use <code>subset(geneset::mesh_metadata, mesh_org == "human")</code> to find the available method and category combinations for human.</p>
+<p>Use <code>subset(geneset::mesh_metadata, mesh_org == "hsa")</code> to find the available method and category combinations for human.</p>
 </details>
 </section>
 <section id="getmsigdb" class="level3" data-number="2.4.2">
