@@ -324,6 +324,22 @@ changes$members
 2 IFN OAS1 removed FALSE
 ```
 
+## Import your own gene sets {#makegeneset}
+
+> How do I run enrichment with gene sets from my lab?
+
+Put the files in one folder. For Excel or tab-separated text, use columns `id` and `gene`, with one gene per row. The optional `name` column gives the display label. GMT files use one set per line. Keep the same gene ID type in your files, input and background.
+
+```r
+custom <- geneset::makeGeneSet("my-gene-sets", org = "human", id_type = "NCBI Gene")
+hits <- genekitr::genORA(down, geneset = custom, universe = tested)
+genekitr::plotEnrich(hits, plot_type = "dot", n_term = 8)
+```
+
+To reproduce the example, put [replication.gmt](downloads/replication.gmt) and [pathways.xlsx](downloads/pathways.xlsx) in `my-gene-sets`. The files contain 25 sets drawn from the fixed WikiPathways release used above. The analysis finds 23 selected genes in DNA replication.
+
+The example reuses the selected genes and all tested genes from [the melanoma analysis](#prepare-inputs). For GSEA, supply the full ranking to `genekitr::genGSEA()` with the same `custom` collection.
+
 ## Choose a database in a script {#getters-in-scripts}
 
 ### getReferenceSet() {#getreferenceset}

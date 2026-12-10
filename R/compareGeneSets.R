@@ -10,6 +10,7 @@
 #' @details Sets match by exact set ID. Genes match by exact ID after conversion
 #'   to text. Each set–gene pair counts once. Renamed set IDs appear as a
 #'   removal and an addition. Only membership is compared.
+#'   Known organism or identifier conflicts raise an error.
 #'
 #' @return A list containing \code{summary}, with shared, added and removed
 #'   member counts per set, and \code{members}, with one row per added or
@@ -26,6 +27,7 @@
 #' changes$members
 #' @export
 compareGeneSets <- function(old, new, genes = NULL, background = NULL) {
+  check_comparison_annotations(old, new)
   if (!is.null(genes)) genes <- comparison_gene_ids(genes, "genes")
   if (!is.null(background)) background <- comparison_gene_ids(background, "background")
 
@@ -58,6 +60,38 @@ compareGeneSets <- function(old, new, genes = NULL, background = NULL) {
   attr(result, "annotation") <- list(old = attr(old, "annotation", exact = TRUE),
                                      new = attr(new, "annotation", exact = TRUE))
   result
+}
+
+check_comparison_annotations <- function(old, new) {
+  fields <- function(x) {
+    info <- attr(x, "annotation", exact = TRUE)
+    organism <- info$organism
+    if (is.null(organism) && is.list(x) && !is.data.frame(x)) organism <- x$organism
+    if (is.null(organism)) organism <- ""
+    organism <- tolower(sub(" *\\([^)]*\\)$", "", organism))
+    organism <- gsub("[^a-z0-9]", "", organism)
+    aliases <- c(hsa = "human", hsapiens = "human", homosapiens = "human", `9606` = "human",
+                 mmu = "mouse", mmusculus = "mouse", musmusculus = "mouse", `10090` = "mouse",
+                 rno = "rat", rnorvegicus = "rat", rattusnorvegicus = "rat", `10116` = "rat")
+    if (length(organism) == 1L && organism %in% names(aliases)) organism <- aliases[[organism]]
+    id_type <- info$id_type
+    if (is.null(id_type)) id_type <- ""
+    id_type <- gsub("[^a-z0-9]", "", tolower(id_type))
+    if (length(id_type) == 1L && id_type %in% c("entrez", "entrezid", "ncbigeneid")) id_type <- "ncbigene"
+    if (length(organism) != 1L || is.na(organism) || organism %in% c("custom", "customorganism")) organism <- ""
+    if (length(id_type) != 1L || is.na(id_type)) id_type <- ""
+    c(organism = organism, id_type = id_type)
+  }
+  before <- fields(old)
+  after <- fields(new)
+  if (all(nzchar(c(before["organism"], after["organism"]))) &&
+      before["organism"] != after["organism"]) {
+    stop("Choose gene sets for the same organism.", call. = FALSE)
+  }
+  if (all(nzchar(c(before["id_type"], after["id_type"]))) &&
+      before["id_type"] != after["id_type"]) {
+    stop("Choose gene sets with the same gene ID type.", call. = FALSE)
+  }
 }
 
 comparison_membership <- function(collection, label, background) {

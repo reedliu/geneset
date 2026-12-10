@@ -40,6 +40,7 @@ getGO <- function(org = "human",
   res <- read_gene_sets("go", file.path(ont, paste0(org, "_", ont)), data_dir, download.method,
                         legacy_stem = paste0(org, "_", ont), version = version,
                         allow_legacy = !core && is.null(version))
+  if (core) attr(res, "annotation")$id_type <- "SYMBOL"
 
   #--- add org for other use ---#
   org2 <- geneset::go_org %>%

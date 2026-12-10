@@ -40,6 +40,7 @@ Suggests:
     AnnotationDbi,
     GO.db,
     knitr,
+    readxl,
     rmarkdown,
     testthat (>= 3.2.0),
     withr

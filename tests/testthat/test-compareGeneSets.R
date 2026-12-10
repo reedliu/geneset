@@ -19,3 +19,15 @@ test_that("comparison includes changes within sets and complete additions or rem
   expect_equal(compareGeneSets(empty, new)$summary$added, c(2L, 1L))
   expect_equal(names(compareGeneSets(empty, empty)$members), c("id", "gene", "change"))
 })
+
+test_that("comparison rejects conflicting metadata and accepts known aliases", {
+  old <- list(geneset = data.frame(id = "P1", gene = "1017"), organism = "hsapiens")
+  attr(old, "annotation") <- list(id_type = "NCBI Gene")
+  new <- old
+  attr(new, "annotation") <- list(id_type = "ENTREZID", organism = "hsa")
+  expect_equal(compareGeneSets(old, new)$summary$shared, 1L)
+  attr(new, "annotation")$organism <- "mmu"
+  expect_error(compareGeneSets(old, new), "same organism")
+  attr(new, "annotation") <- list(id_type = "ENSEMBL", organism = "Homo sapiens")
+  expect_error(compareGeneSets(old, new), "same gene ID type")
+})

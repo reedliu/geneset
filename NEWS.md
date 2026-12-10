@@ -2,6 +2,9 @@
 
 - Add `makeGO()` to read a local GO annotation file and optionally save an
   RDS for enrichment with genekitr.
+- Import GMT, text and Excel files with `makeGeneSet()`.
+- Report identifier types for KEGG and common GO organisms. Check known
+  organism and identifier conflicts before comparing collections.
 
 - Read published snapshots and select reproducible releases with
   `annotationVersions()`. Results retain annotation dates and versions when

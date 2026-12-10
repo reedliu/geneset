@@ -30,6 +30,7 @@ Compare membership in two gene set collections.
 Sets match by exact set ID. Genes match by exact ID after conversion
 to text. Each set–gene pair counts once. Renamed set IDs appear as a
 removal and an addition. Only membership is compared.
+Known organism or identifier conflicts raise an error.
 }
 \examples{
 old <- data.frame(id = "ifn", gene = c("ISG15", "OAS1"))

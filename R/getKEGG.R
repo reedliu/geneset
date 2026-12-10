@@ -92,6 +92,10 @@ getKEGG <- function(org = 'hsa',
   res$type <- 'kegg'
 
   annotation <- attr(res, "annotation")
+  annotation$organism <- res$organism
+  annotation$organism_code <- org
+  annotation$id_type <- if (org %in% c("hsa", "mmu", "rno")) "NCBI Gene" else "KEGG Gene"
+  attr(res, "annotation") <- annotation
   if (is.na(annotation_date(annotation, "version"))) {
     content <- digest::digest(res[c("geneset", "geneset_name")], algo = "sha256",
                               serializeVersion = 2)
