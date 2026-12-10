@@ -50,6 +50,12 @@ map_kegg_org <- function(org) {
   } else if (grepl("^[a-z][a-z0-9]{2,5}$", org)) {
     return(org)
   } else {
+    codes <- published_kegg_codes(org)
+    if (length(codes) == 1L) return(codes)
+    if (length(codes) > 1L) {
+      stop("Several KEGG organisms match '", org, "'. Choose a code from annotationCatalog().",
+           call. = FALSE)
+    }
     stop(
       "Check organism name in `kegg_org`! \n USE kegg_name: e.g. ",
       paste0(geneset::kegg_org %>% dplyr::slice_head(n=5) %>% dplyr::pull(kegg_name), collapse = " | "),

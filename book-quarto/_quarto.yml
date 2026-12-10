@@ -5,6 +5,7 @@ project:
     - geneset-hex.svg
     - downloads/
     - figures/enrichment/
+    - species.js
 
 book:
   title: "Geneset User Guide"
@@ -22,6 +23,7 @@ book:
     - look-up.qmd
     - libraries.qmd
     - enrichment.qmd
+    - species.qmd
 
 format:
   html:

@@ -2,18 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://reedliu.github.io/geneset/index.html</loc>
-    <lastmod>2026-12-08T07:46:00.401Z</lastmod>
+    <lastmod>2026-12-10T09:19:39.180Z</lastmod>
   </url>
   <url>
     <loc>https://reedliu.github.io/geneset/look-up.html</loc>
-    <lastmod>2026-12-08T07:01:14.548Z</lastmod>
+    <lastmod>2026-12-10T06:52:41.497Z</lastmod>
   </url>
   <url>
     <loc>https://reedliu.github.io/geneset/libraries.html</loc>
-    <lastmod>2026-12-08T07:08:18.673Z</lastmod>
+    <lastmod>2026-12-10T06:52:41.497Z</lastmod>
   </url>
   <url>
     <loc>https://reedliu.github.io/geneset/enrichment.html</loc>
-    <lastmod>2026-12-08T07:01:14.552Z</lastmod>
+    <lastmod>2026-12-10T06:52:41.497Z</lastmod>
+  </url>
+  <url>
+    <loc>https://reedliu.github.io/geneset/species.html</loc>
+    <lastmod>2026-12-10T09:19:39.126Z</lastmod>
   </url>
 </urlset>

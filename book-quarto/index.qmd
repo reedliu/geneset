@@ -10,6 +10,7 @@ This guide is for researchers who want to choose gene sets for their data or use
 
 - [Look up a pathway](look-up.qmd)
 - [Browse databases and organism coverage](libraries.qmd)
+- [Search by species or organism code](species.qmd)
 - [Follow the enrichment case study](enrichment.qmd)
 - [Work with GO annotations for your own species](enrichment.qmd#custom-go)
 

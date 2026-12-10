@@ -26,7 +26,7 @@
     "href": "index.html#find-a-function",
     "title": "Geneset User Guide",
     "section": "Find your starting point",
-    "text": "Find your starting point\n\nLook up a pathway\nBrowse databases and organism coverage\nFollow the enrichment case study\nWork with GO annotations for your own species",
+    "text": "Find your starting point\n\nLook up a pathway\nBrowse databases and organism coverage\nSearch by species or organism code\nFollow the enrichment case study\nWork with GO annotations for your own species",
     "crumbs": [
       "Preface"
     ],
@@ -70,7 +70,7 @@
     "href": "libraries.html",
     "title": "2  Gene-set catalog",
     "section": "",
-    "text": "2.1 Database coverage\nCheck whether the database covers your species. Click its name for the R example, or open the arrow to see its subsets.",
+    "text": "2.1 Database coverage\nCheck whether the database covers your species. Click its name for the R example, or open the arrow to see its subsets.\nSearch by species or organism code",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Gene-set catalog</span>"
     ],
@@ -240,5 +240,27 @@
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Analyze a real dataset</span>"
     ],
     "id": "custom-go"
+  },
+  {
+    "objectID": "species.html",
+    "href": "species.html",
+    "title": "Find gene sets by species",
+    "section": "",
+    "text": "Species or code\n      \n    \n    Database\n      All databases\nSearch by scientific name, common name or organism code.\nLoading the species catalog…",
+    "crumbs": [
+      "Find gene sets by species"
+    ],
+    "id": ""
+  },
+  {
+    "objectID": "species.html#search-in-r",
+    "href": "species.html#search-in-r",
+    "title": "Find gene sets by species",
+    "section": "Search in R",
+    "text": "Search in R\ngeneset::annotationCatalog(\"human\", source = c(\"go\", \"kegg\"))\n\ngeneset::annotationCatalog(\"Arboribacterium acericorticis\", source = \"kegg\")\ngeneset::getKEGG(\"Arboribacterium acericorticis\", category = \"ko\")",
+    "crumbs": [
+      "Find gene sets by species"
+    ],
+    "id": "search-in-r"
   }
 ]

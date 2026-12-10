@@ -1,0 +1,50 @@
+# Find gene sets by species {#species-search .unnumbered}
+
+Search by scientific name, common name or organism code.
+
+```{=html}
+<style>
+.species-filters, .species-pagination { display: flex; gap: .75rem; align-items: end; flex-wrap: wrap; }
+.species-filters > label { flex: 1 1 12rem; }
+.species-filters input, .species-filters select { margin-top: .3rem; }
+.species-table { overflow-x: auto; }
+.species-table code { white-space: nowrap; }
+.species-pagination { justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+#species-status { margin: .85rem 0 .5rem; }
+</style>
+<section aria-label="Species search">
+  <div class="species-filters">
+    <label>Species or code
+      <input id="species-query" class="form-control" type="search" placeholder="e.g. human or aacr">
+    </label>
+    <label>Database
+      <select id="species-database" class="form-select"><option value="">All databases</option></select>
+    </label>
+  </div>
+  <p id="species-status" role="status">Loading the species catalog…</p>
+  <div class="species-table">
+    <table class="table table-sm" aria-label="Available gene-set collections">
+      <thead><tr>
+        <th scope="col">Organism</th><th scope="col">Code</th><th scope="col">Database</th>
+        <th scope="col">Category</th><th scope="col">Version</th>
+      </tr></thead>
+      <tbody id="species-results"></tbody>
+    </table>
+  </div>
+  <div class="species-pagination">
+    <button id="species-previous" class="btn btn-outline-secondary btn-sm" type="button" disabled>Previous</button>
+    <span id="species-page"></span>
+    <button id="species-next" class="btn btn-outline-secondary btn-sm" type="button" disabled>Next</button>
+  </div>
+</section>
+<script src="species.js" defer></script>
+```
+
+## Search in R {.unnumbered}
+
+```r
+geneset::annotationCatalog("human", source = c("go", "kegg"))
+
+geneset::annotationCatalog("Arboribacterium acericorticis", source = "kegg")
+geneset::getKEGG("Arboribacterium acericorticis", category = "ko")
+```

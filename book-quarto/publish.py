@@ -13,12 +13,12 @@ search = json.loads((build / "search.json").read_text(encoding="utf-8"))
 for entry in search:
     entry["id"] = entry["href"].partition("#")[2]
 
-for name in ("index.html", "look-up.html", "libraries.html", "enrichment.html"):
+for name in ("index.html", "look-up.html", "libraries.html", "enrichment.html", "species.html"):
     html = (build / name).read_text(encoding="utf-8")
     (docs / name).write_text("\n".join(line.rstrip() for line in html.splitlines()) + "\n",
                              encoding="utf-8")
 
-for name in ("quarto-coverage.css", "quarto-guide.css", "robots.txt", "sitemap.xml"):
+for name in ("quarto-coverage.css", "quarto-guide.css", "robots.txt", "sitemap.xml", "species.js"):
     copyfile(build / name, docs / name)
 copytree(build / "site_libs", docs / "site_libs", dirs_exist_ok=True)
 (docs / "search.json").write_text(

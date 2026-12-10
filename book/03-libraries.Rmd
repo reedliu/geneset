@@ -6,6 +6,8 @@
 
 Check whether the database covers your species. Click its name for the R example, or open the arrow to see its subsets.
 
+[Search by species or organism code](species.html)
+
 ```{=html}
 <!-- coverage-releases: 388284e84d73fd29001890be123abd5895a5644e97ca2fa699bc6a03874e689c -->
 <dl class="coverage-totals">
