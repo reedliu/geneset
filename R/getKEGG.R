@@ -20,6 +20,8 @@
 #' @details KO groups genes by KEGG Orthology ID. BRITE groups genes by
 #'   category in the KEGG hierarchies with KO members.
 #'   Pass a published version back to `version` to select that release.
+#'   Use \code{annotationVersions("kegg", org = org, category = category)}
+#'   to find releases for the requested collection.
 #'   Releases without term names use a separate fixed archive.
 #'   Their `annotation$name_version` records that archive. A term ID is
 #'   used as the label when the archive has no name for that term.
@@ -64,13 +66,17 @@ getKEGG <- function(org = 'hsa',
     }
     res <- read_kegg_rest(org, category, data_dir, refresh || identical(version, "latest"))
   } else {
-    res <- read_kegg_oss(stem, category, data_dir, download.method, version)
+    res <- tryCatch(read_kegg_oss(stem, category, data_dir, download.method, version),
+                    error = function(e) kegg_version_error(e, org, category, data_dir))
     if (is.null(res)) {
       name_stem <- if (category %in% c("brite", "ko")) file.path(category, "terms") else stem
-      res <- read_gene_sets("kegg", stem, data_dir, download.method, name_stem = name_stem,
-                            version = version, versioned = TRUE,
-                            allow_legacy = !category %in% c("brite", "ko") &&
-                              (is.null(version) || identical(version, "latest")))
+      res <- tryCatch(
+        read_gene_sets("kegg", stem, data_dir, download.method, name_stem = name_stem,
+                       version = version, versioned = TRUE,
+                       allow_legacy = !category %in% c("brite", "ko") &&
+                         (is.null(version) || identical(version, "latest"))),
+        error = function(e) kegg_version_error(e, org, category, data_dir)
+      )
     }
   }
 

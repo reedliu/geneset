@@ -12,19 +12,24 @@ annotationVersions(
   org = "human",
   library = NULL,
   data_dir = NULL,
-  offline = FALSE
+  offline = FALSE,
+  category = NULL
 )
 }
 \arguments{
 \item{source}{Annotation source.}
 
-\item{org}{Organism for Enrichr.}
+\item{org}{Organism for Enrichr or a KEGG category.}
 
 \item{library}{Enrichr library name. Used for Enrichr only.}
 
 \item{data_dir}{Data cache location.}
 
 \item{offline}{Read locally cached version information without accessing the network.}
+
+\item{category}{Optional KEGG category, such as \code{"ko"} or
+\code{"enzyme"}. With a category, \code{latest} refers to the newest
+release available for that category and organism.}
 }
 \value{
 A data frame with \code{id}, \code{date}, \code{version}, and

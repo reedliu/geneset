@@ -150,10 +150,13 @@ annotation_base_urls <- function(source) {
 #' List published gene set annotation versions
 #'
 #' @param source Annotation source.
-#' @param org Organism for Enrichr.
+#' @param org Organism for Enrichr or a KEGG category.
 #' @param library Enrichr library name. Used for Enrichr only.
 #' @param data_dir Data cache location.
 #' @param offline Read locally cached version information without accessing the network.
+#' @param category Optional KEGG category, such as \code{"ko"} or
+#'   \code{"enzyme"}. With a category, \code{latest} refers to the newest
+#'   release available for that category and organism.
 #' @return A data frame with \code{id}, \code{date}, \code{version}, and
 #'   \code{latest}. Pass an \code{id} to the corresponding getter's
 #'   \code{version} argument. For versioned OSS snapshots, \code{official_date},
@@ -167,14 +170,23 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
                                            "interpro", "bgee", "hpa", "rhea", "string",
                                            "perturbseqr", "kegg", "mesh", "msigdb_archive"),
                                org = "human", library = NULL, data_dir = NULL,
-                               offline = FALSE) {
+                               offline = FALSE, category = NULL) {
   source <- match.arg(source)
+  if (!is.null(category) && source != "kegg") {
+    stop("'category' is only used for KEGG.", call. = FALSE)
+  }
   if (source == "covid19") source <- "covid19_clinical"
   if (source == "msigdb") return(msigdb_annotation_versions(data_dir, offline))
   if (source == "enrichrdb") return(enrichr_versions(org, library, data_dir, offline))
   bases <- annotation_base_urls(source)
   if (source == "kegg" && is.null(getOption("geneset.annotation_url"))) {
     bases <- c(kegg_oss_base(), bases)
+  }
+  if (!is.null(category)) {
+    category <- match.arg(category, c("pathway", "module", "enzyme", "disease",
+                                      "drug", "network", "brite", "ko"))
+    org <- map_kegg_org(org)
+    return(kegg_annotation_versions(bases, category, org, data_dir, offline))
   }
   indexes <- if (!offline) Filter(Negate(is.null), lapply(
     paste0(bases, "/latest.json"), fetch_annotation_index, source = source

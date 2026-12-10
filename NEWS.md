@@ -9,6 +9,7 @@
 - Read published snapshots and select reproducible releases with
   `annotationVersions()`. Results retain annotation dates and versions when
   available. Verified local copies can be reused.
+- List applicable KEGG releases by category and organism.
 - Add direct getters for published reference and disease collections, and
   add Enrichr library discovery and a gene-set comparison helper.
 - Read prebuilt GO bundles with `getGO(annotation_dir = ...)`. KEGG and

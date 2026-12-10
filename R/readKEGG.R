@@ -2,6 +2,87 @@ kegg_oss_base <- function() {
   "https://genekitr-geneset.oss-cn-shenzhen.aliyuncs.com/anno/geneset/v2/kegg"
 }
 
+kegg_name_archive <- "2026-12-08-c4a5396c72f3"
+
+kegg_paths <- function(org, category) {
+  stem <- file.path(category, org)
+  names_stem <- if (category %in% c("brite", "ko")) file.path(category, "terms") else stem
+  c(geneset = paste0(stem, "_geneset.fst"),
+    geneset_name = paste0(names_stem, "_geneset_name.fst"))
+}
+
+kegg_annotation_versions <- function(bases, category, org, data_dir, offline) {
+  paths <- kegg_paths(org, category)
+  name_path <- paths[["geneset_name"]]
+  archive_bases <- setdiff(bases, kegg_oss_base())
+  has_archived_names <- category %in% c("pathway", "module", "disease", "drug") &&
+    kegg_oss_base() %in% bases && any(vapply(archive_bases, function(base) {
+    if (offline) {
+      archives <- available_cached_indexes("kegg", base, data_dir, name_path)
+      return(kegg_name_archive %in% vapply(archives, annotation_release_id, ""))
+    }
+    archive <- fetch_annotation_index(paste0(base, "/releases/", kegg_name_archive, "/manifest.json"),
+                                      "kegg")
+    !is.null(archive) && annotation_release_id(archive) == kegg_name_archive &&
+      name_path %in% names(archive$files)
+  }, logical(1)))
+
+  indexes <- lapply(bases, function(base) {
+    reads_archive <- identical(base, kegg_oss_base()) && has_archived_names
+    compatible <- function(index) {
+      files <- names(index$files)
+      all(paths %in% files) ||
+        (reads_archive && paths[["geneset"]] %in% files && !name_path %in% files)
+    }
+    if (offline) {
+      indexes <- available_cached_indexes("kegg", base, data_dir, paths)
+      if (reads_archive) {
+        memberships <- available_cached_indexes("kegg", base, data_dir, paths[["geneset"]])
+        indexes <- c(indexes, Filter(function(index) !name_path %in% names(index$files), memberships))
+      }
+      return(list(history = Filter(compatible, indexes)))
+    }
+
+    index <- fetch_annotation_index(paste0(base, "/latest.json"), "kegg")
+    if (is.null(index)) return(list())
+    current <- annotation_release_id(index)
+    history <- unique(vapply(index$releases, annotation_release_id, ""))
+    older <- lapply(setdiff(history, current), function(version) {
+      old <- fetch_annotation_index(paste0(base, "/releases/", version, "/manifest.json"), "kegg")
+      if (!is.null(old) && annotation_release_id(old) == version) old
+    })
+    list(current = Filter(compatible, list(index)),
+         history = Filter(compatible, Filter(Negate(is.null), older)))
+  })
+  current <- unlist(lapply(indexes, `[[`, "current"), recursive = FALSE)
+  history <- unlist(lapply(indexes, `[[`, "history"), recursive = FALSE)
+  history <- history[order(vapply(history, `[[`, "", "date"), decreasing = TRUE)]
+  indexes <- c(current, history)
+  if (!length(indexes)) {
+    if (!offline) return(kegg_annotation_versions(bases, category, org, data_dir, offline = TRUE))
+    stop("No published or cached KEGG ", category, " release for ", org, ".", call. = FALSE)
+  }
+  for (i in seq_along(indexes)) {
+    date <- indexes[[i]]$upstream$category_dates[[category]]
+    if (!is.null(date)) indexes[[i]]$official_date <- date
+  }
+  versions <- annotation_version_table(indexes, include_history = FALSE)
+  if (offline) attr(versions, "cached") <- TRUE
+  versions
+}
+
+kegg_version_error <- function(error, org, category, data_dir) {
+  detail <- conditionMessage(error)
+  if (!grepl("^Pinned kegg annotation |^KEGG release .* does not include ", detail)) stop(error)
+  versions <- tryCatch(annotationVersions("kegg", org = org, data_dir = data_dir, category = category),
+                       error = function(e) NULL)
+  choices <- versions$id
+  choices <- choices[!vapply(choices, grepl, logical(1), x = detail, fixed = TRUE)]
+  if (!length(choices)) stop(error)
+  stop(detail, ' Try version = "', choices[1L], '" for ', category, " / ", org, ".",
+       call. = FALSE)
+}
+
 read_kegg_oss <- function(stem, category, data_dir, method, version) {
   if (!is.null(getOption("geneset.annotation_url")) ||
       !category %in% c("pathway", "module", "disease", "drug", "brite", "ko")) return(NULL)
@@ -13,9 +94,7 @@ read_kegg_oss <- function(stem, category, data_dir, method, version) {
       !grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", version))) return(NULL)
 
   orthology <- category %in% c("brite", "ko")
-  name_stem <- if (orthology) file.path(category, "terms") else stem
-  paths <- c(geneset = paste0(stem, "_geneset.fst"),
-             geneset_name = paste0(name_stem, "_geneset_name.fst"))
+  paths <- kegg_paths(basename(stem), category)
   base <- kegg_oss_base()
   result <- read_published_gene_sets("kegg", paths, data_dir, method, version, base,
                                      download_attempts = 3L)
@@ -41,13 +120,12 @@ read_kegg_oss <- function(stem, category, data_dir, method, version) {
   )
   if (is.null(result)) return(NULL)
 
-  name_version <- "2026-12-08-c4a5396c72f3"
-  archive <- versioned_gene_sets("kegg", paths["geneset_name"], data_dir, method, name_version)
+  archive <- versioned_gene_sets("kegg", paths["geneset_name"], data_dir, method, kegg_name_archive)
   result$geneset_name <- archive$geneset_name
   ids <- unique(result$geneset$id)
   unnamed <- setdiff(ids, result$geneset_name$id)
   result$geneset_name <- rbind(result$geneset_name, data.frame(id = unnamed, name = unnamed))
-  attr(result, "annotation")$name_version <- name_version
+  attr(result, "annotation")$name_version <- kegg_name_archive
   result
 }
 

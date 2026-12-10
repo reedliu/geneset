@@ -158,3 +158,28 @@ test_that("KEGG KO and BRITE use the names from their versioned snapshot", {
     expect_identical(sets$geneset_name, data.frame(id = "present", name = "Match"))
   }
 })
+
+test_that("KEGG versions follow the organism and category in each manifest", {
+  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_versions = NULL)
+  current <- list(date = "2026-12-09", version = "e1a6a810df70",
+                  files = list("ko/hsa_geneset.fst" = "sha", "ko/terms_geneset_name.fst" = "sha"))
+  archive <- list(date = "2026-12-08", version = "c4a5396c72f3",
+                  files = list("enzyme/hsa_geneset.fst" = "sha", "enzyme/hsa_geneset_name.fst" = "sha"))
+  local_mocked_bindings(
+    fetch_annotation_index = function(url, source) {
+      if (startsWith(url, kegg_oss_base())) current else archive
+    },
+    read_published_gene_sets = function(...) NULL
+  )
+  expect_identical(annotationVersions("kegg")$id,
+                   c(annotation_release_id(current), annotation_release_id(archive)))
+  expect_identical(annotationVersions("kegg", category = "ko")$id,
+                   annotation_release_id(current))
+  enzymes <- annotationVersions("kegg", org = "hsa", category = "enzyme")
+  expect_identical(enzymes$id, annotation_release_id(archive))
+  expect_true(enzymes$latest)
+  expect_error(annotationVersions("kegg", org = "mmu", category = "enzyme"),
+               "No published or cached KEGG enzyme release for mmu")
+  expect_error(getKEGG("hsa", "enzyme", version = annotation_release_id(current)),
+               'Try version = "2026-12-08-c4a5396c72f3"')
+})
