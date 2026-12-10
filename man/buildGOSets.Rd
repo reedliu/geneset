@@ -1,9 +1,10 @@
-% Generated from R/makeGO.R
-\name{makeGO}
+% Generated from R/buildGOSets.R
+\name{buildGOSets}
+\alias{buildGOSets}
 \alias{makeGO}
-\title{Make GO gene sets from your annotation file}
+\title{Build GO gene sets from gene-to-GO annotations}
 \usage{
-makeGO(file, ont = c("bp", "cc", "mf"), output = NULL, org = "Custom organism")
+buildGOSets(file, ont = c("bp", "cc", "mf"), output = NULL, org = "Custom organism")
 }
 \arguments{
 \item{file}{Path to a gene-to-GO TSV, eggNOG-mapper annotations, or
@@ -18,7 +19,7 @@ A list with \code{geneset} and \code{geneset_name} tables ready for genekitr,
 plus the organism and ontology. The \code{annotation} attribute records the
 input file, its checksum, and the GO.db version.
 }
-\description{Make GO gene sets from your annotation file.}
+\description{Build GO gene sets from gene-to-GO annotations.}
 \details{
 Direct assignments are matched to IDs in the installed GO.db.
 GO IDs outside that dictionary are recorded in the annotation metadata.
@@ -27,6 +28,6 @@ experiment. Install GO.db and AnnotationDbi with BiocManager.
 }
 \examples{
 \dontrun{
-go <- makeGO("gene-to-go.tsv", output = "go-bp.rds")
+go <- buildGOSets("gene-to-go.tsv", output = "go-bp.rds")
 }
 }

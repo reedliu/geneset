@@ -354,7 +354,7 @@ install.packages("readxl")
 ```
 
 ```r
-custom <- geneset::makeGeneSet("my-gene-sets", org = "human", id_type = "NCBI Gene")
+custom <- geneset::readSets("my-gene-sets", org = "human", id_type = "NCBI Gene")
 hits <- genekitr::genORA(down, geneset = custom, universe = tested)
 genekitr::plotEnrich(hits, plot_type = "dot", n_term = 8)
 ```
@@ -367,11 +367,11 @@ The example reuses the selected genes and all tested genes from [the melanoma an
 
 > Can I make GO sets for my species and go straight to enrichment?
 
-Give `makeGO()` your annotation file. It preserves your feature IDs and returns a collection you can pass to genekitr. This example uses published annotations and expression data from *Lingula anatina* v3.0. [Source study and files](https://doi.org/10.5281/zenodo.16916709)
+Give `buildGOSets()` a file that maps your genes or proteins to GO terms. It preserves your feature IDs and returns a collection you can pass to genekitr. This example uses published annotations and expression data from *Lingula anatina* v3.0. [Source study and files](https://doi.org/10.5281/zenodo.16916709)
 
 ### Prepare your two inputs {#custom-go-reference}
 
-You need a **GO annotation file** and a **differential expression table**. Use the same feature IDs in both. For the published Lingula result, start with the authors' eggNOG file and rebuild `lingula-de.csv` below. To annotate a proteome yourself, choose one of the two Linux routes. Both start with a protein FASTA and feed their output directly to `makeGO()`. New database releases and the choice of annotation tool can change which GO terms are assigned. [Lingula files and study](https://doi.org/10.5281/zenodo.16916709)
+You need a **GO annotation file** and a **differential expression table**. Use the same feature IDs in both. For the published Lingula result, start with the authors' eggNOG file and rebuild `lingula-de.csv` below. To annotate a proteome yourself, choose one of the two Linux routes. Both start with a protein FASTA and feed their output directly to `buildGOSets()`. New database releases and the choice of annotation tool can change which GO terms are assigned. [Lingula files and study](https://doi.org/10.5281/zenodo.16916709)
 
 On a Linux server, open Bash, create a working directory, and download the reference proteome. The commands below use eight CPU cores. Set `threads` to the number allocated to your job. Check free disk space before downloading the annotation databases. Allow room for both the archives and their extracted files.
 
@@ -489,7 +489,7 @@ python3 lingula-match.py
 Rscript lingula-de.R
 ```
 
-**Run the archived InterProScan route.** The authors' TSV contains InterPro accessions in column 12 and has an empty GO column. Join those accessions to the fixed InterPro 109.0 InterPro2GO mapping. This produces the two-column file `lingula-interpro-go.tsv` for `makeGO()`. It yields **1,079 BP terms and 11,933 protein–GO pairs** with the tutorial GO dictionary. [InterPro2GO release 109.0](https://ftp.ebi.ac.uk/pub/databases/interpro/releases/109.0/interpro2go)
+**Run the archived InterProScan route.** The authors' TSV contains InterPro accessions in column 12 and has an empty GO column. Join those accessions to the fixed InterPro 109.0 InterPro2GO mapping. This produces the two-column file `lingula-interpro-go.tsv` for `buildGOSets()`. It yields **1,079 BP terms and 11,933 protein–GO pairs** with the tutorial GO dictionary. [InterPro2GO release 109.0](https://ftp.ebi.ac.uk/pub/databases/interpro/releases/109.0/interpro2go)
 
 ```bash
 curl -fL --retry 3 -o lan_v3.0_interproscan.tsv \
@@ -524,7 +524,7 @@ Continue to 3.7.2 when your working directory has `lingula-de.csv` and an annota
 
 ```r
 annotation_file <- "lan_v3.0.eggnog.emapper.annotations"
-go <- geneset::makeGO(annotation_file, output = "lingula-bp.rds",
+go <- geneset::buildGOSets(annotation_file, output = "lingula-bp.rds",
                       org = "Lingula anatina")
 c(terms = nrow(go$geneset_name), pairs = nrow(go$geneset))
 ```

@@ -1,4 +1,4 @@
-#' Make custom gene sets
+#' Import existing gene sets
 #'
 #' @param data A data frame, a folder path, or one or more local file paths.
 #'   Supports CSV, TSV, tab-delimited TXT, Excel (`.xlsx` or `.xls`), and GMT
@@ -34,11 +34,11 @@
 #'   id = c("interferon", "interferon", "cell_cycle"),
 #'   gene = c("ISG15", "MX1", "CDK1")
 #' )
-#' sets <- makeGeneSet(members, org = "human", id_type = "SYMBOL")
+#' sets <- readSets(members, org = "human", id_type = "SYMBOL")
 #' sets$geneset
 #' @md
 #' @export
-makeGeneSet <- function(data, org = NULL, id_type = NULL, sheet = NULL) {
+readSets <- function(data, org = NULL, id_type = NULL, sheet = NULL) {
   if (!is.null(org)) org <- custom_go_label(org, "org")
   if (!is.null(id_type)) id_type <- custom_go_label(id_type, "id_type")
 
@@ -63,6 +63,10 @@ makeGeneSet <- function(data, org = NULL, id_type = NULL, sheet = NULL) {
   attr(result, "annotation") <- list(source = "custom", organism = org, id_type = id_type)
   result
 }
+
+#' @rdname readSets
+#' @export
+makeGeneSet <- readSets
 
 prepare_gene_set_table <- function(data) {
   columns <- c("id", "gene", intersect("name", names(data)))

@@ -1,4 +1,4 @@
-test_that("makeGO keeps user IDs and saves the selected ontology", {
+test_that("buildGOSets keeps user IDs and saves the selected ontology", {
   skip_if_not_installed("GO.db")
   skip_if_not_installed("AnnotationDbi")
   directory <- withr::local_tempdir()
@@ -8,11 +8,11 @@ test_that("makeGO keeps user IDs and saves the selected ontology", {
                "002\tGO:9999999", "003\tNA"), con)
   close(con)
   output <- file.path(directory, "go-bp.rds")
-  go <- makeGO(input, output = output)
+  go <- buildGOSets(input, output = output)
   expect_identical(go, readRDS(output))
   expect_equal(go$geneset, data.frame(id = "GO:0000001", gene = "001"))
   expect_identical(attr(go, "annotation")$unmapped_go, "GO:9999999")
-  expect_error(makeGO(input, output = input), "different path")
+  expect_error(buildGOSets(input, output = input), "different path")
 })
 
 test_that("eggNOG and InterProScan files import their native GO fields", {

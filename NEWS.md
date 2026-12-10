@@ -1,8 +1,8 @@
 # geneset 1.0.0
 
-- Add `makeGO()` to read a local GO annotation file and optionally save an
+- Add `buildGOSets()` to read a local GO annotation file and optionally save an
   RDS for enrichment with genekitr.
-- Import GMT, text and Excel files with `makeGeneSet()`.
+- Import GMT, text and Excel files with `readSets()`.
 - Report gene ID types in published annotations and the species catalog.
   Check known organism and identifier conflicts before comparing collections.
 

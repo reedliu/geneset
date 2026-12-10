@@ -1,4 +1,4 @@
-#' Make GO gene sets from your annotation file
+#' Build GO gene sets from gene-to-GO annotations
 #'
 #' @param file Path to a gene-to-GO TSV, eggNOG-mapper annotations, or
 #'   InterProScan 5 TSV with GO terms. Gzip-compressed files are supported.
@@ -16,9 +16,9 @@
 #' @export
 #' @examples
 #' \dontrun{
-#' go <- makeGO("gene-to-go.tsv", output = "go-bp.rds")
+#' go <- buildGOSets("gene-to-go.tsv", output = "go-bp.rds")
 #' }
-makeGO <- function(file, ont = c("bp", "cc", "mf"), output = NULL, org = "Custom organism") {
+buildGOSets <- function(file, ont = c("bp", "cc", "mf"), output = NULL, org = "Custom organism") {
   ont <- match.arg(ont)
   file <- path.expand(custom_go_label(file, "file"))
   org <- custom_go_label(org, "org")
@@ -67,6 +67,10 @@ makeGO <- function(file, ont = c("bp", "cc", "mf"), output = NULL, org = "Custom
   }
   result
 }
+
+#' @rdname buildGOSets
+#' @export
+makeGO <- buildGOSets
 
 read_go_assignments <- function(file) {
   if (grepl("[.]emapper[.]annotations([.]gz)?$", file, ignore.case = TRUE)) {

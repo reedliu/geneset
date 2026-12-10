@@ -61,7 +61,8 @@ print(members, row.names = FALSE)
 | Get curated gene sets | `getMsigdb()`, `getEnrichrdb()`, `getMesh()` · [Curated collections](https://reedliu.github.io/geneset/libraries.html#getmesh) |
 | Get protein and expression sets | `getInterPro()`, `getRhea()`, `getSTRING()`, `getBgee()`, `getHPA()` · [Proteins and expression](https://reedliu.github.io/geneset/libraries.html#getinterpro) |
 | Get disease and phenotype sets | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` · [Disease and phenotype](https://reedliu.github.io/geneset/libraries.html#getdo) |
-| Make your own collections | `makeGeneSet()` imports GMT, Excel and text files. `makeGO()` builds GO sets from your annotations. [Build your own GO sets](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
+| Import existing gene sets | `readSets()` reads GMT, Excel, text files or an R table of set members. [Import example](https://reedliu.github.io/geneset/enrichment.html#makegeneset) |
+| Build GO sets for your species | `buildGOSets()` groups genes by GO term from a gene-to-GO table, eggNOG-mapper or InterProScan. [Custom GO walkthrough](https://reedliu.github.io/geneset/enrichment.html#custom-go) |
 | Compare gene-set members | `compareGeneSets()` shows retained, added and removed genes. [Compare two releases](https://reedliu.github.io/geneset/enrichment.html#comparegenesets) |
 
 Use [the enrichment walkthrough](https://reedliu.github.io/geneset/enrichment.html) to check gene IDs and run ORA or GSEA with genekitr.
