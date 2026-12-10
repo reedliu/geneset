@@ -24,6 +24,7 @@ test_that("species searches use scientific names, codes and common names", {
   expect_identical(map_go_org("HSapiens"), "human")
   expect_identical(map_go_org("anolis carolinensis"), "lizard")
   expect_error(getGO("anolis"), "Did you mean 'Anolis carolinensis' \\(lizard\\)")
+  expect_error(getGO("anolis"), 'Run geneset::supportedSpecies("getGO")', fixed = TRUE)
   expect_error(getGO("home sapiens"), "Did you mean 'Homo sapiens' \\(human\\)")
   expect_error(getGO("humn"), "Did you mean 'human'")
   expect_error(getKEGG("Arboribacterium acericortics", "ko"), "Arboribacterium acericorticis")

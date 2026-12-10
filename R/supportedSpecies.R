@@ -99,5 +99,5 @@ species_error <- function(org, getter, choices) {
     ""
   }
   stop(getter, "() could not find '", org, "'.", hint,
-       " See supportedSpecies(\"", getter, "\").", call. = FALSE)
+       "\nRun geneset::supportedSpecies(\"", getter, "\")", call. = FALSE)
 }
