@@ -59,7 +59,7 @@ print(members, row.names = FALSE)
 | Find species, Enrichr libraries and releases | `findSets()` · [Search guide](https://reedliu.github.io/geneset/species.html#search-in-r) |
 | Get pathways and biological functions | `getGO()`, `getKEGG()`, `getReactome()`, `getWiki()` · [Pathways and functions](https://reedliu.github.io/geneset/libraries.html#getgo) |
 | Get gene sets from MSigDB, Enrichr and MeSH | `getMsigdb()`, `getEnrichrdb()`, `getMesh()` · [Curated collections](https://reedliu.github.io/geneset/libraries.html#getmesh) |
-| Get protein, network and expression sets | `getInterPro()`, `getRhea()`, `getSTRING()`, `getBgee()`, `getHPA()` · [Proteins and expression](https://reedliu.github.io/geneset/libraries.html#getinterpro) |
+| Get protein, network and expression sets | `getComplexPortal()`, `getInterPro()`, `getRhea()`, `getSTRING()`, `getBgee()`, `getHPA()` · [Proteins and expression](https://reedliu.github.io/geneset/libraries.html#getinterpro) |
 | Get disease and phenotype sets | `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`, `getHPO()`, `getOrphadata()` · [Disease and phenotype](https://reedliu.github.io/geneset/libraries.html#getdo) |
 | Import existing gene sets | `readSets()` imports GMT, Excel, text files or R tables of set members. [Import example](https://reedliu.github.io/geneset/enrichment.html#makegeneset) |
 | Build GO sets for your species | `buildGOSets()` groups genes by GO term from a gene-to-GO table, eggNOG-mapper or InterProScan. [Custom GO walkthrough](https://reedliu.github.io/geneset/enrichment.html#custom-go) |

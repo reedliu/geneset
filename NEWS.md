@@ -1,5 +1,6 @@
 # geneset 1.0.0
 
+- Add `getComplexPortal()` for curated protein complexes and their evidence codes.
 - Add `buildGOSets()` to read a local GO annotation file and optionally save an
   RDS for enrichment with genekitr.
 - Import GMT, text and Excel files with `readSets()`.

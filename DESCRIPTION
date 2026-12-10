@@ -14,7 +14,7 @@ BugReports: https://github.com/reedliu/geneset/issues
 Description: Retrieves versioned gene sets for enrichment analysis from the
     Gene Ontology, KEGG (Kanehisa and Goto (2000) <doi:10.1093/nar/28.1.27>),
     Reactome, WikiPathways, MSigDB, Enrichr, and MeSH. Also provides sets
-    from InterPro, Rhea, STRING, Bgee, the Human Protein Atlas, Disease
+    from Complex Portal, InterPro, Rhea, STRING, Bgee, the Human Protein Atlas, Disease
     Ontology, DisGeNET, the Network of Cancer Genes, Human Phenotype Ontology,
     Orphadata, and COVID-19 expression signatures. Users can search
     supported organisms and releases, import custom gene sets, and build

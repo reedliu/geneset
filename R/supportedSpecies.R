@@ -150,7 +150,7 @@ species_error <- function(org, getter, choices) {
 species_getter_sources <- list(
   getGO = "go", getKEGG = "kegg", getWiki = "wikipathway", getReactome = "reactome",
   getMesh = "mesh", getMsigdb = "msigdb", getEnrichrdb = "enrichrdb",
-  getInterPro = "interpro", getBgee = "bgee", getHPA = "hpa", getRhea = "rhea",
+  getComplexPortal = "complexportal", getInterPro = "interpro", getBgee = "bgee", getHPA = "hpa", getRhea = "rhea",
   getSTRING = "string", getDO = "do", getDisGeNET = "disgenet", getNCG = "ncg",
   getCOVID19 = "covid19_clinical", getHPO = "hpo", getOrphadata = "orphadata",
   getReferenceSet = c("interpro", "bgee", "hpa", "rhea", "string"),

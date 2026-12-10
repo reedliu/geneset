@@ -1,6 +1,7 @@
 {
   "sources": {
     "bgee": "ENSEMBL",
+    "complexportal": "UNIPROT",
     "covid19_clinical": "SYMBOL",
     "disgenet": "NCBI Gene",
     "do": "NCBI Gene",

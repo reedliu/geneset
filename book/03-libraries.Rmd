@@ -9,14 +9,14 @@ Check whether the database covers your species. Click its name for the R example
 [Search by species or organism code](species.html)
 
 ```{=html}
-<!-- coverage-releases: 388284e84d73fd29001890be123abd5895a5644e97ca2fa699bc6a03874e689c -->
+<!-- coverage-releases: ca8f286c21412c4551e18911a50b9f1a4f18fd63e18a82bca1b2d2ac82f4355e -->
 <dl class="coverage-totals">
-<div><dt>Databases</dt><dd><strong>18</strong></dd></div>
-<div><dt>Organisms</dt><dd><strong>10,015</strong></dd></div>
-<div><dt>Gene sets</dt><dd><strong title="60,121,758" aria-hidden="true">60.12M</strong><span class="sr-only">60,121,758</span></dd></div>
+<div><dt>Databases</dt><dd><strong>19</strong></dd></div>
+<div><dt>Organisms</dt><dd><strong>10,020</strong></dd></div>
+<div><dt>Gene sets</dt><dd><strong title="60,126,919" aria-hidden="true">60.13M</strong><span class="sr-only">60,126,919</span></dd></div>
 </dl>
 <table class="coverage-table">
-<caption>Updated <time datetime="2026-12-09">2026-12-09</time>. Totals cover versioned snapshots. Organisms are deduplicated across databases. Gene sets are counted per database and organism.</caption>
+<caption>Updated <time datetime="2026-12-10">2026-12-10</time>. Totals cover versioned snapshots. Organisms are deduplicated across databases. Gene sets are counted per database and organism.</caption>
 <thead><tr><th scope="col">Database</th><th scope="col">Organisms</th><th scope="col">Gene sets</th><th scope="col">Data date</th></tr></thead>
 <tbody>
 <tr><th scope="row"><span class="coverage-database"><a href="#getgo">GO</a> <button type="button" class="coverage-toggle" aria-label="GO subsets" aria-expanded="false" aria-controls="coverage-go-bp coverage-go-cc coverage-go-mf coverage-go-note"></button></span></th><td>143</td><td>1,001,207</td><td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td></tr>
@@ -24,7 +24,7 @@ Check whether the database covers your species. Click its name for the R example
 <tr class="coverage-subset" id="coverage-go-cc" hidden><th scope="row">Cellular component</th><td>143</td><td>113,013</td><td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td></tr>
 <tr class="coverage-subset" id="coverage-go-mf" hidden><th scope="row">Molecular function</th><td>143</td><td>337,852</td><td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td></tr>
 <tr class="coverage-subset" id="coverage-go-note" hidden><td class="coverage-subset-note" colspan="4">Across species, the snapshot contains 29,917 distinct GO terms. Human has 20,823 terms with gene annotations.</td></tr>
-<tr><th scope="row"><span class="coverage-database"><a href="#getkegg">KEGG</a> <button type="button" class="coverage-toggle" aria-label="KEGG subsets" aria-expanded="false" aria-controls="coverage-kegg-pathway coverage-kegg-module coverage-kegg-brite coverage-kegg-ko coverage-kegg-enzyme coverage-kegg-disease coverage-kegg-drug coverage-kegg-network"></button></span></th><td>11,969</td><td>56,842,553</td><td class="coverage-date"><time datetime="2026-12-08">2026-12-08</time></td></tr>
+<tr><th scope="row"><span class="coverage-database"><a href="#getkegg">KEGG</a> <button type="button" class="coverage-toggle" aria-label="KEGG subsets" aria-expanded="false" aria-controls="coverage-kegg-pathway coverage-kegg-module coverage-kegg-brite coverage-kegg-ko coverage-kegg-enzyme coverage-kegg-disease coverage-kegg-drug coverage-kegg-network"></button></span></th><td>11,969</td><td>56,842,553</td><td class="coverage-date"><time datetime="2026-12-08">2026-12-08</time><small>Published <time datetime="2026-12-09">2026-12-09</time></small></td></tr>
 <tr class="coverage-subset" id="coverage-kegg-pathway" hidden><th scope="row">Pathway</th><td>8,207</td><td>1,044,865</td><td class="coverage-date"><time datetime="2026-12-04">2026-12-04</time><small>Published <time datetime="2026-12-09">2026-12-09</time></small></td></tr>
 <tr class="coverage-subset" id="coverage-kegg-module" hidden><th scope="row">Module</th><td>8,213</td><td>486,256</td><td class="coverage-date"><time datetime="2026-11-09">2026-11-09</time><small>Published <time datetime="2026-12-09">2026-12-09</time></small></td></tr>
 <tr class="coverage-subset" id="coverage-kegg-brite" hidden><th scope="row">BRITE</th><td>11,952</td><td>24,599,412</td><td class="coverage-date"><time datetime="2026-12-08">2026-12-08</time><small>Published <time datetime="2026-12-09">2026-12-09</time></small></td></tr>
@@ -52,6 +52,7 @@ Check whether the database covers your species. Click its name for the R example
 <tr><th scope="row"><a href="#getrhea">Rhea</a></th><td>2</td><td>12,192</td><td class="coverage-date"><time datetime="2026-11-04">2026-11-04</time></td></tr>
 <tr><th scope="row"><a href="#getbgee">Bgee</a></th><td>2</td><td>2,664</td><td class="coverage-date"><time datetime="2026-11-11">2026-11-11</time></td></tr>
 <tr><th scope="row"><a href="#gethpa">Human Protein Atlas</a></th><td>1</td><td>49</td><td class="coverage-date"><time datetime="2026-12-04" title="Download date">2026-12-04</time></td></tr>
+<tr><th scope="row"><a href="#getcomplexportal">Complex Portal</a></th><td>26</td><td>5,161</td><td class="coverage-date"><time datetime="2026-12-05" title="Download date">2026-12-05</time></td></tr>
 <tr><th scope="row"><a href="#getdo">Disease Ontology</a></th><td>1</td><td>5,777</td><td class="coverage-date"><time datetime="2026-11-30">2026-11-30</time></td></tr>
 <tr><th scope="row"><a href="#getdisgenet">DisGeNET</a></th><td>1</td><td>30,127</td><td class="coverage-date"><time datetime="2022-07-11">2022-07-11</time><small>Archive</small></td></tr>
 <tr><th scope="row"><span class="coverage-database"><a href="#getncg">NCG</a> <button type="button" class="coverage-toggle" aria-label="NCG subsets" aria-expanded="false" aria-controls="coverage-ncg-ncg_v7 coverage-ncg-ncg_v6"></button></span></th><td>1</td><td>133</td><td class="coverage-date"><time datetime="2022-07-10">2022-07-10</time><small>Archive</small></td></tr>
@@ -412,6 +413,28 @@ head(sets$geneset, 3)
 2 Acrosome ENSG00000006283
 3 Acrosome ENSG00000042781
 ```
+
+## getComplexPortal() {#getcomplexportal}
+
+> Which subunits of a protein complex did my experiment measure?
+
+Complex Portal groups UniProt accessions by curated protein complex. Each set has a stable complex ID and an evidence code. Use the same UniProt accessions in your proteomics results. [Complex Portal](https://www.ebi.ac.uk/complexportal/)
+
+```r
+findSets("human", source = "complexportal")
+sets <- getComplexPortal("human", version = "2026-12-05-9a9e8410379f")
+members <- subset(sets$geneset, id == "CPX-4526")$gene
+
+measured <- c("P25205", "Q9Y248")
+c(members = length(members), measured = sum(members %in% measured))
+```
+
+```text
+ members measured
+      11        2
+```
+
+The two example accessions match 2 of the 11 annotated subunits of the human CMG helicase. Replace `measured` with accessions from your experiment, then join the members to your protein-level fold changes. These measurements describe subunit abundance. Complex assembly or activity requires a corresponding measurement.
 
 ## getDO() {#getdo}
 
