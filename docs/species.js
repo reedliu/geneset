@@ -14,7 +14,7 @@ let page = 0;
 function render() {
   const start = page * pageSize;
   const displayed = matches.slice(start, start + pageSize);
-  const rows = displayed.map(({name, code, database, guide, category, version}) => {
+  const rows = displayed.map(({name, code, database, guide, category, idType, version}) => {
     const row = document.createElement("tr");
     row.insertCell().textContent = name;
     row.insertCell().appendChild(document.createElement("code")).textContent = code;
@@ -22,6 +22,7 @@ function render() {
     link.href = "libraries.html" + guide;
     link.textContent = database;
     row.insertCell().textContent = category;
+    row.insertCell().textContent = idType;
     row.insertCell().appendChild(document.createElement("code")).textContent = version;
     return row;
   });
@@ -50,7 +51,8 @@ function filter() {
       for (const code of collection.codes) {
         if (codes.has(code)) {
           matches.push({name: database.organisms[code], code, database: database.label,
-                        guide: database.guide, category: collection.category, version: collection.version});
+                        guide: database.guide, category: collection.category,
+                        idType: collection.id_type || "Unknown", version: collection.version});
         }
       }
     }

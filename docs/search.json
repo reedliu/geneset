@@ -246,7 +246,7 @@
     "href": "species.html",
     "title": "Find gene sets by species",
     "section": "",
-    "text": "Species or code\n      \n    \n    Database\n      All databases\nSearch by scientific name, common name or organism code.\nLoading the species catalog…",
+    "text": "Species or code\n      \n    \n    Database\n      All databases\nSearch by scientific name, common name or organism code. Try human, hsapiens or Anolis carolinensis.\nLoading the species catalog…",
     "crumbs": [
       "Find gene sets by species"
     ],
@@ -257,7 +257,7 @@
     "href": "species.html#search-in-r",
     "title": "Find gene sets by species",
     "section": "Search in R",
-    "text": "Search in R\ngeneset::annotationCatalog(\"human\", source = c(\"go\", \"kegg\"))\n\ngeneset::annotationCatalog(\"Arboribacterium acericorticis\", source = \"kegg\")\ngeneset::getKEGG(\"Arboribacterium acericorticis\", category = \"ko\")\nUse supportedSpecies() to see the organisms and codes for a specific getter.\nhead(geneset::supportedSpecies(\"getKEGG\", category = \"ko\"))\ngeneset::supportedSpecies(\"getWiki\")\nFor example, geneset::getGO(\"humn\") suggests human. Choose the intended name or code and run the call again.\ngetGO(\"hsapiens\") accepts the human alias directly. A genus alone, such as getGO(\"anolis\"), suggests the available species Anolis carolinensis and its GO code lizard. Both getGO(\"anolis carolinensis\") and getGO(\"lizard\") load that species.",
+    "text": "Search in R\ngeneset::annotationCatalog(\"human\", source = c(\"go\", \"kegg\"))\n\ngeneset::annotationCatalog(\"Arboribacterium acericorticis\", source = \"kegg\")\ngeneset::getKEGG(\"Arboribacterium acericorticis\", category = \"ko\")\nUse supportedSpecies() to see the organisms and codes for a specific getter.\nhead(geneset::supportedSpecies(\"getKEGG\", category = \"ko\"))\nhead(geneset::supportedSpecies(\"getGO\", compact = TRUE))\nCheck the gene ID type before running enrichment. Human GO uses gene symbols. The Anolis GO release includes several kinds of identifiers, including UniProt accessions.\nsets &lt;- geneset::getGO(\"Anolis carolinensis\")\nattr(sets, \"annotation\")$id_type\n#&gt; [1] \"Mixed\"\nA typo such as category = \"bpp\" in supportedSpecies(\"getGO\") suggests \"bp\". A search for getGO(\"humn\") suggests human.\ngetGO(\"hsapiens\") accepts the human alias directly. A genus alone, such as getGO(\"anolis\"), suggests the available species Anolis carolinensis and its GO code lizard. Both getGO(\"anolis carolinensis\") and getGO(\"lizard\") load that species.",
     "crumbs": [
       "Find gene sets by species"
     ],

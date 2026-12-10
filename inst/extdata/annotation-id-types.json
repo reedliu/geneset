@@ -1,0 +1,49 @@
+{
+  "sources": {
+    "bgee": "ENSEMBL",
+    "covid19_clinical": "SYMBOL",
+    "disgenet": "NCBI Gene",
+    "do": "NCBI Gene",
+    "enrichrdb": "Library-specific",
+    "enrichrdb_archive": "Library-specific",
+    "hpa": "ENSEMBL",
+    "hpo": "NCBI Gene",
+    "interpro": "UNIPROT",
+    "kegg": "KEGG Gene",
+    "mesh_gene2pubmed": "NCBI Gene",
+    "msigdb": "NCBI Gene",
+    "msigdb_archive": "NCBI Gene",
+    "msigdb_hallmark": "NCBI Gene",
+    "ncg_v6": "NCBI Gene",
+    "ncg_v7": "NCBI Gene",
+    "orphadata": "NCBI Gene",
+    "progeny": "SYMBOL",
+    "reactome": "NCBI Gene",
+    "rhea": "UNIPROT",
+    "string": "ENSEMBLPROT",
+    "wikipathway": "NCBI Gene"
+  },
+  "kegg": {
+    "hsa": "NCBI Gene",
+    "mmu": "NCBI Gene",
+    "rno": "NCBI Gene"
+  },
+  "go": {
+    "2026-12-01-020e672d9b2c": {
+      "arabidopsis": "SYMBOL",
+      "budding_yeast": "SYMBOL",
+      "chicken": "SYMBOL",
+      "cow": "SYMBOL",
+      "dictyostelium": "SYMBOL",
+      "dog": "SYMBOL",
+      "fruit_fly": "SYMBOL",
+      "human": "SYMBOL",
+      "lizard": "Mixed",
+      "mouse": "SYMBOL",
+      "nematode_worm": "SYMBOL",
+      "pig": "SYMBOL",
+      "rat": "SYMBOL",
+      "zebrafish": "SYMBOL"
+    }
+  }
+}

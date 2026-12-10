@@ -33,7 +33,9 @@ prebuilt GO bundle. The bundle supplies the organism name when
 \code{org} is omitted.}
 }
 \value{
-A list including geneset and geneset name.
+A list including geneset and geneset name. The \code{annotation}
+attribute includes the gene ID type for a published collection.
+\code{"Mixed"} indicates a collection built with more than one kind of identifier.
 }
 \description{
 Get GO geneset and geneset_name

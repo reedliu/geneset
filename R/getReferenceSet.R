@@ -48,16 +48,11 @@ read_reference_sets <- function(source, org, version, data_dir, offline) {
   }
 
   info <- attr(result, "annotation")
-  info$id_type <- reference_id_type[[source]]
-  attr(result, "annotation") <- info
   result$organism <- paste0(organism, " (", source, ")")
   result$type <- source
   upstream_annotation_message(info)
   invisible(result)
 }
-
-reference_id_type <- c(interpro = "UNIPROT", bgee = "ENSEMBL", hpa = "ENSEMBL",
-                       rhea = "UNIPROT", string = "ENSEMBLPROT")
 
 #' Get protein families and domains from InterPro
 #'

@@ -14,7 +14,9 @@
 #'   \code{org} is omitted.
 #' @importFrom dplyr %>% filter pull
 #'
-#' @return A list including geneset and geneset name.
+#' @return A list including geneset and geneset name. The `annotation`
+#'   attribute includes the gene ID type for a published collection.
+#'   `"Mixed"` indicates a collection built with more than one kind of identifier.
 #' @export
 #' @examples
 #' \dontrun{
@@ -40,7 +42,9 @@ getGO <- function(org = "human",
   res <- read_gene_sets("go", file.path(ont, paste0(org, "_", ont)), data_dir, download.method,
                         legacy_stem = paste0(org, "_", ont), version = version,
                         allow_legacy = !core && is.null(version))
-  if (core) attr(res, "annotation")$id_type <- "SYMBOL"
+  if (is.null(attr(res, "annotation")$id_type)) {
+    attr(res, "annotation")$id_type <- "Unknown"
+  }
 
   #--- add org for other use ---#
   org2 <- geneset::go_org %>%

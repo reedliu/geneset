@@ -1,0 +1,14 @@
+{
+  "e. coli": "escherichia coli",
+  "fly": "drosophila melanogaster",
+  "fruit fly": "drosophila melanogaster",
+  "hsapiens": "homo sapiens",
+  "human": "homo sapiens",
+  "mmusculus": "mus musculus",
+  "mouse": "mus musculus",
+  "rat": "rattus norvegicus",
+  "rnorvegicus": "rattus norvegicus",
+  "worm": "caenorhabditis elegans",
+  "yeast": "saccharomyces cerevisiae",
+  "zebrafish": "danio rerio"
+}

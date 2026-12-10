@@ -5,7 +5,8 @@
 #' @param source Optional database name or vector of names.
 #' @param data_dir Directory for the local catalog cache.
 #' @param offline Use the locally cached catalog.
-#' @return A data frame with the database, organism, code, category and version.
+#' @return A data frame with the database, organism, code, category, version and
+#'   gene ID type. Older catalogs may display `"Unknown"`.
 #'   The `catalog_date` attribute records the catalog date.
 #' @export
 #' @examples
@@ -27,7 +28,7 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL,
     databases <- databases[unique(source)]
   }
 
-  keys <- if (is.null(org)) NULL else species_search_terms(custom_go_label(org, "org"), catalog)
+  keys <- if (is.null(org)) NULL else species_search_terms(custom_go_label(org, "org"))
   rows <- lapply(names(databases), function(source) {
     db <- databases[[source]]
     organisms <- unlist(db$organisms)
@@ -41,24 +42,24 @@ annotationCatalog <- function(org = NULL, source = NULL, data_dir = NULL,
     lapply(db$collections, function(collection) {
       available <- intersect(codes, unlist(collection$codes, use.names = FALSE))
       if (!length(available)) return(NULL)
+      id_type <- collection$id_type
+      if (is.null(id_type)) id_type <- "Unknown"
       data.frame(source = source, organism = unname(organisms[available]), code = available,
-                 category = collection$category, version = collection$version)
+                 category = collection$category, version = collection$version, id_type = id_type)
     })
   })
   result <- do.call(rbind, unlist(rows, recursive = FALSE))
   if (is.null(result)) {
     result <- data.frame(source = character(), organism = character(), code = character(),
-                         category = character(), version = character())
+                         category = character(), version = character(), id_type = character())
   }
   attr(result, "catalog_date") <- catalog$date
   result
 }
 
-species_search_terms <- function(org, catalog) {
+species_search_terms <- function(org) {
   key <- species_name_key(org)
   words <- gsub("[_ ]+", " ", key)
-  alias <- catalog$aliases[[words]]
-  if (!is.null(alias)) return(alias)
   unique(c(key, words))
 }
 
@@ -96,7 +97,7 @@ published_kegg_codes <- function(org) {
   if (!is.null(getOption("geneset.annotation_url"))) return(character())
   catalog <- tryCatch(read_species_catalog(), error = function(e) NULL)
   organisms <- unlist(catalog$databases$kegg$organisms)
-  key <- species_search_terms(org, catalog)
+  key <- species_search_terms(org)
   scientific <- tolower(organisms)
   exact <- scientific %in% key
   if (any(exact)) return(names(organisms)[exact])

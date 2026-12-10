@@ -4,14 +4,18 @@
 #' @param category Optional catalog category, such as \code{"ko"} for KEGG.
 #' @param data_dir Directory for the local catalog cache.
 #' @param offline Use the locally cached catalog.
-#' @return A data frame of species, organism codes, categories and published versions.
+#' @param compact Return one row per organism code and combine its categories.
+#' @return A data frame of species, organism codes, categories, published versions
+#'   and gene ID types. The compact view lists the categories and ID types for
+#'   each species. Use the detailed view to see each category's version and ID type.
 #' @export
 #' @examples
 #' \dontrun{
 #' supportedSpecies(getKEGG, category = "ko")
-#' supportedSpecies("getWiki")
+#' supportedSpecies("getGO", compact = TRUE)
 #' }
-supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline = FALSE) {
+supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline = FALSE,
+                             compact = FALSE) {
   sources <- list(
     getGO = "go", getKEGG = "kegg", getWiki = "wikipathway", getReactome = "reactome",
     getMesh = "mesh", getMsigdb = "msigdb", getEnrichrdb = "enrichrdb",
@@ -33,19 +37,54 @@ supportedSpecies <- function(getter, category = NULL, data_dir = NULL, offline =
   result <- annotationCatalog(source = sources[[getter]], data_dir = data_dir, offline = offline)
   if (!is.null(category)) {
     selected <- tolower(custom_go_label(category, "category"))
-    result <- result[tolower(result$category) == selected, , drop = FALSE]
+    choices <- sort(unique(result$category[nzchar(result$category)]))
+    keep <- tolower(result$category) == selected
+    if (!any(keep)) {
+      suggestions <- species_suggestions(selected, choices)
+      hint <- if (length(suggestions)) {
+        paste0(" Did you mean ", paste(sQuote(suggestions, q = FALSE), collapse = ", "), "?")
+      }
+      available <- if (length(choices)) paste0(" Available categories: ", paste(choices, collapse = ", "), ".")
+      stop(getter, "() has no catalog category '", category, "'.", hint, available, call. = FALSE)
+    }
+    result <- result[keep, , drop = FALSE]
   }
   result <- result[order(result$organism, result$code, result$category), , drop = FALSE]
+  if (compact) {
+    catalog_date <- attr(result, "catalog_date")
+    collapse <- function(x) paste(unique(x[nzchar(x)]), collapse = ", ")
+    result <- dplyr::summarise(
+      dplyr::group_by(result, organism, code),
+      category = collapse(category),
+      id_type = collapse(id_type),
+      .groups = "drop"
+    )
+    result <- as.data.frame(result)
+    attr(result, "catalog_date") <- catalog_date
+  }
   rownames(result) <- NULL
   result
 }
 
+utils::globalVariables(c("organism", "code", "category", "id_type"))
+
+species_aliases <- local({
+  aliases <- NULL
+  function() {
+    if (is.null(aliases)) {
+      file <- system.file("extdata", "species-aliases.json", package = "geneset")
+      aliases <<- unlist(jsonlite::fromJSON(file), use.names = TRUE)
+    }
+    aliases
+  }
+})
+
 species_name_key <- function(org) {
   key <- tolower(trimws(org))
-  aliases <- c(hsapiens = "homo sapiens", mmusculus = "mus musculus",
-               rnorvegicus = "rattus norvegicus")
-  hit <- key %in% names(aliases)
-  key[hit] <- aliases[key[hit]]
+  aliases <- species_aliases()
+  words <- gsub("[_ ]+", " ", key)
+  hit <- words %in% names(aliases)
+  key[hit] <- unname(aliases[words[hit]])
   key
 }
 

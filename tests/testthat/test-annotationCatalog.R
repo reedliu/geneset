@@ -16,6 +16,7 @@ test_that("species searches use scientific names, codes and common names", {
   expect_identical(query("aacr")$code, query("Arboribacterium acericorticis")$code)
   expect_identical(attr(query("aacr"), "catalog_date"), "2026-12-10")
   expect_equal(nrow(query("absent organism")), 0)
+  expect_identical(query("hsa")$id_type, "Unknown")
   supported <- supportedSpecies(getKEGG, category = "ko", data_dir = cache, offline = TRUE)
   expect_setequal(supported$code, c("hsa", "phu", "aacr"))
   expect_identical(supported, supportedSpecies("getKEGG", "KO", cache, offline = TRUE))
@@ -30,4 +31,42 @@ test_that("species searches use scientific names, codes and common names", {
   expect_error(getKEGG("Arboribacterium acericortics", "ko"), "Arboribacterium acericorticis")
   expect_error(getEnrichrdb("zebrafsh"), "Did you mean 'zebrafish'")
   expect_length(species_suggestions("completely unrelated", "human"), 0L)
+})
+
+
+test_that("supportedSpecies combines categories and reports misspellings", {
+  index <- list(
+    date = "2026-12-10",
+    databases = list(go = list(
+      label = "GO", organisms = list(human = "Homo sapiens", lizard = "Anolis carolinensis"),
+      collections = list(
+        list(category = "bp", version = "one", codes = "human", id_type = "SYMBOL"),
+        list(category = "bp", version = "one", codes = "lizard", id_type = "Mixed"),
+        list(category = "mf", version = "two", codes = "human", id_type = "SYMBOL")
+      )
+    ))
+  )
+  local_mocked_bindings(read_species_catalog = function(...) index)
+
+  expect_identical(annotationCatalog("HSapiens")$id_type, c("SYMBOL", "SYMBOL"))
+  expect_identical(supportedSpecies("getGO")$version, c("one", "one", "two"))
+  compact <- supportedSpecies("getGO", compact = TRUE)
+  expect_identical(compact$code, c("lizard", "human"))
+  expect_identical(compact$category, c("bp", "bp, mf"))
+  expect_identical(compact$id_type, c("Mixed", "SYMBOL"))
+  expect_identical(attr(compact, "catalog_date"), index$date)
+  expect_identical(supportedSpecies("getGO", "BP", compact = TRUE)$category, rep("bp", 2))
+  expect_error(supportedSpecies("getGO", "bpp"), "Did you mean 'bp'?", fixed = TRUE)
+})
+
+test_that("GO ID types follow the data release", {
+  version <- "2026-12-01-020e672d9b2c"
+  expect_identical(annotation_id_type("go", "human", version), "SYMBOL")
+  expect_identical(annotation_id_type("go", "lizard", version), "Mixed")
+  expect_identical(annotation_id_type("go", "lizard", "older"), "Unknown")
+  expect_identical(annotation_id_type("go", "lizard", upstream = list(
+    gene_id_types = list(lizard = "Mixed")
+  )), "Mixed")
+  expect_identical(annotation_id_type("kegg", "hsa"), "NCBI Gene")
+  expect_identical(annotation_id_type("kegg", "eco"), "KEGG Gene")
 })

@@ -1,6 +1,7 @@
 # Find gene sets by species {#species-search .unnumbered}
 
-Search by scientific name, common name or organism code.
+Search by scientific name, common name or organism code. Try `human`,
+`hsapiens` or `Anolis carolinensis`.
 
 ```{=html}
 <style>
@@ -26,7 +27,7 @@ Search by scientific name, common name or organism code.
     <table class="table table-sm" aria-label="Available gene-set collections">
       <thead><tr>
         <th scope="col">Organism</th><th scope="col">Code</th><th scope="col">Database</th>
-        <th scope="col">Category</th><th scope="col">Version</th>
+        <th scope="col">Category</th><th scope="col">Gene ID type</th><th scope="col">Version</th>
       </tr></thead>
       <tbody id="species-results"></tbody>
     </table>
@@ -53,11 +54,21 @@ Use `supportedSpecies()` to see the organisms and codes for a specific getter.
 
 ```r
 head(geneset::supportedSpecies("getKEGG", category = "ko"))
-geneset::supportedSpecies("getWiki")
+head(geneset::supportedSpecies("getGO", compact = TRUE))
 ```
 
-For example, `geneset::getGO("humn")` suggests `human`. Choose the intended
-name or code and run the call again.
+Check the gene ID type before running enrichment. Human GO uses gene
+symbols. The Anolis GO release includes several kinds of identifiers,
+including UniProt accessions.
+
+```r
+sets <- geneset::getGO("Anolis carolinensis")
+attr(sets, "annotation")$id_type
+#> [1] "Mixed"
+```
+
+A typo such as `category = "bpp"` in `supportedSpecies("getGO")` suggests
+`"bp"`. A search for `getGO("humn")` suggests `human`.
 
 `getGO("hsapiens")` accepts the human alias directly. A genus alone, such as
 `getGO("anolis")`, suggests the available species `Anolis carolinensis`

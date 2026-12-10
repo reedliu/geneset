@@ -121,7 +121,7 @@ getMsigdb <- function(org = 'human',
 
   res$organism <- add_org
   res$type <- "msigdb"
-  attr(res, "annotation")$id_type <- "NCBI Gene"
+  attr(res, "annotation")$id_type <- annotation_id_type("msigdb")
 
   invisible(res)
 }

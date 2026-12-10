@@ -402,6 +402,7 @@ read_enrichr_mirror <- function(org, library, version, data_dir, method) {
          call. = FALSE)
   }
   result$geneset_name <- NA
+  attr(result, "annotation")$id_type <- annotation_id_type("enrichrdb")
   upstream_annotation_message(attr(result, "annotation"))
   result
 }

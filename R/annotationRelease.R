@@ -113,10 +113,12 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
   annotation <- index[intersect(c("source", "date", "version", "license", "checked_date",
                                    "official_date", "downloaded_date", "published_date"),
                                 names(index))]
-  if (index$source %in% c("wikipathway", "reactome", "hpo", "orphadata", "msigdb_hallmark", "do")) {
-    annotation$id_type <- "NCBI Gene"
+  if (index$source == "go" && "geneset" %in% names(paths)) {
+    org <- sub("_(bp|cc|mf)_geneset[.]fst$", "", basename(paths[["geneset"]]))
+    annotation$id_type <- annotation_id_type("go", org, release, index$upstream)
+  } else if (index$source != "kegg") {
+    annotation$id_type <- annotation_id_type(index$source)
   }
-  if (index$source == "progeny") annotation$id_type <- "SYMBOL"
   if (identical(index$source, "kegg") && "geneset" %in% names(paths)) {
     category <- sub("/.*", "", paths[["geneset"]])
     date <- index$upstream$category_dates[[category]]

@@ -79,7 +79,8 @@ check_comparison_annotations <- function(old, new) {
     id_type <- gsub("[^a-z0-9]", "", tolower(id_type))
     if (length(id_type) == 1L && id_type %in% c("entrez", "entrezid", "ncbigeneid")) id_type <- "ncbigene"
     if (length(organism) != 1L || is.na(organism) || organism %in% c("custom", "customorganism")) organism <- ""
-    if (length(id_type) != 1L || is.na(id_type)) id_type <- ""
+    if (length(id_type) != 1L || is.na(id_type) ||
+        id_type %in% c("mixed", "unknown", "libraryspecific")) id_type <- ""
     c(organism = organism, id_type = id_type)
   }
   before <- fields(old)

@@ -12,7 +12,8 @@ Matching ignores case and accepts part of a name.}
 \item{offline}{Use the locally cached catalog.}
 }
 \value{
-A data frame with the database, organism, code, category and version.
+A data frame with the database, organism, code, category, version and
+gene ID type. Older catalogs may display \code{"Unknown"}.
 The \code{catalog_date} attribute records the catalog date.
 }
 \description{
