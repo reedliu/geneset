@@ -20,6 +20,9 @@
 #' @details KO groups genes by KEGG Orthology ID. BRITE groups genes by
 #'   category in the KEGG hierarchies with KO members.
 #'   Pass a published version back to `version` to select that release.
+#'   Releases without term names use a separate fixed archive.
+#'   Their `annotation$name_version` records that archive. A term ID is
+#'   used as the label when the archive has no name for that term.
 #'   For a direct API query, the version identifies the returned tables.
 #'   Save the result with `saveRDS()` to reuse those tables later.
 #' @return A list with `geneset` (term and gene IDs) and `geneset_name`
@@ -71,10 +74,8 @@ getKEGG <- function(org = 'hsa',
     }
   }
 
-  if (category %in% c("brite", "ko")) {
-    res$geneset_name <- res$geneset_name[res$geneset_name$id %in% res$geneset$id, , drop = FALSE]
-    rownames(res$geneset_name) <- NULL
-  }
+  res$geneset_name <- res$geneset_name[res$geneset_name$id %in% res$geneset$id, , drop = FALSE]
+  rownames(res$geneset_name) <- NULL
 
   #--- add org for other use ---#
   org2 <- geneset::kegg_org %>%

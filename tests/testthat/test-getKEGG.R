@@ -65,25 +65,61 @@ test_that("local KEGG snapshots check the requested version and file checksums",
   expect_error(getKEGG(annotation_dir = dir), "Verified annotation file is unavailable")
 })
 
-test_that("the KEGG snapshot uses archived names where available", {
-  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = TRUE)
+test_that("historical KEGG memberships use an immutable name archive", {
+  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = TRUE,
+                       geneset.annotation_versions = c(go = "2026-12-01-020e672d9b2c"))
+  index <- list(source = "kegg", date = "2026-12-08", version = "5874a23ed098",
+                official_date = "2026-12-04")
+  name_version <- "2026-12-08-c4a5396c72f3"
   local_mocked_bindings(
-    read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url, ...) {
+    read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url,
+                                        accepts = function(index) TRUE, ...) {
       expect_identical(base_url, kegg_oss_base())
+      if (length(paths) == 2L) return(NULL)
+      expect_true(accepts(index))
+      paired <- c(index, list(files = list("pathway/hsa_geneset_name.fst" = "checksum")))
+      expect_false(accepts(paired))
+      expect_true(is.null(pin) || identical(pin, annotation_release_id(index)))
       expect_identical(unname(paths), "pathway/hsa_geneset.fst")
       structure(list(geneset = data.frame(id = c("hsa00010", "hsa99999"), gene = c("1", "2"))),
-                annotation = list(source = "kegg", date = "2026-12-08",
-                                  version = "5874a23ed098", official_date = "2026-12-04"))
+                annotation = index)
     },
-    versioned_gene_sets = function(source, paths, ...) {
+    versioned_gene_sets = function(source, paths, data_dir, method, version) {
       expect_named(paths, "geneset_name")
-      list(geneset_name = data.frame(id = "hsa00010", name = "Glycolysis"))
+      expect_identical(version, name_version)
+      list(geneset_name = data.frame(id = c("hsa00010", "hsa00020"),
+                                     name = c("Glycolysis", "Unused")))
     }
   )
   expect_message(sets <- getKEGG(),
                  "^geneset KEGG pathway for hsa [(]2026-12-04[)] [|] Version 2026-12-08-5874a23ed098\n$")
   expect_identical(sets$geneset_name$name, c("Glycolysis", "hsa99999"))
   expect_identical(attr(sets, "annotation")$version, "5874a23ed098")
+  expect_identical(attr(sets, "annotation")$name_version, name_version)
+  pinned <- suppressMessages(getKEGG(version = annotation_release_id(index)))
+  expect_identical(pinned, sets)
+})
+
+test_that("KEGG prefers same-release pathway names and reports missing KO files", {
+  withr::local_options(geneset.annotation_url = NULL, geneset.annotation_message = FALSE,
+                       geneset.annotation_versions = NULL)
+  index <- list(date = "2026-12-08", version = "5874a23ed098",
+                files = list("pathway/hsa_geneset.fst" = "checksum"))
+  local_mocked_bindings(
+    fetch_annotation_index = function(...) index,
+    read_published_gene_sets = function(source, paths, data_dir, method, pin, base_url, ...) {
+      if (dirname(paths[["geneset"]]) == "ko") return(NULL)
+      expect_identical(pin, "2026-12-10-123456789abc")
+      expect_identical(paths[["geneset_name"]], "pathway/hsa_geneset_name.fst")
+      list(geneset = data.frame(id = "hsa00010", gene = "1"),
+           geneset_name = data.frame(id = "hsa00010", name = "Same release"))
+    },
+    versioned_gene_sets = function(...) stop("Unexpected fallback")
+  )
+  expect_identical(getKEGG(version = "2026-12-10-123456789abc")$geneset_name$name,
+                   "Same release")
+  expect_error(getKEGG(category = "ko", version = annotation_release_id(index)),
+               "does not include ko for hsa")
 })
 
 test_that("KEGG snapshot failures report the resource without the download URL", {

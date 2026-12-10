@@ -6,25 +6,48 @@ read_kegg_oss <- function(stem, category, data_dir, method, version) {
   if (!is.null(getOption("geneset.annotation_url")) ||
       !category %in% c("pathway", "module", "disease", "drug", "brite", "ko")) return(NULL)
 
-  if (is.null(version)) version <- getOption("geneset.annotation_versions")[["kegg"]]
+  pins <- getOption("geneset.annotation_versions")
+  if (is.null(version) && "kegg" %in% names(pins)) version <- pins[["kegg"]]
   if (identical(version, "latest")) version <- NULL
   if (!is.null(version) && (!is.character(version) || length(version) != 1L || is.na(version) ||
       !grepl("^\\d{4}-\\d{2}-\\d{2}-[0-9a-f]{12}$", version))) return(NULL)
 
-  paths <- c(geneset = paste0(stem, "_geneset.fst"))
   orthology <- category %in% c("brite", "ko")
-  if (orthology) paths["geneset_name"] <- paste0(category, "/terms_geneset_name.fst")
-  result <- read_published_gene_sets("kegg", paths, data_dir, method, version, kegg_oss_base(),
+  name_stem <- if (orthology) file.path(category, "terms") else stem
+  paths <- c(geneset = paste0(stem, "_geneset.fst"),
+             geneset_name = paste0(name_stem, "_geneset_name.fst"))
+  base <- kegg_oss_base()
+  result <- read_published_gene_sets("kegg", paths, data_dir, method, version, base,
                                      download_attempts = 3L)
+  if (!is.null(result)) return(result)
+
+  if (orthology) {
+    if (!is.null(version)) {
+      index <- fetch_annotation_index(paste0(base, "/releases/", version, "/manifest.json"), "kegg")
+      if (!is.null(index) && identical(annotation_release_id(index), version) &&
+          !all(paths %in% names(index$files))) {
+        stop("KEGG release ", version, " does not include ", category, " for ",
+             basename(stem), ".", call. = FALSE)
+      }
+    }
+    return(NULL)
+  }
+
+  # Releases that omit names use the frozen KEGG name archive.
+  result <- read_published_gene_sets(
+    "kegg", paths["geneset"], data_dir, method, version, base,
+    accepts = function(index) !paths[["geneset_name"]] %in% names(index$files),
+    download_attempts = 3L
+  )
   if (is.null(result)) return(NULL)
 
+  name_version <- "2026-12-08-c4a5396c72f3"
+  archive <- versioned_gene_sets("kegg", paths["geneset_name"], data_dir, method, name_version)
+  result$geneset_name <- archive$geneset_name
   ids <- unique(result$geneset$id)
-  if (!orthology) {
-    legacy <- versioned_gene_sets("kegg", c(geneset_name = paste0(stem, "_geneset_name.fst")),
-                                  data_dir, method, "latest")
-    missing <- setdiff(ids, legacy$geneset_name$id)
-    result$geneset_name <- rbind(legacy$geneset_name, data.frame(id = missing, name = missing))
-  }
+  unnamed <- setdiff(ids, result$geneset_name$id)
+  result$geneset_name <- rbind(result$geneset_name, data.frame(id = unnamed, name = unnamed))
+  attr(result, "annotation")$name_version <- name_version
   result
 }
 
