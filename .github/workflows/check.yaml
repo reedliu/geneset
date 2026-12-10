@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '24 16 * * 0'
+    - cron: '24 16 1 * *'
 
 permissions:
   contents: read
@@ -34,8 +35,12 @@ jobs:
 
   download:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    name: Public downloads and fixed releases
-    runs-on: ubuntu-latest
+    name: Public downloads (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest","windows-latest"]' || github.event.schedule == '24 16 1 * *' && '["windows-latest"]' || '["ubuntu-latest"]') }}
     env:
       GENESET_TEST_LIVE: 'true'
     steps:

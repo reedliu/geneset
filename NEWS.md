@@ -10,6 +10,8 @@
   `findSets(show = "versions")`. Results retain annotation dates and versions when
   available. Verified local copies can be reused.
 - List applicable KEGG releases by category and organism.
+- Accept scientific names with spaces or underscores and use the same
+  aliases across getters. Suggest the intended species for common KEGG typos.
 - Match exact organism codes first. The MSigDB catalog reports categories
   and versions accepted by `getMsigdb()`.
 - Identify fallback to local files in annotation messages and metadata.

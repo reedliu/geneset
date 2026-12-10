@@ -46,7 +46,8 @@ getKEGG <- function(org = 'hsa',
   #--- args ---#
   category <- match.arg(category)
   source <- match.arg(source, c("oss", "rest"))
-  org <- map_kegg_org(org)
+  org <- map_kegg_org(org, data_dir, check_catalog = source == "oss" &&
+                       is.null(annotation_dir) && (is.null(version) || identical(version, "latest")))
 
   if (category %in% c('disease', 'drug', 'network') && org != 'hsa') {
     stop('KEGG category "', category, '" supports human only.', call. = FALSE)

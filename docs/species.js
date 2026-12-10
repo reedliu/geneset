@@ -37,14 +37,14 @@ function render() {
 
 function filter() {
   const key = query.value.trim().toLowerCase();
-  const words = key.replace(/[_ ]+/g, " ");
+  const words = key.replace(/[_\s]+/g, " ").trim();
   const alias = Object.hasOwn(catalog.aliases, words) ? catalog.aliases[words] : null;
   const terms = (alias ? [alias] : [key, words]).filter(Boolean);
   matches = [];
   for (const [source, database] of Object.entries(catalog.databases)) {
     if (databaseFilter.value && databaseFilter.value !== source) continue;
     const organisms = Object.entries(database.organisms);
-    const exact = organisms.filter(([code]) => terms.includes(code.toLowerCase()));
+    const exact = organisms.filter(([code]) => code.toLowerCase() === key);
     const selected = exact.length ? exact : organisms.filter(([code, name]) =>
       !terms.length || terms.some(term =>
         code.toLowerCase().includes(term) || name.toLowerCase().includes(term)));

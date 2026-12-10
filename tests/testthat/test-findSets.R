@@ -77,3 +77,34 @@ test_that("GO ID types follow the data release", {
   expect_identical(annotation_id_type("kegg", "hsa"), "NCBI Gene")
   expect_identical(annotation_id_type("kegg", "eco"), "KEGG Gene")
 })
+
+test_that("species aliases and underscore names resolve across getters", {
+  for (org in c("Mus_musculus", "Mus musculus", "house mouse", "mmusculus", "mmu")) {
+    expect_identical(map_go_org(org), "mouse")
+    expect_identical(map_kegg_org(org), "mmu")
+    expect_identical(map_wiki_org(org), "Mus_musculus")
+    expect_identical(map_reactome_org(org), "Mus_musculus")
+    expect_identical(map_msigdb_org(org), "Mus_musculus")
+    expect_identical(map_mesh_org(org), "mmu")
+  }
+  expect_identical(map_go_org("Homo_sapiens"), "human")
+  expect_identical(map_kegg_org("Homo_sapiens"), "hsa")
+  expect_identical(map_go_org("fruit_fly"), "fruit_fly")
+  expect_identical(map_go_org("e_coli"), "e_coli")
+  expect_identical(map_enrichrdb_org("Drosophila_melanogaster"), "fly")
+  expect_identical(map_enrichrdb_org("ce"), "worm")
+})
+
+test_that("KEGG checks a plausible misspelling while accepting known and custom codes", {
+  organisms <- list(hsa = "Homo sapiens", aacr = "Arboribacterium acericorticis")
+  local_mocked_bindings(
+    read_species_catalog = function(...) list(databases = list(kegg = list(organisms = organisms))),
+    read_kegg_oss = function(...) stop("Download should not run for a misspelling")
+  )
+
+  expect_error(getKEGG("humna"), "Did you mean 'human' (hsa)?", fixed = TRUE)
+  expect_identical(map_kegg_org("aacr"), "aacr")
+  expect_identical(map_kegg_org("humna", check_catalog = FALSE), "humna")
+  withr::local_options(geneset.annotation_url = "https://example.invalid")
+  expect_identical(map_kegg_org("humna"), "humna")
+})

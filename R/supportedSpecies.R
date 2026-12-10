@@ -76,26 +76,35 @@ species_aliases <- local({
   }
 })
 
+species_words <- function(org) {
+  tolower(trimws(gsub("[_[:space:]]+", " ", org)))
+}
+
 species_name_key <- function(org) {
-  key <- tolower(trimws(org))
+  key <- species_words(org)
   aliases <- species_aliases()
-  words <- gsub("[_ ]+", " ", key)
-  hit <- words %in% names(aliases)
-  key[hit] <- unname(aliases[words[hit]])
+  hit <- key %in% names(aliases)
+  key[hit] <- unname(aliases[key[hit]])
   key
 }
 
 species_suggestions <- function(org, choices) {
   if (length(org) != 1L || is.na(org) || !nzchar(trimws(org))) return(character())
-  key <- tolower(gsub("[_ ]+", " ", trimws(org)))
+  key <- species_words(org)
   choices <- choices[!is.na(choices) & nzchar(choices)]
   if (!length(choices)) return(character())
-  candidates <- tolower(gsub("[_ ]+", " ", trimws(choices)))
+  candidates <- species_words(choices)
   keep <- !duplicated(candidates)
   prefix <- keep & startsWith(candidates, paste0(key, " "))
   if (any(prefix)) return(utils::head(choices[prefix], 3L))
 
   distance <- as.vector(utils::adist(key, candidates[keep], costs = c(1, 1, 1)))
+  if (nchar(key) > 1L) {
+    i <- seq_len(nchar(key) - 1L)
+    swaps <- paste0(substring(key, 1L, i - 1L), substring(key, i + 1L, i + 1L),
+                    substring(key, i, i), substring(key, i + 2L))
+    distance[candidates[keep] %in% swaps] <- 1L
+  }
   limit <- max(1L, min(3L, ceiling(nchar(key) / 6L)))
   matches <- order(distance)
   matches <- matches[distance[matches] <= limit]
@@ -116,8 +125,7 @@ kegg_species_error <- function(error, org, category, data_dir) {
       !org %in% geneset::kegg_org$kegg_name && is.null(getOption("geneset.annotation_url"))) {
     catalog <- tryCatch(read_species_catalog(data_dir), error = function(e) NULL)
     if (!is.null(catalog) && !org %in% names(catalog$databases$kegg$organisms)) {
-      choices <- kegg_species_choices(data_dir)
-      if (length(species_suggestions(org, choices))) species_error(org, "getKEGG", choices)
+      species_error(org, "getKEGG", kegg_species_choices(data_dir))
     }
   }
   kegg_version_error(error, org, category, data_dir)

@@ -188,7 +188,7 @@ annotationVersions <- function(source = c("go", "reactome", "wikipathway", "hpo"
   if (!is.null(category)) {
     category <- match.arg(category, c("pathway", "module", "enzyme", "disease",
                                       "drug", "network", "brite", "ko"))
-    org <- map_kegg_org(org)
+    org <- map_kegg_org(org, data_dir, check_catalog = !offline)
     return(kegg_annotation_versions(bases, category, org, data_dir, offline))
   }
   indexes <- if (!offline) Filter(Negate(is.null), lapply(

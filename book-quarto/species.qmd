@@ -69,7 +69,10 @@ attr(sets, "annotation")$id_type
 #> [1] "Mixed"
 ```
 
-The catalog accepts `hsapiens` as an alias for human. A misspelled category
+Common names and scientific names with spaces or underscores work in the
+catalog and the getters. For example, use `"mouse"`, `"house mouse"` or
+`"Mus_musculus"`. If you type `"humna"` in `getKEGG()`, it suggests
+`"human"` and the code `"hsa"`. A misspelled category
 such as `bpp` suggests `bp`.
 
 

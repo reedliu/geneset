@@ -1,62 +1,44 @@
-#---  get go org ---#
 map_go_org <- function(org) {
-  org <- species_name_key(org)
-  if (org == "hg" | org == "human" | org == "hsa" | org == "hs" | org == "homo sapiens") org <- "human"
-  if (org == "mm" | org == "mouse" | org == "mus musculus") org <- "mouse"
-  if (org == "rat" | org == "rn" | org == 'rattus norvegicus') org <- "rat"
-
-  orgs <- geneset::go_org
-  orgs <- apply(orgs, 2, tolower) %>% as.data.frame()
-
-  if (org %in% orgs$common_name) {
-    org <- org
-  } else if (org %in% orgs$latin_full_name) {
-    org <- orgs %>%
-      dplyr::filter(latin_full_name == org) %>%
-      dplyr::pull(common_name)
-  } else {
-    species <- geneset::go_org
+  key <- species_name_key(org)
+  species <- geneset::go_org
+  index <- match(key, species_words(species$latin_full_name))
+  if (is.na(index)) index <- match(key, species_words(species$common_name))
+  if (is.na(index)) {
     choices <- c(species$common_name, stats::setNames(species$latin_full_name, species$common_name))
     species_error(org, "getGO", choices)
   }
-
-  return(org)
+  species$common_name[[index]]
 }
 
-#---  get kegg org ---#
-map_kegg_org <- function(org) {
-  org <- species_name_key(org)
-  if (org == "hg" | org == "human" | org == "hsa" | org == "hs"| org == "homo sapiens") org <- "hsa"
-  if (org == "mm" | org == "mouse" | org == "house mouse" | org == "mus musculus") org <- "mmu"
-  if (org == "rat" | org == "rn"| org == 'rattus norvegicus') org <- "rno"
-  if (org == "fruit fly" | org == "dm" | org == 'drosophila melanogaster') org <- "dme"
+map_kegg_org <- function(org, data_dir = NULL, check_catalog = TRUE) {
+  key <- species_name_key(org)
+  code <- tolower(trimws(org))
+  species <- geneset::kegg_org
+  if (code %in% species$kegg_name) return(code)
+  index <- match(key, species_words(species$latin_full_name))
+  if (is.na(index)) index <- match(key, species_words(species$common_name))
+  if (!is.na(index)) return(species$kegg_name[[index]])
 
-  orgs <- geneset::kegg_org
-  orgs <- apply(orgs, 2, tolower) %>% as.data.frame()
-
-  if (org %in% orgs$kegg_name) {
-    org <- org
-  } else if (org %in% orgs$latin_full_name) {
-    org <- orgs %>%
-      dplyr::filter(latin_full_name %in% org) %>%
-      dplyr::pull(kegg_name)
-  } else if (org %in% orgs$common_name) {
-    org <- orgs %>%
-      dplyr::filter(common_name %in% org) %>%
-      dplyr::pull(kegg_name)
-  } else if (grepl("^[a-z][a-z0-9]{2,5}$", org)) {
-    return(org)
-  } else {
-    codes <- published_kegg_codes(org)
-    if (length(codes) == 1L) return(codes)
-    if (length(codes) > 1L) {
-      stop("Several KEGG organisms match '", org, "'. Choose a code from geneset::findSets().",
-           call. = FALSE)
+  if (grepl("^[a-z][a-z0-9]{2,5}$", code)) {
+    choices <- stats::setNames(species$common_name, species$kegg_name)
+    if (check_catalog && is.null(getOption("geneset.annotation_url")) &&
+        length(species_suggestions(org, choices))) {
+      catalog <- tryCatch(read_species_catalog(data_dir), error = function(e) NULL)
+      organisms <- catalog$databases$kegg$organisms
+      if (length(organisms) && !code %in% names(organisms)) {
+        species_error(org, "getKEGG", choices)
+      }
     }
-    species_error(org, "getKEGG", kegg_species_choices())
+    return(code)
   }
 
-  return(org)
+  codes <- published_kegg_codes(key, data_dir)
+  if (length(codes) == 1L) return(codes)
+  if (length(codes) > 1L) {
+    stop("Several KEGG organisms match '", org, "'. Choose a code from geneset::findSets().",
+         call. = FALSE)
+  }
+  species_error(org, "getKEGG", kegg_species_choices(data_dir))
 }
 
 pathway_organism <- function(source, organism) {
@@ -71,159 +53,49 @@ pathway_organism <- function(source, organism) {
   NA_character_
 }
 
-#---  get wiki org ---#
+map_pathway_org <- function(org, source, species, getter) {
+  key <- species_name_key(org)
+  index <- match(key, species_words(species$latin_full_name))
+  if (is.na(index)) index <- match(key, species_words(species$common_name))
+  if (!is.na(index)) return(gsub(" ", "_", species$latin_full_name[[index]], fixed = TRUE))
+  available <- pathway_organism(source, key)
+  if (!is.na(available)) return(available)
+  species_error(org, getter, c(species$common_name, species$latin_full_name))
+}
+
 map_wiki_org <- function(org) {
-  org <- species_name_key(org)
-  if (org == "hg" | org == "human" | org == "hsa" | org == "hs") org <- "homo_sapiens"
-  if (org == "mm" | org == "mouse" | org == "house mouse") org <- "mus_musculus"
-  if (org == "rat" | org == "rn") org <- "rattus_norvegicus"
-  if (org == "fruit fly" | org == "dm") org <- "drosophila_melanogaster"
-
-  orgs <- geneset::wiki_org
-
-  if (org %in% tolower(orgs$latin_full_name)) {
-    org <- gsub(' ','_',org)
-  } else if (org %in% gsub(' ','_',tolower(orgs$latin_full_name))) {
-    org <- org
-  } else if (org %in% tolower(orgs$common_name)) {
-    org <- orgs %>%
-      dplyr::filter(tolower(common_name) %in% org) %>%
-      dplyr::pull(latin_full_name) %>%
-      gsub(' ','_',.)
-  } else {
-    available <- pathway_organism("wikipathway", org)
-    if (!is.na(available)) return(available)
-    species_error(org, "getWiki", c(orgs$common_name, orgs$latin_full_name))
-  }
-
-  latin <- gsub(" ", "_", orgs$latin_full_name, fixed = TRUE)
-  org <- latin[match(tolower(org), tolower(latin))]
-
-  return(org)
+  map_pathway_org(org, "wikipathway", geneset::wiki_org, "getWiki")
 }
 
-#---  get msigdb org ---#
 map_msigdb_org <- function(org) {
-  if (length(org) != 1L || is.na(org) || !nzchar(trimws(org))) {
-    stop("`org` must be one non-empty organism name.", call. = FALSE)
-  }
-
-  # Normalize user input only for matching. The returned value is generated
-  # from the exact latin_full_name stored in package metadata so that it is
-  # guaranteed to match filenames produced by 04-msigdb_data.R, e.g.
-  # Homo_sapiens and Mus_musculus.
-  org_key <- species_name_key(as.character(org))
-  org_key <- gsub("_", " ", org_key, fixed = TRUE)
-  org_key <- gsub("\\s+", " ", org_key)
-
-  aliases <- c(
-    "hg" = "homo sapiens",
-    "human" = "homo sapiens",
-    "hsa" = "homo sapiens",
-    "hs" = "homo sapiens",
-    "mm" = "mus musculus",
-    "mouse" = "mus musculus",
-    "house mouse" = "mus musculus",
-    "rn" = "rattus norvegicus",
-    "rat" = "rattus norvegicus",
-    "dm" = "drosophila melanogaster",
-    "fly" = "drosophila melanogaster",
-    "fruit fly" = "drosophila melanogaster"
-  )
-
-  if (org_key %in% names(aliases)) {
-    org_key <- unname(aliases[[org_key]])
-  }
-
-  orgs <- geneset::msigdb_org
-
-  latin <- trimws(as.character(orgs$latin_full_name))
-  common <- trimws(as.character(orgs$common_name))
-
-  latin_key <- tolower(gsub("_", " ", latin, fixed = TRUE))
-  common_key <- tolower(gsub("_", " ", common, fixed = TRUE))
-
-  idx <- match(org_key, latin_key)
-  if (is.na(idx)) {
-    idx <- match(org_key, common_key)
-  }
-
-  if (is.na(idx)) {
-    species_error(org_key, "getMsigdb", c(common, latin))
-  }
-
-  gsub(" ", "_", latin[idx], fixed = TRUE)
+  key <- species_name_key(custom_go_label(org, "org"))
+  species <- geneset::msigdb_org
+  latin <- trimws(as.character(species$latin_full_name))
+  common <- trimws(as.character(species$common_name))
+  index <- match(key, species_words(latin))
+  if (is.na(index)) index <- match(key, species_words(common))
+  if (is.na(index)) species_error(org, "getMsigdb", c(common, latin))
+  gsub(" ", "_", latin[[index]], fixed = TRUE)
 }
 
-#---  get reactome org ---#
 map_reactome_org <- function(org) {
-  org <- species_name_key(org)
-  if (org == "hg" | org == "human" | org == "hsa" | org == "hs") org <- "homo_sapiens"
-  if (org == "mm" | org == "mouse" | org == "house mouse") org <- "mus_musculus"
-  if (org == "rat" | org == "rn") org <- "rattus_norvegicus"
-  if (org == "fruit fly" | org == "dm") org <- "drosophila_melanogaster"
-
-  orgs <- geneset::reactome_org
-
-  if (org %in% tolower(orgs$latin_full_name)) {
-    org <- gsub(' ','_',org)
-  } else if (org %in% gsub(' ','_',tolower(orgs$latin_full_name))) {
-    org <- org
-  } else if (org %in% tolower(orgs$common_name)) {
-    org <- orgs %>%
-      dplyr::filter(tolower(common_name) %in% org) %>%
-      dplyr::pull(latin_full_name) %>%
-      gsub(' ','_',.)
-  } else {
-    available <- pathway_organism("reactome", org)
-    if (!is.na(available)) return(available)
-    species_error(org, "getReactome", c(orgs$common_name, orgs$latin_full_name))
-  }
-
-  latin <- gsub(" ", "_", orgs$latin_full_name, fixed = TRUE)
-  org <- latin[match(tolower(org), tolower(latin))]
-
-  return(org)
+  map_pathway_org(org, "reactome", geneset::reactome_org, "getReactome")
 }
 
-#---  get mesh org ---#
 map_mesh_org <- function(org) {
-  org <- species_name_key(org)
-  if (org == "hg" | org == "human" | org == "hsa" | org == "hs" | org == "homo sapiens") org <- "hsa"
-  if (org == "mm" | org == "mouse" | org == "house mouse"| org == "mus musculus") org <- "mmu"
-  if (org == "rat" | org == "rn" | org == 'rattus norvegicus') org <- "rno"
-  if (org == "fruit fly" | org == "dm" | org == 'drosophila melanogaster') org <- "dme"
-
-  orgs <- geneset::mesh_org
-  # orgs$latin_full_name <- tolower(orgs$latin_full_name)
-
-  if (org %in% orgs$mesh_org) {
-    org <- org
-  } else if (org %in% gsub(' ','_',tolower(orgs$latin_full_name))) {
-    org <- orgs %>%
-      dplyr::filter(gsub(' ','_',tolower(orgs$latin_full_name))%in% org) %>%
-      dplyr::pull(mesh_org)
-  } else if (org %in% tolower(orgs$latin_full_name)) {
-    org <- orgs %>%
-      dplyr::filter(tolower(latin_full_name) %in% org) %>%
-      dplyr::pull(mesh_org)
-  } else {
-    species_error(org, "getMesh", c(orgs$mesh_org, orgs$latin_full_name))
-  }
-
-  return(org)
+  key <- species_name_key(org)
+  species <- geneset::mesh_org
+  index <- match(tolower(trimws(org)), species$mesh_org)
+  if (is.na(index)) index <- match(key, species_words(species$latin_full_name))
+  if (!is.na(index)) return(species$mesh_org[[index]])
+  species_error(org, "getMesh", c(species$mesh_org, species$latin_full_name))
 }
 
-#---  get enrichrdb org ---#
 map_enrichrdb_org <- function(org) {
-  org <- species_name_key(org)
-  if (org == "hg" | org == "human" | org == "hsa" | org == "hs" | org == "homo sapiens") org <- "human"
-  if (org == "fly" | org == "fruit fly" | org == "dm" | org == 'drosophila melanogaster') org <- "fly"
-  if (org == "worm" | org == "ce" | org == 'caenorhabditis elegans') org <- "worm"
-  if (org == "yeast" | org == "sc" | org == 'saccharomyces cerevisiae') org <- "yeast"
-  if (org == "zebrafish" | org == "dr" | org == 'danio rerio') org <- "zebrafish"
-
-  return(org)
+  key <- species_name_key(org)
+  sites <- names(enrichr_sites)
+  index <- match(key, species_name_key(sites))
+  if (is.na(index)) key else sites[[index]]
 }
 
 #--- get web server file size ---#

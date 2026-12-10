@@ -66,7 +66,7 @@ findSets <- function(org = NULL, source = NULL, data_dir = NULL,
     organisms <- unlist(db$organisms)
     codes <- names(organisms)
     if (length(keys)) {
-      exact <- tolower(codes) %in% keys
+      exact <- tolower(codes) == tolower(trimws(org))
       if (any(exact)) {
         codes <- codes[exact]
       } else {
@@ -105,8 +105,8 @@ annotationCatalog <- findSets
 
 species_search_terms <- function(org) {
   key <- species_name_key(org)
-  words <- gsub("[_ ]+", " ", key)
-  unique(c(key, words))
+  if (key != species_words(org)) return(key)
+  unique(c(key, tolower(trimws(org))))
 }
 
 read_species_catalog <- function(data_dir = NULL, offline = FALSE) {
@@ -139,9 +139,9 @@ read_species_catalog <- function(data_dir = NULL, offline = FALSE) {
        call. = FALSE)
 }
 
-published_kegg_codes <- function(org) {
+published_kegg_codes <- function(org, data_dir = NULL) {
   if (!is.null(getOption("geneset.annotation_url"))) return(character())
-  catalog <- tryCatch(read_species_catalog(), error = function(e) NULL)
+  catalog <- tryCatch(read_species_catalog(data_dir), error = function(e) NULL)
   organisms <- unlist(catalog$databases$kegg$organisms)
   key <- species_search_terms(org)
   scientific <- tolower(organisms)
