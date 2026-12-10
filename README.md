@@ -57,7 +57,7 @@ print(members, row.names = FALSE)
 | Task | What you get |
 | --- | --- |
 | Find gene sets by database and organism | GO, KEGG, Reactome, WikiPathways, MSigDB, Enrichr, and protein, expression, and disease collections. [Gene-set catalog](https://reedliu.github.io/geneset/libraries.html) |
-| Match gene IDs before analysis | Compare how two collections represent the same gene and choose the one that fits your input. [Choose a collection](https://reedliu.github.io/geneset/libraries.html#choose-a-collection) |
+| Check gene IDs before analysis | See how many selected genes match the collection and how many tested genes contribute to the ORA background. [ID and background example](https://reedliu.github.io/geneset/enrichment.html#run-ora-on-the-downregulated-genes) |
 | Save an annotation release | Use `annotationVersions()` to find a release ID and pass it back to the same getter. [Annotation versions](https://reedliu.github.io/geneset/enrichment.html#annotationversions) |
 
 ## Workflows

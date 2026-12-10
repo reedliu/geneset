@@ -106,6 +106,16 @@ ora <- ora[order(ora$p.adjust), ]
 subset(ora, ID == pathway_id, c("Description", "Count", "BgRatio", "p.adjust"))
 ```
 
+Genekitr V2 prints this summary before testing.
+
+```text
+ORA | gene-set overlap 262/451 | background 7983 | IDs mapped 451/451
+```
+
+All 451 selected IDs mapped. WikiPathways includes 262 of them, and 7,983 tested
+genes make up the effective background. Use `genekitr::checkEnrichInput()` to
+inspect the coverage by gene and term.
+
 | Pathway | Selected members | Members in the annotated background | Adjusted P |
 | --- | ---: | ---: | ---: |
 | DNA replication | 23 | 41 / 7,983 | 7.78 × 10⁻²² |
