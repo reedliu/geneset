@@ -4,13 +4,40 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '24 16 * * 0'
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  check:
+    if: github.event_name != 'schedule'
+    name: R CMD check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+      - uses: r-lib/actions/check-r-package@v2
+
+  download:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    name: Public downloads and fixed releases
     runs-on: ubuntu-latest
+    env:
+      GENESET_TEST_LIVE: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: r-lib/actions/setup-r@v2
@@ -19,4 +46,4 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::testthat, any::pkgload
-      - run: Rscript -e 'testthat::test_local()'
+      - run: Rscript -e 'testthat::test_local(filter = "live-download", stop_on_failure = TRUE)'

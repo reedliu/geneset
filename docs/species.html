@@ -391,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Search by scientific name, common name or organism code. Try <code>human</code>, <code>hsapiens</code> or <code>Anolis carolinensis</code>.</p>
+<p>Search by scientific name, common name or organism code. Enter a full code to select that organism. Try <code>human</code>, <code>hsapiens</code> or <code>Anolis carolinensis</code>.</p>
 <style>
 .species-filters, .species-pagination { display: flex; gap: .75rem; align-items: end; flex-wrap: wrap; }
 .species-filters > label { flex: 1 1 12rem; }
@@ -450,6 +450,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(sets, <span class="st">"annotation"</span>)<span class="sc">$</span>id_type</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Mixed"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The catalog accepts <code>hsapiens</code> as an alias for human. A misspelled category such as <code>bpp</code> suggests <code>bp</code>.</p>
+<p>To reuse a published MSigDB collection, copy its category and version.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">findSets</span>(<span class="st">"human"</span>, <span class="st">"msigdb"</span>, <span class="at">category =</span> <span class="st">"H"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sets[, <span class="fu">c</span>(<span class="st">"category"</span>, <span class="st">"version"</span>)]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>geneset<span class="sc">::</span><span class="fu">getMsigdb</span>(<span class="st">"human"</span>, <span class="at">category =</span> <span class="st">"H"</span>, <span class="at">version =</span> <span class="st">"2026.2.Hs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>

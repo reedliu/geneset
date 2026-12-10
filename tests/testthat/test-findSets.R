@@ -3,9 +3,9 @@ test_that("species searches use scientific names, codes and common names", {
   dir.create(file.path(cache, "catalog"))
   kegg <- list(
     label = "KEGG",
-    organisms = list(hsa = "Homo sapiens", phu = "Pediculus humanus", aacr = "Arboribacterium acericorticis"),
+    organisms = list(hsa = "Homo sapiens", phu = "Pediculus humanus", hsaa = "Haloarcula salina", aacr = "Arboribacterium acericorticis"),
     collections = list(list(category = "ko", version = "2026-12-09-e1a6a810df70",
-                            codes = c("hsa", "phu", "aacr")))
+                            codes = c("hsa", "phu", "hsaa", "aacr")))
   )
   index <- list(date = "2026-12-10", aliases = list(human = "homo sapiens"), databases = list(kegg = kegg))
   jsonlite::write_json(index, file.path(cache, "catalog", "species.json"), auto_unbox = TRUE)
@@ -18,9 +18,10 @@ test_that("species searches use scientific names, codes and common names", {
   expect_identical(query("aacr")$code, query("Arboribacterium acericorticis")$code)
   expect_identical(attr(query("aacr"), "catalog_date"), "2026-12-10")
   expect_equal(nrow(query("absent organism")), 0)
+  expect_identical(query("HSA")$code, "hsa")
   expect_identical(query("hsa")$id_type, "Unknown")
   supported <- supportedSpecies(getKEGG, category = "ko", data_dir = cache, offline = TRUE)
-  expect_setequal(supported$code, c("hsa", "phu", "aacr"))
+  expect_setequal(supported$code, c("hsa", "phu", "hsaa", "aacr"))
   expect_identical(supported, supportedSpecies("getKEGG", "KO", cache, offline = TRUE))
   local_mocked_bindings(read_species_catalog = function(...) index)
   expect_identical(map_kegg_org("Arboribacterium acericorticis"), "aacr")

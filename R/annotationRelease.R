@@ -237,6 +237,10 @@ annotation_date <- function(index, field) {
   if (is.character(value) && length(value) == 1L) value else NA_character_
 }
 
+annotation_cache_note <- function(annotation) {
+  if (isTRUE(annotation$cache_fallback)) " | Using local cache" else ""
+}
+
 annotation_dates_message <- function(annotation) {
   fields <- c("official_date", "downloaded_date", "published_date")
   dates <- vapply(fields, function(field) annotation_date(annotation, field), "")
@@ -334,7 +338,11 @@ read_published_gene_sets <- function(source, paths, data_dir, method, pin, base_
     result <- tryCatch(read_annotation_release(cached, paths, base_url, cache_dir,
                                                method, download = FALSE),
                        error = function(e) NULL)
-    if (!is.null(result)) return(result)
+    if (!is.null(result)) {
+      attr(result, "annotation")$cached <- TRUE
+      if (!offline) attr(result, "annotation")$cache_fallback <- TRUE
+      return(result)
+    }
   }
   NULL
 }
@@ -361,7 +369,8 @@ read_gene_sets <- function(source, stem, data_dir, method,
   if (!is.null(result)) {
     annotation <- attr(result, "annotation")
     if (source != "kegg" && isTRUE(getOption("geneset.annotation_message", TRUE))) {
-      message("geneset ", source, " annotation ", annotation_release_id(annotation))
+      message("geneset ", source, " annotation ", annotation_release_id(annotation),
+              annotation_cache_note(annotation))
       annotation_dates_message(annotation)
       if (source == "hpo") {
         message("Uses Human Phenotype Ontology ", annotation$upstream$version,

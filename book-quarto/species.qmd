@@ -1,6 +1,6 @@
 # Find gene sets by species {#species-search .unnumbered}
 
-Search by scientific name, common name or organism code. Try `human`,
+Search by scientific name, common name or organism code. Enter a full code to select that organism. Try `human`,
 `hsapiens` or `Anolis carolinensis`.
 
 ```{=html}
@@ -71,3 +71,13 @@ attr(sets, "annotation")$id_type
 
 The catalog accepts `hsapiens` as an alias for human. A misspelled category
 such as `bpp` suggests `bp`.
+
+
+To reuse a published MSigDB collection, copy its category and version.
+
+```r
+sets <- geneset::findSets("human", "msigdb", category = "H")
+sets[, c("category", "version")]
+
+geneset::getMsigdb("human", category = "H", version = "2026.2.Hs")
+```

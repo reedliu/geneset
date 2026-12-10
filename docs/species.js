@@ -43,10 +43,12 @@ function filter() {
   matches = [];
   for (const [source, database] of Object.entries(catalog.databases)) {
     if (databaseFilter.value && databaseFilter.value !== source) continue;
-    const codes = new Set(Object.entries(database.organisms)
-      .filter(([code, name]) => !terms.length || terms.some(term =>
-        code.toLowerCase().includes(term) || name.toLowerCase().includes(term)))
-      .map(([code]) => code));
+    const organisms = Object.entries(database.organisms);
+    const exact = organisms.filter(([code]) => terms.includes(code.toLowerCase()));
+    const selected = exact.length ? exact : organisms.filter(([code, name]) =>
+      !terms.length || terms.some(term =>
+        code.toLowerCase().includes(term) || name.toLowerCase().includes(term)));
+    const codes = new Set(selected.map(([code]) => code));
     for (const collection of database.collections) {
       for (const code of collection.codes) {
         if (codes.has(code)) {

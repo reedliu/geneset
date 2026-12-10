@@ -21,9 +21,10 @@ test_that("Enrichr gets a named library and its versions from the OSS mirror", {
   versions <- annotationVersions("enrichrdb", library = "New Library", data_dir = cache,
                                  offline = TRUE)
   expect_identical(versions$id, "2026-12-03-0123456789ab")
-  expect_identical(latest, suppressMessages(
-    getEnrichrdb(library = "New Library", version = versions$id, data_dir = cache)
-  ))
+  expect_message(pinned <- getEnrichrdb(library = "New Library", version = versions$id,
+                                         data_dir = cache), "Using local cache")
+  expect_identical(pinned$geneset, latest$geneset)
+  expect_true(attr(pinned, "annotation")$cache_fallback)
 })
 
 test_that("MSigDB keeps official release pins when files come from OSS", {
@@ -126,7 +127,9 @@ test_that("Hallmark respects monthly mirrors, upstream pins and verified offline
   expect_identical(result$geneset$entrez_gene, "7157")
   expect_null(read_msigdb_hallmark("H", "Homo_sapiens", "2025.1.Hs", cache, NULL))
   current <- NULL
-  expect_identical(read_msigdb_hallmark("H", "Homo_sapiens", "2026.2.Hs", cache, NULL), result)
+  cached <- read_msigdb_hallmark("H", "Homo_sapiens", "2026.2.Hs", cache, NULL)
+  expect_identical(cached$geneset, result$geneset)
+  expect_true(attr(cached, "annotation")$cache_fallback)
 })
 
 test_that("pathway getters accept new species from the published inventory", {

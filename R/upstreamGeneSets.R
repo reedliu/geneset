@@ -30,7 +30,8 @@ upstream_annotation_message <- function(annotation) {
     }
     checked <- annotation$checked_date
     if (!is.null(checked)) release <- paste0(release, ", checked ", checked)
-    message("geneset ", annotation$source, " annotation ", release)
+    message("geneset ", annotation$source, " annotation ", release,
+            annotation_cache_note(annotation))
     annotation_dates_message(annotation)
   }
 }
@@ -158,6 +159,7 @@ read_msigdb_native <- function(category, org, version, data_dir, method, show_me
     result <- read_gene_sets("msigdb_archive", stem, data_dir, method, parts = "geneset",
                              version = version, versioned = TRUE, allow_legacy = FALSE)
     result$geneset_name <- NA
+    if (show_message) upstream_annotation_message(attr(result, "annotation"))
     return(result)
   }
 
@@ -221,7 +223,7 @@ read_msigdb_native <- function(category, org, version, data_dir, method, show_me
       known <- cached_msigdb_versions(data_dir)
       date <- if (is.null(known)) NA_character_ else known$date[match(id, known$id)]
       attr(result, "annotation") <- list(source = source, date = date, version = id,
-                                         cached = TRUE)
+                                         cached = TRUE, cache_fallback = TRUE)
       break
     }
   }
@@ -389,7 +391,11 @@ read_enrichr_mirror <- function(org, library, version, data_dir, method) {
   }
   if (is.null(result)) {
     records <- cached_enrichr(enrichr_cache_dir(org, library, data_dir), version, limit = 1L)
-    if (length(records)) result <- records[[1L]]
+    if (length(records)) {
+      result <- records[[1L]]
+      attr(result, "annotation")$cached <- TRUE
+      attr(result, "annotation")$cache_fallback <- TRUE
+    }
   }
   bundled <- geneset::enrichr_metadata
   if (is.null(result) && is.null(version) &&

@@ -47,7 +47,10 @@ test_that("GO uses a verified release and falls back as a complete set", {
   fst::write.fst(new_table, file.path(remote, paths[[1L]]))
   current$files[[1L]] <- annotation_sha256(file.path(remote, paths[[1L]]))
   current$files[[2L]] <- paste(rep("0", 64L), collapse = "")
-  expect_message(fallback <- getGO("human", "mf", data_dir = cache), "2026-12-01-0123456789ab")
+  expect_message(fallback <- getGO("human", "mf", data_dir = cache),
+                 "2026-12-01-0123456789ab .*Using local cache")
+  expect_true(attr(fallback, "annotation")$cached)
+  expect_true(attr(fallback, "annotation")$cache_fallback)
   expect_identical(fallback$geneset, table)
   expect_identical(fallback$geneset_name, names)
 

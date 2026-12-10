@@ -66,18 +66,25 @@ findSets <- function(org = NULL, source = NULL, data_dir = NULL,
     organisms <- unlist(db$organisms)
     codes <- names(organisms)
     if (length(keys)) {
-      keep <- lapply(keys, function(key) {
-        grepl(key, tolower(codes), fixed = TRUE) | grepl(key, tolower(organisms), fixed = TRUE)
-      })
-      codes <- codes[Reduce(`|`, keep)]
+      exact <- tolower(codes) %in% keys
+      if (any(exact)) {
+        codes <- codes[exact]
+      } else {
+        keep <- lapply(keys, function(key) {
+          grepl(key, tolower(codes), fixed = TRUE) | grepl(key, tolower(organisms), fixed = TRUE)
+        })
+        codes <- codes[Reduce(`|`, keep)]
+      }
     }
     lapply(db$collections, function(collection) {
       available <- intersect(codes, unlist(collection$codes, use.names = FALSE))
       if (!length(available)) return(NULL)
+      version <- collection$version
+      if (is.null(version)) version <- NA_character_
       id_type <- collection$id_type
       if (is.null(id_type)) id_type <- "Unknown"
       data.frame(source = source, organism = unname(organisms[available]), code = available,
-                 category = collection$category, version = collection$version, id_type = id_type)
+                 category = collection$category, version = version, id_type = id_type)
     })
   })
   result <- do.call(rbind, unlist(rows, recursive = FALSE))

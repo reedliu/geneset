@@ -10,6 +10,9 @@
   `findSets(show = "versions")`. Results retain annotation dates and versions when
   available. Verified local copies can be reused.
 - List applicable KEGG releases by category and organism.
+- Match exact organism codes first. The MSigDB catalog reports categories
+  and versions accepted by `getMsigdb()`.
+- Identify fallback to local files in annotation messages and metadata.
 - Use the current gene2pubmed mapping by default for human, mouse and rat MeSH.
 - Use `findSets()` to search by species, browse Enrichr libraries and
   find releases. The collection view combines categories with `compact = TRUE`.

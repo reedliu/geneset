@@ -296,7 +296,9 @@ Open the file with `readRDS("gse42872-wikipathways.rds")`. For your own experime
 
 ### Find a release {#annotationversions}
 
-Use `latest` to see the default release. Copy an `id` into the getter's `version` argument to reuse it. For Enrichr, also give the organism and library.
+Use the `latest` column to see the default release. If the published release
+cannot be read, the getter reports the local version it used.
+The returned `annotation` attribute records this with `cache_fallback = TRUE`. Copy an `id` into the getter's `version` argument to reuse it. For Enrichr, also give the organism and library.
 
 ```r
 versions <- findSets(source = "wikipathway", show = "versions")

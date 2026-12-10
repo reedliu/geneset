@@ -115,7 +115,7 @@ getKEGG <- function(org = 'hsa',
     official_date <- annotation_date(annotation, "official_date")
     message("geneset KEGG ", category, " for ", org,
             " (", if (is.na(official_date)) "date unknown" else official_date, ")",
-            " | Version ", release)
+            " | Version ", release, annotation_cache_note(annotation))
   }
 
   invisible(res)
