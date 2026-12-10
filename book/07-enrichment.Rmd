@@ -24,10 +24,11 @@ Use the same organism and gene ID type in the experiment and the gene sets.
 <details>
 <summary>Install packages for this example</summary>
 
-Install geneset and remotes from Chapter 1. The examples were run with genekitr 1.3.0.9047 and fgsea 1.38.0. [Chapter 1 installation](#get-started)
+Install geneset and remotes from Chapter 1. The melanoma example uses Genekitr
+1.3.0.9024 at the commit below and fgsea 1.38.0. [Chapter 1 installation](#get-started)
 
 ```{r install, purl=FALSE}
-remotes::install_github("reedliu/genekitr@3946eb8")
+remotes::install_github("reedliu/genekitr@e647d5a")
 ```
 
 </details>
@@ -186,7 +187,10 @@ subset(
 
 | Pathway | NES | Adjusted P |
 | --- | ---: | ---: |
-| DNA replication | −2.74 | 1.12 × 10⁻⁸ |
+| DNA replication | −2.75 | 1.00 × 10⁻⁸ |
+
+After ID mapping, GSEA uses 18,035 of the 18,039 ranked genes. Of those, 7,982
+occur in the WikiPathways collection.
 
 The normalized enrichment score (NES) is negative. DNA replication genes tend to fall toward the downregulated end. Find the leading-edge genes in `core_enriched_geneID`.
 
@@ -233,7 +237,7 @@ gsea_plot
 
 ## Interpret and save the results {#save-and-reuse-the-analysis}
 
-Yes. DNA replication genes were over-represented among the selected downregulated genes. They also clustered toward the negative end of the full ranking (NES −2.74). Both analyses point to lower expression of DNA replication genes in these cells after 24 hours of treatment.
+Yes. DNA replication genes were over-represented among the selected downregulated genes. They also clustered toward the negative end of the full ranking (NES −2.75). Both analyses point to lower expression of DNA replication genes in these cells after 24 hours of treatment.
 
 <details>
 <summary>Trace CDK2 in both results</summary>
@@ -307,6 +311,14 @@ head(versions[c("id", "date", "latest")], 3)
 2 2026-12-01-90b0a146baaf 2026-12-01  FALSE
 ```
 
+For KEGG, give the organism and category to find releases that contain both
+the membership and the names for your collection.
+
+```r
+versions <- annotationVersions("kegg", org = "hsa", category = "enzyme")
+getKEGG("hsa", category = "enzyme", version = versions$id[1])
+```
+
 ### compareGeneSets() {#comparegenesets}
 
 Compare two memberships with the same term and gene identifier system. The summary counts retained, added and removed members for each term. The member table records their individual status.
@@ -334,6 +346,12 @@ changes$members
 > How do I run enrichment with gene sets from my lab?
 
 Put the files in one folder. For Excel or tab-separated text, use columns `id` and `gene`, with one gene per row. The optional `name` column gives the display label. GMT files use one set per line. Keep the same gene ID type in your files, input and background.
+
+Install `readxl` once to use the Excel file in this example.
+
+```r
+install.packages("readxl")
+```
 
 ```r
 custom <- geneset::makeGeneSet("my-gene-sets", org = "human", id_type = "NCBI Gene")

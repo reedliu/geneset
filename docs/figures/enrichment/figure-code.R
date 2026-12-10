@@ -117,6 +117,7 @@ save_figure(ora_plot, "ora-pathways", 105)
 #--- GSEA ---#
 curve <- read.csv(file.path(in_dir, "gsea-curve.csv"))
 ranks <- read.csv(file.path(in_dir, "gsea-ranks.csv"), colClasses = c(gene = "character"))
+gsea_result <- read.csv(file.path(in_dir, "gsea-summary.csv"))
 members <- ranks[ranks$member, , drop = FALSE]
 cdk2 <- members[members$gene == "1017", , drop = FALSE]
 
@@ -175,7 +176,7 @@ gsea_plot <- ggplot() +
   txt(x = min_rank - 0.05 * R, y = y_minlab, hjust = 1, vjust = 0.5, lineheight = 0.95,
       label = sprintf("Minimum ES %.3f at rank %s", min_es, fmt_int(min_rank))) +
   txt(x = x0, y = y_stats, hjust = 0, vjust = 0.5, lineheight = 1.1, size_pt = 8.5,
-      label = "NES = -2.74   |   Adjusted P = 1.12e-8") +
+      label = sprintf("NES = %.2f   |   Adjusted P = %.2e", gsea_result$NES, gsea_result$p.adjust)) +
   txt(x = x0, y = s_hi + 0.045 * u, hjust = 0, vjust = 0.5,
       label = sprintf("Member genes (n = %d)", nrow(members))) +
   txt(x = x0, y = y_dtxt, hjust = 0, vjust = 0.5, label = "Higher in treated cells") +

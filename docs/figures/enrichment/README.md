@@ -8,7 +8,7 @@ The eight pathways with the smallest Benjamini–Hochberg-adjusted P values are 
 
 ## Figure 2. DNA replication in the ranked expression profile
 
-Genes were ordered by the signed t statistic. The plotted GSEA input contains 18,037 ranked genes, including 41 WP466 members marked by ticks. The circle marks the minimum running score (−0.853 at rank 16,389) and the triangle marks CDK2 (rank 17,919). The normalized enrichment score was −2.74 and the Benjamini–Hochberg-adjusted P value was 1.12 × 10⁻⁸ (fgsea 1.38.0, weight exponent 1, seed 42). The plotting coordinates and ranked membership table are provided in `gsea-curve.csv` and `gsea-ranks.csv`.
+Genes were ordered by the signed t statistic. The plotted GSEA input contains 18,035 ranked genes, including 41 WP466 members marked by ticks. The circle marks the minimum running score (−0.853 at rank 16,387) and the triangle marks CDK2 (rank 17,917). The normalized enrichment score was −2.75 and the Benjamini–Hochberg-adjusted P value was 1.00 × 10⁻⁸ (fgsea 1.38.0, weight exponent 1, seed 42). The plotting coordinates, ranked membership and pathway statistics are in `gsea-curve.csv`, `gsea-ranks.csv` and `gsea-summary.csv`.
 
 ## Reproduce the figures
 

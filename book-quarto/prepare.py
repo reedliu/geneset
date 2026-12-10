@@ -93,8 +93,9 @@ def analysis_figures(body):
             "gsea-dna-replication",
             "Running enrichment score for DNA replication. The minimum and CDK2 are marked.",
             "Ticks mark the 41 DNA replication genes in the ranking. The dot marks the minimum "
-            "running score and the triangle marks CDK2. The normalized enrichment score is −2.74.",
-            {"Ranked genes": "gsea-ranks.csv", "Curve data": "gsea-curve.csv"},
+            "running score and the triangle marks CDK2. The normalized enrichment score is −2.75.",
+            {"Ranked genes": "gsea-ranks.csv", "Curve data": "gsea-curve.csv",
+             "GSEA result": "gsea-summary.csv"},
         ),
     ]
     for number, (old_alt, name, alt, caption, data_files) in enumerate(figures, 1):
