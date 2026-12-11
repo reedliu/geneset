@@ -50,21 +50,17 @@ geneset::findSets("human", source = c("go", "kegg"))
 head(geneset::findSets(source = "go", compact = TRUE))
 ```
 
-Filter by category, or use `show` to look up versions and library names.
+Use `show = "libraries"` to look up Enrichr libraries. Pass a library name to `getEnrichrdb()`.
 
 ```r
-geneset::findSets("human", source = "kegg", show = "versions", category = "ko")
 geneset::findSets("human", show = "libraries", search = "ChEA")
 ```
-
-Use the release `id` as `version` in a getter. For Enrichr, pass a library name
-to `getEnrichrdb()`.
 
 Check the gene ID type before enrichment. Human GO uses gene symbols.
 The Anolis GO release includes several kinds of identifiers.
 
 ```r
-sets <- geneset::getGO("Anolis carolinensis", version = "2026-12-01-020e672d9b2c")
+sets <- geneset::getGO("Anolis carolinensis")
 attr(sets, "annotation")$id_type
 #> [1] "Mixed"
 ```
@@ -76,11 +72,10 @@ catalog and the getters. For example, use `"mouse"`, `"house mouse"` or
 such as `bpp` suggests `bp`.
 
 
-To reuse a published MSigDB collection, copy its category and version.
+To open the latest human MSigDB Hallmark collection, use its category.
 
 ```r
-sets <- geneset::findSets("human", "msigdb", category = "H")
-sets[, c("category", "version")]
-
-geneset::getMsigdb("human", category = "H", version = "2026.2.Hs")
+geneset::getMsigdb("human", category = "H")
 ```
+
+To reuse the same collection later, save the release ID. [Annotation versions](enrichment.qmd#versions)

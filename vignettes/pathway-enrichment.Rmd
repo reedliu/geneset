@@ -25,9 +25,9 @@ vemurafenib treatment in human A375 melanoma cells carrying **BRAF V600E**.
 The original experiment used three paired replicates. The walkthrough starts
 from the supplied statistics. [GEO GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872) · [Study](https://doi.org/10.1158/2159-8290.CD-13-0440)
 
-Run the code blocks in order in the same R session. The tables and figures
-show what to expect from the pinned WikiPathways release. The tutorial can
-be read offline. The first run needs access to the data and package servers.
+Run the code blocks in order in the same R session. The first run needs
+access to the data and package servers. The tables and figures use the
+WikiPathways release recorded in the last section.
 
 | Analysis | What you give it | What you read |
 | --- | --- | --- |
@@ -74,25 +74,18 @@ before ranking.
 
 WikiPathways groups genes into curated pathways. Its human collection uses
 NCBI Gene IDs (Entrez IDs), so it can be matched directly to the
-`entrezid` column. `getWiki()` downloads the chosen release on demand and
+`entrezid` column. `getWiki()` downloads the latest published release by default and
 caches it on your machine. [WikiPathways](https://www.wikipathways.org/)
 
 ```{r gene-sets}
-snapshot <- "2026-12-01-806461a1b52c"
-pathways <- geneset::getWiki(org = "human", version = snapshot)
+pathways <- geneset::getWiki("human")
 head(pathways$geneset)
 head(pathways$geneset_name)
-annotation <- attr(pathways, "annotation")
-annotation
 ```
 
 The first column of `geneset` identifies each pathway. The second holds one
 gene per row. `geneset_name` supplies the names shown in the enrichment
-results. The annotation metadata records the source, snapshot date and
-content version. The version message for this run is
-`geneset wikipathway annotation 2026-12-01-806461a1b52c`.
-For a new project, use `version = "latest"` and record the version that
-the getter returns.
+results. The getter reports the release it loaded.
 
 ## 3. Define the foreground and check the background
 
@@ -276,16 +269,13 @@ concentration toward the right corresponds to the negative enrichment
 score. The running score in the figure has its own scale. Use the NES in
 the table to report normalized enrichment.
 
-## 6. Save and reuse the analysis
+## 6. Save the analysis
 
-Use the version from the object you analyzed. `findSets(show = "versions")` lists
-published releases for the collection. Passing a release ID to `getWiki()`
-reuses that annotation in a later analysis.
+Save the input gene sets, their release ID and the results together.
 
 ```{r save}
+annotation <- attr(pathways, "annotation")
 release_id <- paste(annotation$date, annotation$version, sep = "-")
-geneset::findSets(source = "wikipathway", show = "versions")
-same_pathways <- geneset::getWiki("human", version = release_id)
 
 saveRDS(
   list(
@@ -314,3 +304,16 @@ your analysis and retain the annotation release that you used.
 For examples of the preceding differential expression workflow, see the
 DESeq2 vignette. For additional enrichment visualizations and leading-edge
 analysis, see the fgsea tutorial and enrichplot documentation. [DESeq2 vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html) · [fgsea tutorial](https://bioconductor.org/packages/release/bioc/vignettes/fgsea/inst/doc/fgsea-tutorial.html) · [enrichplot documentation](https://bioconductor.org/packages/release/bioc/html/enrichplot.html)
+
+## 7. Reuse an annotation release
+
+Use `version` to reopen the release you recorded. List available releases
+with `findSets()`.
+
+```{r reuse}
+geneset::findSets(source = "wikipathway", show = "versions")
+same_pathways <- geneset::getWiki("human", version = release_id)
+```
+
+To reproduce the example tables and figures, use
+`getWiki("human", version = "2026-12-01-806461a1b52c")` in step 2.

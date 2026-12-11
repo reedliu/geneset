@@ -473,9 +473,9 @@ document.querySelectorAll(".coverage-toggle").forEach(button => {
 </section>
 <section id="choose-a-collection" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="choose-a-collection"><span class="header-section-number">2.2</span> Choose a collection for your data</h2>
-<p>For DNA replication in human melanoma cells, you can start with a curated pathway or a GO biological process. Check the member IDs before choosing.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>wiki <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> <span class="st">"2026-12-01-806461a1b52c"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>go <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="st">"human"</span>, <span class="at">ont =</span> <span class="st">"bp"</span>, <span class="at">version =</span> <span class="st">"2026-12-01-020e672d9b2c"</span>)</span>
+<p>For DNA replication in human melanoma cells, start with a curated pathway or a GO biological process. Both calls load the latest published collection. Check the member IDs before choosing.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>wiki <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getWiki</span>(<span class="st">"human"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>go <span class="ot">&lt;-</span> geneset<span class="sc">::</span><span class="fu">getGO</span>(<span class="st">"human"</span>, <span class="at">ont =</span> <span class="st">"bp"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(wiki<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"WP466"</span> <span class="sc">&amp;</span> gene <span class="sc">==</span> <span class="st">"1017"</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(go<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"GO:0006260"</span> <span class="sc">&amp;</span> gene <span class="sc">==</span> <span class="st">"CDK2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -547,14 +547,13 @@ GO ontologies
 <section id="getkegg" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="getkegg"><span class="header-section-number">2.3.2</span> <code>getKEGG()</code></h3>
 <p>Load KEGG sets by organism code. Here, <code>hsa</code> selects human, and the members are NCBI Gene IDs.</p>
-<p>Both methods report the category, organism, official date and version. Pass the published version to <code>version</code> to reuse that release.</p>
+<p>Both methods report the category, organism, official date and version.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">Published release</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Official API</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getKEGG</span>(<span class="st">"hsa"</span>, <span class="at">category =</span> <span class="st">"pathway"</span>,</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">version =</span> <span class="st">"2026-12-09-e1a6a810df70"</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sets<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getKEGG</span>(<span class="st">"hsa"</span>, <span class="at">category =</span> <span class="st">"pathway"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sets<span class="sc">$</span>geneset, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Example output</strong></p>
 <pre class="text"><code>geneset KEGG pathway for hsa (2026-12-04) | Version 2026-12-09-e1a6a810df70
         id  gene
@@ -634,7 +633,7 @@ KEGG categories and data access
 <section id="getwiki" class="level3" data-number="2.3.4">
 <h3 data-number="2.3.4" class="anchored" data-anchor-id="getwiki"><span class="header-section-number">2.3.4</span> <code>getWiki()</code></h3>
 <p>Load human WikiPathways and view the DNA replication set from Chapter 1.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> <span class="st">"2026-12-01-806461a1b52c"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">head</span>(<span class="fu">subset</span>(sets<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"WP466"</span>), <span class="dv">3</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Example output</strong></p>
 <pre class="text"><code>    id  gene
@@ -826,7 +825,7 @@ Find an Enrichr library
 </blockquote>
 <p>Complex Portal groups UniProt accessions by curated protein complex. Each set has a stable complex ID and an evidence code. Use the same UniProt accessions in your proteomics results. <a href="https://www.ebi.ac.uk/complexportal/">Complex Portal</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">findSets</span>(<span class="st">"human"</span>, <span class="at">source =</span> <span class="st">"complexportal"</span>)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getComplexPortal</span>(<span class="st">"human"</span>, <span class="at">version =</span> <span class="st">"2026-12-05-9a9e8410379f"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getComplexPortal</span>(<span class="st">"human"</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>members <span class="ot">&lt;-</span> <span class="fu">subset</span>(sets<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"CPX-4526"</span>)<span class="sc">$</span>gene</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>measured <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P25205"</span>, <span class="st">"Q9Y248"</span>)</span>

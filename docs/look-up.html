@@ -368,7 +368,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#get-started" id="toc-get-started" class="nav-link active" data-scroll-target="#get-started"><span class="header-section-number">1.1</span> Get started</a>
   <ul class="collapse">
   <li><a href="#retrieve-a-set" id="toc-retrieve-a-set" class="nav-link" data-scroll-target="#retrieve-a-set"><span class="header-section-number">1.1.1</span> Look up one pathway</a></li>
-  <li><a href="#reuse-the-same-annotation" id="toc-reuse-the-same-annotation" class="nav-link" data-scroll-target="#reuse-the-same-annotation"><span class="header-section-number">1.1.2</span> Reuse the same annotation</a></li>
   </ul></li>
   <li><a href="#find-a-function" id="toc-find-a-function" class="nav-link" data-scroll-target="#find-a-function"><span class="header-section-number">1.2</span> Common tasks</a></li>
   </ul>
@@ -399,9 +398,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><span id="welcome"></span></p>
 <blockquote class="blockquote">
-<p>Which genes belong to the human DNA replication pathway, and how can I retrieve the same set later?</p>
+<p>Which genes belong to the human DNA replication pathway?</p>
 </blockquote>
-<p>You need the pathway’s name, its member genes and the data release. This example uses WikiPathways.</p>
+<p>Start with WikiPathways and look up the members of a human pathway.</p>
 <p><a href="./libraries.html#libraries" class="btn btn-primary">Browse the gene-set catalog</a></p>
 <section id="get-started" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="get-started"><span class="header-section-number">1.1</span> Get started</h2>
@@ -413,12 +412,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"reedliu/geneset"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="retrieve-a-set" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="retrieve-a-set"><span class="header-section-number">1.1.1</span> Look up one pathway</h3>
-<p>Download the human collection. Look up DNA replication by its pathway ID, <code>WP466</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>release <span class="ot">&lt;-</span> <span class="st">"2026-12-01-806461a1b52c"</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> release)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(sets<span class="sc">$</span>geneset_name, id <span class="sc">==</span> <span class="st">"WP466"</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">subset</span>(sets<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"WP466"</span>), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Download the latest published human collection. Look up DNA replication by its pathway ID, <code>WP466</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(sets<span class="sc">$</span>geneset_name, id <span class="sc">==</span> <span class="st">"WP466"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">subset</span>(sets<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"WP466"</span>), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -443,23 +441,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>The pathway ID joins the two tables. The member IDs are what you match to your experiment.</p>
 </section>
-<section id="reuse-the-same-annotation" class="level3" data-number="1.1.2">
-<h3 data-number="1.1.2" class="anchored" data-anchor-id="reuse-the-same-annotation"><span class="header-section-number">1.1.2</span> Reuse the same annotation</h3>
-<p>Read the release from the returned object. Save that ID with your results and pass it back to <code>getWiki()</code> when you need the same sets.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">attr</span>(sets, <span class="st">"annotation"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>release <span class="ot">&lt;-</span> <span class="fu">paste</span>(info<span class="sc">$</span>date, info<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">"-"</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>same_sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> release)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For this example, <code>release</code> is <code>2026-12-01-806461a1b52c</code>.</p>
-</section>
 </section>
 <section id="find-a-function" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="find-a-function"><span class="header-section-number">1.2</span> Common tasks</h2>
-<p>Now you have the pathway and a way to retrieve it again. Use Chapter 2 to check whether a collection matches your species and gene IDs, or follow <code>WP466</code> through a real analysis in Chapter 3.</p>
+<p>Use Chapter 2 to check whether a collection matches your species and gene IDs, or follow <code>WP466</code> through a real analysis in Chapter 3.</p>
 <ul>
 <li><a href="./libraries.html#choose-a-collection">Check which collection fits your gene IDs</a></li>
 <li><a href="./enrichment.html#enrichment">Follow the analysis</a></li>
 <li><a href="./enrichment.html#custom-go">Open a GO bundle for your own species</a></li>
 </ul>
+<p><span id="reuse-the-same-annotation"></span></p>
+<p><a href="./enrichment.html#versions">Reuse the same annotation in a later analysis</a></p>
 
 
 </section>

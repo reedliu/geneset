@@ -11,7 +11,7 @@ Find gene sets for your species, inspect their members, and reuse the same annot
 
 ## What happened to DNA replication after treatment?
 
-After 24 hours of vemurafenib treatment, DNA replication genes in human melanoma cells clustered toward the downregulated end of the expression ranking (GSEA NES −2.75). With geneset you can open the exact WikiPathways set used in that analysis and see which genes belong to it. [GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872)
+After 24 hours of vemurafenib treatment, DNA replication genes in human melanoma cells clustered toward the downregulated end of the expression ranking (GSEA NES −2.75). Use geneset to look up the WikiPathways set and inspect its members. [GSE42872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42872)
 
 <p>
   <a href="https://reedliu.github.io/geneset/enrichment.html#inspect-the-dna-replication-enrichment-curve">
@@ -36,7 +36,7 @@ remotes::install_github("reedliu/geneset")
 </details>
 
 ```r
-sets <- geneset::getWiki("human", version = "2026-12-01-806461a1b52c")
+sets <- geneset::getWiki("human")
 members <- head(subset(sets$geneset, id == "WP466"), 3)
 print(members, row.names = FALSE)
 ```
@@ -48,7 +48,7 @@ print(members, row.names = FALSE)
  WP466 10926
 ```
 
-`WP466` is DNA replication. The `gene` column gives NCBI Gene IDs, and `sets$geneset_name` contains the pathway labels. The walkthrough shows how to check gene ID overlap and run ORA and GSEA with genekitr. [Reproduce the analysis](https://reedliu.github.io/geneset/enrichment.html)
+This call loads the latest published collection. `WP466` is DNA replication. The `gene` column gives NCBI Gene IDs, and `sets$geneset_name` contains the pathway labels. The walkthrough shows how to check gene ID overlap and run ORA and GSEA with genekitr. [Reproduce the analysis](https://reedliu.github.io/geneset/enrichment.html)
 
 ## Find the right function
 
@@ -61,14 +61,17 @@ print(members, row.names = FALSE)
 | Which genes are expressed in a tissue? | [`getBgee()`](https://reedliu.github.io/geneset/libraries.html#getbgee), [`getHPA()`](https://reedliu.github.io/geneset/libraries.html#gethpa) |
 | Which genes are associated with a disease or phenotype? | [`getDO()`](https://reedliu.github.io/geneset/libraries.html#getdo), [`getDisGeNET()`](https://reedliu.github.io/geneset/libraries.html#getdisgenet), [`getNCG()`](https://reedliu.github.io/geneset/libraries.html#getncg), [`getCOVID19()`](https://reedliu.github.io/geneset/libraries.html#getcovid19), [`getHPO()`](https://reedliu.github.io/geneset/libraries.html#gethpo), [`getOrphadata()`](https://reedliu.github.io/geneset/libraries.html#getorphadata) |
 
-### Use your own sets or revisit a result
+### Use your own sets
 
 - **Start with a file from your lab.** Import GMT, Excel, text or an R table with [`readSets()`](https://reedliu.github.io/geneset/enrichment.html#makegeneset).
 - **Build GO sets for a species you work on.** Use a gene-to-GO table or output from eggNOG-mapper or InterProScan. Follow the published *Lingula anatina* example through to enrichment with [`buildGOSets()`](https://reedliu.github.io/geneset/enrichment.html#custom-go).
-- **See what changed between annotation releases.** Find a release ID with [`findSets()`](https://reedliu.github.io/geneset/enrichment.html#annotationversions) and compare which genes were retained, added or removed with [`compareGeneSets()`](https://reedliu.github.io/geneset/enrichment.html#comparegenesets).
 
 ## Support and citation
 
 For a bug report, include a short example and the output of `sessionInfo()`. [Report an issue](https://github.com/reedliu/geneset/issues) · [Changelog](NEWS.md) · [License](https://github.com/reedliu/geneset/blob/master/LICENSE.md)
 
 Liu, Y. *geneset: Get Gene Sets for Gene Enrichment Analysis*. [CRAN package record](https://cran.r-project.org/package=geneset)
+
+## Reuse an annotation release
+
+To reproduce an analysis, record the release reported by the getter and pass it back as `version`. See how to find a release ID and compare membership with `compareGeneSets()`. [Annotation versions](https://reedliu.github.io/geneset/enrichment.html#versions)

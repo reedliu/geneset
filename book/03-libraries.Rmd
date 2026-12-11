@@ -78,11 +78,11 @@ document.querySelectorAll(".coverage-toggle").forEach(button => {
 
 ## Choose a collection for your data {#choose-a-collection}
 
-For DNA replication in human melanoma cells, you can start with a curated pathway or a GO biological process. Check the member IDs before choosing.
+For DNA replication in human melanoma cells, start with a curated pathway or a GO biological process. Both calls load the latest published collection. Check the member IDs before choosing.
 
 ```r
-wiki <- geneset::getWiki("human", version = "2026-12-01-806461a1b52c")
-go <- geneset::getGO("human", ont = "bp", version = "2026-12-01-020e672d9b2c")
+wiki <- geneset::getWiki("human")
+go <- geneset::getGO("human", ont = "bp")
 
 subset(wiki$geneset, id == "WP466" & gene == "1017")
 subset(go$geneset, id == "GO:0006260" & gene == "CDK2")
@@ -132,11 +132,10 @@ For a local bundle use `annotation_dir`. [Open a GO bundle for your species](#cu
 
 Load KEGG sets by organism code. Here, `hsa` selects human, and the members are NCBI Gene IDs.
 
-Both methods report the category, organism, official date and version. Pass the published version to `version` to reuse that release.
+Both methods report the category, organism, official date and version.
 
 ```r
-sets <- getKEGG("hsa", category = "pathway",
-                version = "2026-12-09-e1a6a810df70")
+sets <- getKEGG("hsa", category = "pathway")
 head(sets$geneset, 3)
 ```
 
@@ -205,7 +204,7 @@ head(sets$geneset, 3)
 Load human WikiPathways and view the DNA replication set from Chapter 1.
 
 ```r
-sets <- getWiki("human", version = "2026-12-01-806461a1b52c")
+sets <- getWiki("human")
 print(head(subset(sets$geneset, id == "WP466"), 3), row.names = FALSE)
 ```
 
@@ -423,7 +422,7 @@ Complex Portal groups UniProt accessions by curated protein complex. Each set ha
 
 ```r
 findSets("human", source = "complexportal")
-sets <- getComplexPortal("human", version = "2026-12-05-9a9e8410379f")
+sets <- getComplexPortal("human")
 members <- subset(sets$geneset, id == "CPX-4526")$gene
 
 measured <- c("P25205", "Q9Y248")

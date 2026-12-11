@@ -53,17 +53,15 @@ CDK2 is one of the DNA replication genes. Its negative fold change indicates low
 
 ### Load human WikiPathways {#retrieve-human-wikipathways}
 
-Load the pinned human collection. Check that `WP466` is DNA replication before running enrichment.
+Load the latest published human collection. Check that `WP466` is DNA replication before running enrichment.
 
 ```{r gene-sets}
-snapshot <- "2026-12-01-806461a1b52c"
-pathways <- geneset::getWiki("human", version = snapshot)
+pathways <- geneset::getWiki("human")
 pathway_id <- "WP466"
 subset(pathways$geneset_name, id == pathway_id)
-annotation <- attr(pathways, "annotation")
 ```
 
-`WP466` is **DNA replication**. The getter prints the release ID when it loads the collection.
+`WP466` is **DNA replication**. The getter prints the release ID when it loads the collection. The figures and example results use the release recorded in the last section. [Annotation versions](#versions)
 
 ### Select genes and check their IDs {#define-the-foreground-and-check-the-background}
 
@@ -259,12 +257,11 @@ Both values are `TRUE`. CDK2 passed the ORA selection and was among the genes th
 
 </details>
 
-Save the gene sets, release ID and results together. Use the release ID to download the same sets in a later session.
+Save the gene sets, release ID and results together.
 
 ```{r save}
+annotation <- attr(pathways, "annotation")
 release_id <- paste(annotation$date, annotation$version, sep = "-")
-geneset::findSets(source = "wikipathway", show = "versions")
-same_pathways <- geneset::getWiki("human", version = release_id)
 
 saveRDS(
   list(
@@ -293,57 +290,6 @@ Open the file with `readRDS("gse42872-wikipathways.rds")`. For your own experime
 - [clusterProfiler book on reading enrichment results](https://yulab-smu.top/biomedical-knowledge-mining-book/interpretation-reading.html)
 
 </details>
-
-## Annotation versions {#versions}
-
-### Find a release {#annotationversions}
-
-Use the `latest` column to see the default release. If the published release
-cannot be read, the getter reports the local version it used.
-The returned `annotation` attribute records this with `cache_fallback = TRUE`. Copy an `id` into the getter's `version` argument to reuse it. For Enrichr, also give the organism and library.
-
-```r
-versions <- findSets(source = "wikipathway", show = "versions")
-head(versions[c("id", "date", "latest")], 3)
-```
-
-**Example output**
-
-```text
-                       id       date latest
-1 2026-12-01-806461a1b52c 2026-12-01   TRUE
-2 2026-12-01-90b0a146baaf 2026-12-01  FALSE
-```
-
-For KEGG, give the organism and category to find releases that contain both
-the membership and the names for your collection.
-
-```r
-versions <- findSets("hsa", source = "kegg", show = "versions", category = "enzyme")
-getKEGG("hsa", category = "enzyme", version = versions$id[1])
-```
-
-### compareGeneSets() {#comparegenesets}
-
-Compare two memberships with the same term and gene identifier system. The summary counts retained, added and removed members for each term. The member table records their individual status.
-
-```r
-previous <- data.frame(id = "IFN", gene = c("ISG15", "OAS1"))
-current <- data.frame(id = "IFN", gene = c("ISG15", "MX1"))
-changes <- compareGeneSets(previous, current, genes = "MX1")
-changes$summary
-changes$members
-```
-
-**Example output**
-
-```text
-   id shared added removed added_hits removed_hits
-1 IFN      1     1       1          1            0
-   id gene  change   hit
-1 IFN  MX1   added  TRUE
-2 IFN OAS1 removed FALSE
-```
 
 ## Import your own gene sets {#makegeneset}
 
@@ -415,7 +361,7 @@ gzip -d "$eggnog_db/eggnog.db.gz" "$eggnog_db/eggnog_proteins.dmnd.gz"
 tar -xzf "$eggnog_db/eggnog.taxa.tar.gz" -C "$eggnog_db"
 ```
 
-**Annotate the FASTA.** The first check prints the header containing `query` and `GOs`. The second prints a record with a GO assignment. Use the `.emapper.annotations` file in 3.7.2.
+**Annotate the FASTA.** The first check prints the header containing `query` and `GOs`. The second prints a record with a GO assignment. Use the `.emapper.annotations` file to [build the GO collection](#open-custom-go-bundle).
 
 ```bash
 mkdir -p runs/eggnog
@@ -448,7 +394,7 @@ scan="$PWD/tools/interproscan-$interpro_version/interproscan.sh"
 bash "$scan" --version
 ```
 
-**Annotate the FASTA.** `--goterms` adds GO assignments to column 14 of the TSV. The command below uses local matching with `--disable-precalc`. A 100-protein run lets you check the installation before submitting the complete reference. The output for 3.7.2 is `runs/interproscan/lingula.tsv`. [InterProScan command options](https://interproscan-docs.readthedocs.io/en/v5/HowToRun.html)
+**Annotate the FASTA.** `--goterms` adds GO assignments to column 14 of the TSV. The command below uses local matching with `--disable-precalc`. A 100-protein run lets you check the installation before submitting the complete reference. Use `runs/interproscan/lingula.tsv` to [build the GO collection](#open-custom-go-bundle). [InterProScan command options](https://interproscan-docs.readthedocs.io/en/v5/HowToRun.html)
 
 ```bash
 mkdir -p runs/interproscan
@@ -467,7 +413,7 @@ awk -F '\t' '$14 ~ /GO:/ {print $1, $14; exit}' runs/interproscan/lingula.tsv
 <details id="prepare-custom-go-bundle">
 <summary>Reproduce the Lingula results from the published source files</summary>
 
-**Install the R packages.** Use the GitHub versions of geneset and genekitr. The tutorial table was prepared with limma 3.68.5 under Bioconductor 3.23. The GO results quoted in 3.7.2 use GO.db 3.23.1. Record your package versions when comparing outputs.
+**Install the R packages.** Use the GitHub versions of geneset and genekitr. The tutorial table was prepared with limma 3.68.5 under Bioconductor 3.23. The example GO results use GO.db 3.23.1. Record your package versions when comparing outputs.
 
 ```r
 install.packages(c("BiocManager", "remotes"))
@@ -522,7 +468,7 @@ curl -fL --retry 3 -o interpro2go-109.0 \
 
 </details>
 
-Continue to 3.7.2 when your working directory has `lingula-de.csv` and an annotation file. To reproduce the main example, use `lan_v3.0.eggnog.emapper.annotations`. The alternatives are `runs/eggnog/lingula.emapper.annotations`, `runs/interproscan/lingula.tsv`, or `lingula-interpro-go.tsv`. If you already have your own gene-to-GO TSV, its required column names are `gene_id` and `go_id`.
+[Build the GO collection](#open-custom-go-bundle) when your working directory has `lingula-de.csv` and an annotation file. To reproduce the main example, use `lan_v3.0.eggnog.emapper.annotations`. The alternatives are `runs/eggnog/lingula.emapper.annotations`, `runs/interproscan/lingula.tsv`, or `lingula-interpro-go.tsv`. If you already have your own gene-to-GO TSV, its required column names are `gene_id` and `go_id`.
 
 ### Make and save the GO collection {#open-custom-go-bundle}
 
@@ -600,8 +546,7 @@ The ZIP is specific to *Lingula anatina* v3.0. It also resolves some old GO alia
 
 ```r
 unzip("lingula-go-v3.zip")
-go_zip <- geneset::getGO(ont = "bp", annotation_dir = "lingula-go",
-                         version = "2026-12-07-12772f9af2c5")
+go_zip <- geneset::getGO(ont = "bp", annotation_dir = "lingula-go")
 ```
 
 </details>
@@ -653,3 +598,75 @@ all.equal(gsea$gsea_df, gsea_db$gsea_df)
 We recovered all 168,540 direct BP pairs and obtained the same 168 ORA rows and 267 GSEA rows. The ORA output retains a separate annotation checksum for each route.
 
 </details>
+
+## Annotation versions {#versions}
+
+For a new analysis, the getter uses the latest published release by default. Use
+`version` when you need to reopen a specific release for reproducibility.
+
+### Reuse the release from an analysis {#pin-a-release}
+
+Read the metadata from the gene sets you used. Save the release ID with your
+results and pass it back to the getter in a later session.
+
+```r
+annotation <- attr(pathways, "annotation")
+release_id <- paste(annotation$date, annotation$version, sep = "-")
+same_pathways <- geneset::getWiki("human", version = release_id)
+```
+
+To reproduce the tables and figures shown here, use the archived WikiPathways
+release below in the loading step, then rerun the analysis.
+
+```r
+pathways <- geneset::getWiki("human", version = "2026-12-01-806461a1b52c")
+```
+
+### Find a release {#annotationversions}
+
+Use the `latest` column to see the default release. If the published release
+cannot be read, the getter reports the local version it used.
+The returned `annotation` attribute records this with `cache_fallback = TRUE`. Copy an `id` into the getter's `version` argument to reuse it. For Enrichr, also give the organism and library.
+
+```r
+versions <- geneset::findSets(source = "wikipathway", show = "versions")
+head(versions[c("id", "date", "latest")], 3)
+```
+
+**Example output**
+
+```text
+                       id       date latest
+1 2026-12-01-806461a1b52c 2026-12-01   TRUE
+2 2026-12-01-90b0a146baaf 2026-12-01  FALSE
+```
+
+For KEGG, give the organism and category to find releases that contain both
+the membership and the names for your collection.
+
+```r
+versions <- geneset::findSets("hsa", source = "kegg", show = "versions", category = "enzyme")
+geneset::getKEGG("hsa", category = "enzyme", version = versions$id[1])
+```
+
+### compareGeneSets() {#comparegenesets}
+
+Compare two memberships with the same term and gene identifier system. The summary counts retained, added and removed members for each term. The member table records their individual status.
+
+```r
+previous <- data.frame(id = "IFN", gene = c("ISG15", "OAS1"))
+current <- data.frame(id = "IFN", gene = c("ISG15", "MX1"))
+changes <- geneset::compareGeneSets(previous, current, genes = "MX1")
+changes$summary
+changes$members
+```
+
+**Example output**
+
+```text
+   id shared added removed added_hits removed_hits
+1 IFN      1     1       1          1            0
+   id gene  change   hit
+1 IFN  MX1   added  TRUE
+2 IFN OAS1 removed FALSE
+```
