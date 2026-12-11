@@ -64,7 +64,7 @@ Check the gene ID type before enrichment. Human GO uses gene symbols.
 The Anolis GO release includes several kinds of identifiers.
 
 ```r
-sets <- geneset::getGO("Anolis carolinensis")
+sets <- geneset::getGO("Anolis carolinensis", version = "2026-12-01-020e672d9b2c")
 attr(sets, "annotation")$id_type
 #> [1] "Mixed"
 ```

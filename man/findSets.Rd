@@ -35,8 +35,7 @@ library names when \code{show = "libraries"}.}
 \value{
 A data frame. The collection view includes the database, organism, code,
 category, version and gene ID type. The \code{catalog_date} attribute records
-the catalog date. Use the detailed view to see each category's version and ID
-type. In the version view, pass an \code{id} to the getter's \code{version}
+the catalog date. Use \code{compact = FALSE} to see each category's version and ID type. In the version view, pass an \code{id} to the getter's \code{version}
 argument. In the library view, pass a \code{library} name to
 \code{getEnrichrdb()}.
 }

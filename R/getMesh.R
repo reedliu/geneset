@@ -9,7 +9,7 @@
 #'   For human, mouse and rat, omitting `method` selects the updated
 #'   `"gene2pubmed"` series. See also `mesh_metadata`.
 #' @param category MeSH descriptor categories from `mesh_metadata` (refer to: https://wikipedia.org/wiki/List_of_MeSH_codes).
-#' @param data_dir data saving location, default is the package data directory
+#' @param data_dir Directory for downloaded annotations. Defaults to \code{tools::R_user_dir("geneset", "data")}.
 #' @param version An ID from `findSets(source = "mesh_gene2pubmed", show = "versions")` for the
 #'   current gene2pubmed series, or from `findSets(source = "mesh", show = "versions")` for archived
 #'   mappings. Use `"latest"` to follow the default release.

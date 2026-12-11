@@ -5,7 +5,7 @@
 #'   `"enzyme"`, `"disease"`, `"drug"` or `"network"`. Disease, drug and
 #'   network are available for human.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
-#' @param data_dir data saving location, default is the package data directory
+#' @param data_dir Directory for downloaded annotations. Defaults to \code{tools::R_user_dir("geneset", "data")}.
 #' @param version A release ID or `"latest"`. For the KEGG REST API,
 #'   `"latest"` downloads the current data immediately.
 #' @param source Use the default `"oss"` for published snapshots. Set

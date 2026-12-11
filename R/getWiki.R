@@ -4,7 +4,7 @@
 #'
 #' @param org Organism name from `wiki_org`.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
-#' @param data_dir data saving location, default is the package data directory
+#' @param data_dir Directory for downloaded annotations. Defaults to \code{tools::R_user_dir("geneset", "data")}.
 #' @param version An annotation release ID from \code{findSets(show = "versions")},
 #'   or \code{"latest"}. A missing value uses the configured version, if
 #'   set, or the latest release.

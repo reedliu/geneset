@@ -27,7 +27,7 @@ For human, mouse and rat, omitting \code{method} selects the updated
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
-\item{data_dir}{data saving location, default is the package data directory}
+\item{data_dir}{Directory for downloaded annotations. Defaults to \code{tools::R_user_dir("geneset", "data")}.}
 
 \item{version}{An ID from \code{findSets(source = "mesh_gene2pubmed", show = "versions")} for
 the current gene2pubmed series, or from \code{findSets(source = "mesh", show = "versions")} for

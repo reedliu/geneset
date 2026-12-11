@@ -36,14 +36,14 @@ be read offline. The first run needs access to the data and package servers.
 
 ## 1. Load the differential expression table
 
-Install the GitHub version of `geneset` and the packages used below. Run
-the installation block once. `genekitr` supplies the example data and
-analysis functions. The plotting sections show the additional packages they use.
+Use the installed geneset 1.0.0 or later. Genekitr supplies the example data
+and enrichment functions. The tables below use Genekitr 1.3.0.9024 and
+fgsea 1.38.0. Install the analysis packages once to reproduce that run.
 
 ```{r install, purl=FALSE}
-install.packages(c("remotes", "genekitr"))
-remotes::install_github("reedliu/geneset")
-
+install.packages(c("BiocManager", "remotes"))
+BiocManager::install(c("clusterProfiler", "fgsea"))
+remotes::install_github("reedliu/genekitr@e647d5a", upgrade = "never")
 ```
 
 ```{r input}
@@ -229,7 +229,7 @@ head(gsea$gsea_df[c("Description", "NES", "p.adjust")], 5)
 | DNA IR damage and cellular response via ATR | −2.52 | 1.00 × 10⁻⁸ |
 
 A negative NES means the pathway genes cluster near the negative end of the
-ranking. Explore the contributing genes in `gsea$gsea_df$geneID`.
+ranking. Explore the contributing genes in `gsea$gsea_df$core_enriched_geneID`.
 
 ### Inspect the DNA replication enrichment curve
 

@@ -405,18 +405,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="./libraries.html#libraries" class="btn btn-primary">Browse the gene-set catalog</a></p>
 <section id="get-started" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="get-started"><span class="header-section-number">1.1</span> Get started</h2>
-<p>The examples use geneset 1.0.0 from GitHub. Install and load it in R.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"reedliu/geneset"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geneset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The examples require geneset 1.0.0 or later.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"geneset"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geneset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If your CRAN mirror still offers an older version, install from GitHub and restart your R session.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"reedliu/geneset"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="retrieve-a-set" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="retrieve-a-set"><span class="header-section-number">1.1.1</span> Look up one pathway</h3>
 <p>Download the human collection. Look up DNA replication by its pathway ID, <code>WP466</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>release <span class="ot">&lt;-</span> <span class="st">"2026-12-01-806461a1b52c"</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> release)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(sets<span class="sc">$</span>geneset_name, id <span class="sc">==</span> <span class="st">"WP466"</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">subset</span>(sets<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"WP466"</span>), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>release <span class="ot">&lt;-</span> <span class="st">"2026-12-01-806461a1b52c"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> release)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(sets<span class="sc">$</span>geneset_name, id <span class="sc">==</span> <span class="st">"WP466"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">subset</span>(sets<span class="sc">$</span>geneset, id <span class="sc">==</span> <span class="st">"WP466"</span>), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -444,9 +446,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="reuse-the-same-annotation" class="level3" data-number="1.1.2">
 <h3 data-number="1.1.2" class="anchored" data-anchor-id="reuse-the-same-annotation"><span class="header-section-number">1.1.2</span> Reuse the same annotation</h3>
 <p>Read the release from the returned object. Save that ID with your results and pass it back to <code>getWiki()</code> when you need the same sets.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">attr</span>(sets, <span class="st">"annotation"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>release <span class="ot">&lt;-</span> <span class="fu">paste</span>(info<span class="sc">$</span>date, info<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">"-"</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>same_sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> release)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>info <span class="ot">&lt;-</span> <span class="fu">attr</span>(sets, <span class="st">"annotation"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>release <span class="ot">&lt;-</span> <span class="fu">paste</span>(info<span class="sc">$</span>date, info<span class="sc">$</span>version, <span class="at">sep =</span> <span class="st">"-"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>same_sets <span class="ot">&lt;-</span> <span class="fu">getWiki</span>(<span class="st">"human"</span>, <span class="at">version =</span> release)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For this example, <code>release</code> is <code>2026-12-01-806461a1b52c</code>.</p>
 </section>
 </section>

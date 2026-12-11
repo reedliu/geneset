@@ -1,6 +1,6 @@
 # geneset
 
-<img src="docs/geneset-hex.png" width="120" align="right" alt="geneset hex logo" />
+<img src="https://reedliu.github.io/geneset/geneset-hex.png" width="120" align="right" alt="geneset hex logo" />
 
 [![CRAN version](https://www.r-pkg.org/badges/version/geneset)](https://cran.r-project.org/package=geneset)
 [![R package checks](https://github.com/reedliu/geneset/actions/workflows/check.yaml/badge.svg?branch=master)](https://github.com/reedliu/geneset/actions/workflows/check.yaml)
@@ -20,7 +20,7 @@ install.packages("geneset")
 
 ### Current version from GitHub
 
-The examples below use the GitHub version, which supports release selection.
+The examples require geneset 1.0.0 or later. Use GitHub if your CRAN mirror still offers an older version.
 
 ```r
 install.packages("remotes")
@@ -69,6 +69,6 @@ Use [the enrichment walkthrough](https://reedliu.github.io/geneset/enrichment.ht
 
 ## Support and citation
 
-For a bug report, include a short example and the output of `sessionInfo()`. [Report an issue](https://github.com/reedliu/geneset/issues) · [Changelog](NEWS.md) · [License](LICENSE.md)
+For a bug report, include a short example and the output of `sessionInfo()`. [Report an issue](https://github.com/reedliu/geneset/issues) · [Changelog](NEWS.md) · [License](https://github.com/reedliu/geneset/blob/master/LICENSE.md)
 
 Liu, Y. *geneset: Get Gene Sets for Gene Enrichment Analysis*. [CRAN package record](https://cran.r-project.org/package=geneset)

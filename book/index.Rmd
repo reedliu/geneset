@@ -16,12 +16,19 @@ You need the pathway's name, its member genes and the data release. This example
 
 ## Get started {#get-started}
 
-The examples use geneset 1.0.0 from GitHub. Install and load it in R.
+The examples require geneset 1.0.0 or later.
+
+```r
+install.packages("geneset")
+library(geneset)
+```
+
+If your CRAN mirror still offers an older version, install from GitHub and
+restart your R session.
 
 ```r
 install.packages("remotes")
 remotes::install_github("reedliu/geneset")
-library(geneset)
 ```
 
 ### Look up one pathway {#retrieve-a-set}

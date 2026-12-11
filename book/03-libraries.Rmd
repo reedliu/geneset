@@ -135,14 +135,15 @@ Load KEGG sets by organism code. Here, `hsa` selects human, and the members are 
 Both methods report the category, organism, official date and version. Pass the published version to `version` to reuse that release.
 
 ```r
-sets <- getKEGG("hsa", category = "pathway")
+sets <- getKEGG("hsa", category = "pathway",
+                version = "2026-12-09-e1a6a810df70")
 head(sets$geneset, 3)
 ```
 
 **Example output**
 
 ```text
-geneset KEGG pathway for hsa (2026-12-04) | Version 2026-12-08-5874a23ed098
+geneset KEGG pathway for hsa (2026-12-04) | Version 2026-12-09-e1a6a810df70
         id  gene
 1 hsa00010 10327
 2 hsa00010   124

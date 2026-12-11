@@ -24,11 +24,13 @@ Use the same organism and gene ID type in the experiment and the gene sets.
 <details>
 <summary>Install packages for this example</summary>
 
-Install geneset and remotes from Chapter 1. The melanoma example uses Genekitr
+Install geneset from Chapter 1. The melanoma example uses Genekitr
 1.3.0.9024 at the commit below and fgsea 1.38.0. [Chapter 1 installation](#get-started)
 
 ```{r install, purl=FALSE}
-remotes::install_github("reedliu/genekitr@e647d5a")
+install.packages(c("BiocManager", "remotes"))
+BiocManager::install(c("clusterProfiler", "fgsea"))
+remotes::install_github("reedliu/genekitr@e647d5a", upgrade = "never")
 ```
 
 </details>

@@ -439,8 +439,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>
 Install packages for this example
 </summary>
-<p>Install geneset and remotes from Chapter 1. The melanoma example uses Genekitr 1.3.0.9024 at the commit below and fgsea 1.38.0. <a href="./look-up.html#get-started">Chapter 1 installation</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"reedliu/genekitr@e647d5a"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Install geneset from Chapter 1. The melanoma example uses Genekitr 1.3.0.9024 at the commit below and fgsea 1.38.0. <a href="./look-up.html#get-started">Chapter 1 installation</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"BiocManager"</span>, <span class="st">"remotes"</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">"clusterProfiler"</span>, <span class="st">"fgsea"</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"reedliu/genekitr@e647d5a"</span>, <span class="at">upgrade =</span> <span class="st">"never"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <section id="load-the-differential-expression-table" class="level3" data-number="3.1.1">
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="load-the-differential-expression-table"><span class="header-section-number">3.1.1</span> Read the differential expression table</h3>

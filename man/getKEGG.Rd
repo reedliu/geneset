@@ -25,7 +25,7 @@ network are available for human.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
-\item{data_dir}{data saving location, default is the package data directory}
+\item{data_dir}{Directory for downloaded annotations. Defaults to \code{tools::R_user_dir("geneset", "data")}.}
 
 \item{source}{Use the default `"oss"` for published snapshots. Set
 `"rest"` to query the official KEGG API manually. Use snapshots for BRITE.}

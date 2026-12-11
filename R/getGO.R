@@ -1,11 +1,10 @@
-#' Get GO geneset and geneset_name
-#' Geneset is a data.frame of 2 columns with term id and gene id;
-#' Geneset_name is a data.frame of 2 columns with term id and term description
+#' Get Gene Ontology gene sets
 #'
-#' @param org Organism name from `go_org`.
+#' @param org Scientific name, common name or GO organism code.
+#'   Use \code{findSets(source = "go")} to look up organisms.
 #' @param ont One of "bp","cc" or "mf" ontology.
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
-#' @param data_dir data saving location, default is the package data directory
+#' @param data_dir Directory for downloaded annotations. Defaults to \code{tools::R_user_dir("geneset", "data")}.
 #' @param version An annotation release ID from \code{findSets(show = "versions")},
 #'   or \code{"latest"}. A missing value uses the configured version, if
 #'   set, or the latest release.

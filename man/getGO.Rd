@@ -2,9 +2,7 @@
 % Please edit documentation in R/getGO.R
 \name{getGO}
 \alias{getGO}
-\title{Get GO geneset and geneset_name
-Geneset is a data.frame of 2 columns with term id and gene id;
-Geneset_name is a data.frame of 2 columns with term id and term description}
+\title{Get Gene Ontology gene sets}
 \usage{
 getGO(
   org = "human",
@@ -16,13 +14,14 @@ getGO(
 )
 }
 \arguments{
-\item{org}{Organism name from `go_org`.}
+\item{org}{Scientific name, common name or GO organism code.
+Use \code{findSets(source = "go")} to look up organisms.}
 
 \item{ont}{One of "bp","cc" or "mf" ontology.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
-\item{data_dir}{data saving location, default is the package data directory}
+\item{data_dir}{Directory for downloaded annotations. Defaults to \code{tools::R_user_dir("geneset", "data")}.}
 
 \item{version}{An annotation release ID from \code{findSets(show = "versions")},
 or \code{"latest"}. A missing value uses the configured version, if
@@ -37,11 +36,7 @@ A list including geneset and geneset name. The \code{annotation}
 attribute includes the gene ID type for a published collection.
 \code{"Mixed"} indicates a collection built with more than one kind of identifier.
 }
-\description{
-Get GO geneset and geneset_name
-Geneset is a data.frame of 2 columns with term id and gene id;
-Geneset_name is a data.frame of 2 columns with term id and term description
-}
+\description{Retrieve published GO memberships and term names, or read a local GO bundle.}
 \examples{
 \dontrun{
 x = getGO(org = "human",ont = "mf", data_dir = tempdir())
