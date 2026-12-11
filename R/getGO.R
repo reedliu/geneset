@@ -11,7 +11,6 @@
 #' @param annotation_dir Optional directory containing a local
 #'   prebuilt GO bundle. The bundle supplies the organism name when
 #'   \code{org} is omitted.
-#' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name. The `annotation`
 #'   attribute includes the gene ID type for a published collection.
@@ -46,12 +45,10 @@ getGO <- function(org = "human",
   }
 
   #--- add org for other use ---#
-  org2 <- geneset::go_org %>%
-    dplyr::filter(common_name %in% org) %>%
-    dplyr::pull(latin_full_name)
-  add_org <- geneset::ensOrg_name %>%
-    dplyr::filter(latin_full_name %in% org2) %>%
-    dplyr::pull(latin_short_name)
+  species <- geneset::go_org
+  org2 <- species$latin_full_name[species$common_name %in% org]
+  ensembl <- geneset::ensOrg_name
+  add_org <- ensembl$latin_short_name[ensembl$latin_full_name %in% org2]
   if(length(add_org)==0){
     add_org = org
   }
@@ -62,7 +59,3 @@ getGO <- function(org = "human",
 
   invisible(res)
 }
-
-
-utils::globalVariables(c("common_name", "go_org", "latin_full_name","latin_short_name"))
-

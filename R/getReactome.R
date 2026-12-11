@@ -8,7 +8,6 @@
 #' @param version An annotation release ID from \code{findSets(show = "versions")},
 #'   or \code{"latest"}. A missing value uses the configured version, if
 #'   set, or the latest release.
-#' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
 #' @export
@@ -28,9 +27,8 @@ getReactome <- function(org = 'human',
 
   #--- add org for other use ---#
   org2 <- gsub('_',' ',org)
-  add_org <- geneset::ensOrg_name %>%
-    dplyr::filter(tolower(latin_full_name) %in% tolower(org2)) %>%
-    dplyr::pull(latin_short_name)
+  ensembl <- geneset::ensOrg_name
+  add_org <- ensembl$latin_short_name[tolower(ensembl$latin_full_name) %in% tolower(org2)]
   if(length(add_org)==0) add_org = NA
 
   res$organism <- add_org
@@ -39,5 +37,3 @@ getReactome <- function(org = 'human',
 
   invisible(res)
 }
-
-utils::globalVariables(c("reactome_org","latin_short_name"))

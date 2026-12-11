@@ -14,7 +14,6 @@
 #'   set, or the latest release.
 #' @details Use `getDO()`, `getDisGeNET()`, `getNCG()`, `getCOVID19()`,
 #'   `getHPO()` or `getOrphadata()` to call a database directly.
-#' @importFrom dplyr %>% filter pull
 #'
 #' @return A list.
 #' @keywords internal

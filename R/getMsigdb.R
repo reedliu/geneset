@@ -21,7 +21,6 @@
 #'   Find these releases with \code{findSets(source = "msigdb", show = "versions")}. Use an ID
 #'   from \code{findSets(source = "msigdb_archive", show = "versions")} to pin an archived collection.
 #'   For a precomputed ortholog collection, use an archive release ID or latest.
-#' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset.
 #' @details Default queries use the latest available OSS collection, including a
@@ -109,9 +108,8 @@ getMsigdb <- function(org = 'human',
   # Add organism for other use, preserving the original output behavior.
 
   org2 <- gsub("_", " ", org, fixed = TRUE)
-  add_org <- geneset::ensOrg_name %>%
-    dplyr::filter(tolower(latin_full_name) == tolower(org2)) %>%
-    dplyr::pull(latin_short_name)
+  ensembl <- geneset::ensOrg_name
+  add_org <- ensembl$latin_short_name[tolower(ensembl$latin_full_name) %in% tolower(org2)]
 
   if (length(add_org) == 0L) {
     add_org <- NA
@@ -125,5 +123,3 @@ getMsigdb <- function(org = 'human',
 
   invisible(res)
 }
-
-utils::globalVariables(c("msigdb_org", "latin_short_name"))

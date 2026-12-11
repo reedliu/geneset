@@ -13,7 +13,6 @@
 #' @param version An ID from `findSets(source = "mesh_gene2pubmed", show = "versions")` for the
 #'   current gene2pubmed series, or from `findSets(source = "mesh", show = "versions")` for archived
 #'   mappings. Use `"latest"` to follow the default release.
-#' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
 #' @export
@@ -34,13 +33,12 @@ getMesh <- function(org = 'human',
   met <- method
   category <- match.arg(category)
 
-  org_methods <- geneset::mesh_metadata %>% dplyr::filter(mesh_org %in% org) %>% dplyr::pull(method)
+  metadata <- geneset::mesh_metadata
+  org_methods <- metadata$method[metadata$mesh_org %in% org]
   if(!method %in% org_methods) stop(paste0('The organism "', org, '" only supports methods: ', paste(org_methods,collapse = ' | ')))
 
-  org_cates <- geneset::mesh_metadata %>% dplyr::filter(mesh_org %in% org) %>%
-    dplyr::filter(method %in% met) %>%
-    dplyr::pull(category) %>%
-    strsplit('\\|') %>% unlist()
+  org_cates <- metadata$category[metadata$mesh_org %in% org & metadata$method %in% met]
+  org_cates <- unlist(strsplit(org_cates, "|", fixed = TRUE))
   if(!category %in% org_cates) stop(paste0('You have chosen organism "',org,'" and method "',met,
                                            '"\nNow please choose category from:\n', paste(org_cates,collapse = ' | ')))
 
@@ -72,15 +70,13 @@ getMesh <- function(org = 'human',
                           legacy_name_stem = org, version = version, versioned = TRUE,
                           allow_legacy = is.null(version) || identical(version, "latest"))
   }
-  res[["geneset"]] <- dplyr::arrange(dplyr::select(res[["geneset"]], 1, 2), 1)
+  res$geneset <- res$geneset[, 1:2, drop = FALSE]
 
   #--- add org for other use ---#
-  org2 <- geneset::mesh_org %>%
-    dplyr::filter(mesh_org %in% org) %>%
-    dplyr::pull(latin_full_name)
-  add_org <- geneset::ensOrg_name %>%
-    dplyr::filter(latin_full_name %in% org2) %>%
-    dplyr::pull(latin_short_name)
+  species <- geneset::mesh_org
+  org2 <- species$latin_full_name[species$mesh_org %in% org]
+  ensembl <- geneset::ensOrg_name
+  add_org <- ensembl$latin_short_name[ensembl$latin_full_name %in% org2]
   if(length(add_org)==0) add_org = NA
 
   res$organism <- add_org
@@ -89,5 +85,3 @@ getMesh <- function(org = 'human',
 
   invisible(res)
 }
-
-utils::globalVariables(c("mesh_org", "latin_short_name"))

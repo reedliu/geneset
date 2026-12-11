@@ -37,3 +37,20 @@ test_that("Enrichr uses human when the organism is omitted", {
   expect_identical(getEnrichrdb(library = library)$geneset$gene, "TP53")
   expect_identical(visible_org, "human")
 })
+
+test_that("legacy pathway caches retain title-cased filenames", {
+  cache <- withr::local_tempdir()
+  directory <- file.path(cache, "anno", "wikipathway")
+  dir.create(directory, recursive = TRUE)
+  members <- data.frame(id = "WP466", gene = "10327")
+  terms <- data.frame(id = "WP466", name = "DNA replication")
+  fst::write_fst(members, file.path(directory, "Homo_sapiens_geneset.fst"))
+  fst::write_fst(terms, file.path(directory, "Homo_sapiens_geneset_name.fst"))
+
+  withr::local_options(geneset.annotation_message = FALSE)
+  local_mocked_bindings(check_web_size = function(...) NA_real_)
+  result <- read_gene_sets("wikipathway", "Homo_Sapiens", cache, method = NULL,
+                           versioned = FALSE)
+  expect_identical(result$geneset, members)
+  expect_identical(result$geneset_name, terms)
+})

@@ -390,8 +390,9 @@ read_gene_sets <- function(source, stem, data_dir, method,
     file <- file.path(legacy_root, paste0(old_stems[[part]], "_", part, ".fst"))
     # WikiPathways and Reactome used title-cased species names in earlier clients.
     if (source %in% c("wikipathway", "reactome") && !file.exists(file)) {
-      old_file <- file.path(legacy_root, paste0(stringr::str_to_title(stem), "_", part, ".fst"))
-      if (file.exists(old_file)) file <- old_file
+      cached <- list.files(legacy_root)
+      old_file <- match(tolower(basename(file)), tolower(cached))
+      if (!is.na(old_file)) file <- file.path(legacy_root, cached[[old_file]])
     }
     fetch <- function() {
       geneset_download(remote, file, dirname(file), method = method,

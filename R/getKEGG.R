@@ -15,7 +15,6 @@
 #' @param refresh For `source = "rest"`, set `TRUE` to download immediately.
 #'   By default, a download is reused for 24 hours. After that, a failed
 #'   download returns the last cached data with a warning when available.
-#' @importFrom dplyr %>% filter pull
 #'
 #' @details KO groups genes by KEGG Orthology ID. BRITE groups genes by
 #'   category in the KEGG hierarchies with KO members.
@@ -85,13 +84,11 @@ getKEGG <- function(org = 'hsa',
   rownames(res$geneset_name) <- NULL
 
   #--- add org for other use ---#
-  org2 <- geneset::kegg_org %>%
-    dplyr::filter(kegg_name %in% org) %>%
-    dplyr::pull(latin_full_name)
+  species <- geneset::kegg_org
+  org2 <- species$latin_full_name[species$kegg_name %in% org]
 
-  add_org <- geneset::ensOrg_name %>%
-    dplyr::filter(latin_full_name %in% org2) %>%
-    dplyr::pull(latin_short_name)
+  ensembl <- geneset::ensOrg_name
+  add_org <- ensembl$latin_short_name[ensembl$latin_full_name %in% org2]
   if(length(add_org)==0) add_org = org
 
   res$organism <- add_org
@@ -121,6 +118,4 @@ getKEGG <- function(org = 'hsa',
 
   invisible(res)
 }
-
-utils::globalVariables(c("kegg_name", "kegg_org","latin_short_name"))
 

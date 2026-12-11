@@ -7,7 +7,6 @@
 #' @param download.method "auto" (as default if NULL), "wininet" (for windows)
 #' @param data_dir Data cache location.
 #' @param version A published or locally cached Enrichr release ID, or "latest".
-#' @importFrom dplyr %>% filter pull
 #'
 #' @return A list including geneset and geneset name.
 #' @details New collections come from the versioned OSS mirror. The default
@@ -29,9 +28,8 @@ getEnrichrdb <- function(org = "human",
   res <- read_enrichr_mirror(org, library, version, data_dir, download.method)
 
   #--- add org for other use ---#
-  add_org <- geneset::ensOrg_name %>%
-    dplyr::filter(tolower(common_name) %in% org) %>%
-    dplyr::pull(latin_short_name)
+  ensembl <- geneset::ensOrg_name
+  add_org <- ensembl$latin_short_name[tolower(ensembl$common_name) %in% org]
   if(length(add_org)==0) add_org = NA
 
   res$organism <- add_org
@@ -40,5 +38,3 @@ getEnrichrdb <- function(org = "human",
 
   invisible(res)
 }
-
-utils::globalVariables(c("enrichr_metadata","organism","latin_short_name","ensOrg_name"))

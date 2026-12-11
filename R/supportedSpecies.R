@@ -50,20 +50,19 @@ catalog_species_view <- function(result, category, compact, label) {
   if (compact) {
     catalog_date <- attr(result, "catalog_date")
     collapse <- function(x) paste(unique(x[nzchar(x)]), collapse = ", ")
-    result <- dplyr::summarise(
-      dplyr::group_by(result, organism, code),
-      category = collapse(category),
-      id_type = collapse(id_type),
-      .groups = "drop"
-    )
-    result <- as.data.frame(result)
+    first <- !duplicated(result[c("organism", "code")])
+    group <- cumsum(first)
+    categories <- vapply(split(result$category, group), collapse, character(1), USE.NAMES = FALSE)
+    id_types <- vapply(split(result$id_type, group), collapse, character(1), USE.NAMES = FALSE)
+    result <- result[first, c("organism", "code"), drop = FALSE]
+    result$category <- categories
+    result$id_type <- id_types
+    result <- result[order(result$organism, result$code, method = "radix"), , drop = FALSE]
     attr(result, "catalog_date") <- catalog_date
   }
   rownames(result) <- NULL
   result
 }
-
-utils::globalVariables(c("organism", "code", "category", "id_type"))
 
 species_aliases <- local({
   aliases <- NULL
