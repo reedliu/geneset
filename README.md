@@ -3,7 +3,6 @@
 <img src="https://reedliu.github.io/geneset/geneset-hex.png" width="120" align="right" alt="geneset hex logo" />
 
 [![CRAN version](https://www.r-pkg.org/badges/version/geneset)](https://cran.r-project.org/package=geneset)
-[![R package checks](https://github.com/reedliu/geneset/actions/workflows/check.yaml/badge.svg?branch=master)](https://github.com/reedliu/geneset/actions/workflows/check.yaml?query=branch%3Amaster+event%3Apush)
 [![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/geneset)](https://cran.r-project.org/package=geneset)
 
 Find gene sets for your species, inspect their members, and reuse the same annotation release in your next analysis. Use published collections or bring your own gene sets to R.
